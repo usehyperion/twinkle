@@ -11,7 +11,7 @@ export class Ui {
 	public collapsed = $state<string[]>([]);
 	public domains = $state<NavDomain[] | null>(null);
 
-	#nav?: Promise<unknown>;
+	#navRequested = false;
 
 	public isOpen(group: string, current: string | undefined): boolean {
 		if (this.expanded.includes(group)) {
@@ -47,9 +47,14 @@ export class Ui {
 
 	// Each page ships only its own domain's types; the rest load once a group opens.
 	public loadNav() {
-		this.#nav ??= fetch("/nav.json")
-			.then((r) => r.json() as Promise<NavDomain[]>)
-			.then((domains) => (this.domains = domains));
+		if (this.#navRequested) {
+			return;
+		}
+
+		this.#navRequested = true;
+		void fetch("/nav.json")
+			.then((r) => r.json())
+			.then((domains: NavDomain[]) => (this.domains = domains));
 	}
 }
 

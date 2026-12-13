@@ -30,7 +30,8 @@ const KIND_WEIGHT: Record<SearchKind, number> = {
 };
 
 function scoreText(q: string, raw: string): number {
-	// Queries are matched without spaces, so "channel points" finds "Channel points" and "ChannelPoints".
+	// Queries are matched without spaces, so "channel points" finds "Channel points" and
+	// "ChannelPoints".
 	const text = raw.replace(/\s+/g, "");
 	const t = text.toLowerCase();
 
@@ -77,7 +78,8 @@ export function search(entries: SearchEntry[], query: string, limit = 60): Searc
 		const dot = label.lastIndexOf(".");
 		let score = scoreText(q, label);
 
-		// "Type.field": let the member name match on its own too, below a type or operation of that name.
+		// "Type.field": let the member name match on its own too, below a type or operation of
+		// that name.
 		if (dot > 0) {
 			score = Math.max(score, scoreText(q, label.slice(dot + 1)) * 0.55);
 		}

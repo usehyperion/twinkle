@@ -1,11 +1,13 @@
 <script lang="ts">
 	import { ditherStar } from "#lib/dither.ts";
 
-	let {
-		size = 28,
-		grid = 28,
-		label = "twinkle",
-	}: { size?: number; grid?: number; label?: string } = $props();
+	interface Props {
+		size?: number;
+		grid?: number;
+		label?: string;
+	}
+
+	let { size = 28, grid = 28, label = "twinkle" }: Props = $props();
 
 	const runs = $derived(ditherStar(grid, { spike: 0.07, reach: 0.42 }));
 </script>

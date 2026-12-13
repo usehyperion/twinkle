@@ -1,15 +1,11 @@
-import type { RenderedArg, RenderedField } from "#lib/components/FieldRow.svelte";
-import type { ArgInfo, FieldInfo } from "#lib/types.ts";
+import type { ArgInfo, FieldInfo, RenderedArg, RenderedField } from "#lib/types.ts";
 
 import { renderDescription } from "./description.ts";
 
-const renderArg = ({ description, ...arg }: ArgInfo): RenderedArg => ({
-	...arg,
-	html: renderDescription(description),
-});
+function renderArg({ description, ...arg }: ArgInfo): RenderedArg {
+	return { ...arg, html: renderDescription(description) };
+}
 
-export const renderField = ({ description, args, ...field }: FieldInfo): RenderedField => ({
-	...field,
-	html: renderDescription(description),
-	args: args.map(renderArg),
-});
+export function renderField({ description, args, ...field }: FieldInfo): RenderedField {
+	return { ...field, html: renderDescription(description), args: args.map(renderArg) };
+}

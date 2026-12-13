@@ -23,6 +23,7 @@
 			{@render trigger(props)}
 		{/snippet}
 	</TooltipTrigger>
+
 	<TooltipContent
 		{side}
 		sideOffset={6}

@@ -20,7 +20,7 @@ export function GET() {
 	];
 
 	for (const [key, domain] of rootDomain) {
-		const [root, field] = key.split(".") as [string, string];
+		const [root = "", field = ""] = key.split(".");
 		entries.push([
 			field,
 			`/domains/${domain}#${root.toLowerCase()}-${field}`,
@@ -37,6 +37,7 @@ export function GET() {
 		if (type.name === "Query" || type.name === "Mutation") {
 			continue;
 		}
+
 		if (isObjectType(type) || isInterfaceType(type) || isInputObjectType(type)) {
 			for (const f of Object.keys(type.getFields())) {
 				entries.push([`${type.name}.${f}`, `${href}#${f}`, "field", domain]);

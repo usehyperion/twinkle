@@ -29,6 +29,7 @@
 				<span class={text}><Icon name="arrowLeft" size={16} />{prev.label}</span>
 			</a>
 		{/if}
+
 		{#if next}
 			<a href={next.href} class="group ml-auto flex min-w-0 flex-col items-end gap-0.5">
 				<span class="text-ui text-ink-faint">Next</span>

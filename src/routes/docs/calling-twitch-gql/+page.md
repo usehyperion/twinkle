@@ -97,8 +97,13 @@ export async function twitchGql<T extends TadaDocumentNode<any, any>>(
     },
     body: JSON.stringify({ query: print(document), variables }),
   });
+
   const body = await response.json();
-  if (body.errors?.length) throw new Error(body.errors[0].message);
+
+  if (body.errors?.length) {
+    throw new Error(body.errors[0].message);
+  }
+
   return body.data;
 }
 ```

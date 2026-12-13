@@ -42,7 +42,9 @@ export default defineConfig({
 			heading_ids: true,
 			smart_punctuation: true,
 			plugins: [toc({ min_depth: 2, max_depth: 3 })],
-			templates: { default: "#lib/docs/DocTemplate.svelte" },
+			templates: {
+				default: "#lib/docs/DocTemplate.svelte",
+			},
 		}),
 		sveltekit({
 			adapter: adapter(),
@@ -53,6 +55,8 @@ export default defineConfig({
 		}),
 	]),
 	server: {
-		fs: { allow: ["schema"] },
+		fs: {
+			allow: ["schema"],
+		},
 	},
 });

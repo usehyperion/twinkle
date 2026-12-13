@@ -1,7 +1,12 @@
 import { getSchema } from "./schema.ts";
 
-const escape = (s: string) =>
-	s.replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;").replace(/"/g, "&quot;");
+function escape(s: string) {
+	return s
+		.replace(/&/g, "&amp;")
+		.replace(/</g, "&lt;")
+		.replace(/>/g, "&gt;")
+		.replace(/"/g, "&quot;");
+}
 
 function inline(text: string): string {
 	const schema = getSchema();

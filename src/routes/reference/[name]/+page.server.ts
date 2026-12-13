@@ -28,9 +28,10 @@ export const load: PageServerLoad = ({ params }) => {
 			...rest,
 			html: renderDescription(description),
 			fields: fields?.map(renderField),
-			values: values?.map(({ description, ...v }) => ({
-				...v,
-				html: renderDescription(description),
+			values: values?.map((v) => ({
+				name: v.name,
+				deprecated: v.deprecated,
+				html: renderDescription(v.description),
 			})),
 		},
 		sdl: printType(getSchema().getType(info.name)!),

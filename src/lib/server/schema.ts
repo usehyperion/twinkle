@@ -28,11 +28,11 @@ import type { ArgInfo, FieldInfo, NavDomain, TypeInfo, TypeKind, UsageRef } from
 import { DOMAINS } from "#lib/domains.ts";
 
 // The domain of every definition is the folder it lives in: schema/<domain>/<kind>.graphql.
-const sources = import.meta.glob("/schema/**/*.graphql", {
+const sources = import.meta.glob<string>("/schema/**/*.graphql", {
 	query: "?raw",
 	import: "default",
 	eager: true,
-}) as Record<string, string>;
+});
 
 const ROOTS = new Set(["Query", "Mutation"]);
 const OPERATION_SUFFIXES = [
@@ -70,7 +70,7 @@ function buildModel(): Model {
 	const rootDomain = new Map<string, string>();
 	const definitions: DefinitionNode[] = [];
 
-	for (const path of Object.keys(sources).sort()) {
+	for (const path of Object.keys(sources).toSorted()) {
 		const domain = path.split("/")[2]!;
 		const doc = parse(sources[path]!);
 
@@ -80,6 +80,7 @@ function buildModel(): Model {
 			if (!("name" in def) || !def.name) {
 				continue;
 			}
+
 			const name = def.name.value;
 
 			if (
@@ -90,15 +91,18 @@ function buildModel(): Model {
 				for (const field of def.fields ?? []) {
 					rootDomain.set(`${name}.${field.name.value}`, domain);
 				}
+
 				if (def.kind === Kind.OBJECT_TYPE_DEFINITION) {
 					domainOf.set(name, domain);
 				}
+
 				continue;
 			}
 
 			if (def.kind.endsWith("Extension")) {
 				continue;
 			}
+
 			domainOf.set(name, domain);
 		}
 	}
@@ -122,19 +126,22 @@ function buildModel(): Model {
 	}
 
 	const usedBy = new Map<string, UsageRef[]>();
-	const addUse = (target: GraphQLNamedType, ref: UsageRef) => {
+
+	function addUse(target: GraphQLNamedType, ref: UsageRef) {
 		if (target.name === ref.type) {
 			return;
 		}
+
 		let list = usedBy.get(target.name);
 
 		if (!list) {
 			usedBy.set(target.name, (list = []));
 		}
+
 		if (!list.some((r) => r.type === ref.type && r.field === ref.field && r.via === ref.via)) {
 			list.push(ref);
 		}
-	};
+	}
 
 	for (const type of userTypes(schema)) {
 		if (isObjectType(type) || isInterfaceType(type) || isInputObjectType(type)) {
@@ -170,17 +177,20 @@ function buildModel(): Model {
 		queries: 0,
 		mutations: 0,
 	}));
+
 	const navBySlug = new Map(nav.map((n) => [n.slug, n]));
 
 	for (const type of userTypes(schema)) {
 		if (ROOTS.has(type.name) || operationOf.has(type.name)) {
 			continue;
 		}
+
 		const domain = domainOf.get(type.name);
 
 		if (!domain) {
 			continue;
 		}
+
 		navBySlug.get(domain)?.types.push({ name: type.name, kind: kindOf(type) });
 	}
 
@@ -190,6 +200,7 @@ function buildModel(): Model {
 		if (!entry) {
 			continue;
 		}
+
 		if (key.startsWith("Query.")) {
 			entry.queries++;
 		} else {
@@ -213,7 +224,9 @@ function buildModel(): Model {
 }
 
 // getNamedType's overloads can't resolve a union of input and output types.
-const named = (type: GraphQLType): GraphQLNamedType => getNamedType(type);
+function named(type: GraphQLType): GraphQLNamedType {
+	return getNamedType(type);
+}
 
 export function userTypes(schema: GraphQLSchema): GraphQLNamedType[] {
 	return Object.values(schema.getTypeMap()).filter((t) => !t.name.startsWith("__"));
@@ -223,21 +236,27 @@ export function kindOf(type: GraphQLNamedType): TypeKind {
 	if (isObjectType(type)) {
 		return "object";
 	}
+
 	if (isInputObjectType(type)) {
 		return "input";
 	}
+
 	if (isEnumType(type)) {
 		return "enum";
 	}
+
 	if (isInterfaceType(type)) {
 		return "interface";
 	}
+
 	if (isUnionType(type)) {
 		return "union";
 	}
+
 	if (isScalarType(type)) {
 		return "scalar";
 	}
+
 	throw new Error(`Unknown kind for ${String(type)}`);
 }
 
@@ -284,17 +303,21 @@ export function getTypeInfo(name: string): TypeInfo | undefined {
 
 	if (isObjectType(type) || isInterfaceType(type)) {
 		const root = ROOTS.has(name) ? name : undefined;
+
 		info.fields = Object.values(type.getFields()).map((f) => fieldInfo(f, root));
 		info.interfaces = type.getInterfaces().map((i) => i.name);
 	}
 
 	if (isInterfaceType(type)) {
 		const { objects, interfaces } = schema.getImplementations(type);
-		info.implementations = [...objects, ...interfaces].map((t) => t.name).sort();
+
+		info.implementations = [...objects, ...interfaces].map((t) => t.name).toSorted();
 	}
 
 	if (isInputObjectType(type)) {
-		info.fields = Object.values(type.getFields()).map((f) => ({ ...argInfo(f), args: [] }));
+		info.fields = Object.values(type.getFields()).map((f) =>
+			Object.assign(argInfo(f), { args: [] }),
+		);
 	}
 
 	if (isEnumType(type)) {
@@ -312,17 +335,21 @@ export function getTypeInfo(name: string): TypeInfo | undefined {
 	info.deprecatedCount = [...(info.fields ?? []), ...(info.values ?? [])].filter(
 		(f) => f.deprecated,
 	).length;
+
 	return info;
 }
 
 export function getOperations(domain: string): { queries: FieldInfo[]; mutations: FieldInfo[] } {
 	const { schema, rootDomain } = getModel();
-	const pick = (root: "Query" | "Mutation") => {
+
+	function pick(root: "Query" | "Mutation") {
 		const type = root === "Query" ? schema.getQueryType() : schema.getMutationType();
+
 		return Object.values(type?.getFields() ?? {})
 			.filter((f) => rootDomain.get(`${root}.${f.name}`) === domain)
 			.map((f) => fieldInfo(f, root))
-			.sort((a, b) => a.name.localeCompare(b.name));
-	};
+			.toSorted((a, b) => a.name.localeCompare(b.name));
+	}
+
 	return { queries: pick("Query"), mutations: pick("Mutation") };
 }

@@ -1,14 +1,6 @@
-<script lang="ts" module>
-	import type { ArgInfo, FieldInfo } from "#lib/types.ts";
-
-	export type RenderedArg = Omit<ArgInfo, "description"> & { html?: string };
-	export type RenderedField = Omit<FieldInfo, "description" | "args"> & {
-		html?: string;
-		args: RenderedArg[];
-	};
-</script>
-
 <script lang="ts">
+	import type { RenderedField } from "#lib/types.ts";
+
 	import Icon from "./Icon.svelte";
 	import TypeRef from "./TypeRef.svelte";
 
@@ -29,18 +21,24 @@
 	]}
 >
 	<div class="flex items-baseline gap-4 font-mono text-body">
-		<span class="min-w-0 wrap-anywhere"
-			><a class="font-medium hover:underline" href="#{id}">{field.name}</a
-			>{#if field.args.length}<span class="text-ink-faint">(</span><span
-					class="text-detail text-ink-faint"
-					>{field.args.length === 1
-						? field.args[0]!.name
-						: `${field.args.length} args`}</span
-				><span class="text-ink-faint">)</span>{/if}<span class="text-ink-faint">:</span>
-			<TypeRef type={field.type} named={field.named} />{#if field.defaultValue}
+		<span class="min-w-0 wrap-anywhere">
+			<a class="font-medium hover:underline" href="#{id}">{field.name}</a
+			>{#if field.args.length}
+				<span class="text-ink-faint">(</span>
+				<span class="text-detail text-ink-faint">
+					{field.args.length === 1 ? field.args[0]!.name : `${field.args.length} args`}
+				</span>
+				<span class="text-ink-faint">)</span>
+			{/if}<span class="text-ink-faint">:</span>
+
+			<TypeRef type={field.type} named={field.named} />
+
+			{#if field.defaultValue}
 				<span class="text-ink-faint">=</span>
-				<code class="text-ink-muted">{field.defaultValue}</code>{/if}</span
-		>
+				<code class="text-ink-muted">{field.defaultValue}</code>
+			{/if}
+		</span>
+
 		{#if playground}
 			<a
 				href={playground}

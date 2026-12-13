@@ -35,7 +35,8 @@ function pascal(s: string) {
 	return s[0]!.toUpperCase() + s.slice(1);
 }
 
-// `seen` holds names selected in sibling fragments: GraphQL rejects one name with two different types there.
+// `seen` holds names selected in sibling fragments: GraphQL rejects one name with two different
+// types there.
 function leafSelection(
 	type: GraphQLNamedType,
 	depth: number,
@@ -143,10 +144,10 @@ class Builder {
 	}
 
 	public operation(kind: "query" | "mutation", name: string, body: string[]): Starter {
-		const defs = [...this.vars].map(([name, arg]) => `$${name}: ${String(arg.type)}`);
+		const defs = [...this.vars].map(([v, arg]) => `$${v}: ${String(arg.type)}`);
 		const head = `${kind} ${name}${defs.length ? `(${defs.join(", ")})` : ""} {`;
 		const variables = Object.fromEntries(
-			[...this.vars].map(([name, arg]) => [name, placeholder(arg.type)]),
+			[...this.vars].map(([v, arg]) => [v, placeholder(arg.type)]),
 		);
 		return {
 			query: [head, ...body, "}"].join("\n") + "\n",

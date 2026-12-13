@@ -158,6 +158,7 @@
 			parent: host,
 			state: EditorState.create({ doc: value, extensions }),
 		});
+
 		return () => view?.destroy();
 	});
 
@@ -169,7 +170,13 @@
 
 	$effect(() => {
 		if (view && value !== view.state.doc.toString()) {
-			view.dispatch({ changes: { from: 0, to: view.state.doc.length, insert: value } });
+			view.dispatch({
+				changes: {
+					from: 0,
+					to: view.state.doc.length,
+					insert: value,
+				},
+			});
 		}
 	});
 </script>

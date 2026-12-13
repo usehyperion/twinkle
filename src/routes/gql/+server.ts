@@ -1,7 +1,7 @@
 import type { RequestHandler } from "@sveltejs/kit";
-import type { GraphQLError, DocumentNode } from "graphql";
+import type { DocumentNode } from "graphql";
 import { error, redirect } from "@sveltejs/kit";
-import { execute, parse, validate } from "graphql";
+import { execute, GraphQLError, parse, validate } from "graphql";
 
 import { getSchema } from "#lib/server/schema.ts";
 
@@ -25,6 +25,10 @@ interface Params {
 	query?: unknown;
 	variables?: unknown;
 	operationName?: unknown;
+}
+
+function isRecord(value: unknown): value is Record<string, unknown> {
+	return typeof value === "object" && value !== null && !Array.isArray(value);
 }
 
 async function hash(text: string) {
@@ -59,7 +63,7 @@ function run({ query, variables, operationName }: Params): { body: string; statu
 		return fail("The query is larger than 100 KB.", 413);
 	}
 
-	if (variables != null && typeof variables !== "object") {
+	if (variables != null && !isRecord(variables)) {
 		return fail("`variables` must be a JSON object.");
 	}
 
@@ -74,7 +78,9 @@ function run({ query, variables, operationName }: Params): { body: string; statu
 		document = parse(query);
 	} catch (e) {
 		return {
-			body: JSON.stringify({ errors: [(e as GraphQLError).toJSON()] }),
+			body: JSON.stringify({
+				errors: [e instanceof GraphQLError ? e.toJSON() : { message: String(e) }],
+			}),
 			status: 400,
 		};
 	}
@@ -92,7 +98,7 @@ function run({ query, variables, operationName }: Params): { body: string; statu
 	const result = execute({
 		schema,
 		document,
-		variableValues: variables as Record<string, unknown> | undefined,
+		variableValues: variables,
 		operationName: operationName,
 	});
 
@@ -117,10 +123,7 @@ async function handle(params: Params, _request: Request, origin: string) {
 		return respond(cached, 200, { "x-twinkle-cache": "memory" });
 	}
 
-	const cache =
-		typeof caches === "undefined"
-			? undefined
-			: (caches as unknown as { default?: Cache }).default;
+	const cache = typeof caches === "undefined" ? undefined : caches.default;
 	const cacheKey = new Request(`${origin}/gql/__cache/${key}`);
 	const hit = await cache?.match(cacheKey);
 
@@ -184,10 +187,10 @@ export const GET: RequestHandler = async ({ url, request }) => {
 };
 
 export const POST: RequestHandler = async ({ request, url }) => {
-	let params: Params;
+	let params: unknown;
 
 	try {
-		params = (await request.json()) as Params;
+		params = await request.json();
 	} catch {
 		error(400, 'Send a JSON body like {"query": "{ __typename }"}.');
 	}
@@ -197,6 +200,10 @@ export const POST: RequestHandler = async ({ request, url }) => {
 			JSON.stringify({ errors: [{ message: "Batched requests aren't supported." }] }),
 			400,
 		);
+	}
+
+	if (!isRecord(params)) {
+		error(400, 'Send a JSON body like {"query": "{ __typename }"}.');
 	}
 
 	return handle(params, request, url.origin);

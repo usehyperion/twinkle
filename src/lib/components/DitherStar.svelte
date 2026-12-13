@@ -76,33 +76,28 @@ void main() {
 	}
 
 	onMount(() => {
-		const gl = canvas.getContext("webgl", { premultipliedAlpha: true, antialias: false });
+		const context = canvas.getContext("webgl", { premultipliedAlpha: true, antialias: false });
 
-		if (!gl) {
+		if (!context) {
 			failed = true;
 			return;
 		}
 
-		const compile = (type: number, src: string) => {
-			const s = gl.createShader(type)!;
-			gl.shaderSource(s, src);
-			gl.compileShader(s);
+		// A narrowed const, so the function declarations below see it as non-null.
+		const gl = context;
 
-			if (!gl.getShaderParameter(s, gl.COMPILE_STATUS)) {
-				throw new Error(gl.getShaderInfoLog(s) ?? "shader");
-			}
-			return s;
-		};
 		const program = gl.createProgram()!;
+
 		try {
-			gl.attachShader(program, compile(gl.VERTEX_SHADER, VERT));
-			gl.attachShader(program, compile(gl.FRAGMENT_SHADER, FRAG));
+			gl.attachShader(program, compile(gl, gl.VERTEX_SHADER, VERT));
+			gl.attachShader(program, compile(gl, gl.FRAGMENT_SHADER, FRAG));
 			gl.linkProgram(program);
 		} catch (error) {
 			console.error(error);
 			failed = true;
 			return;
 		}
+
 		gl.useProgram(program);
 
 		gl.bindBuffer(gl.ARRAY_BUFFER, gl.createBuffer());
@@ -116,7 +111,10 @@ void main() {
 		const uCell = gl.getUniformLocation(program, "uCell");
 		const uInk = gl.getUniformLocation(program, "uInk");
 
-		const setInk = () => gl.uniform3fv(uInk, inkColor());
+		function setInk() {
+			gl.uniform3fv(uInk, inkColor());
+		}
+
 		setInk();
 		const themeObserver = new MutationObserver(() => {
 			setInk();
@@ -127,7 +125,7 @@ void main() {
 			attributeFilter: ["data-theme"],
 		});
 
-		const resize = () => {
+		function resize() {
 			const dpr = Math.min(devicePixelRatio, 2);
 			canvas.width = Math.round(canvas.clientWidth * dpr);
 			canvas.height = Math.round(canvas.clientHeight * dpr);
@@ -135,21 +133,22 @@ void main() {
 			gl.uniform2f(uRes, canvas.width, canvas.height);
 			gl.uniform1f(uCell, Math.max(1, Math.round(cell * dpr)));
 			draw(last);
-		};
+		}
+
 		const resizeObserver = new ResizeObserver(resize);
 		resizeObserver.observe(canvas);
 
 		let last = 12.3;
-		const draw = (t: number) => {
+		function draw(t: number) {
 			gl.uniform1f(uTime, t);
 			gl.drawArrays(gl.TRIANGLES, 0, 3);
-		};
+		}
 
 		const still = matchMedia("(prefers-reduced-motion: reduce)");
 		let frame = 0;
 		let visible = true;
 		let prev = 0;
-		const loop = (now: number) => {
+		function loop(now: number) {
 			frame = requestAnimationFrame(loop);
 
 			// The dither reads as stepped anyway; 24fps keeps the GPU nearly idle.
@@ -159,8 +158,9 @@ void main() {
 			prev = now;
 			last = now / 1000;
 			draw(last);
-		};
-		const start = () => {
+		}
+
+		function start() {
 			cancelAnimationFrame(frame);
 
 			if (visible && !still.matches && !document.hidden) {
@@ -168,7 +168,8 @@ void main() {
 			} else {
 				draw(last);
 			}
-		};
+		}
+
 		const io = new IntersectionObserver(([entry]) => {
 			visible = !!entry?.isIntersecting;
 			start();
@@ -189,6 +190,19 @@ void main() {
 			gl.getExtension("WEBGL_lose_context")?.loseContext();
 		};
 	});
+
+	function compile(gl: WebGLRenderingContext, type: number, src: string) {
+		const shader = gl.createShader(type)!;
+
+		gl.shaderSource(shader, src);
+		gl.compileShader(shader);
+
+		if (!gl.getShaderParameter(shader, gl.COMPILE_STATUS)) {
+			throw new Error(gl.getShaderInfoLog(shader) ?? "shader");
+		}
+
+		return shader;
+	}
 </script>
 
 <div class="relative size-full text-ink">

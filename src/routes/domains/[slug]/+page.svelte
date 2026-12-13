@@ -43,9 +43,9 @@
 <Page>
 	<PageHeader title={data.domain.title}>
 		{#snippet eyebrow()}
-			<a class="text-ink-muted transition-colors hover:text-ink" href="/reference"
-				>Reference</a
-			>
+			<a class="text-ink-muted transition-colors hover:text-ink" href="/reference">
+				Reference
+			</a>
 			<span aria-hidden="true">/</span> Domain
 		{/snippet}
 		{#snippet lede()}<p>{data.domain.blurb}</p>{/snippet}
@@ -63,6 +63,7 @@
 	{#if data.queries.length}
 		<section class="mt-11">
 			<h2 class={sectionLabel}>Queries</h2>
+
 			{#each data.queries as field (field.name)}
 				<FieldRow
 					{field}
@@ -76,6 +77,7 @@
 	{#if data.mutations.length}
 		<section class="mt-11">
 			<h2 class={sectionLabel}>Mutations</h2>
+
 			{#each data.mutations as field (field.name)}
 				<FieldRow
 					{field}
@@ -95,10 +97,12 @@
 
 	<section class="mt-11">
 		<h2 class={sectionLabel}>Types</h2>
+
 		<p class="mb-5 text-ui text-ink-faint">
 			Inputs, payloads, and errors that belong to a single mutation are linked from that
 			mutation instead of listed here.
 		</p>
+
 		<div
 			class="grid grid-cols-[repeat(auto-fill,minmax(15rem,1fr))] gap-x-8 gap-y-7 border-t border-rule pt-5"
 		>
@@ -110,6 +114,7 @@
 							>{group.types.length}</span
 						>
 					</h3>
+
 					<ul>
 						{#each group.types as type (type.name)}
 							<li>
@@ -140,6 +145,7 @@
 				</ul>
 			</RailSection>
 		{/if}
+
 		{#if data.mutations.length}
 			<RailSection title="Mutations" count={data.mutations.length}>
 				<ul>
@@ -151,6 +157,7 @@
 				</ul>
 			</RailSection>
 		{/if}
+
 		{#if !data.queries.length && !data.mutations.length}
 			<RailSection title="Kinds">
 				<ul class="text-body text-ink-muted">

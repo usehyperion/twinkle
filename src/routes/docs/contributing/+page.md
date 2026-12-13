@@ -42,14 +42,14 @@ Create the folder under `schema/`, then add an entry for it in `src/lib/domains.
 The site is a SvelteKit app that builds every page from `schema/`:
 
 ```sh
-bun install
-bun run dev
+pnpm install
+pnpm run dev
 ```
 
 Edits to `schema/` show up as you save them. Before opening a pull request, run a full build:
 
 ```sh
-bun run build
+pnpm run build
 ```
 
 The build parses and validates the whole schema and renders every type's page, so an invalid definition or a broken reference fails it.

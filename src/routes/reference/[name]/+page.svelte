@@ -18,15 +18,17 @@
 	const type = $derived(data.type);
 	const domain = $derived(DOMAIN_BY_SLUG.get(type.domain)!);
 	const members = $derived(type.fields ?? type.values ?? []);
-	const countLabel = $derived(
-		type.values
-			? "Values"
-			: type.members
-				? "Members"
-				: type.kind === "input"
-					? "Input fields"
-					: "Fields",
-	);
+	const countLabel = $derived.by(() => {
+		if (type.values) {
+			return "Values";
+		}
+
+		if (type.members) {
+			return "Members";
+		}
+
+		return type.kind === "input" ? "Input fields" : "Fields";
+	});
 
 	// Root types are long; group their fields under the domain that owns each one.
 	const rootGroups = $derived(
@@ -38,9 +40,9 @@
 			: [],
 	);
 
-	function opAnchor(domain: string, operation: string) {
+	function opAnchor(slug: string, operation: string) {
 		const [root = "", field = ""] = operation.split(".");
-		return `/domains/${domain}#${root.toLowerCase()}-${field}`;
+		return `/domains/${slug}#${root.toLowerCase()}-${field}`;
 	}
 
 	let showAllUses = $state(false);

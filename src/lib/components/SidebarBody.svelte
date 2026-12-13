@@ -55,7 +55,9 @@
 	const child = `${item} min-h-7.5`;
 	const groupPanel =
 		"relative ml-3.75 pl-2 before:absolute before:top-0 before:bottom-3.5 before:left-0 before:border-l before:border-rule";
-	const ariaCurrent = (href: string) => (path === href ? "page" : undefined);
+	function ariaCurrent(href: string) {
+		return path === href ? "page" : undefined;
+	}
 </script>
 
 {#snippet group(id: string, title: string, panel: Snippet)}

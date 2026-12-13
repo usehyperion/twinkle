@@ -10,7 +10,10 @@
 	import { REPO, SITE } from "#lib/site.ts";
 
 	let { data } = $props();
-	const n = (v: number) => v.toLocaleString("en-US");
+
+	function n(v: number) {
+		return v.toLocaleString("en-US");
+	}
 </script>
 
 <svelte:head>

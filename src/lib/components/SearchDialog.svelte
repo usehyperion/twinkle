@@ -31,6 +31,7 @@
 	};
 
 	const ui = getUi();
+
 	let query = $state("");
 	let entries = $state<SearchEntry[] | null>(null);
 	let failed = $state(false);
@@ -41,12 +42,15 @@
 		if (!open) {
 			return;
 		}
+
 		query = "";
 
 		if (entries) {
 			return;
 		}
+
 		failed = false;
+
 		fetch("/search.json")
 			.then((r) => r.json())
 			.then((data: SearchEntry[]) => (entries = data))
@@ -58,28 +62,33 @@
 	<DialogBackdrop
 		class="fixed inset-0 bg-scrim transition-opacity duration-150 data-ending-style:opacity-0 data-starting-style:opacity-0"
 	/>
+
 	<DialogContent
-		keepMounted
 		class="fixed inset-x-0 top-[12vh] mx-auto flex max-h-[min(35rem,calc(100dvh-5rem))] w-[min(var(--container-dialog),calc(100vw-2rem))] flex-col overflow-hidden rounded-panel border border-rule bg-raised text-ink shadow-popup transition-[opacity,translate] duration-150 data-ending-style:opacity-0 data-starting-style:translate-y-1.5 data-starting-style:opacity-0"
+		keepMounted
 	>
 		<DialogTitle class="sr-only">Search the schema</DialogTitle>
+
 		<Command
+			class="flex min-h-0 flex-col"
 			filter={false}
 			status={failed ? "error" : entries ? "idle" : "loading"}
 			onQueryChange={(q: string) => (query = q)}
 			onAction={() => ui.search.close()}
-			class="flex min-h-0 flex-col"
 		>
 			<div class="flex items-center gap-3 border-b border-rule px-4 py-3.5">
 				<Icon name="search" class="text-ink-faint" />
+
 				<CommandInput
-					aria-label="Search the schema"
+					class="min-w-0 flex-1 bg-transparent text-lede outline-none placeholder:text-ink-faint"
 					placeholder="Search types, fields, operations, and docs"
 					spellcheck="false"
-					class="min-w-0 flex-1 bg-transparent text-lede outline-none placeholder:text-ink-faint"
+					aria-label="Search the schema"
 				/>
+
 				<kbd class="text-caption text-ink-faint">Esc</kbd>
 			</div>
+
 			<CommandEmpty class="px-4 py-3.5 text-body text-ink-muted not-data-empty:hidden">
 				{#if failed}
 					The search index didn't load. Check your connection and reopen search.
@@ -92,24 +101,27 @@
 					<code>ban</code>.
 				{/if}
 			</CommandEmpty>
+
 			<CommandList class="min-h-0 overflow-y-auto p-1.5 empty:hidden">
 				{#each results as entry (`${entry[2]}:${entry[1]}`)}
 					<CommandItem value="{entry[2]}:{entry[1]}" label={entry[0]}>
 						{#snippet render({ props, state, children })}
 							<a
 								{...props}
-								href={entry[1]}
 								class="grid grid-cols-[4.75rem_minmax(0,1fr)_auto] items-baseline gap-3 rounded-control px-2.5 py-2 data-highlighted:bg-sunk data-highlighted:shadow-marker"
-								>{@render children?.(state)}</a
+								href={entry[1]}
 							>
+								{@render children?.(state)}
+							</a>
 						{/snippet}
-						<span class="font-mono text-caption text-ink-faint"
-							>{KIND_TAG[entry[2]]}</span
-						>
+
+						<span class="font-mono text-caption text-ink-faint">
+							{KIND_TAG[entry[2]]}
+						</span>
 						<span class="truncate font-mono text-ui">{entry[0]}</span>
-						<span class="text-detail text-ink-faint"
-							>{DOMAIN_BY_SLUG.get(entry[3])?.title ?? ""}</span
-						>
+						<span class="text-detail text-ink-faint">
+							{DOMAIN_BY_SLUG.get(entry[3])?.title ?? ""}
+						</span>
 					</CommandItem>
 				{/each}
 			</CommandList>

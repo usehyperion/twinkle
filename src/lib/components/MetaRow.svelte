@@ -1,8 +1,14 @@
 <script lang="ts">
 	import type { Snippet } from "svelte";
 
+	interface RowItem {
+		label: string;
+		value: string | Snippet;
+		href?: string;
+	}
+
 	interface Props {
-		items: { label: string; value: string | Snippet; href?: string }[];
+		items: RowItem[];
 	}
 
 	let { items }: Props = $props();
@@ -16,10 +22,14 @@
 			class="border-rule px-5 max-sm:odd:pl-0 max-sm:even:border-l sm:not-first:border-l sm:first:pl-0"
 		>
 			<dt class="text-ui text-ink-faint">{item.label}</dt>
+
 			<dd class="mt-0.5 text-reading tabular-nums">
 				{#if typeof item.value === "string"}
-					{#if item.href}<a class="link" href={item.href}>{item.value}</a
-						>{:else}{item.value}{/if}
+					{#if item.href}
+						<a class="link" href={item.href}>{item.value}</a>
+					{:else}
+						{item.value}
+					{/if}
 				{:else}
 					{@render item.value()}
 				{/if}

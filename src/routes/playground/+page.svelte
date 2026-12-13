@@ -5,6 +5,7 @@
 	import { buildSchema, parse, validate } from "graphql";
 	import { onMount } from "svelte";
 
+	import type { Starter } from "#lib/starter.ts";
 	import Hint from "#lib/components/Hint.svelte";
 	import Icon from "#lib/components/Icon.svelte";
 	import QueryEditor from "#lib/components/QueryEditor.svelte";
@@ -120,11 +121,13 @@
 			.then((r) => r.text())
 			.then((sdl) => {
 				schema = buildSchema(sdl);
-				const starter = op
-					? starterForOperation(schema, op)
-					: type
-						? starterForType(schema, type)
-						: undefined;
+				let starter: Starter | undefined;
+
+				if (op) {
+					starter = starterForOperation(schema, op);
+				} else if (type) {
+					starter = starterForType(schema, type);
+				}
 
 				if (starter) {
 					query = starter.query;

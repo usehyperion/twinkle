@@ -32,6 +32,15 @@ export interface FieldInfo extends ArgInfo {
 	domain?: string;
 }
 
+export interface RenderedArg extends Omit<ArgInfo, "description"> {
+	html?: string;
+}
+
+export interface RenderedField extends Omit<FieldInfo, "description" | "args"> {
+	html?: string;
+	args: RenderedArg[];
+}
+
 export interface EnumValueInfo {
 	name: string;
 	description?: string;
