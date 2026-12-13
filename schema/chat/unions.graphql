@@ -1,0 +1,9 @@
+"""
+FragmentContent contains the parse content of a fragment, and can be an emote or a mention.
+NOTE: should have been called RoomMessageFragmentContent.
+"""
+union FragmentContent = AutoMod | CheermoteToken | Emote | RoomMessageGroupMention | User
+
+union ReactableContent = Clip | Post | Stream | Video
+
+union RoomMessageItem = RoomMessage

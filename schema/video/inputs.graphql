@@ -1,0 +1,1066 @@
+"""
+AddCollectionItemInput accepts a collectionID and item ID and parameters to add the item to a collection.
+"""
+input AddCollectionItemInput {
+	"""
+	The id of the collection.
+	"""
+	collectionID: ID!
+
+	"""
+	The id of the item of which will be added to the collection.
+	"""
+	itemID: ID!
+
+	"""
+	The type of item ie. video.
+	"""
+	itemType: String!
+}
+
+"""
+ChannelClipsCreationAuthRestrictionOptionsInput are the additional options for the auth restrictions.
+"""
+input ChannelClipsCreationAuthRestrictionOptionsInput {
+	"""
+	The time requirement in minutes, of how long a follower needs to be following to create clips.
+	"""
+	followingLengthMinutes: Int
+}
+
+"""
+ChannelClipsCreationRestrictedToInput contains the roles that are allowed to create Clips on a channel
+that has isClipsEnabled set to true.
+"""
+input ChannelClipsCreationRestrictedToInput {
+	"""
+	Allow channel followers to create Clips.
+	"""
+	followers: Boolean!
+
+	"""
+	Allow channel subscribers to create Clips.
+	"""
+	subscribers: Boolean!
+}
+
+"""
+ClipSegmentInput represents a single segment of a clip.
+"""
+input ClipSegmentInput {
+	"""
+	The number of seconds this clip segment encompasses.
+	"""
+	durationSeconds: Float!
+
+	"""
+	The offset into the clip's 90 second raw media.
+	"""
+	offsetSeconds: Float!
+
+	"""
+	Valid input speeds are 0.25, 0.5, 1.0, 1.5, and 2.0.
+	The segment speed will be set to 1 by default if unspecified.
+	"""
+	speed: Float = 1
+}
+
+"""
+A Collection input to set options to include all items in a collection.
+"""
+input CollectionOptions {
+	"""
+	Include all playlist items including private and deleted items.
+	"""
+	includeAllItems: Boolean = false
+}
+
+"""
+Options for filtering collections.
+"""
+input CollectionsOptions {
+	"""
+	Option to include empty collections.
+	"""
+	includeEmpty: Boolean = false
+
+	"""
+	Only return collections that include the given video ID.
+	"""
+	withVideoID: ID
+}
+
+"""
+CreateClipInput creates a clip either from a broadcast or video. If both broadcastID
+and videoID are set, the broadcastID will be preferred.
+"""
+input CreateClipInput {
+	"""
+	The ID of the broadcast to create a clip from.
+	"""
+	broadcastID: ID
+
+	"""
+	The ID of the broadcaster that the broadcast or video belongs to.
+	"""
+	broadcasterID: ID!
+
+	"""
+	The number of seconds into the broadcast or video to create the clip from.
+	"""
+	offsetSeconds: Float!
+
+	"""
+	The ID of the video to create a clip from.
+	"""
+	videoID: ID
+}
+
+"""
+Inputs for creating a new collection.
+"""
+input CreateCollectionInput {
+	"""
+	A description of the collection being created.
+	"""
+	description: String
+
+	"""
+	The id of the user who will own the collection.
+	"""
+	ownerID: ID!
+
+	"""
+	The title of the collection being created.
+	"""
+	title: String!
+}
+
+"""
+Input for creating a new highlight with multi-segment support.
+"""
+input CreateMultiVideoHighlightInput {
+	"""
+	Metadata used to create the highlight.
+	"""
+	metadata: CreateMultiVideoHighlightMetadata!
+}
+
+"""
+Metadata to describe the requested highlight to be created.
+"""
+input CreateMultiVideoHighlightMetadata {
+	"""
+	The ID of the user who created this highlight.
+	"""
+	creatorID: ID!
+
+	"""
+	The long form description of the Highlight content.
+	"""
+	description: String!
+
+	"""
+	The primary game featured in the highlight, if any.
+	"""
+	game: ID
+
+	"""
+	List of ordered time ranges from the source VOD used to create the highlight.
+	"""
+	highlightRanges: [HighlightRange!]!
+
+	"""
+	The language the highlight content is in.
+	"""
+	language: String!
+
+	"""
+	Discovery tags to associate with the Highlight.
+	"""
+	tags: [String!]!
+
+	"""
+	The title of the the highlight.
+	"""
+	title: String!
+}
+
+"""
+Input for creating a new bookmark.
+"""
+input CreateVideoBookmarkInput {
+	"""
+	ID of the broadcast the bookmark is made for.
+	"""
+	broadcastID: ID
+
+	"""
+	Channel ID of the channel the bookmark is made for.
+	"""
+	channelID: ID
+
+	"""
+	A description for the bookmark.
+	"""
+	description: String
+
+	"""
+	The medium where the request came from.
+	e.g. "popout_chat", "chat", "live_dashboard_button", "live_dashboard_hotkey", "live_dashboard_chat".
+	"""
+	medium: String!
+
+	"""
+	The platform where the request came from.
+	e.g."web", "android", "ios".
+	"""
+	platform: String!
+}
+
+input CreateVideoCommentInput {
+	"""
+	The id of the parent video comment when you reply.
+	"""
+	commentID: ID
+
+	"""
+	Position of the video where this comment will be added.
+	"""
+	contentOffsetSeconds: Int!
+
+	"""
+	The message of the comment.
+	"""
+	message: String!
+
+	"""
+	The id of the video this comment belongs to.
+	"""
+	videoID: ID!
+}
+
+input CreateVideoHighlightInput {
+	"""
+	The time in the source Archive type video that the Highlight will end at.
+	"""
+	endOffsetSeconds: Int!
+
+	"""
+	Metadata to set for the highlight.
+	"""
+	metadata: CreateVideoHighlightMetadata!
+
+	"""
+	The id of the Archive type video to create the Highlight from.
+	"""
+	sourceVideoID: ID!
+
+	"""
+	The time in the source Archive type video that the Highlight will begin at.
+	"""
+	startOffsetSeconds: Int!
+}
+
+input CreateVideoHighlightMetadata {
+	"""
+	The long form description of the Highlight content.
+	"""
+	description: String!
+
+	"""
+	The primary game featured in the highlight, if any.
+	"""
+	game: ID
+
+	"""
+	The language the highlight content is in.
+	"""
+	language: String!
+
+	"""
+	Discovery tags to associate with the Highlight.
+	"""
+	tags: [String!]!
+
+	"""
+	The title of the the highlight.
+	"""
+	title: String!
+}
+
+"""
+Input to CreateVideoThumbnailUploadRequest mutation.
+"""
+input CreateVideoThumbnailUploadRequestInput {
+	"""
+	Crop height of the thumbnail.
+	"""
+	cropH: Int!
+
+	"""
+	Crop width of the thumbnail.
+	"""
+	cropW: Int!
+
+	"""
+	Crop X of the thumbnail.
+	"""
+	cropX: Int!
+
+	"""
+	Crop Y of the thumbnail.
+	"""
+	cropY: Int!
+
+	"""
+	ID of the video being updated.
+	"""
+	videoID: ID!
+}
+
+"""
+Inputs for deleting all videos by channel id mutation.
+"""
+input DeleteAllChannelVideosInput {
+	"""
+	The ID of the channel to delete all videos from.
+	"""
+	channelID: ID!
+}
+
+"""
+Inputs for the deleting a channel's clip.
+"""
+input DeleteChannelClipsInput {
+	"""
+	channelID is the channel's ID.
+	"""
+	channelID: ID!
+}
+
+"""
+DeleteClipsInput accepts either a list of slugs, a video id, or a broadcast id
+to determine the clips to delete.
+"""
+input DeleteClipsInput {
+	"""
+	The id of the broadcast to delete clips from.
+	"""
+	broadcastID: ID
+
+	"""
+	The list of clip slugs to be deleted.
+	"""
+	slugs: [ID!]
+
+	"""
+	The id of the video to delete clips from.
+	"""
+	videoID: ID
+}
+
+"""
+DeleteCollectionInput accepts a collection ID to delete a collection.
+"""
+input DeleteCollectionInput {
+	"""
+	The id of the collection to be deleted.
+	"""
+	collectionID: ID!
+}
+
+"""
+Inputs for the deleting clips made by user.
+"""
+input DeleteUserClipsInput {
+	"""
+	userID is the user's ID.
+	"""
+	userID: ID!
+}
+
+"""
+Inputs for the deleting videos by id mutation.
+"""
+input DeleteVideosInput {
+	"""
+	The IDs of the videos to be deleted.
+	"""
+	videoIDs: [ID!]!
+}
+
+"""
+Input information for deleting a thumbnail from a video.
+"""
+input DeleteVideoThumbnailInput {
+	"""
+	The thumbnail url path.
+	"""
+	path: String!
+
+	"""
+	ID of the video the thumbnail will be deleted from.
+	"""
+	videoID: ID!
+}
+
+"""
+Input for dismissing a video's suggested highlight.
+"""
+input DismissVideoSuggestedHighlightInput {
+	"""
+	VideoID of the video whos automated highlight suggestions were dismissed.
+	"""
+	videoID: ID!
+}
+
+"""
+Input information for exporting a video to Youtube.
+"""
+input ExportVideoToYoutubeInput {
+	"""
+	The description of the exported video.
+	"""
+	description: String
+
+	"""
+	Determines whether to split the video into smaller segments.
+	"""
+	doSplit: Boolean
+
+	"""
+	Determines viewability of the video.
+	"""
+	private: Boolean
+
+	"""
+	The tags of the exported video.
+	"""
+	tags: [String!]
+
+	"""
+	The title of the exported video.
+	"""
+	title: String
+
+	"""
+	ID of the exported video.
+	"""
+	videoID: ID!
+}
+
+"""
+Filtering criteria for paginated game clips results.
+"""
+input GameClipsInput {
+	"""
+	The ID of the broadcaster to filter results by.
+	"""
+	broadcasterID: ID
+
+	"""
+	The ID of the curator to filter results by.
+	"""
+	curatorID: ID
+
+	"""
+	Overrides the period. if startAt is provided, but endAt isn't, the endAt value will be the day when the query was made.
+	"""
+	endAt: Time
+
+	"""
+	DEPRECATED: `filter` should no longer be used. Prefer `period` and `sort` instead.
+	A filter which restricts results.
+	"""
+	filter: ClipsFilter
+
+	"""
+	Clip results will be filtered by this language.
+	Omit this input field to get results by all languages.
+	"""
+	languages: [Language!]
+
+	"""
+	The time period to restrict clips based on creation time.
+	"""
+	period: ClipsPeriod = LAST_WEEK
+
+	"""
+	The sort order for the clips results.
+	"""
+	sort: ClipsSort = VIEWS_DESC
+
+	"""
+	Overrides the period param. If endAt is provided, but startAt isn't, 2015-01-01 will be used for it.
+	"""
+	startAt: Time
+}
+
+"""
+Input to describe a single continuous time range of the source VOD to be included in the highlight.
+"""
+input HighlightRange {
+	"""
+	The end time offset in milliseconds into the VOD.
+	"""
+	endMs: Int!
+
+	"""
+	The start time offset in milliseconds into the VOD.
+	"""
+	startMs: Int!
+
+	"""
+	The ID of the source VOD to create a Highlight from.
+	"""
+	vodID: ID!
+}
+
+"""
+PublishClipInput edits the clip with the provided slug via segments.
+"""
+input PublishClipInput {
+	"""
+	The number of seconds into the clip's raw media the preview image is set to.
+	"""
+	previewOffsetSeconds: Float
+
+	"""
+	The segments describing the desired changes to apply to the newly edited clip.
+	"""
+	segments: [ClipSegmentInput!]!
+
+	"""
+	The slug uniquely identifying the clip to edit.
+	"""
+	slug: ID!
+
+	"""
+	The new title this clip will be updated to.
+	"""
+	title: String
+}
+
+"""
+RemoveCollectionItemInput accepts a collectionID and item ID and parameters to remove the item from a collection.
+"""
+input RemoveCollectionItemInput {
+	"""
+	The id of the collection.
+	"""
+	collectionID: ID!
+
+	"""
+	The id of the item of which will be added to the collection.
+	"""
+	itemID: ID!
+
+	"""
+	The type of item ie. video.
+	"""
+	itemType: String!
+}
+
+"""
+ReorderCollectionItemInput accepts a collectionID and item ID and parameters to update the item order of a collection.
+"""
+input ReorderCollectionItemInput {
+	"""
+	The id of the collection.
+	"""
+	collectionID: ID!
+
+	"""
+	The id of the item of which will be moved in the collection.
+	"""
+	itemID: ID!
+
+	"""
+	The type of item ie. video.
+	"""
+	itemType: String!
+
+	"""
+	The new position of the item.
+	"""
+	position: Int!
+}
+
+"""
+VideoOverlayViewInput holds the view configuration of an extension if the videoOverlay anchor is supported.
+"""
+input SaveVideoOverlayViewInput {
+	"""
+	Relative path of the HTML file to load for this view.
+	"""
+	viewerPath: String!
+}
+
+"""
+Inputs to the setChannelTrailer mutation.
+"""
+input SetChannelTrailerInput {
+	"""
+	The channel whose trailer should be updated.
+	"""
+	channelID: ID!
+
+	"""
+	The ID of the video that should be used as the channel's trailer,
+	or null if the trailer should be cleared.
+	"""
+	trailerVideoID: ID
+}
+
+"""
+A set of options for configuring which shelf data to return to the user.
+"""
+input ShelvesAvailableOptions {
+	"""
+	The ID of the collection. Only valid when shelfType is set to
+	VideoShelfType.COLLECTION.
+	"""
+	collectionID: ID
+
+	"""
+	The ID of the game shelf to query. Only valid when shelfType is set to
+	VideoShelfType.GAME_VIDEOS.
+	"""
+	gameID: ID
+
+	"""
+	Which shelf type to query. Currently required.
+	In future, omitting this option returns all valid shelves.
+	"""
+	shelfType: VideoShelfType
+}
+
+"""
+A set of options to configuring how the shelves data is returned to the consumer.
+"""
+input ShelvesOptions {
+	"""
+	Should indicate whether the response includes empty shelves.
+	"""
+	includeEmpty: Boolean = false
+}
+
+"""
+Options used to determine the content returned in the short video feed.
+"""
+input ShortVideoFeedOptions {
+	"""
+	The platform of the viewer -- used to curate content in the feed.
+	"""
+	platform: ShortVideoFeedPlatform
+
+	"""
+	The type of short video feed to return.
+	"""
+	type: ShortVideoFeedType
+}
+
+"""
+Input for starting a PV Watch Party.
+"""
+input StartWatchPartyInput {
+	"""
+	Amazon LWA access token.
+	"""
+	accessToken: String!
+
+	"""
+	Channel ID of the creator.
+	"""
+	channelID: ID!
+
+	"""
+	Catalog GTI to use.
+	"""
+	watchPartyItemID: ID!
+}
+
+"""
+Input for stopping a PV Watch Party.
+"""
+input StopWatchPartyInput {
+	"""
+	Amazon LWA access token.
+	"""
+	accessToken: String!
+
+	"""
+	Channel ID of the creator.
+	"""
+	channelID: ID!
+}
+
+"""
+Inputs for updating all videos viewability by channel id mutation.
+"""
+input UpdateAllChannelVideosViewabilityInput {
+	"""
+	The ID of the channel to update all videos from.
+	"""
+	channelID: ID!
+
+	"""
+	Determines viewability of all the channels videos.
+	"""
+	scope: VideoPrivacyScope!
+}
+
+"""
+The required input for a updateChannelClipsSetting mutation.
+"""
+input UpdateChannelClipsSettingInput {
+	"""
+	The Id of the channel where we want to update the clips enable/disable setting.
+	"""
+	channelID: ID!
+
+	"""
+	If isClipsEnabled is true, allow the following roles to create Clips on the channel.
+	"""
+	creationRestrictedTo: ChannelClipsCreationRestrictedToInput
+
+	"""
+	If there are clip creation restrictions, use the following to add options to those restrictions.
+	"""
+	creationRestrictionOptions: ChannelClipsCreationAuthRestrictionOptionsInput
+
+	"""
+	Set whether or not users can create Clips on this channel.
+	"""
+	isClipsEnabled: Boolean!
+}
+
+"""
+UpdateClipInput updates the title of the clip with the provided slug.
+"""
+input UpdateClipInput {
+	"""
+	The slug of the clip to update.
+	"""
+	slug: ID!
+
+	"""
+	The new title of the clip.
+	"""
+	title: String
+}
+
+"""
+UpdateClipViewCountInput increments the viewcount of the provided slug.
+"""
+input UpdateClipViewCountInput {
+	"""
+	The slug of the clip to increment viewcount on.
+	"""
+	slug: ID!
+}
+
+"""
+UpdateCollectionInput accepts a collection ID and parameters to update a collection.
+"""
+input UpdateCollectionInput {
+	"""
+	The id of the collection to be updated.
+	"""
+	collectionID: ID!
+
+	"""
+	The updated description of the collection.
+	"""
+	description: String
+
+	"""
+	The itemID of the item whose thumbnail will be collection's thumbnail.
+	"""
+	thumbnailInput: UpdateCollectionThumbnailInput
+
+	"""
+	The updated title of the collection.
+	"""
+	title: String
+
+	"""
+	The updated type of the collection.
+	"""
+	type: CollectionType
+}
+
+"""
+UpdateCollectionThumbnailInput accepts a item ID and item Type for the new collection's thumbnail.
+"""
+input UpdateCollectionThumbnailInput {
+	"""
+	The id of the item whose thumbnail will be collection's thumbnail.
+	"""
+	id: ID!
+
+	"""
+	The type of the item whose thumbnail will be collection's thumbnail.
+	"""
+	type: String!
+}
+
+"""
+Input information for updating a user's video shelves. Video shelves are
+added/removed and reordered based on the provided shelfOptions.
+"""
+input UpdateUserVideoShelvesInput {
+	"""
+	Channel for which to update shelves.
+	"""
+	channelID: ID!
+
+	"""
+	A list of different shelf options to populate the user's video shelves.
+	"""
+	shelfOptions: [ShelvesAvailableOptions!]!
+}
+
+"""
+Input information for updating a resume watching entry for a specified user and video.
+"""
+input UpdateUserViewedVideoInput {
+	"""
+	Position for where in the video to update for the resume watching entry.
+	"""
+	position: Int!
+
+	"""
+	User for which to update the resume watching entry.
+	"""
+	userID: ID!
+
+	"""
+	Video for which to update the resume watching entry.
+	"""
+	videoID: ID!
+
+	"""
+	Type of the video for which to update the resume watching entry.
+	"""
+	videoType: VideoType!
+}
+
+input UpdateVideoCommentInput {
+	"""
+	ID of the comment being updated.
+	"""
+	commentID: ID!
+
+	"""
+	The state of the comment.
+	"""
+	state: VideoCommentState!
+}
+
+"""
+Input information for updating a video.
+"""
+input UpdateVideoInput {
+	"""
+	The description of the video.
+	"""
+	description: String
+
+	"""
+	The name of the game presented in the video.
+	"""
+	game: String
+
+	"""
+	The language of the video.
+	"""
+	language: String
+
+	"""
+	Determines viewability of the video; PUBLIC or PRIVATE.
+	"""
+	scope: VideoPrivacyScope
+
+	"""
+	The thumbnail URL of the video.
+	"""
+	thumbnailPath: String
+
+	"""
+	The title of the video.
+	"""
+	title: String
+
+	"""
+	ID of the video being updated.
+	"""
+	videoID: ID!
+}
+
+"""
+UpdateVideoStreamSettingsInput updates the broadcaster's stream settings such as stream delay length seconds or stream key.
+"""
+input UpdateVideoStreamSettingsInput {
+	"""
+	ChannelID of the broadcaster. This has to be same as authenticated user's userID.
+	"""
+	channelID: ID!
+
+	"""
+	The number of seconds delay for a stream. When this is set, a stream will be
+	ingested with specified delay in seconds. Maximum is set to 900 seconds.
+	"""
+	delaySeconds: Int
+
+	"""
+	Whether or not a stream should be started as a low latency stream.
+	"""
+	isLowLatency: Boolean
+
+	"""
+	Whether or not the broadcaster prefers to archive the vod for a stream.
+	"""
+	shouldArchiveVODs: Boolean
+
+	"""
+	Whether or not to show the disconnect slate.
+	"""
+	shouldShowDisconnectSlate: Boolean
+}
+
+"""
+Inputs for the updating videos by id mutation.
+"""
+input UpdateVideosViewabilityInput {
+	"""
+	Determines viewability of the videos; PUBLIC or PRIVATE.
+	"""
+	scope: VideoPrivacyScope
+
+	"""
+	The IDs of the videos to be updated.
+	"""
+	videoIDs: [ID!]!
+}
+
+"""
+Filtering criteria for paginated user clips results.
+"""
+input UserClipsInput {
+	"""
+	The ID of the broadcaster to filter results by.
+	"""
+	broadcasterID: ID
+
+	"""
+	The ID of the curator to filter results by.
+	"""
+	curatorID: ID
+
+	"""
+	DEPRECATED: `filter` should no longer be used. Prefer `period` and `sort` instead.
+	A filter which restricts results.
+	"""
+	filter: ClipsFilter
+
+	"""
+	The name of the game to filter results by.
+	"""
+	gameName: String
+
+	"""
+	The time period to restrict clips based on creation time.
+	"""
+	period: ClipsPeriod = LAST_WEEK
+
+	"""
+	The sort order for the clips results.
+	"""
+	sort: ClipsSort = VIEWS_DESC
+}
+
+"""
+Optional input to filter videos.
+Add any additional optional fields to this input.
+"""
+input VideoConnectionOptionsInput {
+	"""
+	The IDs of any categories that should be included in the results.
+	"""
+	gameIDs: [ID!]
+
+	"""
+	Whether unpublished (private) videos should be returned. Will only be returned
+	for the currently authenticated user. Defaults to false.
+	"""
+	includePrivate: Boolean = false
+
+	"""
+	The maximum length in seconds of any videos returned.
+	"""
+	maxLengthSeconds: Int
+
+	"""
+	The minimum length in seconds of any videos returned.
+	"""
+	minLengthSeconds: Int
+
+	"""
+	The ending creation date of any videos returned (not inclusive).
+	"""
+	searchRangeEndAt: Time
+
+	"""
+	The starting creation date of any videos returned (not inclusive).
+	"""
+	searchRangeStartAt: Time
+}
+
+"""
+Options to include private videos.
+"""
+input VideoOptions {
+	includePrivate: Boolean = false
+}
+
+"""
+The required configuration to activate a video overlay extension.
+"""
+input VideoOverlayActivationInput {
+	"""
+	The slot name of where the component extension should be displayed.
+	"""
+	slot: String!
+}
+
+"""
+VideoOverlayViewInput holds the view configuration of an extension if the videoOverlay anchor is supported.
+"""
+input VideoOverlayViewInput {
+	"""
+	Relative path of the HTML file to load for this view.
+	"""
+	viewerPath: String!
+}
+
+"""
+Filtering criteria for paginated video top clips results.
+"""
+input VideoTopClipsInput {
+	"""
+	The ID of the curator to filter results by.
+	"""
+	curatorID: ID
+
+	"""
+	The time period to restrict clips based on creation time.
+	"""
+	period: ClipsPeriod = LAST_WEEK
+
+	"""
+	The sort order for the clips results.
+	"""
+	sort: ClipsSort = VIEWS_DESC
+}

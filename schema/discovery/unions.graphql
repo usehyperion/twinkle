@@ -1,0 +1,56 @@
+union FeaturedItemContent = Stream | User | Video
+
+"""
+Content metadata for either live stream or list of vod.
+"""
+union PersonalSectionChannelContent = Stream | VideoConnection
+
+"""
+The types of content(channel, category ...) that can be contained in a PersonalSectionItem.
+"""
+union PersonalSectionItem = PersonalSectionChannel
+
+"""
+The content of a personal section title token.
+"""
+union PersonalSectionTitleToken = PersonalSectionTextToken | User
+
+"""
+Feedback target.
+"""
+union RecommendationFeedbackContent = Channel | Game | Video
+
+"""
+A result item may be a User, Game, or Video.
+"""
+union SearchForItem = Game | User | Video
+
+"""
+The types with additional content in a search suggestion.
+"""
+union SearchSuggestionContent = SearchSuggestionCategory | SearchSuggestionChannel
+
+"""
+The content to render in a shelf.
+"""
+union ShelfContent = Clip | Game | Stream | Tag | Video
+
+"""
+Metadata used to render the shelf title.
+"""
+union ShelfTitleContext = Game
+
+"""
+The content that are possibly return for tagging mutation payload.
+"""
+union TaggedContent = Clip | Game | Stream | User | Video
+
+"""
+The content of a shelf title token.
+"""
+union TitleTokenNode = DateToken | Game | IntegerToken | Tag | TextToken | User
+
+"""
+IDs used to determine the context(s) by which content was determined for a given VerticalSubDirectory.
+"""
+union VerticalContentContext = Game | Tag

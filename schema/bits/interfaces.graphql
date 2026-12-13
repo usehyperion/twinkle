@@ -1,0 +1,15 @@
+"""
+BitsOffer is a way to obtain more bits.
+"""
+interface BitsOffer {
+	"""
+	bits is the number of bits this offer grants.
+	"""
+	bits: Int!
+	id: ID!
+
+	"""
+	type is the kind of offer object.
+	"""
+	type: BitsOfferType!
+}

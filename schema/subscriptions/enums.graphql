@@ -1,0 +1,554 @@
+"""
+Hint describing the current availability state of the claim for the user.
+"""
+enum ClaimHint {
+	"""
+	We found no existing entitlements for the customer for the offer.
+	The offer is ready for claiming.
+	"""
+	AVAILABLE
+
+	"""
+	We found an existing entitlement for the customer, and the currently linked
+	Amazon account is the account on the entitlement.
+	This is preventing a future claim by the querying account.
+	"""
+	CLAIMED_NO_CONFLICTS
+
+	"""
+	We found an existing entitlement for the customer, but the currently linked
+	Amazon account is NOT the account on the entitlement.
+	This is preventing a future claim by the querying account.
+	"""
+	CLAIMED_AMAZON_LINK_CONFLICT
+
+	"""
+	We found an existing entitlement for one of the accounts for the customer.
+	The existing entitlement is not blocking an additional claim.
+	"""
+	RECLAIMABLE_NO_CONFLICTS
+
+	"""
+	We found an existing entitlement linked to the household, but the querying account did not claim it themselves.
+	This is preventing a future claim by the querying account.
+	"""
+	CLAIMED_BY_MEMBER_OF_HOUSEHOLD
+
+	"""
+	Customer does not have Twitch Prime.
+	The user needs to sign up before claiming.
+	"""
+	NEED_PRIME
+
+	"""
+	The entitlement we found is for a code offer, and we have run out of codes.
+	We may restock codes in the future and will report another claim hint type if so.
+	"""
+	OFFER_FULLY_CLAIMED
+
+	"""
+	No valid claim hint was provided.
+	This will also occur when we implement new claim hints but have not yet updated this repo.
+	"""
+	UNKNOWN
+}
+
+"""
+Error types recognized.
+"""
+enum ClaimPrimeOfferErrorCode {
+	"""
+	Status when offer is already claimed by the current user or an associated account.
+	"""
+	OFFER_ALREADY_CLAIMED
+
+	"""
+	Unknown error being returned from service.
+	"""
+	UNKNOWN
+}
+
+"""
+Types of a gift offer.
+"""
+enum GiftType {
+	"""
+	A single recipient gift type.
+	"""
+	SINGLE_RECIPIENT
+
+	"""
+	A community gift type.
+	"""
+	COMMUNITY
+}
+
+"""
+Denotes the type of pending subscription.
+"""
+enum PendingSubType {
+	"""
+	This pending subscription was a conversion from a gift sub to a paid sub.
+	"""
+	GIFT_TO_PAID
+
+	"""
+	This pending subscription was a conversion from a DNRd sub to a renewing sub.
+	"""
+	DNR_TO_RESUB_RECURRING
+
+	"""
+	This pending subscription was a conversion from a DNRd sub to a one month sub.
+	"""
+	DNR_TO_RESUB_NONRECURRING
+
+	"""
+	This pending subscription was a conversion from a prime sub to a paid sub.
+	"""
+	PRIME_TO_PAID
+}
+
+"""
+An Error indicating why the submit failed, if it did.
+"""
+enum RedeemSubscriptionResponseErrorCode {
+	"""
+	The Channel ID is invalid.
+	"""
+	INVALID_CHANNEL
+
+	"""
+	The User is not Eligible to Redeem Subscription to this Channel.
+	"""
+	NOT_ELIGIBLE
+
+	"""
+	Something unexpected occured when Redeeming the Subscription.
+	"""
+	UNKNOWN
+
+	"""
+	The User has already redeemed the subscription offerd by the channel.
+	"""
+	USER_HAS_REDEEMED_SUBSCRIPTION
+
+	"""
+	The channel the user is trying to redeem from has not been off-boarded.
+	"""
+	CHANNEL_NOT_OFF_BOARDED
+
+	"""
+	The user already has an existing subscription to the target channel they are trying to redeem to.
+	"""
+	USER_HAS_EXISTING_SUBSCRIPTION
+
+	"""
+	The target Channel the user is trying to redeem to is Invalid.
+	"""
+	REDEEM_CHANNEL_INVALID
+
+	"""
+	The user is not subscribed to the channel that is being off-boarded.
+	"""
+	USER_NOT_SUBSCRIBED_TO_OFF_BOARDED_CHANNEL
+}
+
+"""
+Possible error codes returned when attempting to spend subscription credit.
+"""
+enum SpendSubscriptionCreditErrorCode {
+	"""
+	Occurs if a Twitch Prime user attempts to spend subscription credit that is (still) unavailable.
+	"""
+	UNABLE_TO_SPEND
+
+	"""
+	Occurs if a Twitch Prime user attempts to spend multiple times, acting as a flag for fraud.
+	"""
+	TOO_MANY_RECENT_SPENDS
+}
+
+"""
+Set of ways to filter subscription benefit paginated results.
+"""
+enum SubscriptionBenefitFilter {
+	"""
+	Only subscriptions purchased on a platform, specified in the input as platform.
+	"""
+	PLATFORM
+
+	"""
+	Only Subscriptions received through gifts from another Twitch user.
+	"""
+	GIFT
+
+	"""
+	All active subscriptions.
+	"""
+	ALL
+}
+
+"""
+The logic state of the Subscription Benefit.
+"""
+enum SubscriptionBenefitState {
+	"""
+	Unknown (0-value) state.
+	"""
+	UNKNOWN
+
+	"""
+	Active (recurring) state.
+	"""
+	ACTIVE
+
+	"""
+	State when a user has initiated a DNR request.
+	"""
+	DNR_INITIATED
+
+	"""
+	State for when Twitch has completed a DNR request.
+	"""
+	WILL_NOT_RENEW
+
+	"""
+	State for when Twitch has initiated a refund request.
+	"""
+	CANCEL_INITIATED
+
+	"""
+	State for when Twitch has completed a refund request.
+	"""
+	CANCELLED
+
+	"""
+	State for when a Subscription has been paused (used to support Android account hold feature).
+	"""
+	ON_HOLD
+}
+
+"""
+Describes the type of community gifting Offer that is being resolved.
+"""
+enum SubscriptionCommunityGiftingType {
+	"""
+	An unknown gifting type.
+	"""
+	UNKNOWN
+
+	"""
+	A preset bundle of fixed-quantity community gift subscriptions.
+	"""
+	BUNDLE
+
+	"""
+	An offer that allows the user to choose how many gift subscriptions they would like to purchase.
+	"""
+	CUSTOM
+}
+
+"""
+The different types of platforms available for gift offers.
+"""
+enum SubscriptionGiftOfferPlatform {
+	"""
+	Gift offers available for the web clients.
+	"""
+	WEB
+
+	"""
+	Gift offers available for the Android clients.
+	"""
+	ANDROID
+}
+
+"""
+The different types of subscription gifting.
+"""
+enum SubscriptionGiftType {
+	"""
+	Unknown or no gift type.
+	"""
+	NONE
+
+	"""
+	Standard gifts are gifts to a specific user given by a user.
+	"""
+	STANDARD
+
+	"""
+	Community gifts are one or more gifts given to one or more users by a user.
+	"""
+	COMMUNITY
+}
+
+"""
+Denotes the unit of the period of a subscription product.
+"""
+enum SubscriptionIntervalUnit {
+	"""
+	This subscription product length is unknown.
+	"""
+	UNKNOWN
+
+	"""
+	This subscription product lasts X weeks.
+	"""
+	WEEK
+
+	"""
+	This subscription product lasts X months.
+	"""
+	MONTH
+
+	"""
+	This subscription product lasts X years.
+	"""
+	YEAR
+
+	"""
+	This subscription product lasts forever.
+	"""
+	ONE_TIME
+}
+
+"""
+SubscriptionPlatform enumerates platform options such as WEB, IOS, ANDROID.
+"""
+enum SubscriptionPlatform {
+	"""
+	Unknown or no platform.
+	"""
+	NONE
+
+	"""
+	Access from the browser.                                           ).
+	"""
+	WEB
+
+	"""
+	Access from the Twitch iOS application.
+	"""
+	IOS
+
+	"""
+	Access from the Twitch Android application.
+	"""
+	ANDROID
+
+	"""
+	Access from all Twitch Mobile applications (ANDROID + IOS).
+	"""
+	MOBILE_ALL
+}
+
+"""
+Codes representing subscription products error states clients can respond to.
+"""
+enum SubscriptionProductsErrorCode {
+	"""
+	Default code.
+	"""
+	UNKNOWN
+
+	"""
+	Code indicating server error occurred while retrieving subscription products.
+	"""
+	ERROR
+
+	"""
+	Code indicating subscription products could not be found.
+	"""
+	MISSING
+}
+
+"""
+The types of subscription products that can be purchased.
+"""
+enum SubscriptionProductType {
+	"""
+	Channel sub.
+	"""
+	CHANSUB
+
+	"""
+	Team sub.
+	"""
+	TEAMSUB
+
+	"""
+	Turbo sub.
+	"""
+	TURBO
+}
+
+"""
+Valid discount types for Subscription promotion.
+"""
+enum SubscriptionPromotionDiscountType {
+	"""
+	No discount on subscription product.
+	"""
+	NONE
+
+	"""
+	Percent off discount on subscription product.
+	"""
+	PERCENT_OFF
+
+	"""
+	Fixed price discount on subscription product.
+	"""
+	FIXED_VALUE_OFF
+}
+
+"""
+The various states of the subscription purchase receipt.
+"""
+enum SubscriptionPurchaseState {
+	"""
+	Active subscription purchase. It could be non-renewing or renewing.
+	"""
+	ACTIVE
+
+	"""
+	Cancelled subscription purchase.
+	"""
+	CANCELLED
+
+	"""
+	Inactive subscription purchase. User's subscription benefit from the original purchase has ended
+	and has not renewed.
+	"""
+	INACTIVE
+}
+
+"""
+The availability state of a subscription product.
+"""
+enum SubscriptionState {
+	"""
+	Active state.
+	"""
+	ACTIVE
+
+	"""
+	Inactive state.
+	"""
+	INACTIVE
+
+	"""
+	Unknown state.
+	"""
+	UNKNOWN
+}
+
+"""
+Tier of subscription.
+"""
+enum SubscriptionSummaryTier {
+	"""
+	First tier, $4.99 for US market.
+	"""
+	TIER_1
+
+	"""
+	Second tier, $9.99 for US market.
+	"""
+	TIER_2
+
+	"""
+	Third tier, $24.99 for US market.
+	"""
+	TIER_3
+}
+
+"""
+A type of tenure to a subscription product.
+"""
+enum SubscriptionTenureMethod {
+	"""
+	Tenure data calculated cumulatively.
+	"""
+	CUMULATIVE
+
+	"""
+	Tenure data calculated streak-based.
+	"""
+	STREAK
+}
+
+"""
+A channel could have multiple subscription products at varying tiers.
+Each value will always map to the respective tier for every channel that has the given tier available as a product.
+
+Example:
+A channel with a "tier 2" subscription product will always have the tier represented as T_2000.
+"""
+enum SubscriptionTier {
+	"""
+	Custom tier.
+	"""
+	CUSTOM
+
+	"""
+	Subscribed with Twitch Prime.
+	"""
+	PRIME
+
+	"""
+	Tier "1000".
+	"""
+	T_1000
+
+	"""
+	Tier "2000".
+	"""
+	T_2000
+
+	"""
+	Tier "3000".
+	"""
+	T_3000
+}
+
+"""
+Subscrption state of the reported unacknowledged events.
+"""
+enum UnacknowledgedSubscriptionEventState {
+	"""
+	The subscription is active.
+	"""
+	ACTIVE
+
+	"""
+	Subscription will not renew, but may still be active.
+	"""
+	WILL_NOT_RENEW
+
+	"""
+	Subscription will not renew and is not active.
+	"""
+	CANCELLED
+
+	"""
+	Subscription that is on hold.
+	"""
+	ON_HOLD
+}
+
+"""
+Error types recognized.
+"""
+enum UpdatePrimeOfferStatusErrorCode {
+	"""
+	Status when the offers fail to be updated.
+	"""
+	OFFERS_FAILED_TO_UPDATE
+
+	"""
+	Unknown error being returned from service.
+	"""
+	UNKNOWN
+}

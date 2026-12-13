@@ -1,0 +1,862 @@
+"""
+An enumeration on the different status strings returned by a clip status.
+"""
+enum ClipCreationState {
+	"""
+	The creating status indicates that the source quality video is still
+	undergoing processing and transcoding.
+	"""
+	CREATING
+
+	"""
+	Clip has been successfully created in the source video quality.
+	The field videoQualities will be gradually added to with other quality options.
+	"""
+	CREATED
+
+	"""
+	Clip creation failed and will remain in this state.
+	Possible errors can happen due to problems in downloading and slicing
+	the source of the original video, clipping offline channels, transcoding, etc.
+	"""
+	FAILED
+}
+
+"""
+The set of methods to restrict clips results.
+"""
+enum ClipsFilter {
+	"""
+	Limit results to trending clips.
+	"""
+	TRENDING
+
+	"""
+	Limit results to clips created in the period between now and the last 24 hours.
+	"""
+	LAST_DAY
+
+	"""
+	Limit results to clips created in the period between now and the last 7 days.
+	"""
+	LAST_WEEK
+
+	"""
+	Limit results to clips created in the period between now and the last 30 days.
+	"""
+	LAST_MONTH
+
+	"""
+	No limit on clips creation period.
+	"""
+	ALL_TIME
+}
+
+"""
+An enumeration on the different time frames to filter clips results based on
+creation time.
+"""
+enum ClipsPeriod {
+	"""
+	Limit results to clips created in the period between now and the last 24 hours.
+	"""
+	LAST_DAY
+
+	"""
+	Limit results to clips created in the period between now and the last 7 days.
+	"""
+	LAST_WEEK
+
+	"""
+	Limit results to clips created in the period between now and the last 30 days.
+	"""
+	LAST_MONTH
+
+	"""
+	No limit on when the clips were created.
+	"""
+	ALL_TIME
+}
+
+"""
+An enumeration on the different sort orders of clips results.
+"""
+enum ClipsSort {
+	"""
+	Sort the clips ascending by created_at.
+	"""
+	CREATED_AT_ASC
+
+	"""
+	Sort the clips descending by created_at.
+	"""
+	CREATED_AT_DESC
+
+	"""
+	Sort the clips ascending by views.
+	"""
+	VIEWS_ASC
+
+	"""
+	Sort the clips descending by views.
+	"""
+	VIEWS_DESC
+
+	"""
+	Sort the clips descending by popularity.
+	"""
+	TRENDING
+}
+
+"""
+The set of different collection types.
+"""
+enum CollectionType {
+	"""
+	Series collection type.
+	"""
+	SERIES
+
+	"""
+	Default collection type.
+	"""
+	DEFAULT
+}
+
+"""
+CreateClipErrorCode contains the possible errors that can occur when creating a clip.
+"""
+enum CreateClipErrorCode {
+	"""
+	This channel cannot be clipped.
+	"""
+	CHANNEL_NOT_CLIPPABLE
+
+	"""
+	The channel has been banned and cannot be clipped.
+	"""
+	CHANNEL_BANNED
+
+	"""
+	User has been banned from the channel and cannot clip.
+	"""
+	USER_BANNED
+
+	"""
+	User has been timed out from the channel and cannot clip.
+	"""
+	USER_TIMED_OUT
+
+	"""
+	Clip cannot be created because channel is no longer live.
+	"""
+	CHANNEL_NOT_LIVE
+
+	"""
+	Clip cannot be created because the request is throttled.
+	"""
+	REQUEST_THROTTLED
+
+	"""
+	User does not have permissions and cannot clip.
+	"""
+	USER_RESTRICTED
+
+	"""
+	Unknown error.
+	"""
+	UNKNOWN
+}
+
+"""
+CreateVideoBookmarkErrorCode are the possible errors that this mutation returns.
+"""
+enum CreateVideoBookmarkErrorCode {
+	"""
+	The broadcaster is not live.
+	"""
+	BROADCASTER_NOT_LIVE
+
+	"""
+	Archives are disabled for the channel.
+	"""
+	ARCHIVES_DISABLED
+
+	"""
+	The rerun broadcast format is unsupported..
+	"""
+	BROADCAST_FORMAT_INVALID_RERUN
+
+	"""
+	The premiere broadcast format is unsupported.
+	"""
+	BROADCAST_FORMAT_INVALID_PREMIERE
+
+	"""
+	The VOD for the associated broadcast is not yet ready.
+	"""
+	VOD_NOT_READY
+
+	"""
+	An unexpected internal server error occurred.
+	"""
+	INTERNAL_SERVER_ERROR
+
+	"""
+	The user is unauthorized to create the bookmark.
+	"""
+	USER_UNAUTHORIZED
+
+	"""
+	The description length has exceeded the max length.
+	"""
+	MAX_DESCRIPTION_LENGTH_EXCEEDED
+}
+
+"""
+The status codes for this mutation.
+"""
+enum DeleteAllChannelVideosStatusCode {
+	"""
+	Deletion job was successful started.
+	"""
+	SUCCESS
+
+	"""
+	User does not have permission to delete videos.
+	"""
+	FORBIDDEN
+
+	"""
+	Internal error.
+	"""
+	INTERNAL_ERROR
+
+	"""
+	Invalid Argument.
+	"""
+	INVALID_ARGUMENT
+
+	"""
+	Unknown Error.
+	"""
+	UNKNOWN
+}
+
+"""
+DEPRECATED.
+"""
+enum PremiereStatus {
+	"""
+	An unscheduled premiere.
+	"""
+	UNSCHEDULED @deprecated(reason: "Premieres as a product has been deprecated")
+
+	"""
+	A scheduled premiere.
+	"""
+	SCHEDULED @deprecated(reason: "Premieres as a product has been deprecated")
+
+	"""
+	A cancelled premiere.
+	"""
+	CANCELLED @deprecated(reason: "Premieres as a product has been deprecated")
+
+	"""
+	A premiere that has been started.
+	"""
+	STARTED @deprecated(reason: "Premieres as a product has been deprecated")
+
+	"""
+	A successfully completed premiere.
+	"""
+	SUCCESS @deprecated(reason: "Premieres as a product has been deprecated")
+
+	"""
+	A failed premiere. Examples of failed premieres are premieres that attempt to run
+	prior to the video being processed (or failed processing,) or the event failing
+	in the middle due to technical difficulties.
+	"""
+	FAILED @deprecated(reason: "Premieres as a product has been deprecated")
+
+	"""
+	An unknown status to ensure we are able to return something.
+	"""
+	UNKNOWN @deprecated(reason: "Premieres as a product has been deprecated")
+}
+
+"""
+An enumeration of the statuses of suggested segments.
+"""
+enum SegmentsStatusType {
+	"""
+	The suggested segments have successfully been created.
+	"""
+	COMPLETED
+
+	"""
+	There wasn't enough data to generate suggested segments.
+	"""
+	NOT_ENOUGH_DATA
+
+	"""
+	The vod is currently being processed for suggested segments.
+	"""
+	IN_PROGRESS
+
+	"""
+	The backend failed to generate suggested segments.
+	"""
+	FAILED
+}
+
+"""
+SetChannelTrailerErrorCode are the types of errors that the setChannelTrailer mutation may return.
+"""
+enum SetChannelTrailerErrorCode {
+	"""
+	The caller is not authorized to update the user's trailer settings.
+	"""
+	UNAUTHORIZED
+
+	"""
+	The vod is longer than 60 seconds (max time for channel trailers).
+	"""
+	VOD_TOO_LONG
+}
+
+"""
+The platform from which the short video feed is requested.
+"""
+enum ShortVideoFeedPlatform {
+	"""
+	The mobile web site.
+	"""
+	MOBILE_WEB
+
+	"""
+	The iOS app.
+	"""
+	IOS
+
+	"""
+	The Android app.
+	"""
+	ANDROID
+}
+
+"""
+The type of short form video feed.
+"""
+enum ShortVideoFeedType {
+	"""
+	Return a video feed based off the channels the user is following.
+	"""
+	FOLLOWING
+
+	"""
+	Return a video feed based off an recommendations model.
+	"""
+	RECOMMENDED
+}
+
+"""
+The subcount series is able to display each datapoint according to the following durations.
+"""
+enum TimeSeriesPeriod {
+	"""
+	Period of one day per datapoint.
+	"""
+	DAY
+
+	"""
+	Period of one month per datapoint.
+	"""
+	MONTH
+}
+
+"""
+The status codes for this mutation.
+"""
+enum UpdateAllChannelVideosViewabilityStatusCode {
+	"""
+	Update job was successful started.
+	"""
+	SUCCESS
+
+	"""
+	User does not have permission to update videos.
+	"""
+	FORBIDDEN
+
+	"""
+	Internal error.
+	"""
+	INTERNAL_ERROR
+
+	"""
+	Invalid Argument.
+	"""
+	INVALID_ARGUMENT
+
+	"""
+	Unknown Error.
+	"""
+	UNKNOWN
+}
+
+"""
+UpdateVideoStreamSettingsErrorCode is the client error type that occurred during the UpdateVideoStreamSettings mutation.
+"""
+enum UpdateVideoStreamSettingsErrorCode {
+	"""
+	The broadcaster is not found.
+	"""
+	CHANNEL_NOT_FOUND
+
+	"""
+	Permission denied to add an authorized user.
+	"""
+	PERMISSION_DENIED
+
+	"""
+	Invalid argument to add an authorized user.
+	"""
+	INVALID_ARGUMENT
+}
+
+"""
+Client error code.
+"""
+enum UpdateVideosViewabilityErrorCode {
+	"""
+	Internal error.
+	"""
+	INTERNAL_ERROR
+
+	"""
+	The request body was invalid.
+	"""
+	BAD_REQUEST
+
+	"""
+	Permission Denied.
+	"""
+	PERMISSION_DENIED
+
+	"""
+	Unknown error.
+	"""
+	UNKNOWN
+}
+
+"""
+VideoBookmarkConnectionErrorCode are the possible errors that this query returns.
+"""
+enum VideoBookmarkConnectionErrorCode {
+	"""
+	An unexpected internal server error occurred.
+	"""
+	INTERNAL_SERVER_ERROR
+
+	"""
+	The user is unauthorized to fetch bookmarks for the channel.
+	"""
+	USER_UNAUTHORIZED
+}
+
+"""
+Where a video comment originated.
+"""
+enum VideoCommentSource {
+	"""
+	The comment originated from the live broadcast.
+	"""
+	CHAT
+
+	"""
+	The comment was manually created by a commenter.
+	"""
+	COMMENT
+
+	"""
+	The comment source is unknown.
+	"""
+	UNKNOWN
+}
+
+"""
+Represents the state of a video comment.
+"""
+enum VideoCommentState {
+	"""
+	The comment is published.
+	"""
+	PUBLISHED
+
+	"""
+	The comment was manually unpublished by a mod or the channel owner.
+	"""
+	UNPUBLISHED
+
+	"""
+	The comment was automatically flagged for review (AutoMod).
+	"""
+	PENDING_REVIEW
+
+	"""
+	The comment is possibly spam and has to be reviewed by a moderator.
+	"""
+	PENDING_REVIEW_SPAM
+
+	"""
+	The comment has been soft-deleted.
+	"""
+	DELETED
+}
+
+"""
+List of possible video download statuses.
+"""
+enum VideoDownloadStatus {
+	"""
+	The video download is created.
+	"""
+	CREATED
+
+	"""
+	The video download is submitted.
+	"""
+	SUBMITTED
+
+	"""
+	The video download is downloading.
+	"""
+	DOWNLOADING
+
+	"""
+	The video download is transmuxing.
+	"""
+	TRANSMUXING
+
+	"""
+	The video download failed to create.
+	"""
+	FAILED
+
+	"""
+	The video download is completed.
+	"""
+	COMPLETE
+
+	"""
+	The video download status is unknown.
+	"""
+	UNKNOWN
+}
+
+"""
+These request types allow the client to request the backend to do
+some analysis and suggest markers that are relevant.
+"""
+enum VideoMomentRequestType {
+	"""
+	Moments most likely to be highlighted. Shown to creators.
+	"""
+	HIGHLIGHTER_SUGGESTIONS
+
+	"""
+	Chapter markers shown in the video to viewers.
+	"""
+	VIDEO_CHAPTER_MARKERS
+}
+
+"""
+Marker types present in momentum.
+"""
+enum VideoMomentType {
+	"""
+	Creator/editor selected moment.
+	"""
+	STREAM_MARKER
+
+	"""
+	GAME_CHANGE is when the streamer changes the game during their stream.
+	"""
+	GAME_CHANGE
+
+	"""
+	Hearthstone video content analysis markers.
+	"""
+	HEARTHSTONE_VCA
+
+	"""
+	Overwatch video content analysis markers.
+	"""
+	OVERWATCH_VCA
+
+	"""
+	PUBG video content analysis markers.
+	"""
+	PUBG_VCA
+
+	"""
+	VCA generic VCA analysis markers.
+	"""
+	VCA
+}
+
+enum VideoPrivacyScope {
+	"""
+	The video is only viewable by the owner.
+	"""
+	PRIVATE
+
+	"""
+	The video is listed in search and anyone can view the video.
+	"""
+	PUBLIC
+}
+
+"""
+The type of item returned in the video shelf.
+"""
+enum VideoShelfType {
+	"""
+	Broadcasts sorted by recency.
+	"""
+	LATEST_BROADCASTS
+
+	"""
+	Non broadcasts sorted by recency.
+	"""
+	LATEST_NON_BROADCASTS
+
+	"""
+	Clips created within 30 days sorted by views.
+	"""
+	TOP_CLIPS
+
+	"""
+	Videos under 30 minutes sorted by recency.
+	"""
+	SHORT_VIDEOS
+
+	"""
+	Videos over 30 minutes sorted by recency.
+	"""
+	LONG_VIDEOS
+
+	"""
+	Videos marked with a specified game sorted by recency.
+	"""
+	GAME
+
+	"""
+	Videos from a specified collection.
+	"""
+	COLLECTION
+
+	"""
+	All videos.
+	"""
+	ALL_VIDEOS
+}
+
+"""
+Possible sort orders for lists of videos.
+"""
+enum VideoSort {
+	"""
+	Sort the videos descending by time (publishedAt if available or createdAt).
+	"""
+	TIME
+
+	"""
+	Sort the videos ascending by time (publishedAt if available or createdAt).
+	"""
+	TIME_ASC
+
+	"""
+	Sort the videos descending by views.
+	"""
+	VIEWS
+}
+
+enum VideoStatus {
+	"""
+	The video is being recorded from a live broadcast.
+	"""
+	RECORDING
+
+	"""
+	The video needs to be processed.
+	"""
+	UNPROCESSED
+
+	"""
+	The upload job is ready to begin.
+	"""
+	CREATED
+
+	"""
+	The video is being uploaded.
+	"""
+	UPLOADING
+
+	"""
+	The video is being transcoded.
+	"""
+	PENDING_TRANSCODE
+
+	"""
+	The video is currently transcoding.
+	"""
+	TRANSCODING
+
+	"""
+	Something went wrong.
+	"""
+	FAILED
+
+	"""
+	The video is ready to watch.
+	"""
+	RECORDED
+}
+
+"""
+Describes what type of content this originated from.
+NOTE: There is already an enum named BroadcastType which should have been named VideoBroadcastType.
+"""
+enum VideoType {
+	"""
+	The video type is live.
+	"""
+	LIVE
+
+	"""
+	The video is a vod.
+	"""
+	VOD
+}
+
+"""
+The possible restrictions for a user trying to host Watch Parties.
+"""
+enum WatchPartiesRestriction {
+	"""
+	A user cannot host Watch Parties in their current region.
+	"""
+	REGION_NOT_SUPPORTED
+
+	"""
+	Unknown restriction.
+	"""
+	UNKNOWN
+}
+
+"""
+Restrictions on a piece of content.
+"""
+enum WatchPartyContentRestriction {
+	"""
+	Default type.
+	"""
+	UNKNOWN
+
+	"""
+	Content is viewable by majority regions.
+	"""
+	BROAD_AVAILABILITY
+
+	"""
+	Content is viewable in a select number of regions.
+	"""
+	LIMITED_AVAILABILITY
+}
+
+"""
+Enum for user errors.
+"""
+enum WatchPartyErrorCode {
+	"""
+	Used for invalid requests.
+	"""
+	BAD_REQUEST
+
+	"""
+	Used when the access token is expired.
+	"""
+	FORBIDDEN
+
+	"""
+	Used when the user's request is throttled.
+	"""
+	REQUEST_THROTTLED
+
+	"""
+	Used when the user is geo restricted.
+	"""
+	GEO_RESTRICTED
+
+	"""
+	Used when the error is unknown.
+	"""
+	UNKNOWN
+}
+
+"""
+Content types for Prime Video.
+"""
+enum WatchPartyItemType {
+	"""
+	Default type.
+	"""
+	UNKNOWN
+
+	"""
+	A leaf node episode in a series/season.
+	"""
+	EPISODE
+
+	"""
+	A leaf node movie.
+	"""
+	MOVIE
+
+	"""
+	Usually a collection of episodes.
+	"""
+	SEASON
+
+	"""
+	Usually a collection of seasons.
+	"""
+	SERIES
+}
+
+"""
+Enum for state.
+"""
+enum WatchPartyState {
+	"""
+	Default value.
+	"""
+	UNKNOWN
+
+	"""
+	Pre-play countdown.
+	"""
+	HYPE_IN
+
+	"""
+	In progress, video playback.
+	"""
+	IN_PROGRESS
+
+	"""
+	Offline.
+	"""
+	OFFLINE
+}

@@ -1,0 +1,959 @@
+"""
+Possible errors that this resolver returns.
+"""
+enum AddChannelBlockedTermError {
+	"""
+	User does not have permission to add blocked term in channel.
+	"""
+	NO_PERMISSIONS
+
+	"""
+	Duration provided was invalid.
+	"""
+	DURATION_INVALID
+}
+
+"""
+Possible errors that this resolver returns.
+"""
+enum AddChannelPermittedTermError {
+	"""
+	User does not have permission to add Permitted term in channel.
+	"""
+	NO_PERMISSIONS
+
+	"""
+	Duration provided was invalid.
+	"""
+	DURATION_INVALID
+}
+
+"""
+Reason why a message is flagged and/or rejected.
+"""
+enum AutoModCaughtMessageCategory {
+	"""
+	Message contained words that were aggressive.
+	"""
+	AGGRESSIVE
+
+	"""
+	Message contained identity details.
+	"""
+	IDENTITY
+
+	"""
+	Message contained words that were vulgar.
+	"""
+	PROFANITY
+
+	"""
+	Message contained words that were sexual.
+	"""
+	SEXUAL
+}
+
+"""
+Describes a flagged message's posting status.
+"""
+enum AutoModCaughtMessageStatus {
+	"""
+	The message has not received a decision from a mod.
+	"""
+	PENDING
+
+	"""
+	Deprecated. The message was approved by a channel moderator or the broadcaster.
+	"""
+	APPROVED
+
+	"""
+	The message was allowed to be sent to chat by a channel moderator or the broadcaster.
+	"""
+	ALLOWED
+
+	"""
+	The message was denied by a channel moderator or the broadcaster.
+	"""
+	DENIED
+
+	"""
+	The message status is invalid (something unexpected).
+	"""
+	INVALID
+
+	"""
+	The message expired before being acted upon by a channel moderator or the broadcaster.
+	"""
+	EXPIRED
+}
+
+"""
+Client error code.
+"""
+enum AutoModContentErrorCode {
+	"""
+	Internal error.
+	"""
+	INTERNAL_ERROR
+
+	"""
+	Invalid Argument.
+	"""
+	INVALID_ARGUMENT
+
+	"""
+	Resource Exhausted(rate limited).
+	"""
+	RESOURCE_EXHAUSTED
+}
+
+enum BanUserFromChatRoomErrorCode {
+	"""
+	User does not have permission to ban in channel.
+	"""
+	FORBIDDEN
+
+	"""
+	Target does not exist.
+	"""
+	TARGET_NOT_FOUND
+
+	"""
+	User tried to ban themselves.
+	"""
+	TARGET_IS_SELF
+
+	"""
+	User tried to ban anonymous user.
+	"""
+	TARGET_IS_ANONYMOUS
+
+	"""
+	User tried to ban a moderator without permission.
+	"""
+	TARGET_IS_MOD
+
+	"""
+	DEPRECATED: no longer returned.
+	"""
+	TARGET_IS_VIP
+
+	"""
+	User tried to ban broadcaster.
+	"""
+	TARGET_IS_BROADCASTER
+
+	"""
+	User tried to ban staff.
+	"""
+	TARGET_IS_STAFF
+
+	"""
+	User tried to ban admin.
+	"""
+	TARGET_IS_ADMIN
+
+	"""
+	User tried to ban global mod.
+	"""
+	TARGET_IS_GLOBAL_MOD
+
+	"""
+	User tried to ban already banned user.
+	"""
+	TARGET_ALREADY_BANNED
+
+	"""
+	Duration provided was too short or too long.
+	"""
+	DURATION_INVALID
+}
+
+"""
+Error codes from create unban request mutation.
+"""
+enum CreateUnbanRequestErrorCode {
+	"""
+	User already has a request for the current ban.
+	"""
+	ALREADY_CREATED
+
+	"""
+	User is not banned in the channel.
+	"""
+	NOT_BANNED
+
+	"""
+	User is attempting to create a request too since their ban. Must wait for cooldown period to end.
+	"""
+	TOO_SOON_SINCE_BAN
+
+	"""
+	Channel is not receiving unban requests.
+	"""
+	UNBAN_REQUESTS_DISABLED
+
+	"""
+	Unknown error.
+	"""
+	UNKNOWN
+}
+
+"""
+The errors returned from this mutation.
+"""
+enum DeleteChannelBlockedTermErrorCode {
+	"""
+	User does not have permission to delete blocked term in channel.
+	"""
+	NO_PERMISSIONS
+}
+
+"""
+The possible error types returned from this mutation.
+"""
+enum DeleteChannelPermittedTermErrorCode {
+	"""
+	User does not have permission to delete Permitted term in channel.
+	"""
+	NO_PERMISSIONS
+}
+
+"""
+DeletedMessageDisplaySetting represents the possible settings for how deleted messages should be displayed.
+"""
+enum DeletedMessageDisplaySetting {
+	"""
+	LEGACY hides deleted messages behind a clickable '<message_deleted>' chat line.
+	"""
+	LEGACY
+
+	"""
+	BRIEF removes all deleted messages and inserts a system message that reports the number of deleted messages.
+	"""
+	BRIEF
+
+	"""
+	DETAILED the deleted message is readable but strikethrough and grayed out.
+	"""
+	DETAILED
+}
+
+"""
+The status of the track appeal.
+"""
+enum FlaggedTrackAppealStatus {
+	"""
+	The track appeal has not yet been resolved.
+	"""
+	PENDING
+
+	"""
+	The track appeal has a resolved at time.
+	"""
+	RESOLVED
+}
+
+"""
+ModerationAction represents the recorded actions a channel moderator takes on a channel.
+"""
+enum ModerationAction {
+	"""
+	Moderator changes Automod settings levels.
+	"""
+	AUTOMOD_LEVEL_CHANGE
+
+	"""
+	Moderator allows message caught by Automod.
+	"""
+	ALLOW_MESSAGE
+
+	"""
+	Moderator approves unban request.
+	"""
+	APPROVE_UNBAN_REQUEST
+
+	"""
+	Moderator bans a user.
+	"""
+	BAN_USER
+
+	"""
+	Moderator adds terms to Automod blocked list.
+	"""
+	BLOCKED_TERM_ADD
+
+	"""
+	Moderator removes terms to Automod blocked list.
+	"""
+	BLOCKED_TERM_REMOVE
+
+	"""
+	Moderator clears chat.
+	"""
+	CHAT_CLEAR
+
+	"""
+	Moderator creates a mod comment about a user.
+	"""
+	COMMENT
+
+	"""
+	Moderator deletes a chat message.
+	"""
+	DELETE_MESSAGE
+
+	"""
+	Moderator denies message caught by Automod.
+	"""
+	DENY_MESSAGE
+
+	"""
+	Moderator denies unban request.
+	"""
+	DENY_UNBAN_REQUEST
+
+	"""
+	Moderator turns emotes only chat off.
+	"""
+	EMOTES_ONLY_OFF
+
+	"""
+	Moderator turns chat to motes only.
+	"""
+	EMOTES_ONLY_ON
+
+	"""
+	Moderator turns followers only chat off.
+	"""
+	FOLLOWERS_ONLY_OFF
+
+	"""
+	Moderator turns chat to followers only.
+	"""
+	FOLLOWERS_ONLY_ON
+
+	"""
+	Moderator hosts another channel.
+	"""
+	HOST
+
+	"""
+	Default Action.
+	"""
+	INVALID_ACTION
+
+	"""
+	Moderator unmods a user.
+	"""
+	UNMOD_USER
+
+	"""
+	Moderator mods a user.
+	"""
+	MOD_USER
+
+	"""
+	Moderator adds terms to Automod permitted list.
+	"""
+	PERMITTED_TERM_ADD
+
+	"""
+	Moderator removes terms to Automod permitted list.
+	"""
+	PERMITTED_TERM_REMOVE
+
+	"""
+	Moderator raids another channel.
+	"""
+	RAID
+
+	"""
+	Moderator turns slow off in chat.
+	"""
+	SLOW_OFF
+
+	"""
+	Moderator slows chat.
+	"""
+	SLOW_ON
+
+	"""
+	Moderator turns subscribers only chat off.
+	"""
+	SUBS_ONLY_OFF
+
+	"""
+	Moderator turns chat to subscribers only.
+	"""
+	SUBS_ONLY_ON
+
+	"""
+	Moderator timeouts a user.
+	"""
+	TIMEOUT_USER
+
+	"""
+	Moderator unbans a user.
+	"""
+	UNBAN_USER
+
+	"""
+	Moderator unhosts another channel.
+	"""
+	UNHOST
+
+	"""
+	Moderator turns unique only chat off.
+	"""
+	UNIQUE_OFF
+
+	"""
+	Moderator turns unique only chat on.
+	"""
+	UNIQUE_ON
+
+	"""
+	Moderator unraids another channel.
+	"""
+	UNRAID
+
+	"""
+	Moderator untimeouts a user.
+	"""
+	UNTIMEOUT_USER
+
+	"""
+	Moderator makes user not vip.
+	"""
+	UNVIP_USER
+
+	"""
+	Moderator makes user vip.
+	"""
+	VIP_USER
+}
+
+"""
+Access levels to moderator logs.
+"""
+enum ModLogsAccessLevel {
+	"""
+	User cannot read moderator logs or create new entries.
+	"""
+	NONE
+
+	"""
+	User can read moderator log entries.
+	"""
+	READ
+
+	"""
+	User can read and create moderator log entries.
+	"""
+	WRITE
+}
+
+"""
+ModLogsAction represents the recorded actions a channel moderator takes on a channel.
+"""
+enum ModLogsAction {
+	"""
+	Default Action.
+	"""
+	INVALID_ACTION
+
+	"""
+	Channel Mod chat bans a user.
+	"""
+	BAN_USER
+
+	"""
+	Channel Mod chat timeouts a user.
+	"""
+	TIMEOUT_USER
+
+	"""
+	Channel Mod chat unbans a user.
+	"""
+	UNBAN_USER
+
+	"""
+	Channel Mod sets chat mode.
+	"""
+	SET_CHANNEL_MODE
+
+	"""
+	Channel Mod changes.
+	"""
+	CHANGE_CHANNEL_RULES
+
+	"""
+	Channel Mod approves an automod caught message.
+	"""
+	ALLOW_MESSAGE
+
+	"""
+	Channel Mod denies an automod caught message.
+	"""
+	DENY_MESSAGE
+
+	"""
+	Channel Mod updates mod terms.
+	"""
+	UPDATE_MODERATED_TERMS
+
+	"""
+	Channel Mod creates a mod comment about a user.
+	"""
+	COMMENT
+
+	"""
+	Channel Mod chat untimeouts a user.
+	"""
+	UNTIMEOUT_USER
+}
+
+"""
+ModUserErrorCode defines a client error that occurred while adding a moderator.
+"""
+enum ModUserErrorCode {
+	"""
+	The requesting user does not have permission to add a moderator in this channel.
+	"""
+	FORBIDDEN
+
+	"""
+	The target user does not exist or has a suspended account.
+	"""
+	TARGET_NOT_FOUND
+
+	"""
+	The channel does not exist.
+	"""
+	CHANNEL_NOT_FOUND
+
+	"""
+	The target user is banned or timed out in this channel.
+	"""
+	TARGET_IS_CHAT_BANNED
+
+	"""
+	The target user is already a moderator.
+	"""
+	TARGET_ALREADY_MOD
+}
+
+"""
+Valid values for ReportContentNetzDGInput.contentDirectedTo.
+"""
+enum ReportContentNetzDGContentDirectedTo {
+	"""
+	The reported content is directed at the reporter.
+	"""
+	ME
+
+	"""
+	The reported content is directed at someone the reporter represents.
+	"""
+	SOMEONE_I_REPRESENT
+
+	"""
+	The reported content is directed at someone else.
+	"""
+	SOMEONE_ELSE
+}
+
+"""
+Valid values for ReportContentNetzDGInput.ReportingFor.
+"""
+enum ReportContentNetzDGReportingFor {
+	"""
+	The reporter is reporting for themselves.
+	"""
+	MYSELF
+
+	"""
+	The reporter is reporting on behalf of a complaints office.
+	"""
+	COMPLAINTS_OFFICE
+
+	"""
+	The report is reporting on behalf of an agency of the german government.
+	"""
+	GOVERNMENT_AGENCY
+}
+
+"""
+Types of content that can be reported.
+"""
+enum ReportContentType {
+	"""
+	Report against a channel feed comment.
+	"""
+	CHANNEL_FEED_COMMENT_REPORT
+
+	"""
+	Report against a channel feed post.
+	"""
+	CHANNEL_FEED_POST_REPORT
+
+	"""
+	Report against a chat message.
+	"""
+	CHAT_REPORT
+
+	"""
+	Report against a channel's channel points.
+	"""
+	CHANNEL_POINTS_REPORT
+
+	"""
+	Report against a clip.
+	"""
+	CLIP_REPORT
+
+	"""
+	(Deprecated) Report against a vod collection.
+	"""
+	COLLECTION_REPORT
+
+	"""
+	(Deprecated) Report against a curse private group.
+	"""
+	CURSE_PRIVATE_GROUP
+
+	"""
+	(Deprecated) Report against a curse public group.
+	"""
+	CURSE_PUBLIC_GROUP
+
+	"""
+	(Deprecated) Report against a curse whisper.
+	"""
+	CURSE_WHISPER
+
+	"""
+	Report against an emote.
+	"""
+	EMOTE_REPORT
+
+	"""
+	Report against an oracle event.
+	"""
+	EVENT_REPORT
+
+	"""
+	Report against an extension.
+	"""
+	EXTENSION_REPORT
+
+	"""
+	Report against a live up notification.
+	"""
+	LIVE_UP_REPORT
+
+	"""
+	Report against a livestream.
+	"""
+	LIVESTREAM_REPORT
+
+	"""
+	Report against a poll.
+	"""
+	POLL_REPORT
+
+	"""
+	Report against a raid.
+	"""
+	RAID_REPORT
+
+	"""
+	Report against a reward redemption.
+	"""
+	REWARD_REDEMPTION_REPORT
+
+	"""
+	Report against a chatroom.
+	"""
+	ROOM_REPORT
+
+	"""
+	Report against sings group name.
+	"""
+	SINGS_GROUP_NAME_REPORT
+
+	"""
+	Report against sings group biography.
+	"""
+	SINGS_GROUP_BIO_REPORT
+
+	"""
+	Report against sings group chat.
+	"""
+	SINGS_GROUP_CHAT_REPORT
+
+	"""
+	Report against a sings group vod comment.
+	"""
+	SINGS_VOD_COMMENT_REPORT
+
+	"""
+	Report against sings duet seed.
+	"""
+	SINGS_DUET_SEED_REPORT
+
+	"""
+	Report against an unban request.
+	"""
+	UNBAN_REQUEST_REPORT
+
+	"""
+	Report against a live user.
+	"""
+	USER_REPORT
+
+	"""
+	Report against a twitch vod comment.
+	"""
+	VOD_COMMENT_REPORT
+
+	"""
+	Report against a twitch vod.
+	"""
+	VOD_REPORT
+
+	"""
+	Report against a whisper. Deprecated in favor of the whisperReport mutation.
+	"""
+	WHISPER_REPORT @deprecated(reason: "use whisperReport mutation instead.")
+}
+
+"""
+Possible error reasons returned by reportWhisper mutation.
+"""
+enum ReportWhisperErrorReason {
+	"""
+	Invalid user ID.
+	"""
+	INVALID_USER_ID
+
+	"""
+	There are no whispers from the target user to the reporter.
+	"""
+	NO_WHISPERS_FROM_TARGET_USER
+
+	"""
+	The reporter is currently rate limited.
+	"""
+	RATE_LIMITED
+
+	"""
+	Unauthorized.
+	"""
+	UNAUTHORIZED
+
+	"""
+	Unknown error.
+	"""
+	UNKNOWN
+}
+
+"""
+Error codes for from set unban requests settings mutation.
+"""
+enum SetUnbanRequestsSettingsErrorCode {
+	"""
+	Unknown error.
+	"""
+	UNKNOWN
+
+	"""
+	User is not authorized to set unban request settings on the channel.
+	"""
+	UNAUTHORIZED
+
+	"""
+	User attempted to set with an invalid value.
+	"""
+	INVALID_VALUE
+}
+
+enum ShieldModeStatus {
+	DEFAULT
+	SHIELD
+}
+
+"""
+TutorialState represents the possible states of the user's viewing of the mod view tutorial.
+"""
+enum TutorialState {
+	"""
+	DISMISSED occurs when a user dismisses the tutorial.
+	"""
+	DISMISSED
+
+	"""
+	SEEN occurs when a user has seen every step in a tutorial.
+	"""
+	SEEN
+
+	"""
+	UNSEEN is the initial state, before a user has either dismissed or viewed the tutorial entirely.
+	"""
+	UNSEEN
+}
+
+"""
+Possible errors arising from an update unban request mutation.
+"""
+enum UnbanRequestErrorCode {
+	"""
+	User does not have the permissions required to update the Unban Request.
+	"""
+	UNAUTHORIZED
+
+	"""
+	Unban Request was not found.
+	"""
+	REQUEST_NOT_FOUND
+
+	"""
+	Attempted status update was not valid.
+	"""
+	INVALID_UPDATE
+
+	"""
+	Unknown error.
+	"""
+	UNKNOWN
+}
+
+"""
+Reasons why a user may be restricted from requesting an unban.
+"""
+enum UnbanRequestRestrictionReason {
+	"""
+	User has already created an unban request for the current ban.
+	"""
+	ALREADY_CREATED
+
+	"""
+	User is not banned on the channel.
+	"""
+	NOT_BANNED
+
+	"""
+	User is attempting to create a request too since their ban. Must wait for cooldown period to end.
+	"""
+	TOO_SOON_SINCE_BAN
+
+	"""
+	Channel is not receiving unban requests.
+	"""
+	UNBAN_REQUESTS_DISABLED
+
+	"""
+	User must be logged in to be able to request an unban.
+	"""
+	UNAUTHENTICATED
+
+	"""
+	Unknown restricted reason.
+	"""
+	UNKNOWN
+}
+
+"""
+Ways to sort Unban Requests.
+"""
+enum UnbanRequestsSortOrder {
+	"""
+	The oldest request first.
+	"""
+	OLDEST
+
+	"""
+	The newest request first.
+	"""
+	NEWEST
+}
+
+"""
+Possible statuses of an unban request.
+"""
+enum UnbanRequestStatus {
+	"""
+	Default status. Is an invalid status state. Used as zero value when no specific status is specified.
+	"""
+	NONE
+
+	"""
+	Approved; user is unbanned from the channel.
+	"""
+	APPROVED
+
+	"""
+	User's unban request is denied; user remains banned in the channel.
+	"""
+	DENIED
+
+	"""
+	A moderator decision has not been made on the Unban Request.
+	"""
+	PENDING
+
+	"""
+	The user has had their unban request approved, and has acknowledged
+	the rules on the channel.
+	"""
+	ACKNOWLEDGED
+
+	"""
+	The user has canceled their unban request.
+	"""
+	CANCELED
+}
+
+enum UnbanUserFromChatRoomErrorCode {
+	"""
+	User does not have permission to unban in channel.
+	"""
+	FORBIDDEN
+
+	"""
+	Target does not exist.
+	"""
+	TARGET_NOT_FOUND
+
+	"""
+	Target is not banned in channel.
+	"""
+	TARGET_NOT_BANNED
+}
+
+"""
+UnmodUserErrorCode defines a client error that occurred while remove a moderator.
+"""
+enum UnmodUserErrorCode {
+	"""
+	The requesting user does not have permission to add a moderator in this channel.
+	"""
+	FORBIDDEN
+
+	"""
+	The target user does not exist or has a suspended account.
+	"""
+	TARGET_NOT_FOUND
+
+	"""
+	The channel does not exist.
+	"""
+	CHANNEL_NOT_FOUND
+
+	"""
+	The target user is not a moderator.
+	"""
+	TARGET_NOT_MOD
+}

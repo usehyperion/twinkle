@@ -1,0 +1,124 @@
+"""
+Recently played error codes.
+"""
+enum AddRadioRecentlyPlayedErrorCode {
+	"""
+	The ID provided was malformed.
+	"""
+	INVALID_ID
+
+	"""
+	Permission denied to add/update a recently played item.
+	"""
+	PERMISSION_DENIED
+}
+
+"""
+The different Twitch Radio collection types that can be requested.
+"""
+enum RadioContentType {
+	"""
+	Retrieve playlists, can be filtered by ASIN.
+	"""
+	PLAYLIST
+
+	"""
+	Retrieve the user's recently played playlists.
+	"""
+	RECENTLY_PLAYED
+}
+
+"""
+The types of content we can register current plays for.
+"""
+enum RadioCurrentlyPlayingType {
+	"""
+	A radio playlist.
+	"""
+	PLAYLIST
+
+	"""
+	A radio station.
+	"""
+	STATION
+}
+
+"""
+Icon Formats for the media service.
+"""
+enum RadioIconFormat {
+	"""
+	PNG Icon for the media service.
+	"""
+	PNG
+
+	"""
+	SVG Icon for the media service.
+	"""
+	SVG
+}
+
+"""
+Filters for querying the playlists.
+"""
+enum RadioPlaylistFilter {
+	"""
+	Get all playlists.
+	"""
+	ALL
+
+	"""
+	Get only featured playlists.
+	"""
+	FEATURED
+}
+
+"""
+Filter for recentlyPlayed.
+"""
+enum RadioRecentlyPlayedFilter {
+	"""
+	Get all recently played items.
+	"""
+	ALL
+
+	"""
+	Retrieve only playlists.
+	"""
+	PLAYLISTS
+}
+
+"""
+The types of content we can register recent plays for.
+"""
+enum RadioRecentlyPlayedType {
+	"""
+	A radio playlist.
+	"""
+	PLAYLIST
+
+	"""
+	A radio station.
+	"""
+	STATION
+}
+
+"""
+Currently playing error codes.
+"""
+enum SetRadioCurrentlyPlayingErrorCode {
+	"""
+	The ID provided was malformed.
+	"""
+	INVALID_ID
+
+	"""
+	Permission denied to add/update a currently playing item.
+	"""
+	PERMISSION_DENIED
+
+	"""
+	No record found for the request params.
+	"""
+	NO_RECORD
+}

@@ -1,0 +1,163 @@
+extend type Query {
+	"""
+	Fetch a single drop by ID. This could be either an event or time based drop.
+	"""
+	drop(id: ID!): DropType
+
+	"""
+	Fetch a single drop benefit by ID.
+	"""
+	dropBenefit(id: ID!, ownerID: ID!): DropBenefit
+
+	"""
+	Fetch a single drop campaign by ID.
+	"""
+	dropCampaign(id: ID!): DropCampaign
+
+	"""
+	Determine the currently logged in users eligibility for the specified drop.
+	"""
+	dropEligibility(dropInstanceID: ID!): DropEligibility
+
+	"""
+	Get key code information given a key code.
+	"""
+	key(code: String!, countryOfResidence: String): Claimable
+}
+
+extend type Mutation {
+	"""
+	addDropToCampaign allows an organization to add a new drop record to an existing campaign.
+	"""
+	addDropToCampaign(input: AddDropToCampaignInput!): AddDropToCampaignPayload
+
+	"""
+	claimDropRewards allows a user to attempt to claim their rewards from a Drops 2.0 drop.
+	"""
+	claimDropRewards(input: ClaimDropRewardsInput!): ClaimDropRewardsPayload
+
+	"""
+	createDropBenefit creates a benefit that can be used within a drop campaign.
+	"""
+	createDropBenefit(input: CreateDropBenefitInput!): CreateDropBenefitPayload
+
+	"""
+	createDropCampaign creates a Drop Campaign owned by an organization.
+	"""
+	createDropCampaign(input: CreateDropCampaignInput!): CreateDropCampaignPayload
+
+	"""
+	createDropImageUploadURL creates and returns a url to use on the client side to upload drops images.
+	"""
+	createDropImageUploadURL(
+		input: CreateDropImageUploadURLInput!
+	): CreateDropImageUploadURLPayload @deprecated(reason: "use dropImageUpload")
+
+	"""
+	deleteDrop allows a drop organization owner to delete a drop from their organization.
+	"""
+	deleteDrop(input: DeleteDropInput!): DeleteDropPayload
+
+	"""
+	deleteDropCampaign allows a drop campaign owner to delete a drop campaign.
+	"""
+	deleteDropCampaign(input: DeleteDropCampaignInput!): DeleteDropCampaignPayload
+
+	"""
+	dropImageUpload makes a request for a url to upload an image to. The caller can then use the URL to upload an image
+	of their choice for either a drop or a benefit.
+	"""
+	dropImageUpload(input: DropImageUploadInput!): DropImageUploadPayload
+
+	"""
+	emitCampaignDiscoveryEvent updates a user's progress towards a discovery objective in applicable campaigns.
+	"""
+	emitCampaignDiscoveryEvent(
+		input: EmitCampaignDiscoveryEventInput!
+	): EmitCampaignDiscoveryEventPayload @deprecated
+
+	"""
+	Makes a download URL for an authorized user to download a batch of keys.
+	"""
+	makeKeyBatchDownloadURL(input: MakeKeyBatchDownloadURLInput!): MakeKeyBatchDownloadURLPayload
+
+	"""
+	Manually triggers drop in Drops 2.0 system.
+	"""
+	manuallyTriggerDrop(input: ManuallyTriggerDropInput!): ManuallyTriggerDropPayload
+
+	"""
+	Redeem a claimable code, like a bits key code to add bits to your account, etc.
+	"""
+	redeemClaimable(input: RedeemClaimableInput!): RedeemClaimablePayload
+
+	"""
+	SetDropBenefitOnDrop adds a benefit to a drop within a drop campaign.
+	"""
+	setDropBenefitsOnDrop(input: SetDropBenefitsOnDropInput!): SetDropBenefitsOnDropPayload
+
+	"""
+	setDropCampaignAccess updates who can or cannot access a campaign's drops.
+	"""
+	setDropCampaignAccess(input: SetDropCampaignAccessInput!): SetDropCampaignAccessPayload
+
+	"""
+	setDropCampaignStatus transitions a campaign between states.
+	"""
+	setDropCampaignStatus(input: SetDropCampaignStatusInput!): SetDropCampaignStatusPayload
+
+	"""
+	setDropCampaignSummary allows organizations in the devconsole to update a previously created campaign's summary.
+	"""
+	setDropCampaignSummary(input: SetDropCampaignSummaryInput!): SetDropCampaignSummaryPayload
+
+	"""
+	setDropEventRule updates a drops's rule to be an event based rule.
+	"""
+	setDropEventRule(input: SetDropEventRuleInput!): SetDropEventRulePayload
+
+	"""
+	setDropSummary allows organizations to update a drop's summary data.
+	"""
+	setDropSummary(input: SetDropSummaryInput!): SetDropSummaryPayload
+
+	"""
+	setDropTimeBasedRule updates a drops's rule to be a minutes watched based rule.
+	"""
+	setDropTimeBasedRule(input: SetDropTimeBasedRuleInput!): SetDropTimeBasedRulePayload
+
+	"""
+	SetGameDropAccountLinkClient sets the client ID on a game which is used to
+	verify that users have connected their game accounts.
+	"""
+	setGameDropAccountLinkClient(
+		input: SetGameDropAccountLinkClientInput!
+	): SetGameDropAccountLinkClientPayload
+
+	"""
+	Syncs the current game data with the game data stored by the DropsManagementService. The DropsManagementService
+	purposefully does not autosync when a Game is updated so that a change to the Game's account link client ID
+	doesn't get overwritten without running this command.
+	"""
+	syncGameOnDropCampaign(input: SyncGameOnDropCampaignInput!): SyncGameOnDropCampaignPayload
+
+	"""
+	updateDropBenefit updates a benefit owned by an organization. The benefit can be used in drop campaigns.
+	"""
+	updateDropBenefit(input: UpdateDropBenefitInput!): UpdateDropBenefitPayload
+
+	"""
+	updateDropBenefitOnDrop sets a benefit on a drop and how often that benefit can be claimed.
+	"""
+	updateDropBenefitOnDrop(input: UpdateDropBenefitOnDropInput!): UpdateDropBenefitOnDropPayload
+
+	"""
+	updateDropPreconditions updates the drops that must be claimed before a drop can be claimed.
+	"""
+	updateDropPreconditions(input: UpdateDropPreconditionsInput!): UpdateDropPreconditionsPayload
+
+	"""
+	updateDropsOptOutStatus allows the user to update their drops opt-out status.
+	"""
+	updateDropsOptOutStatus(input: UpdateDropsOptOutStatusInput!): UpdateDropsOptOutStatusPayload
+}

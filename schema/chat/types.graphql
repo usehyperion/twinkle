@@ -1,0 +1,1099 @@
+type AddReactionPayload {
+	content: ReactableContent!
+}
+
+type ChatMessage {
+	id: ID!
+}
+
+"""
+ChatSettings are settings and rules for chatting in a channel.
+"""
+type ChatSettings {
+	"""
+	autoModLevel is an integer from 0-4 representing the level of automoderation of chat
+	0 is off, 4 is the highest level of moderation.
+	"""
+	autoModLevel: Int! @deprecated(reason: "No longer used.")
+
+	"""
+	blockLinks indicates if links should be deleted from non-mod messages.
+	"""
+	blockLinks: Boolean!
+
+	"""
+	chatDelayMs is the delay before non-mods see a message.
+	"""
+	chatDelayMs: Int!
+
+	"""
+	The number of minutes a user must be following the broadcaster in order to chat
+	If value is null, followers only mode is not enabled.
+	"""
+	followersOnlyDurationMinutes: Int
+
+	"""
+	isBroadcasterLanguageModeEnabled indicates if the broadcaster requires chat messages to
+	match their language.
+	"""
+	isBroadcasterLanguageModeEnabled: Boolean! @deprecated(reason: "No longer used.")
+
+	"""
+	Indicates whether chat is currently enforcing that messages may only contain emotes.
+	"""
+	isEmoteOnlyModeEnabled: Boolean!
+
+	"""
+	Indicates whether subscribers are allowed to bypass slowmode.
+	"""
+	isFastSubsModeEnabled: Boolean!
+
+	"""
+	If isOptedOutOfGlobalBannedWordsList is true, the legacy twitch banned words list will
+	be inserted into automod if the channel has automod enabled.
+	"""
+	isOptedOutOfGlobalBannedWordsList: Boolean! @deprecated(reason: "No longer used.")
+
+	"""
+	Indicates whether chat is currently restricted to subscribers only.
+	"""
+	isSubscribersOnlyModeEnabled: Boolean!
+
+	"""
+	Indicates whether chat is currently enforcing that messages must be reasonably unique
+	from recent messages. Previously known as "r9k mode".
+	"""
+	isUniqueChatModeEnabled: Boolean!
+
+	"""
+	requireVerifiedAccount indicates if users must be verified to chat.
+	"""
+	requireVerifiedAccount: Boolean!
+
+	"""
+	rules is a list of rules to display to users when joining a chat channel.
+	"""
+	rules: [String!]!
+
+	"""
+	The number of seconds a user must wait in between sending chat messages
+	If value is null, slow mode is not enabled.
+	"""
+	slowModeDurationSeconds: Int
+}
+
+"""
+User info about the chatter.
+"""
+type Chatter {
+	"""
+	User login of the chatter.
+	"""
+	login: String!
+}
+
+"""
+Information about the active chatters on a channel.
+"""
+type ChattersInfo {
+	"""
+	List with the broadcaster.
+	"""
+	broadcasters: [Chatter!]!
+
+	"""
+	List of active chatbots.
+	"""
+	chatbots: [Chatter!]!
+
+	"""
+	Number of active chatters.
+	"""
+	count: Int!
+
+	"""
+	List of active moderators.
+	"""
+	moderators: [Chatter!]!
+
+	"""
+	List of active staff members.
+	"""
+	staff: [Chatter!]!
+
+	"""
+	List of active viewers.
+	"""
+	viewers: [Chatter!]!
+
+	"""
+	List of active VIPs.
+	"""
+	vips: [Chatter!]!
+}
+
+"""
+Various user specific settings on how to render chat.
+"""
+type ChatUISettings {
+	"""
+	Setting to store the user's preferred way to pause chat when moderating.
+	"""
+	chatPauseSetting: ChatPauseSetting
+
+	"""
+	Setting for how deleted messages should be displayed for channel broadcaster or moderator.
+	"""
+	deletedMessageDisplaySetting: DeletedMessageDisplaySetting
+
+	"""
+	Whether emote animations are enabled.
+	"""
+	isEmoteAnimationsEnabled: Boolean
+
+	"""
+	Whether readable chat colors are enabled.
+	"""
+	isReadableChatColorsEnabled: Boolean
+
+	"""
+	Whether the emote animations setting callout has been dismissed.
+	"""
+	isEmoteAnimationsSettingCalloutDismissed: Boolean
+}
+
+"""
+Bits partner settings associated with the chat message.
+"""
+type CheerPartnerChatMessageSettings {
+	"""
+	The setting that controls if the user has project v enabled on their channel.
+	"""
+	isOptedOutOfProjectV: Boolean!
+
+	"""
+	The minimum setting that controls the minimum bits that must be part of a cheer emote.
+	"""
+	minBitsPerEmote: Int!
+
+	"""
+	The minimum setting that controls the minimum amount a user must cheer in the channel.
+	"""
+	minBitsToCheer: Int!
+}
+
+type CreateRoomError {
+	code: CreateRoomErrorCode!
+
+	"""
+	On MAX_ROOMS_LIMIT_EXCEEDED: Maximum number of rooms user can create.
+	"""
+	maxAllowedRooms: Int
+
+	"""
+	On NAME_LENGTH_INVALID, TOPIC_LENGTH_INVALID: Maximum number of characters.
+	"""
+	maxLength: Int
+
+	"""
+	On NAME_LENGTH_INVALID, TOPIC_LENGTH_INVALID: Minimum number of characters.
+	"""
+	minLength: Int
+}
+
+type CreateRoomPayload {
+	error: CreateRoomError
+	room: Room
+}
+
+type CreateShoutoutPayload {
+	cooldownEndsAt: Time!
+	error: CreateShoutoutError
+}
+
+"""
+The returned payload for deleteChatMessage.
+"""
+type DeleteChatMessagePayload {
+	"""
+	The returned message.
+	"""
+	message: DeletedMessage
+
+	"""
+	The response codes for this mutation.
+	"""
+	responseCode: DeleteChatMessageStatusCode!
+}
+
+"""
+A deleted message sent by a user to a stream chat.
+"""
+type DeletedMessage {
+	"""
+	Content of the deleted message.
+	"""
+	content: RoomMessageContent!
+
+	"""
+	UUID of the deleted message.
+	"""
+	id: ID!
+
+	"""
+	Sender of the message.
+	"""
+	sender: User
+}
+
+type DeleteRoomMessagePayload {
+	message: RoomMessage
+}
+
+type DeleteRoomPayload {
+	room: Room
+}
+
+"""
+The returned payload from the DeleteUserColors mutation.
+"""
+type DeleteUserColorsPayload {
+	"""
+	The modified user.
+	"""
+	user: User
+}
+
+type EditRoomMessagePayload {
+	message: RoomMessage
+}
+
+type GifMessage {
+	id: ID!
+}
+
+type JoinChannelRoomsPayload {
+	channel: User
+}
+
+type LeaveChannelRoomsPayload {
+	channel: User
+}
+
+"""
+A message from a user.
+"""
+type Message {
+	"""
+	The text and emoticon content of a message.
+	"""
+	content: MessageContent!
+
+	"""
+	Time the message was deleted or purged. Null if the message is not deleted.
+	"""
+	deletedAt: Time
+
+	"""
+	UUID of the message.
+	"""
+	id: ID!
+
+	"""
+	The message of the parent if this message is a reply.
+	"""
+	parentMessage: Message
+
+	"""
+	Replies to this message.
+	"""
+	replies: MessageReplyConnection
+
+	"""
+	The user that sent the message.
+	"""
+	sender: User
+
+	"""
+	Time the message was sent.
+	"""
+	sentAt: Time!
+}
+
+"""
+MessageBody is a way of encoding emote annotated text.  The original text is included as content and the
+parsed emotes are included which indicate the start and end indexes they should replace.
+"""
+type MessageBody {
+	"""
+	The text content of the body.
+	"""
+	content: String
+
+	"""
+	Collection of rune indexed emotes to be replaced clientside.
+	"""
+	emotes: [EmbeddedEmote]
+}
+
+"""
+The content of a user's message to a channel's chat.
+"""
+type MessageContent {
+	"""
+	Parsed list of fragments in the message, include emotes, mentions, and plaintext.
+	"""
+	fragments: [MessageFragment!]!
+
+	"""
+	String representation of the user message.
+	"""
+	text: String!
+}
+
+"""
+One parsed part of a message, which may be an emote, mention, or plaintext.
+"""
+type MessageFragment {
+	"""
+	Contains an emote or a mentioned user depending on the text of the fragment.
+	"""
+	content: FragmentContent
+
+	"""
+	Plaintext representation of the fragment.
+	"""
+	text: String!
+}
+
+"""
+A list of messages.
+"""
+type MessageReplyConnection {
+	"""
+	Nodes is the list of replies to a message.
+	"""
+	nodes: [Message!]!
+
+	"""
+	The total number of replies to a message.
+	"""
+	totalCount: Int!
+}
+
+type PinChatMessagePayload {
+	pinnedChatMessage: PinnedChatMessage!
+}
+
+type PinnedChatMessage {
+	id: ID!
+	startsAt: Time!
+	endsAt: Time
+	updatedAt: Time
+	pinnedBy: User!
+	pinnedMessage: Message!
+}
+
+type PinnedChatMessageConnection {
+	"""
+	The list of pinned chat messages.
+	"""
+	edges: [PinnedChatMessageEdge!]
+
+	"""
+	Information about this page of pinned chat messages.
+	"""
+	pageInfo: PageInfo!
+}
+
+type PinnedChatMessageEdge {
+	node: PinnedChatMessage!
+}
+
+type Reaction {
+	"""
+	count of users that reacted with a particular Emote.
+	"""
+	count: Int!
+
+	"""
+	The Emote associated with the Reaction.
+	"""
+	emote: Emote!
+
+	"""
+	The authenticated user's relationship with this reaction.
+	"""
+	self: ReactionSelfConnection!
+}
+
+type ReactionSelfConnection {
+	"""
+	Did the authenticated user react.
+	"""
+	hasReacted: Boolean!
+}
+
+type RemoveReactionPayload {
+	content: ReactableContent!
+}
+
+"""
+DEPRECATED.
+A chatroom associated with a channel where members of the room can exchange messages.
+"""
+type Room {
+	"""
+	UUID of the room.
+	"""
+	id: ID! @deprecated(reason: "The Rooms product has been sunset")
+
+	"""
+	Whether the room can be read by non-members and logged out users.
+	"""
+	isPreviewable: Boolean! @deprecated(reason: "The Rooms product has been sunset")
+
+	"""
+	Paginated list of members of the chatroom.
+	"""
+	members(first: Int = 100, after: Cursor): RoomMemberConnection
+		@deprecated(reason: "The Rooms product has been sunset")
+
+	"""
+	List of messages to the room, in reverse chronological order. If fromTime is used, that time is used
+	as the cursor instead of after/before.
+	"""
+	messages(
+		first: Int
+		after: Cursor
+		last: Int
+		before: Cursor
+		fromTime: Time
+	): RoomMessageConnection @deprecated(reason: "The Rooms product has been sunset")
+
+	"""
+	Minimum role required to join the room. For example, in a sub room, subs can join,
+	but also the broadcaster, mods, and staff.
+	"""
+	minimumAllowedRole: RoomRole! @deprecated(reason: "The Rooms product has been sunset")
+
+	"""
+	Room modes (e.g. slow mode).
+	"""
+	modes: RoomModes @deprecated(reason: "The Rooms product has been sunset")
+
+	"""
+	The name of the room (e.g. subs-only).
+	"""
+	name: String! @deprecated(reason: "The Rooms product has been sunset")
+
+	"""
+	The user the room belongs to.
+	"""
+	owner: User! @deprecated(reason: "The Rooms product has been sunset")
+
+	"""
+	rolePermissions describes the role necessary to perform actions in the room.
+	"""
+	rolePermissions: RoomRolePermissions @deprecated(reason: "The Rooms product has been sunset")
+
+	"""
+	Returns the current user's settings for the room.
+	"""
+	self: RoomView @deprecated(reason: "The Rooms product has been sunset")
+
+	"""
+	The room topic (e.g. "serious discussion only").
+	"""
+	topic: String @deprecated(reason: "The Rooms product has been sunset")
+}
+
+"""
+DEPRECATED
+Paginated list of room members (users).
+"""
+type RoomMemberConnection {
+	"""
+	The elements of the list.
+	"""
+	edges: [RoomMemberEdge]! @deprecated(reason: "The Rooms product has been sunset")
+
+	"""
+	Information about this page.
+	"""
+	pageInfo: PageInfo! @deprecated(reason: "The Rooms product has been sunset")
+}
+
+"""
+Element in a list of room members.
+"""
+type RoomMemberEdge {
+	"""
+	Opaque cursor describing this edge's position in the paginated list.
+	"""
+	cursor: Cursor! @deprecated(reason: "The Rooms product has been sunset")
+
+	"""
+	The user who is a member of the room.
+	"""
+	node: User @deprecated(reason: "The Rooms product has been sunset")
+
+	"""
+	Type of user for grouping users in the rooms member list.
+	"""
+	type: RoomMemberType! @deprecated(reason: "The Rooms product has been sunset")
+}
+
+"""
+DEPRECATED
+A message sent from a user to a room.
+"""
+type RoomMessage {
+	"""
+	The text and emoticon content of a message.
+	"""
+	content: RoomMessageContent! @deprecated(reason: "The Rooms product has been sunset")
+
+	"""
+	Time the message was deleted or purged. Null if the message is not deleted.
+	"""
+	deletedAt: Time @deprecated(reason: "The Rooms product has been sunset")
+
+	"""
+	UUID of the message.
+	"""
+	id: ID! @deprecated(reason: "The Rooms product has been sunset")
+
+	"""
+	The room the message was sent in.
+	"""
+	room: Room! @deprecated(reason: "The Rooms product has been sunset")
+
+	"""
+	The user that sent the message.
+	"""
+	sender: User! @deprecated(reason: "The Rooms product has been sunset")
+
+	"""
+	Time the message was sent.
+	"""
+	sentAt: Time! @deprecated(reason: "The Rooms product has been sunset")
+}
+
+"""
+DEPRECATED
+Paginated list of messages in a room.
+"""
+type RoomMessageConnection {
+	"""
+	The elements of the list.
+	"""
+	edges: [RoomMessageEdge]! @deprecated(reason: "The Rooms product has been sunset")
+
+	"""
+	Information about this page.
+	"""
+	pageInfo: PageInfo! @deprecated(reason: "The Rooms product has been sunset")
+}
+
+"""
+DEPRECATED
+The content of a user's message to a room.
+"""
+type RoomMessageContent {
+	"""
+	Parsed list of fragments in the message, include emotes, mentions, and plaintext.
+	"""
+	fragments: [RoomMessageFragment]! @deprecated(reason: "The Rooms product has been sunset")
+
+	"""
+	String representation of the user message.
+	"""
+	text: String! @deprecated(reason: "The Rooms product has been sunset")
+}
+
+"""
+Element in a list of messages.
+"""
+type RoomMessageEdge {
+	"""
+	Opaque cursor describing this edge's position in the paginated list.
+	"""
+	cursor: Cursor! @deprecated(reason: "The Rooms product has been sunset")
+
+	"""
+	The message.
+	"""
+	node: RoomMessageItem @deprecated(reason: "The Rooms product has been sunset")
+}
+
+"""
+DEPRECATED
+One parsed part of a message, which may be an emote, mention, or plaintext.
+"""
+type RoomMessageFragment {
+	"""
+	Contains an emote or a mentioned user depending on the text of the fragment.
+	"""
+	content: FragmentContent @deprecated(reason: "The Rooms product has been sunset")
+
+	"""
+	Plaintext representation of the fragment.
+	"""
+	text: String! @deprecated(reason: "The Rooms product has been sunset")
+}
+
+"""
+DEPRECATED
+RoomMessageGroupMention represents a group mention, such as @here.
+"""
+type RoomMessageGroupMention {
+	"""
+	The type of mention.
+	"""
+	type: RoomMessageMentionType! @deprecated(reason: "The Rooms product has been sunset")
+}
+
+"""
+Modes that have been enabled for the room.
+"""
+type RoomModes {
+	"""
+	If enabled, messages to the room must contain only emotes.
+	"""
+	emotesOnlyModeEnabled: Boolean! @deprecated(reason: "The Rooms product has been sunset")
+
+	"""
+	If enabled, messages to the room must be unique.
+	"""
+	r9kModeEnabled: Boolean! @deprecated(reason: "The Rooms product has been sunset")
+
+	"""
+	The number of seconds users must wait between messages. If 0, slow mode is disabled.
+	"""
+	slowModeDurationSeconds: Int! @deprecated(reason: "The Rooms product has been sunset")
+}
+
+"""
+DEPRECATED
+Represents the permissions a user has in a room.
+"""
+type RoomPermissions {
+	"""
+	Whether the user can moderate the room.
+	"""
+	moderate: Boolean! @deprecated(reason: "The Rooms product has been sunset")
+
+	"""
+	Whether the user can read messages in the room.
+	"""
+	readMessages: Boolean! @deprecated(reason: "The Rooms product has been sunset")
+
+	"""
+	Whether the user can send messages in the room.
+	"""
+	sendMessages: Boolean! @deprecated(reason: "The Rooms product has been sunset")
+}
+
+"""
+DEPRECATED
+RoomRolePermissions describes the role necessary to perform actions in a room.
+"""
+type RoomRolePermissions {
+	"""
+	Read describes the role necessary to read messages in the room.
+	"""
+	read: RoomRole! @deprecated(reason: "The Rooms product has been sunset")
+
+	"""
+	Send describes the role necessary to send messages in the room.
+	"""
+	send: RoomRole! @deprecated(reason: "The Rooms product has been sunset")
+}
+
+"""
+DEPRECATED
+A RoomView represents the authenticated user's self connection to a room, and includes the user's
+settings and permissions.
+"""
+type RoomView {
+	"""
+	Whether the user has archived the room.
+	"""
+	isArchived: Boolean! @deprecated(reason: "The Rooms product has been sunset")
+
+	"""
+	Whether the user has muted the room.
+	"""
+	isMuted: Boolean! @deprecated(reason: "The Rooms product has been sunset")
+
+	"""
+	Whether the user has unread messages in the room.
+	"""
+	isUnread: Boolean! @deprecated(reason: "The Rooms product has been sunset")
+
+	"""
+	Last time the user read a message in the room.
+	"""
+	lastReadAt: Time @deprecated(reason: "The Rooms product has been sunset")
+
+	"""
+	The permissions the authenticated user has in the room.
+	"""
+	permissions: RoomPermissions @deprecated(reason: "The Rooms product has been sunset")
+
+	"""
+	The room the room view belongs to.
+	"""
+	room: Room! @deprecated(reason: "The Rooms product has been sunset")
+
+	"""
+	The number of mentions for the user in the room that the user has not read.
+	"""
+	unreadMentionCount: Int! @deprecated(reason: "The Rooms product has been sunset")
+}
+
+type SendAnnouncementMessagePayload {
+	_placeholder: Boolean
+}
+
+type SendChatMessagePayload {
+	dropReason: String
+	message: ChatMessage
+}
+
+"""
+The response from redeeming the skip subs only chat message reward.
+"""
+type SendChatMessageThroughSubscriberModePayload {
+	"""
+	The user's new Channel Points balance.
+	"""
+	balance: Int
+
+	"""
+	The error that occurred during redemption, if any.
+	"""
+	error: SendCopoMessageError
+
+	"""
+	Whether the message was flagged by Automod and held for review.
+	"""
+	isHeldByAutomod: Boolean
+}
+
+"""
+An error from redeeming a chat message Channel Points reward.
+"""
+type SendCopoMessageError {
+	"""
+	The error code.
+	"""
+	code: SendCopoMessageErrorCode
+}
+
+type SendGifMessagePayload {
+	message: GifMessage
+	secondsUntilCanSend: Int
+}
+
+"""
+The response from redeeming the highlighted chat message reward.
+"""
+type SendHighlightedChatMessagePayload {
+	"""
+	The user's new Channel Points balance.
+	"""
+	balance: Int
+
+	"""
+	The error that occurred during redemption, if any.
+	"""
+	error: SendCopoMessageError
+
+	"""
+	Whether the message was flagged by Automod and held for review.
+	"""
+	isHeldByAutomod: Boolean
+}
+
+type SendPinnedChatMessagePayload {
+	pinnedChatMessage: PinnedChatMessage
+}
+
+type SendRoomMessageError {
+	code: SendRoomMessageErrorCode!
+
+	"""
+	On SLOW_MODE_ENFORCEMENT_FAILED, USER_CHAT_TIMED_OUT: the number of remaining
+	seconds user must wait before sending another message.
+	"""
+	remainingDurationSeconds: Int
+
+	"""
+	On SLOW_MODE_ENFORCEMENT_FAILED: the number of seconds users must wait in between sending messages.
+	"""
+	slowModeDurationSeconds: Int
+}
+
+type SendRoomMessagePayload {
+	error: SendRoomMessageError
+	message: RoomMessage
+}
+
+"""
+Result of a setChatPauseSetting mutation.
+"""
+type SetChatPauseSettingPayload {
+	"""
+	The newly saved chat pause setting.
+	"""
+	chatPauseSetting: ChatPauseSetting
+}
+
+"""
+Result of a setReadableChatColorsEnabled mutation.
+"""
+type SetReadableChatColorsEnabledPayload {
+	"""
+	Whether readable chat colors are enabled for the current user.
+	"""
+	isReadableChatColorsEnabled: Boolean!
+}
+
+"""
+An aggregated counter for the contained emote to display how many reactions to a ShortVideo there have been.
+"""
+type ShortVideoReaction {
+	"""
+	The number of times this emote has been used to react to this video.
+	"""
+	count: Int!
+
+	"""
+	The emote that was used to react.
+	"""
+	emote: Emote
+
+	"""
+	The ID is the same as emote.ID.
+	"""
+	id: ID!
+}
+
+type UnpinChatMessagePayload {
+	unpinnedChatMessage: PinnedChatMessage
+}
+
+type UpdateChatColorPayload {
+	"""
+	The user whose chat color was set.
+	"""
+	user: User
+}
+
+"""
+Result of mutation is the updated ChatSettings object.
+"""
+type UpdateChatSettingsPayload {
+	"""
+	The new chatSettings after applying the mutation.
+	"""
+	chatSettings: ChatSettings
+}
+
+type UpdatePinnedChatMessagePayload {
+	updatedChatMessage: PinnedChatMessage
+}
+
+type UpdateRoomError {
+	code: UpdateRoomErrorCode!
+
+	"""
+	On NAME_LENGTH_INVALID, TOPIC_LENGTH_INVALID: Maximum number of characters.
+	"""
+	maxLength: Int
+
+	"""
+	On NAME_LENGTH_INVALID, TOPIC_LENGTH_INVALID: Minimum number of characters.
+	"""
+	minLength: Int
+}
+
+type UpdateRoomModesError {
+	code: UpdateRoomModesErrorCode!
+
+	"""
+	On SLOW_MODE_DURATION_INVALID: Maximum number of seconds slow mode can be set to.
+	"""
+	maximumSlowModeDurationSeconds: Int
+
+	"""
+	On SLOW_MODE_DURATION_INVALID: Minimum number of seconds slow mode can be set to.
+	"""
+	minimumSlowModeDurationSeconds: Int
+}
+
+type UpdateRoomModesPayload {
+	error: UpdateRoomModesError
+	room: Room
+}
+
+type UpdateRoomPayload {
+	error: UpdateRoomError
+	room: Room
+}
+
+type UpdateRoomViewPayload {
+	roomView: RoomView
+}
+
+"""
+The possible error returned.
+"""
+type UpdateUserColorsError {
+	"""
+	The error code.
+	"""
+	code: UpdateUserColorsErrorCode!
+}
+
+"""
+The result of a UpdateUserColorsInput mutation.
+"""
+type UpdateUserColorsPayload {
+	"""
+	The possible error returned.
+	"""
+	error: UpdateUserColorsError
+
+	"""
+	The modified user.
+	"""
+	user: User
+}
+
+"""
+UseChatNotificationTokenPayload is the return of the UseChatNotificationToken mutation.
+"""
+type UseChatNotificationTokenPayload {
+	"""
+	If the token was successfully used.
+	"""
+	isSuccess: Boolean!
+}
+
+"""
+Represents the message of a comment.
+"""
+type VideoCommentMessage {
+	"""
+	Parts of the message body with meta info.
+	"""
+	fragments: [VideoCommentMessageFragment]
+
+	"""
+	List of badges the comment author had selected for use at the time of the comment.
+	"""
+	userBadges: [Badge]
+
+	"""
+	Text color preferences of comment's author.
+	"""
+	userColor: String
+}
+
+"""
+Represents a part of the message body with meta info.
+"""
+type VideoCommentMessageFragment {
+	"""
+	Embedded emote info.
+	"""
+	emote: EmbeddedEmote
+
+	"""
+	User which was mentioned.
+	"""
+	mention: User
+
+	"""
+	Raw text of the comment.
+	"""
+	text: String!
+}
+
+"""
+A message sent in a whisper thread.
+"""
+type WhisperMessage {
+	"""
+	Content of the message.
+	"""
+	content: MessageBody!
+
+	"""
+	Time the message was deleted.
+	"""
+	deletedAt: Time
+
+	"""
+	Time the message was edited.
+	"""
+	editedAt: Time
+
+	"""
+	User that sent the message.
+	"""
+	from: User!
+
+	"""
+	UUID of the message.
+	"""
+	id: ID!
+
+	"""
+	Unique nonce.
+	"""
+	nonce: String
+
+	"""
+	Time the message was sent.
+	"""
+	sentAt: Time!
+
+	"""
+	The thread the message is a part of.
+	"""
+	thread: WhisperThread!
+}
+
+"""
+Paginated list of messages in a thread.
+"""
+type WhisperMessageConnection {
+	"""
+	The elements of the list.
+	"""
+	edges: [WhisperMessageEdge!]!
+
+	"""
+	Information about this page.
+	"""
+	pageInfo: PageInfo!
+}
+
+"""
+Element in a list of messages.
+"""
+type WhisperMessageEdge {
+	"""
+	Opaque cursor describing this edge's position in the paginated list.
+	"""
+	cursor: Cursor!
+
+	"""
+	The whisper message.
+	"""
+	node: WhisperMessage!
+}

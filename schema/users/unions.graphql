@@ -1,0 +1,25 @@
+"""
+GDPR cookie vendors either support TCF Strings or dont, hence two types of GDPR Vendors.
+"""
+union GDPRCookieVendor = NonTCFCookieVendor | TCFCookieVendor
+
+"""
+Extra onsite notification content.
+"""
+union OnsiteNotificationContent =
+	| Clip
+	| Game
+	| OnsiteNotificationExternalLink
+	| User
+	| Video
+	| VideoComment
+
+"""
+The set of results that can occur when resolving a user query.
+"""
+union UserResult = User | UserDoesNotExist | UserError
+
+"""
+Vendor consent is a union of different vendors supported based on privacy law.
+"""
+union VendorConsent = CCPAVendorConsent | GDPRVendorConsent | ROWVendorConsent

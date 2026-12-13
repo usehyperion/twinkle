@@ -1,0 +1,699 @@
+input AddBrowserPushSubscriptionInput {
+	"""
+	An authentication secret. It must be a non-blank string.
+	"""
+	auth: String!
+
+	"""
+	A custom URL pointing to a push server, which can be used to send a push message to the
+	particular service worker instance that subscribed to the push service. It must be a
+	non-blank string.
+	"""
+	endpoint: String!
+
+	"""
+	An Elliptic curve Diffie–Hellman public key on the P-256 curve. It must be a non-blank string.
+	"""
+	p256DH: String!
+}
+
+"""
+AddDeviceTokenInput accepts a token and other parameters to add a device token to a given user.
+"""
+input AddDeviceTokenInput {
+	"""
+	App build number of the current device.
+	"""
+	appBuild: String
+
+	"""
+	Unique identifier of the current device.
+	Note: deprecated field -- the deviceID now comess of the X-Device-Id header...
+	"""
+	deviceID: ID
+
+	"""
+	Arbitrary name associated with the device.
+	"""
+	deviceName: String
+
+	"""
+	The ID of the new token.
+	"""
+	deviceToken: ID!
+
+	"""
+	Notification capabilities of the current device.
+	"""
+	notificationCapabilitiesTypes: [String!]
+
+	"""
+	Onsite notification capabilities of the current device.
+	"""
+	onsiteCapabilitiesTypes: [String!]
+
+	"""
+	The platform the token is associated with, i.e. 'android' or 'ios'.
+	"""
+	platform: String!
+
+	"""
+	ID for the user associated with the new device token.
+	Note: deprecated field -- the userID now comes off the authenticated user.
+	"""
+	userID: ID
+}
+
+"""
+Input for a change username.
+"""
+input ChangeUsernameInput {
+	"""
+	The new login for the user.
+	"""
+	login: String!
+
+	"""
+	User id of the user being updated.
+	"""
+	userID: ID!
+}
+
+"""
+DeleteDeviceTokenInput accepts a token and user ID and deletes that pair from the database.
+"""
+input DeleteDeviceTokenInput {
+	"""
+	The token to be deleted.
+	"""
+	deviceToken: ID!
+
+	"""
+	ID for the user associated with the device token.
+	"""
+	userID: ID!
+}
+
+input DeleteNotificationInput {
+	"""
+	The notification to delete.
+	"""
+	id: ID!
+}
+
+"""
+The required input for a disableTwoFactor mutation.
+"""
+input DisableTwoFactorInput {
+	"""
+	The ID of the user that is requesting to disable two factor authentication.
+	"""
+	userID: ID!
+}
+
+"""
+Inputs to the disableUserAccount mutation.
+"""
+input DisableUserAccountInput {
+	"""
+	Reason for a user to disable their account.
+	"""
+	description: String
+
+	"""
+	Permanently delete account.
+	false means account will be disabled and can be reenabled in the future.
+	true means the account will be disabled and will be permanently deleted after a period of time.
+	default is false.
+	"""
+	isDelete: Boolean
+
+	"""
+	The ID of the user to disable or delete.
+	Only the requester's user ID is allowed.
+	"""
+	userID: ID!
+}
+
+"""
+EquipHeroAssetsInput contains the parameters to equip assets on a hero.
+"""
+input EquipHeroAssetsInput {
+	"""
+	The IDs of the assets to equip.
+	"""
+	assetIDs: [ID!]!
+}
+
+"""
+GDPR Consent contains user consent on different tracking vendors.
+"""
+input GDPRConsent {
+	"""
+	Whether Amazon has user GDPR consent.
+	"""
+	allowAmazon: Boolean
+
+	"""
+	Whether Comscore has user GDPR consent.
+	"""
+	allowComscore: Boolean
+
+	"""
+	Whether Google has user GDPR consent.
+	"""
+	allowGoogle: Boolean
+
+	"""
+	Whether Nielson has user GDPR consent.
+	"""
+	allowNielsen: Boolean
+
+	"""
+	Whether Salesforce has user GDPR consent.
+	"""
+	allowSalesforce: Boolean
+}
+
+"""
+The required input for a generateSecondFactorQRCode mutation.
+"""
+input GenerateSecondFactorQRCodeInput {
+	"""
+	The ID of the user that is requesting a new second factor QR code.
+	"""
+	userID: ID!
+}
+
+"""
+Arguments for the invalidation of all of a user's sessions.
+"""
+input InvalidateAuthenticatedSessionsInput {
+	"""
+	Session to keep alive.
+	"""
+	keepSession: String
+
+	"""
+	Twitch user owner of the sessions.
+	"""
+	userID: ID!
+}
+
+"""
+InvalidateEmailAssociationPayload is input required to mark a user as not owning an email address.
+"""
+input InvalidateEmailAssociationInput {
+	"""
+	Email address that is incorrectly attributed to a user.
+	"""
+	email: String!
+
+	"""
+	EmailAssociationOpaqueID is the OpaqueID of the association to the above email.
+	"""
+	emailAssociationOpaqueID: ID!
+}
+
+"""
+LinkSSOInput links an SSO app to the authenticated user's account if the activation code is valid.
+"""
+input LinkSSOInput {
+	"""
+	The code that identifies the single sign-on (SSO) app that should be linked to the authenticated user's account.
+	"""
+	code: String!
+}
+
+"""
+Input for readAllViewerNotifications mutation.
+"""
+input MarkAllViewerNotificationsAsReadInput {
+	"""
+	The ID of the user performing the reading.
+	"""
+	userID: ID!
+}
+
+input ReadNotificationsInput {
+	"""
+	IDs of the notifications to set as read. The minimum number is 1 and the maximum is 100.
+	"""
+	ids: [ID!]!
+}
+
+"""
+RegenerateVerificationCodeInput is input required to regenerate a user's verification code in EVS.
+"""
+input RegenerateVerificationCodeInput {
+	"""
+	Address that the user is verifying. This will most likely be an email address or phone number.
+	"""
+	address: String!
+
+	"""
+	Key for the entity associated with the address. This is generally the Twitch ID of the user.
+	"""
+	key: String!
+}
+
+"""
+The required input for a registerTwoFactorConfirmation mutation.
+"""
+input RegisterTwoFactorConfirmationInput {
+	"""
+	The one time password required to complete two factor registration.
+	"""
+	oneTimePassword: String!
+
+	"""
+	The ID of the user that is requesting to complete registration of two factor authentication.
+	"""
+	userID: ID!
+}
+
+"""
+The required input for a registerTwoFactor mutation.
+"""
+input RegisterTwoFactorInput {
+	"""
+	The phone number used for two factor registration.
+	"""
+	phoneNumber: String!
+
+	"""
+	The ID of the user that is requesting to register for two factor authentication.
+	"""
+	userID: ID!
+}
+
+"""
+ResendVerificationEmailInput is input required to resend the verification email.
+"""
+input ResendVerificationEmailInput {
+	"""
+	ID of the user to resend a verification email to.
+	"""
+	userID: ID!
+}
+
+"""
+Input for a username reset.
+"""
+input ResetUsernameInput {
+	"""
+	The new login for the user.
+	"""
+	login: String!
+
+	"""
+	The authorization token for the username reset.
+	"""
+	resetUsernameToken: String!
+}
+
+"""
+SetHeroAsAvatarInput contains the parameters to copy the user's hero to their avatar.
+no parameters are required, because this mutation copies the requesting user's hero to
+the requesting user's avatar, but we're passing the heroID here
+because of a bug in the way `make check` works.
+"""
+input SetHeroAsAvatarInput {
+	"""
+	The ID of the hero to copy to its owning user's profile picture.
+	"""
+	heroID: ID!
+}
+
+input SetNotificationSettingInput {
+	category: String!
+	platform: String!
+	settingState: String!
+}
+
+"""
+SetSessionStatusInput represents a user's status within a single session (browser tab, game, desktop application,
+mobile application, etc.).
+"""
+input SetSessionStatusInput {
+	"""
+	activity is the action the user is performing in your application. The purpose of an activity is to allow the user's
+	friends and related users to join in on whatever the user is doing. If the user is not performing any action that
+	other users can join in on (e.g. watching a VOD, browsing their settings page) or is not performing any action at
+	all, this should be set to null.
+	"""
+	activity: ActivityInput
+
+	"""
+	availability is the state of the user's session in your application. You should set it to ONLINE if the user is
+	known to be at their device, IDLE if they are not, and OFFLINE if your application is currently terminating.
+
+	Note that if your application fails to send an OFFLINE heartbeat before terminating, the session will automatically
+	expire after some time without a heartbeat.
+	"""
+	availability: AvailabilityInput!
+
+	"""
+	sessionID must be supplied and can be any string unique to this session. Generating a random UUID when your
+	application starts and sending it for each setSessionStatus is a good idea.
+
+	Each instance of your application should send the same ID for each of its setSessionStatus calls, but two instances
+	of your application running at the same time should never have the same session ID.
+	"""
+	sessionID: String!
+}
+
+"""
+SetUserResidenceInput is input required to set a user's residence.
+"""
+input SetUserResidenceInput {
+	"""
+	User's country in ISO alpha-2.
+	"""
+	countryCode: String!
+
+	"""
+	Target user for setting residence.
+	"""
+	userID: ID!
+
+	"""
+	User's zip code.
+	"""
+	zipCode: String
+}
+
+"""
+UnlinkAmazonConnectionInput represent the parameters necessary to unlink an amazon connection.
+"""
+input UnlinkAmazonConnectionInput {
+	"""
+	Id of the user that wishes to unlink his amazon connection.
+	"""
+	userID: ID
+}
+
+"""
+User ID input of the connection being deleted.
+"""
+input UnlinkRiotConnectionInput {
+	"""
+	Twitch User ID to delete.
+	"""
+	userID: ID!
+}
+
+input UnlinkSSOInput {
+	"""
+	The single sign-on (SSO) app that should be unlinked from the authenticated user's account.
+	"""
+	app: String!
+
+	"""
+	The token that identifies the user on the linked SSO app.
+	"""
+	token: String
+}
+
+"""
+Input to the unsubscribe mutation. One of "channel" or "type" fields must be provided.
+"""
+input UnsubscribeEmailInput {
+	"""
+	The unique ID of the origin email.
+	"""
+	sourceEmailID: String!
+
+	"""
+	The email type of the origin email.
+	"""
+	sourceEmailType: String!
+
+	"""
+	ID of the channel whose notifications should be blocked.
+	"""
+	targetChannelID: ID
+
+	"""
+	The email type from which the user is unsubscribing.
+	"""
+	targetEmailType: String
+
+	"""
+	ID of the user requesting the unsubscribe action.
+	"""
+	userID: ID!
+
+	"""
+	Server signature to verify authenticity of the link author.
+	"""
+	validatingHash: String!
+}
+
+"""
+UpdateConsentInput updates or creates a consent status for a privacy law.
+"""
+input UpdateConsentInput {
+	"""
+	Consent Session ID.
+	"""
+	consentSessionID: ID!
+
+	"""
+	Privacy rule set of applicable law, e.g. CCPA or GDPR.
+	"""
+	privacyLawName: PrivacyLawName!
+
+	"""
+	Consent status for each vendor.
+	"""
+	vendorStatus: [VendorConsentStatusInput!]!
+}
+
+"""
+Exchanges one of two auth inputs for an AccessToken and RefreshToken.
+"""
+input UpdateLWATokenInput {
+	"""
+	Either an AuthorizationCode or a RefreshToken.
+	"""
+	grant: String!
+
+	"""
+	The type of grant provided.
+	"""
+	grantType: GrantType!
+}
+
+"""
+The required input for a updatePhoneNumberConfirmation mutation.
+"""
+input UpdatePhoneNumberConfirmationInput {
+	"""
+	The one time password required to complete phone number registration. This can
+	only be generated from the UpdatePhoneNumber mutation.
+	"""
+	oneTimePassword: String!
+
+	"""
+	The phone number being added to a twitch user profile.
+	"""
+	phoneNumber: String!
+
+	"""
+	The ID of the user that is requesting to add or modify their phone number.
+	"""
+	userID: ID!
+}
+
+"""
+The required input for a updatePhoneNumber mutation.
+"""
+input UpdatePhoneNumberInput {
+	"""
+	The phone number being added to a twitch user profile.
+	"""
+	phoneNumber: String!
+
+	"""
+	The ID of the user that is requesting to add or modify their phone number.
+	"""
+	userID: ID!
+}
+
+"""
+The required input for a updateUserCreateDateHidden mutation.
+"""
+input UpdateUserCreateDateHiddenInput {
+	"""
+	The hide create date boolean to set onto the user.
+	"""
+	isCreateDateHidden: Boolean!
+
+	"""
+	The ID of the user whose privacy setting is being updated.
+	"""
+	userID: ID!
+}
+
+"""
+The required input for a updateUserEmailReuseable mutation.
+"""
+input UpdateUserEmailReusableInput {
+	"""
+	The email reusable boolean to set onto the user.
+	"""
+	IsEmailReusable: Boolean!
+
+	"""
+	The ID of the user whose broadcast setting is being updated.
+	"""
+	userID: ID!
+}
+
+"""
+The required input for a UpdateUser mutation.
+"""
+input UpdateUserInput {
+	"""
+	If true the phone number associated with this user will be deleted.
+	"""
+	deletePhoneNumber: Boolean
+
+	"""
+	The user's personal description.
+	"""
+	description: String
+
+	"""
+	The user's display name.
+	"""
+	displayName: String
+
+	"""
+	The user's personal email.
+	"""
+	email: String
+
+	"""
+	Whether or not to send a mobile verification code if email verification is required.
+	"""
+	includeVerificationCode: Boolean
+
+	"""
+	User id of the user being updated.
+	"""
+	userID: ID!
+}
+
+"""
+The required input for a updateUserIsEmailRevertSuccess mutation.
+"""
+input UpdateUserIsEmailRevertSuccessInput {
+	"""
+	The show email revert success msg boolean to set onto the user.
+	"""
+	isEmailRevertSuccess: Boolean!
+
+	"""
+	The ID of the user whose email revert success flag is being updated.
+	"""
+	userID: ID!
+}
+
+"""
+The change that will be applied to the user's visibility. See VisibilityInput for details on the effects of each
+value.
+"""
+input UpdateVisibilityInput {
+	visibility: VisibilityInput!
+}
+
+"""
+Exactly one of the identifiers must be specified.
+"""
+input UserByAttribute {
+	"""
+	The human-readable identifier for a clip.
+	When specified, returns the broadcaster of the clip.
+	"""
+	broadcasterOfClipSlug: String
+
+	"""
+	The user's login.
+	"""
+	login: String
+
+	"""
+	The identifier for a video collection.
+	When specified, returns the owner of the collection.
+	"""
+	ownsCollectionID: ID
+
+	"""
+	The identifier for a video.
+	When specified, returns the owner of the video.
+	"""
+	ownsVideoID: ID
+}
+
+"""
+ValidateVerificationCodeInput is input required to verify a user contact method
+in EVS by validating their verification code.
+"""
+input ValidateVerificationCodeInput {
+	"""
+	Address that the user is verifying. This will most likely be an email address or phone number.
+	"""
+	address: String!
+
+	"""
+	Code used to validate if the verification request is valid.
+	"""
+	code: String!
+
+	"""
+	Key for the entity associated with the address. This is generally the Twitch ID of the user.
+	"""
+	key: String!
+}
+
+"""
+VendorConsentStatusInput is the input struct for vendor consent status.
+"""
+input VendorConsentStatusInput {
+	"""
+	Consent status of this vendor.
+	"""
+	consentStatus: ConsentStatus!
+
+	"""
+	name of the vendor.
+	"""
+	name: VendorName!
+}
+
+"""
+VerifyContactMethodInput is input required to verify a user contact method in EVS by their opaque ID.
+"""
+input VerifyContactMethodInput {
+	"""
+	Used to validate the associated user contact info.
+	"""
+	opaqueID: ID!
+}
+
+"""
+The required input for a VerifyOneTimePasswordInput mutation.
+"""
+input VerifyOneTimePasswordInput {
+	"""
+	The one time password that needs to be verified.
+	"""
+	oneTimePassword: String!
+
+	"""
+	The ID of the user attempting to verify a one time password.
+	"""
+	userID: ID!
+}

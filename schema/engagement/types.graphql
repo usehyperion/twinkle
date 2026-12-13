@@ -1,0 +1,1986 @@
+"""
+Outputs from the archive poll mutation.
+"""
+type ArchivePollInChannelPayload {
+	"""
+	The archived poll.
+	"""
+	poll: Poll
+}
+
+"""
+Outputs from the create poll mutation.
+"""
+type ArchivePollPayload {
+	"""
+	The created poll.
+	"""
+	poll: Poll
+}
+
+"""
+Associated metrics for the "Build a Community" quest.
+"""
+type BuildACommunity {
+	"""
+	Image URL for the quest's badge.
+	"""
+	badgeURL: String
+
+	"""
+	Time that this quest was completed.
+	"""
+	completedAt: Time
+
+	"""
+	Number of followers needed to complete the quest.
+	"""
+	followers: QuestGoalInt
+
+	"""
+	Number of Unique Chatters needed to complete the quest.
+	"""
+	uniqueChatters: QuestGoalInt
+}
+
+"""
+Celebration is a configuration that denotes when a celebration is triggerd and
+when sort of celebration will show when it triggers.
+"""
+type Celebration {
+	"""
+	Area of the channel page in which the celebration will appear.
+	"""
+	area: CelebrationArea!
+
+	"""
+	Duration which the celebration will play.
+	"""
+	durationMilliseconds: Int!
+
+	"""
+	Effect which will be shown when then celebration is triggered.
+	"""
+	effect: CelebrationEffect!
+
+	"""
+	Amount that needs to be met in order to trigger this celebration.
+	For example, when the event type is subscription gift, this value will
+	determine how many gifts must be given at a single time to trigger the
+	celebration.
+	"""
+	eventThreshold: Int!
+
+	"""
+	Type of event which will trigger this celebration.
+	"""
+	eventType: CelebrationEventType!
+
+	"""
+	Unique identifier for the celebration.
+	"""
+	id: ID!
+
+	"""
+	Intensity of the celebration.
+	Should be bounded (TBA) value which will determine the spectacle of the celebration.
+	"""
+	intensity: Int!
+
+	"""
+	If true, the celebration is enabled.
+	"""
+	isEnabled: Boolean!
+}
+
+"""
+The channels configuration of celebrations.
+"""
+type CelebrationConfig {
+	"""
+	List of celebrations for this channel.
+	"""
+	celebrations: [Celebration!]!
+
+	"""
+	The identifier for the celebration config.
+	"""
+	id: ID!
+
+	"""
+	If celebrations are enabled on this channel.
+	"""
+	isEnabled: Boolean!
+}
+
+"""
+Celebration error.
+"""
+type CelebrationError {
+	"""
+	Code describing the error.
+	"""
+	code: CelebrationErrorCode!
+}
+
+"""
+A celebration product that a user may purchase.
+"""
+type CelebrationProduct implements ProductCatalogItem {
+	"""
+	A list of benefits the user will receive when purchasing the celebration product.
+	"""
+	benefits: [ProductCatalogBenefit!]
+
+	"""
+	A description of the product.
+	"""
+	description: String
+
+	"""
+	The identifier of the celebration product.
+	"""
+	id: ID!
+
+	"""
+	The intensity of the celebration product.
+	"""
+	intensity: CelebrationIntensity!
+
+	"""
+	Indicates if the celebration product is enabled for purchase in the channel.
+	"""
+	isEnabled: Boolean!
+
+	"""
+	A list of offers available for purchasing this celbration product.
+	"""
+	offers: [Offer!]
+
+	"""
+	The owner (ex: channel) of the celebration product.
+	"""
+	owner: ID!
+
+	"""
+	A list of potential offers that a broadcaster could set for purchasing this celebration product.
+	"""
+	potentialOffers: [Offer!]
+
+	"""
+	The title of the product.
+	"""
+	title: String!
+}
+
+"""
+A celebration product benefit the user will receive when purchasing the celebration product.
+"""
+type CelebrationProductBenefit implements ProductCatalogBenefit {
+	"""
+	The identifier of the celebration product benefit.
+	"""
+	id: ID!
+}
+
+"""
+A container for celebration settings for the logged in user.
+"""
+type CelebrationUserSettings {
+	"""
+	A boolean flag that denotes if the user has opted out of seeing celebrations.
+	"""
+	isOptedOut: Boolean!
+}
+
+"""
+A condition to be satisfied by a specific owner.
+"""
+type ChallengeCondition {
+	"""
+	When the condition was created.
+	"""
+	createdAt: Time
+
+	"""
+	Settings that define how the effects of the condition participants associated with this condition will be processed.
+	"""
+	effectSettings: [ChallengeEffectSettings!]
+
+	"""
+	Unique ID of the condition.
+	"""
+	id: ID!
+
+	"""
+	The name of the condition.
+	"""
+	name: String!
+
+	"""
+	The user who creates and owns the condition.
+	"""
+	owner: User
+
+	"""
+	A summary of condition participants attached to the condition.
+	"""
+	participantSummary: ChallengeConditionParticipantSummaryByState
+
+	"""
+	The current state of the condition.
+	"""
+	state: ChallengeConditionState!
+
+	"""
+	The list of effect types supported by this condition.
+	"""
+	supportedEffects: [ChallengeEffectType!]!
+
+	"""
+	When the condition times out.
+	"""
+	timeoutAt: Time
+
+	"""
+	When the condition was last modified.
+	"""
+	updatedAt: Time
+
+	"""
+	Whether the condition becomes inactive once it has been satisfied.
+	"""
+	willDisableWhenSatisfied: Boolean!
+}
+
+"""
+A condition participant action that will be taken if an associated condition is satisfied.
+"""
+type ChallengeConditionParticipant {
+	"""
+	The associated condition.
+	"""
+	condition: ChallengeCondition
+
+	"""
+	The effect that will occur if the condition participant is satisfied.
+	"""
+	effect: ChallengeEffect!
+
+	"""
+	Final state of the condition participant.
+	"""
+	endState: ChallengeConditionParticipantEndState!
+
+	"""
+	Unique ID of the condition participant.
+	"""
+	id: ID!
+
+	"""
+	The user who creates and owns the condition participant.
+	"""
+	owner: User
+
+	"""
+	Whether or not the condition participant was successfully processed upon condition completion.
+	"""
+	processingState: ChallengeConditionParticipantProcessingState!
+}
+
+"""
+A summary of participants attached to a particular condition in a particular state.
+"""
+type ChallengeConditionParticipantSummary {
+	"""
+	Summary of participant effects attached to a particular condition in a particular state.
+	"""
+	effects: ChallengeEffectSummary
+
+	"""
+	Total count of participants attached to a particular condition in a particular state.
+	"""
+	total: Int!
+}
+
+"""
+A summary of condition participants attached to a particular condition, grouped by state.
+"""
+type ChallengeConditionParticipantSummaryByState {
+	"""
+	Summary of participants attached to a particular condition in the CANCELED state.
+	"""
+	canceled: ChallengeConditionParticipantSummary
+
+	"""
+	Summary of participants attached to a particular condition in the CONDITION_CANCELED state.
+	"""
+	conditionCanceled: ChallengeConditionParticipantSummary
+
+	"""
+	Summary of participants attached to a particular condition in the CONDITION_TIMEOUT state.
+	"""
+	conditionTimeout: ChallengeConditionParticipantSummary
+
+	"""
+	Summary of participants attached to a particular condition in the FAILED_VALIDATION state.
+	"""
+	failedValidation: ChallengeConditionParticipantSummary
+
+	"""
+	Summary of participants attached to a particular condition in the PENDING state.
+	"""
+	pending: ChallengeConditionParticipantSummary
+
+	"""
+	Summary of participants attached to a particular condition in the SATISFIED state.
+	"""
+	satisfied: ChallengeConditionParticipantSummary
+
+	"""
+	Summary of participants attached to a particular condition in the TIMEOUT state.
+	"""
+	timeout: ChallengeConditionParticipantSummary
+
+	"""
+	Total count of participants attached to a particular condition.
+	"""
+	total: Int!
+}
+
+"""
+An effect that will occur if a challenge condition participant is satisfied.
+"""
+type ChallengeEffect {
+	"""
+	Details of the effect.
+	"""
+	details: ChallengeEffectDetails!
+
+	"""
+	The type of effect.
+	"""
+	type: ChallengeEffectType!
+}
+
+"""
+Settings that define how effects will be processed when a condition is satisfied.
+"""
+type ChallengeEffectSettings {
+	"""
+	Details of the effect settings.
+	"""
+	details: ChallengeEffectSettingsDetails!
+
+	"""
+	The type of effect.
+	"""
+	type: ChallengeEffectType!
+}
+
+"""
+A summary of effects attached to a particular condition in a particular state. Keys correspond to ChallengeEffectType enum.
+"""
+type ChallengeEffectSummary {
+	"""
+	USE_BITS effects.
+	"""
+	useBits: ChallengeUseBitsEffectSummary
+}
+
+"""
+A connection between the challenge and metadata.
+"""
+type ChannelChallengeConnection {
+	"""
+	The list of challenges for the user.
+	"""
+	edges: [ChannelChallengeEdge!]
+
+	"""
+	Information about pagination in this connection.
+	"""
+	pageInfo: PageInfo!
+}
+
+"""
+A page entry, that contains the Challenge item and a cursor to return from the query to allow pagination.
+"""
+type ChannelChallengeEdge {
+	"""
+	Cursor used for next query.
+	"""
+	cursor: Cursor!
+
+	"""
+	The underlying challenge.
+	"""
+	node: ChannelChallenge!
+}
+
+"""
+A participant contributing to a challenge and associated information.
+"""
+type ChannelChallengeParticipant {
+	"""
+	The bits this participant has contributed to a challenge.
+	"""
+	bits: Int!
+
+	"""
+	The Challenge this participant contributed to.
+	"""
+	challenge: ChannelChallenge
+
+	"""
+	Time when participant first contributed to the challenge.
+	"""
+	firstContributedAt: Time!
+
+	"""
+	id of the participant in the challenge.
+	"""
+	id: ID!
+
+	"""
+	Time when participant last contributed to the challenge.
+	"""
+	lastContributedAt: Time!
+}
+
+"""
+A connection between a challenge and the authenticated user.
+"""
+type ChannelChallengeSelfEdge {
+	"""
+	The participant object pertaining to the authenticated user.
+	"""
+	participant: ChannelChallengeParticipant
+}
+
+"""
+Contribute to challenge error.
+"""
+type ContributeToChallengeError {
+	"""
+	Code describing the error.
+	"""
+	code: ContributeToChallengeErrorCode!
+}
+
+"""
+Output from the contribute to challenge mutation.
+"""
+type ContributeToChallengePayload {
+	"""
+	The participant object returned by the Contribute to Challenge operation.
+	"""
+	challengeParticipant: ChannelChallengeParticipant
+
+	"""
+	If present, there was an error with the request.
+	"""
+	error: ContributeToChallengeError
+}
+
+"""
+Outputs from the create celebration mutation.
+"""
+type CreateCelebrationPayload {
+	"""
+	The created celebration.
+	"""
+	celebration: Celebration
+
+	"""
+	If present, there was an error with the request.
+	"""
+	error: CelebrationError
+}
+
+"""
+Create Challenge Condition error.
+"""
+type CreateChallengeConditionError {
+	"""
+	Code describing the error.
+	"""
+	code: CreateChallengeConditionErrorCode!
+}
+
+"""
+Create Challenge Condition Participant error.
+"""
+type CreateChallengeConditionParticipantError {
+	"""
+	Code describing the error.
+	"""
+	code: CreateChallengeConditionParticipantErrorCode!
+}
+
+"""
+Vote in poll error.
+"""
+type CreatePollError {
+	"""
+	Code describing the error.
+	"""
+	code: CreatePollErrorCode!
+}
+
+"""
+Outputs from the create poll mutation.
+"""
+type CreatePollPayload {
+	"""
+	If present, there was an error with the request.
+	"""
+	error: CreatePollError
+
+	"""
+	The created poll.
+	"""
+	poll: Poll
+}
+
+"""
+Outputs from the create celebration mutation.
+"""
+type DeleteCelebrationPayload {
+	"""
+	If present, there was an error with the request.
+	"""
+	error: CelebrationError
+}
+
+type DismissRitualTokenError {
+	code: DismissRitualTokenErrorCode!
+}
+
+"""
+DismissRitualTokenPayload is the response when dismissing a ritual token.
+"""
+type DismissRitualTokenPayload {
+	error: DismissRitualTokenError
+	token: RitualToken
+}
+
+"""
+The wrapper structure that contains information regarding a Hype Train.
+"""
+type HypeTrain {
+	"""
+	Configuration for Hype Trains for a channel, normally loaded this way when configuring the Hype Train from the
+	Broadcaster's perspective.
+	"""
+	config: HypeTrainConfig
+
+	"""
+	Information pertaining to executions of Hype Trains in a channel. This is loaded on channel page load.
+	"""
+	execution: HypeTrainExecution
+}
+
+"""
+The Hype Train reward that's a Badge.
+"""
+type HypeTrainBadgeReward implements HypeTrainReward {
+	"""
+	The badge that is to be entitled.
+	"""
+	badge: Badge
+
+	"""
+	The identifier of the reward.
+	"""
+	id: ID!
+
+	"""
+	The type of reward, which will be HypeTrainRewardType.BADGE.
+	"""
+	type: HypeTrainRewardType!
+}
+
+"""
+A conductor of the Hype Train.
+"""
+type HypeTrainConductor {
+	"""
+	The participation that made them the Hype Train conductor.
+	"""
+	participation: [HypeTrainParticipation!]!
+
+	"""
+	The conductor source.
+	"""
+	source: HypeTrainParticipationSource!
+
+	"""
+	The user object that is the conductor.
+	"""
+	user: User!
+}
+
+"""
+The configured conductor rewards for a given participation source.
+"""
+type HypeTrainConductorReward {
+	"""
+	The rewards entitled for being the conductor and contributing from this source.
+	"""
+	rewards: [HypeTrainReward!]!
+
+	"""
+	The source that the conductor participated from.
+	"""
+	source: HypeTrainParticipationSource!
+
+	"""
+	The type of conductor that gets this reward.
+	"""
+	type: HypeTrainConductorType!
+}
+
+"""
+The Hype Train config for a channel.
+"""
+type HypeTrainConfig {
+	"""
+	A custom setting that will be an emote that the user has chosen (or PogChamp
+	if not set) to display in their Hype Train events.
+	"""
+	calloutEmote: Emote
+
+	"""
+	The conductor rewards for a Hype Train successful execution.
+	"""
+	conductorRewards: [HypeTrainConductorReward!]!
+
+	"""
+	The cooldown period between Hype Train executions.
+	"""
+	cooldownPeriodMinutes: Int!
+
+	"""
+	The difficulty of the Hype Train.
+	"""
+	difficulty: HypeTrainDifficulty!
+
+	"""
+	The configured levels of the Hype Train.
+	"""
+	difficultySettings: [HypeTrainDifficultySettings!]!
+
+	"""
+	The identifier for the hype train.
+	"""
+	id: ID!
+
+	"""
+	The boolean flag that denotes if the Hype Train is enabled or not.
+	"""
+	isEnabled: Boolean!
+
+	"""
+	The structure that holds the parameters for tweaking how a Hype Train gets kicked off.
+	"""
+	kickoff: HypeTrainKickoffConfig!
+
+	"""
+	The duration a Hype Train level executes for.
+	"""
+	levelDurationSeconds: Int!
+
+	"""
+	The threshold for a notification to be displayed.
+	"""
+	notificationThresholds: [HypeTrainNotificationThreshold!]!
+
+	"""
+	The conversion rates for all the actions that contribute to Hype Train progress.
+	"""
+	participationConversionRates: [HypeTrainParticipationConversionRate!]!
+
+	"""
+	Hex color for the current hype train. Null if not enabled or no theme color is set.
+	"""
+	primaryHexColor: String
+
+	"""
+	A boolean flag that indicates if the hype train settings should be personalized by Twitch.
+	"""
+	shouldUsePersonalizedSettings: Boolean!
+
+	"""
+	A custom setting for using the creators color as the base color of hype trains.
+	"""
+	willUseCreatorColor: Boolean!
+}
+
+"""
+A mapping between a difficulty and the levels that correspond.
+"""
+type HypeTrainDifficultySettings {
+	"""
+	The difficulty of the level.
+	"""
+	difficulty: HypeTrainDifficulty!
+
+	"""
+	The levels associated with the difficulty.
+	"""
+	levels: [HypeTrainLevel!]!
+}
+
+"""
+The Hype Train reward that's an Emote.
+"""
+type HypeTrainEmoteReward implements HypeTrainReward {
+	"""
+	The emote that is to be entitled.
+	"""
+	emote: Emote
+
+	"""
+	The identifier of the reward.
+	"""
+	id: ID!
+
+	"""
+	The type of reward, which will be HypeTrainRewardType.EMOTE.
+	"""
+	type: HypeTrainRewardType!
+}
+
+"""
+The structure that defines Hype Train Execution in a channel.
+"""
+type HypeTrainExecution {
+	"""
+	The conductors of the Hype Train.
+	"""
+	conductors: [HypeTrainConductor!]!
+
+	"""
+	The Hype Train config that the train was started with.
+	"""
+	config: HypeTrainConfig!
+
+	"""
+	The reason the Hype Train was ended, if it has been ended.
+	"""
+	endReason: HypeTrainEndReason
+
+	"""
+	The time the Hype Train was ended, if the Hype Train was a previous execution.
+	"""
+	endedAt: Time
+
+	"""
+	The time that the Hype Train will expire at.
+	"""
+	expiresAt: Time!
+
+	"""
+	The identifier of the execution.
+	"""
+	id: ID!
+
+	"""
+	Boolean flag that denotes if the Hype Train is active or not.
+	"""
+	isActive: Boolean!
+
+	"""
+	The participation events in the Hype Train.
+	"""
+	participations: [HypeTrainParticipation!]!
+
+	"""
+	The progress structure that contains relevant information about how much progress the Hype Train acheived.
+	"""
+	progress: HypeTrainProgress!
+
+	"""
+	The time that the Hype Train started.
+	"""
+	startedAt: Time!
+
+	"""
+	The last time the Hype Train was updated.
+	"""
+	updatedAt: Time!
+}
+
+"""
+The Hype Train kickoff configuration.
+"""
+type HypeTrainKickoffConfig {
+	"""
+	What quantity of current commerce events can trigger a Hype Train.
+	"""
+	eventsThreshold: Int!
+
+	"""
+	The minimum value of points that the combined events have to equal to kick off a Hype Train.
+	"""
+	minPoints: Int!
+
+	"""
+	The period of time that is required for these commerce events to occur in to execute a Hype Train.
+	"""
+	periodSeconds: Int!
+}
+
+"""
+The Hype Train level configuration, which includes information about level completion and associated rewards.
+"""
+type HypeTrainLevel {
+	"""
+	The value of participation that will take to complete the level.
+	"""
+	goal: Int!
+
+	"""
+	The level ID.
+	"""
+	id: ID!
+
+	"""
+	The associated rewards for completing the level.
+	"""
+	rewards: [HypeTrainReward!]!
+
+	"""
+	The value of the level, like Level 1, 2, etc. Can be configurable.
+	"""
+	value: Int!
+}
+
+"""
+The notification threshold for an action / source combination.
+"""
+type HypeTrainNotificationThreshold {
+	"""
+	The action performed.
+	"""
+	action: HypeTrainParticipationAction!
+
+	"""
+	The source of the action.
+	"""
+	source: HypeTrainParticipationSource!
+
+	"""
+	The value that is the theshold for displaying a notification.
+	"""
+	value: Int!
+}
+
+"""
+The Hype Train participation structure that contains relevant information about the participation event.
+"""
+type HypeTrainParticipation {
+	"""
+	The type of participation.
+	"""
+	action: HypeTrainParticipationAction!
+
+	"""
+	The amount that the participation is valued in the Hype Train progress.
+	"""
+	quantity: Int!
+
+	"""
+	The participation source.
+	"""
+	source: HypeTrainParticipationSource!
+}
+
+"""
+The participation conversion rate for what an action will count towards the Hype Train.
+"""
+type HypeTrainParticipationConversionRate {
+	"""
+	The action performed.
+	"""
+	action: HypeTrainParticipationAction!
+
+	"""
+	The source of the action.
+	"""
+	source: HypeTrainParticipationSource!
+
+	"""
+	The rate that it will be converted as in the Hype Train progress calculations.
+	"""
+	value: Int!
+}
+
+"""
+The structure that contains relevant information about the current progress in the Hype Train.
+"""
+type HypeTrainProgress {
+	"""
+	The goal value that the Hype Train is trying to complete.
+	"""
+	goal: Int!
+
+	"""
+	The Level that the Hype Train is currently on.
+	"""
+	level: HypeTrainLevel!
+
+	"""
+	The current progression that the channel has made in the level.
+	"""
+	progression: Int!
+
+	"""
+	The number of seconds left until this Hype Train execution ends.
+	"""
+	remainingSeconds: Int!
+
+	"""
+	The total progression overall that has occurred in the Hype Train across all levels.
+	"""
+	total: Int!
+}
+
+"""
+Associated metrics for the "It Begins" quest.
+"""
+type ItBegins {
+	"""
+	Image URL for the quest's badge.
+	"""
+	badgeURL: String
+
+	"""
+	Time that this quest was completed.
+	"""
+	completedAt: Time
+
+	"""
+	Whether or not the user has streamed before.
+	"""
+	hasStreamed: Boolean
+
+	"""
+	Whether or not the user has updated their category before.
+	"""
+	hasUpdatedCategory: Boolean
+
+	"""
+	Whether or not the user has updated their stream title before.
+	"""
+	hasUpdatedStreamTitle: Boolean
+
+	"""
+	Whether or not the user has visited their stream manager.
+	"""
+	hasVisitedDashboard: Boolean
+}
+
+"""
+The details of Leaderboard format.
+"""
+type LeaderboardDetails {
+	"""
+	The max participant count for a lobby in phase. Valid values are 1-100.
+	"""
+	lobbyMaxSize: Int!
+
+	"""
+	The number of phases to be created for the competition. Valid values are 1-20.
+	"""
+	phaseCount: Int!
+
+	"""
+	A display string conveying how a Competition Organizer intends to resolve ties.
+	"""
+	tiebreakerLabel: TiebreakerLabel
+}
+
+"""
+LeaderboardSet contains the set of leaderboards that are active on a channel.
+"""
+type LeaderboardSet {
+	"""
+	bits contains the leaderboard of top users by number of bits cheered for the channel.
+	"""
+	bits: UserLeaderboard
+
+	"""
+	subGift contains the leaderboard of top users by number of sub gifts given in the channel.
+	"""
+	subGift: UserLeaderboard
+}
+
+"""
+Partner dashboard settings for the bits cheering and sub gifting leaderboards.
+"""
+type LeaderboardSettings {
+	"""
+	The default leaderboard the user wants to show.
+	"""
+	defaultLeaderboard: LeaderboardType!
+
+	"""
+	Flag that is true if the user has bits cheering leaderboards turned on.
+	"""
+	isCheerEnabled: Boolean!
+
+	"""
+	Flag that is true if the user has sub gifting leaderboards turned on.
+	"""
+	isSubGiftEnabled: Boolean!
+
+	"""
+	The time period the user wants the leaderboard to be displayed as.
+	"""
+	timePeriod: LeaderboardTimePeriodType!
+}
+
+"""
+A custom challenge created by the broadcaster.
+"""
+type ManualChannelChallenge implements ChannelChallenge {
+	"""
+	Total bits amount contributed.
+	"""
+	bitsAmount: Int!
+
+	"""
+	Time when challenge was created.
+	"""
+	createdAt: Time!
+
+	"""
+	User that created the challenge.
+	"""
+	createdBy: User
+
+	"""
+	Amount of seconds from when the challenge starts to when it ends.
+	"""
+	durationSeconds: Int!
+
+	"""
+	ID of challenge.
+	"""
+	id: ID!
+
+	"""
+	User who owns this challenge. The challenge will appear on their channel.
+	"""
+	ownedBy: User
+
+	"""
+	Amount of milliseconds before the challenge times out.
+	0 when the challenge has timed out.
+	"""
+	remainingDurationMilliseconds: Int!
+
+	"""
+	The authenticated user's relationship with this challenge.
+	Main use case is to connect the user to a challenge to allow bit contributions.
+	Null if un-authenticated user is making this query.
+	"""
+	self: ChannelChallengeSelfEdge
+
+	"""
+	The status of the challenge.
+	"""
+	status: ChannelChallengeStatus!
+
+	"""
+	Title of the challenge.
+	"""
+	title: String!
+
+	"""
+	Time when challenge was updated.
+	"""
+	updatedAt: Time!
+}
+
+"""
+Associated metrics for the "Path to Partner" quest.
+"""
+type PathToPartner {
+	"""
+	Average viewers needed to complete the quest.
+	"""
+	averageViewers: QuestGoalFloat
+
+	"""
+	Image URL for the quest's badge.
+	"""
+	badgeURL: String
+
+	"""
+	Time that this quest was completed.
+	"""
+	completedAt: Time
+
+	"""
+	Number of hours streamed needed to complete the quest.
+	"""
+	hoursStreamed: QuestGoalFloat
+
+	"""
+	Time period that's being evaluated for the metrics/goals.
+	"""
+	questEvaluationInterval: QuestEvaluationInterval
+
+	"""
+	Number of unique days needed to complete the quest.
+	"""
+	uniqueDaysStreamed: QuestGoalInt
+}
+
+"""
+A poll users can vote in.
+"""
+type Poll {
+	"""
+	A choice specified by a choice id.
+	"""
+	choice(id: ID!): PollChoice
+
+	"""
+	A list of choices users can vote for.
+	"""
+	choices: [PollChoice!]!
+
+	"""
+	User that created the poll.
+	Mods and editors can make polls on behalf of a broadcaster.
+	"""
+	createdBy: User
+
+	"""
+	Amount of seconds from when the poll starts to when it ends.
+	Since a broadcaster can end a poll early ("terminate a poll"), it may be possible for endedAt - startedAt != duration.
+	"""
+	durationSeconds: Int!
+
+	"""
+	Time when the poll ended.
+	Null if the poll is still active.
+	"""
+	endedAt: Time
+
+	"""
+	User that ended the poll. Mods and editors can end polls on behalf of a broadcaster.
+	Null if no user manually ended the poll.
+	"""
+	endedBy: User
+
+	"""
+	ID of poll.
+	"""
+	id: ID!
+
+	"""
+	Whether the poll is viewable by other users.
+	"""
+	isViewable: Boolean!
+
+	"""
+	User who owns this poll. The poll will appear on their channel.
+	"""
+	ownedBy: User
+
+	"""
+	Amount of milliseconds before the poll ends.
+	0 when the polls is ended.
+	"""
+	remainingDurationMilliseconds: Int!
+
+	"""
+	The authenticated user's relationship with this poll.
+	Main use case is to check if the user has voted in the poll already.
+	Null if un-authenticated user is making this query.
+	"""
+	self: PollSelfEdge
+
+	"""
+	A map of poll settings.
+	"""
+	settings: PollSettings!
+
+	"""
+	Time when poll started.
+	"""
+	startedAt: Time!
+
+	"""
+	The status of the poll.
+	"""
+	status: PollStatus!
+
+	"""
+	Title of poll.
+	"""
+	title: String!
+
+	"""
+	A breakdown of the different tokens used in this poll.
+	"""
+	tokens: PollTokenBreakdown!
+
+	"""
+	The top Bits contributor for the poll.
+	"""
+	topBitsContributor: PollTopBitsContributor
+
+	"""
+	The top Community Points contributor for the poll.
+	"""
+	topCommunityPointsContributor: PollTopCommunityPointsContributor
+
+	"""
+	The top Bits contributor for the poll.
+	"""
+	topContributor: PollTopContributor @deprecated(reason: "Use topBitsContributor instead.")
+
+	"""
+	Total number of unique voters that have voted in this poll.
+	"""
+	totalVoters: Int!
+
+	"""
+	A breakdown of the different votes cast in this poll.
+	"""
+	votes: PollVoteBreakdown!
+}
+
+"""
+A choice in a poll that users can vote for.
+"""
+type PollChoice {
+	"""
+	ID of choice.
+	"""
+	id: ID!
+
+	"""
+	The authenticated user's relationship with this choice.
+	"""
+	self: PollChoiceSelfEdge!
+
+	"""
+	The title of the choice.
+	"""
+	title: String!
+
+	"""
+	A breakdown of the different tokens used for this choice.
+	"""
+	tokens: PollTokenBreakdown!
+
+	"""
+	Total number of unique voters that have voted for this choice.
+	"""
+	totalVoters: Int!
+
+	"""
+	A list of voters for this choice.
+	Only the poll's ownerID and their mods/editors can search for this.
+	"""
+	voters(
+		first: Int = 15
+		after: Cursor
+		sort: PollVoterConnectionSort = VOTES
+		direction: PollVoterConnectionSortDirection = DESC
+	): PollChoiceVoterConnection
+
+	"""
+	A breakdown of the different votes cast for this choice.
+	"""
+	votes: PollVoteBreakdown!
+}
+
+"""
+A connection between poll choice and the authenticated user.
+"""
+type PollChoiceSelfEdge {
+	"""
+	The voter object pertaining to the authenticated user.
+	"""
+	voter: PollVoter
+}
+
+"""
+A connection between poll and voters and metadata.
+"""
+type PollChoiceVoterConnection {
+	"""
+	The list of voters in this poll / choice.
+	"""
+	nodes: [PollVoterConnectionEdge!]!
+}
+
+"""
+A connection between poll and metadata.
+"""
+type PollConnection {
+	"""
+	The list of polls for the user.
+	"""
+	edges: [PollEdge!]
+
+	"""
+	Information about pagination in this connection.
+	"""
+	pageInfo: PageInfo!
+}
+
+"""
+A page entry, that contains the Poll item and a cursor to return from the query to allow pagination.
+"""
+type PollEdge {
+	"""
+	Cursor used for next query.
+	"""
+	cursor: Cursor!
+
+	"""
+	The underlying poll voter.
+	"""
+	node: Poll!
+}
+
+"""
+A connection between a poll and the authenticated user.
+"""
+type PollSelfEdge {
+	"""
+	The voter object pertaining to the authenticated user.
+	"""
+	voter: PollVoter
+}
+
+"""
+Poll Settings.
+"""
+type PollSettings {
+	"""
+	Bits votes poll settings.
+	"""
+	bitsVotes: PollSettingsBitsVotes!
+
+	"""
+	Channel Points votes poll settings.
+	"""
+	communityPointsVotes: PollSettingsCommunityPointsVotes!
+
+	"""
+	ID of poll settings.
+	"""
+	id: ID!
+
+	"""
+	Multichoice voting poll settings.
+	"""
+	multichoice: PollSettingsMultichoice!
+
+	"""
+	Subscriber multiplier poll settings.
+	"""
+	subscriberMultiplier: PollSettingsSubscriberMultiplier!
+		@deprecated(reason: "Subscriber multipliers are no longer supported.")
+
+	"""
+	Subscriber only poll settings.
+	"""
+	subscriberOnly: PollSettingsSubscriberOnly!
+		@deprecated(reason: "Subscriber-only polls are no longer supported.")
+}
+
+"""
+Bits votes poll settings.
+"""
+type PollSettingsBitsVotes {
+	"""
+	Cost of bits for a vote.
+	"""
+	cost: Int!
+
+	"""
+	Whether the poll allows for users to use bits for votes.
+	"""
+	isEnabled: Boolean!
+}
+
+"""
+Channel Points votes poll settings.
+"""
+type PollSettingsCommunityPointsVotes {
+	"""
+	Cost of channel points for a vote.
+	"""
+	cost: Int!
+
+	"""
+	Whether the poll allows for users to use channel points for votes.
+	"""
+	isEnabled: Boolean!
+}
+
+"""
+Multichoice voting enabled poll setting.
+"""
+type PollSettingsMultichoice {
+	"""
+	Whether the poll has multichoice voting enabled.
+	"""
+	isEnabled: Boolean!
+}
+
+"""
+Subscriber multiplier poll settings.
+Deprecated: subscriber multipliers are no longer supported.
+"""
+type PollSettingsSubscriberMultiplier {
+	"""
+	Whether the poll has a subscriber multipler.
+	"""
+	isEnabled: Boolean!
+}
+
+"""
+Subscriber only poll settings.
+Deprecated: subscriber-only polls are no longer supported.
+"""
+type PollSettingsSubscriberOnly {
+	"""
+	Whether the poll is subscriber only.
+	"""
+	isEnabled: Boolean!
+}
+
+"""
+A breakdown of tokens used/by for this poll/choice/user.
+"""
+type PollTokenBreakdown {
+	"""
+	Total number of bits used.
+	"""
+	bits: Int!
+
+	"""
+	Total number of community points used.
+	"""
+	communityPoints: Int!
+
+	"""
+	ID of token breakdown.
+	"""
+	id: ID!
+}
+
+"""
+Top contributor to the poll and the bits they contributed.
+Deprecated: use PollTopBitsContributor instead.
+"""
+type PollTopContributor {
+	"""
+	Bits amount contributed.
+	"""
+	bitsAmount: Int!
+
+	"""
+	Top contributor to the poll.
+	"""
+	user: User
+}
+
+"""
+A breakdown of votes cast for/by this poll/choice/user.
+"""
+type PollVoteBreakdown {
+	"""
+	Total number of base votes.
+	"""
+	base: Int!
+
+	"""
+	Total number of votes due to bits contributions.
+	"""
+	bits: Int!
+
+	"""
+	Total number of votes due to Community Points contributions.
+	"""
+	communityPoints: Int!
+
+	"""
+	ID of vote breakdown.
+	"""
+	id: ID!
+
+	"""
+	Total number of votes across all different vote types.
+	"""
+	total: Int!
+}
+
+"""
+A voter taking part in a poll and associated information.
+"""
+type PollVoter {
+	"""
+	The Choices this voter voted for.
+	"""
+	choices: [PollVoterChoice!]!
+
+	"""
+	id of the voter in the poll.
+	"""
+	id: ID!
+
+	"""
+	The Poll this voter voted in.
+	"""
+	poll: Poll
+
+	"""
+	A breakdown of the different tokens used by the voter in the poll.
+	"""
+	tokens: PollTokenBreakdown!
+
+	"""
+	The User object relating to this voter.
+	"""
+	user: User
+
+	"""
+	A breakdown of the different votes this voter used in the poll.
+	"""
+	votes: PollVoteBreakdown!
+}
+
+"""
+A choice a voter made taking part in a poll.
+"""
+type PollVoterChoice {
+	"""
+	The id of the PollVoterChoice.
+	"""
+	id: ID!
+
+	"""
+	The poll choice.
+	"""
+	pollChoice: PollChoice
+
+	"""
+	A breakdown of the different tokens used by the voter.
+	"""
+	tokens: PollTokenBreakdown!
+
+	"""
+	A breakdown of the different votes this voter used.
+	"""
+	votes: PollVoteBreakdown!
+}
+
+"""
+A connection between poll and voters and metadata.
+"""
+type PollVoterConnection {
+	"""
+	The list of voters in this poll / choice.
+	"""
+	nodes: [PollVoterConnectionEdge!]!
+}
+
+"""
+A page entry, that contains the PollVoter item and a cursor to return from the query to allow pagination.
+"""
+type PollVoterConnectionEdge {
+	"""
+	Cursor used for next query.
+	"""
+	cursor: Cursor!
+
+	"""
+	The underlying poll voter.
+	"""
+	node: PollVoter!
+}
+
+"""
+Interval that a quest is being evaluated for.
+"""
+type QuestEvaluationInterval {
+	"""
+	Duration of the interval (in days).
+	"""
+	durationInDays: Int!
+
+	"""
+	End time of the interval.
+	"""
+	endTime: Time!
+
+	"""
+	Start time of the interval.
+	"""
+	startTime: Time!
+}
+
+"""
+Progress towards a particular quest goal.
+"""
+type QuestGoalFloat {
+	"""
+	Current progress towards quest goal.
+	"""
+	current: Float!
+
+	"""
+	Number needed to complete the quest goal.
+	"""
+	goal: Float!
+}
+
+"""
+Progress towards a particular quest goal.
+"""
+type QuestGoalInt {
+	"""
+	Current progress towards quest goal.
+	"""
+	current: Int!
+
+	"""
+	Number needed to complete the quest goal.
+	"""
+	goal: Int!
+}
+
+"""
+The quests associated with a user.
+"""
+type Quests {
+	"""
+	"Build a Community" quest.
+	"""
+	buildACommunity: BuildACommunity
+
+	"""
+	"It Begins" quest.
+	"""
+	itBegins: ItBegins
+
+	"""
+	"Path to Affiliate" quest.
+	"""
+	pathToAffiliate: PathToAffiliate
+
+	"""
+	"Path to Partner" quest.
+	"""
+	pathToPartner: PathToPartner
+}
+
+type RedeemRitualTokenError {
+	code: RedeemRitualTokenErrorCode!
+}
+
+"""
+RedeemRitualTokenPayload is the response when redeeming a ritual token.
+"""
+type RedeemRitualTokenPayload {
+	error: RedeemRitualTokenError
+	token: RitualToken
+}
+
+type RequestRitualTokenError {
+	code: RequestRitualTokenErrorCode!
+}
+
+"""
+RequestRitualTokenPayload is the response when requesting a ritual token.
+"""
+type RequestRitualTokenPayload {
+	error: RequestRitualTokenError
+	token: RitualToken
+}
+
+"""
+A ritual is an opportunity for a viewer to better connect with a streamer's
+community by announcing when they reach milestones in the channel.
+A ritual token is issued when a user is eligible for the ritual, and can be
+redeemed to send the announcement in a channel.
+"""
+type RitualToken {
+	"""
+	The channel that the user can redeem the ritual token in.
+	"""
+	channel: User
+
+	"""
+	The time after which the ritual is considered expired and can no longer be
+	redeemed. Clients should dismiss the ritual UI if it's still shown after
+	this time. Null if the ritual never expires.
+	"""
+	expiresAt: Time
+
+	"""
+	A unique ID for the ritual token.
+	"""
+	id: ID!
+
+	"""
+	The status of the ritual token.
+	"""
+	status: RitualTokenStatus
+
+	"""
+	The type of the ritual to be redeemed.
+	"""
+	type: RitualTokenType
+
+	"""
+	The user that owns the ritual token.
+	"""
+	user: User
+}
+
+"""
+Outputs from the terminate poll mutation.
+"""
+type TerminatePollInChannelPayload {
+	"""
+	The terminated poll.
+	"""
+	poll: Poll
+}
+
+"""
+Outputs from the create poll mutation.
+"""
+type TerminatePollPayload {
+	"""
+	The created poll.
+	"""
+	poll: Poll
+}
+
+type ToggleRitualsEnabledPayload {
+	"""
+	Whether the rituals feature is enabled for a channel.
+	"""
+	isEnabled: Boolean!
+	user: User
+}
+
+"""
+UnsetHypeTrainConfigPayload is the response that contains the Unsetd config.
+"""
+type UnsetHypeTrainConfigPayload {
+	"""
+	The hype train config for the channel.
+	"""
+	config: HypeTrainConfig
+}
+
+"""
+Outputs from the update celebration config mutation.
+"""
+type UpdateCelebrationConfigPayload {
+	"""
+	The updated celebration config.
+	"""
+	celebrationConfig: CelebrationConfig
+
+	"""
+	If present, there was an error with the request.
+	"""
+	error: CelebrationError
+}
+
+"""
+Outputs from the Update celebration mutation.
+"""
+type UpdateCelebrationPayload {
+	"""
+	The updated celebration.
+	"""
+	celebration: Celebration
+
+	"""
+	If present, there was an error with the request.
+	"""
+	error: CelebrationError
+}
+
+"""
+Outputs from the updated celebration product config mutation.
+"""
+type UpdateCelebrationProductConfigPayload {
+	"""
+	The updated celebration products.
+	"""
+	celebrationProducts: [CelebrationProduct!]
+
+	"""
+	If present, there was an error with the request.
+	"""
+	error: CelebrationError
+}
+
+"""
+Outputs from the update celebration config mutation.
+"""
+type UpdateCelebrationUserSettingsPayload {
+	"""
+	The updated logged in user.
+	"""
+	currentUser: User
+}
+
+"""
+UpdateHypeTrainConfigPayload is the response that contains the updated config.
+"""
+type UpdateHypeTrainConfigPayload {
+	"""
+	The updated hype train config for the channel.
+	"""
+	config: HypeTrainConfig
+}
+
+"""
+Result of mutation is the updated user object.
+"""
+type UpdateLeaderboardSettingsPayload {
+	"""
+	The user whose settings were updated.
+	"""
+	user: User
+}
+
+"""
+UserLeaderboard contains a leaderboard whose entries are Users.
+"""
+type UserLeaderboard {
+	"""
+	id is the id of this leaderboard.
+	"""
+	id: ID!
+
+	"""
+	items is the list of users in the leaderboard ordered by their score.
+	"""
+	items: UserLeaderboardItemConnection!
+
+	"""
+	myPosition contains the item representing the authed user's position on this leaderboard.
+	"""
+	myPosition: UserLeaderboardItem
+
+	"""
+	SecondsRemaining is the number of seconds left before the leaderboard expires (or zero for all-time).
+	"""
+	secondsRemaining: Int!
+}
+
+"""
+UserLeaderboardItem at a specific node in a leaderboard connection.
+"""
+type UserLeaderboardItem {
+	"""
+	id the id of this leaderboard item.
+	"""
+	id: ID!
+
+	"""
+	rank the ordinal rank of this leaderboard item.
+	"""
+	rank: Int!
+
+	"""
+	score the numerical value by which this leaderboard is sorted.
+	"""
+	score: Int!
+
+	"""
+	user is the user that holds this position.
+	"""
+	user: User
+}
+
+"""
+UserLeaderboardItemConnection is used to show the various leaderboard items.
+"""
+type UserLeaderboardItemConnection {
+	"""
+	edges ...
+	"""
+	edges: [UserLeaderboardItemEdge!]!
+
+	"""
+	pageInfo ...
+	"""
+	pageInfo: PageInfo!
+}
+
+"""
+UserLeaderboardItemEdge describes an edge in a bits leaderboard.
+"""
+type UserLeaderboardItemEdge {
+	"""
+	The cursor for this leaderboard edge.
+	"""
+	cursor: Cursor!
+
+	"""
+	The leaderboard entry at this edge.
+	"""
+	node: UserLeaderboardItem
+}
+
+"""
+Output from the vote on poll by choice index mutation.
+"""
+type VoteInPollByChoiceIndexPayload {
+	"""
+	If present, there was an error with the request.
+	"""
+	error: VoteInPollError
+
+	"""
+	The voter objet returned by the vote operation.
+	"""
+	voter: PollVoter
+}
+
+"""
+Vote in poll error.
+"""
+type VoteInPollError {
+	"""
+	Code describing the error.
+	"""
+	code: VoteInPollErrorCode!
+}
+
+"""
+Output from the vote on poll mutation.
+"""
+type VoteInPollPayload {
+	"""
+	If present, there was an error with the request.
+	"""
+	error: VoteInPollError
+
+	"""
+	The voter object returned by the vote operation.
+	"""
+	voter: PollVoter
+}

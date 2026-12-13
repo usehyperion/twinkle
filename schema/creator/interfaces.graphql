@@ -1,0 +1,48 @@
+"""
+Data about a single configured Mosaic layout. This layout
+specifies a configuration of panel dimensions and positions
+in a grid, as defined by the Mosaic algorithm.
+"""
+interface ChannelDashboardLayout {
+	"""
+	A unique identifier to uniquely reference this layout.
+	"""
+	id: ID!
+
+	"""
+	The display name for the layout shown to the user.
+	"""
+	name: String!
+
+	"""
+	A version to identify how the layout was generated,
+	such as for deprecation purposes.
+	"""
+	version: String!
+
+	"""
+	When the layout was last updated
+	"""
+	lastUpdated: Time
+}
+
+"""
+An action (and metadata about the action) which occurred for a channel's Dashboard Activity Feed.
+"""
+interface DashboardActivityFeedActivity {
+	"""
+	Status of the corresponding alert.
+	"""
+	alertStatus: DashboardActivityFeedActivityAlertStatus
+		@deprecated(reason: "ingest start has been removed from activity feed")
+
+	"""
+	Unique identifier for this activity.
+	"""
+	id: ID! @deprecated(reason: "ingest start has been removed from activity feed")
+
+	"""
+	When this activity occurred.
+	"""
+	timestamp: Time! @deprecated(reason: "ingest start has been removed from activity feed")
+}

@@ -1,0 +1,1632 @@
+"""
+Errors from acceptSquadStreamInvitation mutation.
+"""
+type AcceptSquadStreamInvitationError {
+	"""
+	Error from request to accept invitation.
+	"""
+	code: AcceptSquadStreamInvitationErrorCode!
+}
+
+"""
+Outputs from the acceptSquadStreamInvitation mutation.
+"""
+type AcceptSquadStreamInvitationPayload {
+	"""
+	Error from mutation if exists.
+	"""
+	error: AcceptSquadStreamInvitationError
+
+	"""
+	The accepted invitation.
+	"""
+	invitation: SquadStreamInvitation
+}
+
+"""
+Error that may be returned by the AddStreamAuthorizedUser mutation.
+"""
+type AddStreamAuthorizedUserError {
+	"""
+	Type of mutation error.
+	"""
+	code: AddStreamAuthorizedUserErrorCode!
+}
+
+"""
+AddStreamAuthorizedUserPayload contains the VideoStreamSettings with updated authorized users.
+"""
+type AddStreamAuthorizedUserPayload {
+	"""
+	The updated channel of broadcaster.
+	"""
+	channel: Channel
+
+	"""
+	Error code.
+	"""
+	error: AddStreamAuthorizedUserError
+}
+
+"""
+ArchiveChanletPayload returns the Chanlet that was archived.
+"""
+type ArchiveChanletPayload {
+	"""
+	The chanlet archived.
+	"""
+	chanlet: Channel!
+}
+
+"""
+BackupIngestSession is session metadata related to broadcaster's backup session.
+"""
+type BackupIngestSession {
+	"""
+	The session where the current session was stitched from.
+	"""
+	stitchedFrom: [BackupStreamSession!]
+
+	"""
+	The session where the current session was stitched to.
+	"""
+	stitchedTo: [BackupStreamSession!]
+}
+
+"""
+BackupStreamSession identifies the backup stream session.
+"""
+type BackupStreamSession {
+	"""
+	Type of live stream.
+	"""
+	broadcastFormat: BroadcastFormat!
+
+	"""
+	The ID of backup session.
+	"""
+	id: ID!
+
+	"""
+	Time when the backup stream was stitched as primary session.
+	"""
+	stitchedTimeAt: Time!
+}
+
+"""
+A historical representation of a live stream.
+"""
+type Broadcast {
+	"""
+	The game which was last streamed during the broadcast.
+	"""
+	game: Game
+
+	"""
+	The broadcast's unique identifier.
+	"""
+	id: ID
+
+	"""
+	When the broadcast started.
+	"""
+	startedAt: Time
+
+	"""
+	The title of the broadcast.
+	"""
+	title: String
+}
+
+"""
+Settings for a User's broadcast that persist between streams.
+"""
+type BroadcastSettings {
+	"""
+	The game that the user has set as their current game. This will influence what
+	the game field on a Streams object is when the User starts streaming.
+	"""
+	game: Game
+
+	"""
+	The broadcast setting's unique identifier.
+	This happens to be the same as the User's ID, but should not be assumed to have any meaning.
+	"""
+	id: ID!
+
+	"""
+	A flag indicating if the user's broadcast is intended for mature audiences only.
+	"""
+	isMature: Boolean!
+
+	"""
+	The primary language that the user has configured for their broadcasts. The
+	default value is "", when the user has not indicated a primary language.
+	"""
+	language: Language!
+
+	"""
+	The text that will be in the notification that sends when the user starts broadcasting.
+	The default value is "<user> went live!", when the user has not set a custom value.
+	"""
+	liveUpNotification: String @deprecated(reason: "Use liveUpNotificationInfo instead.")
+
+	"""
+	The information about the live up notification of a user.
+	"""
+	liveUpNotificationInfo: LiveUpNotificationInfo
+
+	"""
+	The title of the user's broadcast. The default value is "", when the user has not indicated a title.
+	"""
+	title: String!
+}
+
+"""
+Represents a cloud broadcast and its state.
+"""
+type CloudBroadcast {
+	"""
+	The id of the cloud broadcast.
+	"""
+	id: ID!
+
+	"""
+	The status of a cloud broadcast.
+	"""
+	state: CloudBroadcastState!
+
+	"""
+	The ingest URI for the broadcast.
+	This is available if the broadcast is in an online state; otherwise null.
+	"""
+	uri: String
+}
+
+"""
+A cloud broadcast provider id.
+"""
+type CloudBroadcastProvider {
+	"""
+	The supported capabilities of a cloud broadcast.
+	"""
+	capabilities: CloudBroadcastProviderCapabilities
+
+	"""
+	The friendly display name of the provider.
+	"""
+	displayName: String!
+
+	"""
+	The logical id of the provider, for interacting with providers.
+	"""
+	id: ID!
+}
+
+"""
+Capabilities of a cloud broadcast provider.
+"""
+type CloudBroadcastProviderCapabilities {
+	"""
+	The maximum supported broadcast framerate for the provider, if available.
+	"""
+	framerate: Int
+
+	"""
+	The maximum supported broadcast height for the provider, if available.
+	"""
+	height: Int
+
+	"""
+	The ID of the provider associated with the capabilities.
+	"""
+	id: ID!
+
+	"""
+	Whether or not if the broadcaster can send broadcasts to the service.
+	"""
+	isAvailable: Boolean!
+
+	"""
+	The maximum supported broadcast width for the provider, if available.
+	"""
+	width: Int
+}
+
+"""
+A cloud broadcast provider id.
+"""
+type CloudBroadcastProviderKey {
+	"""
+	The friendly display name of the provider.
+	"""
+	displayName: String!
+
+	"""
+	The logical id of the provider, for interacting with providers.
+	"""
+	id: ID!
+}
+
+"""
+CreateChanletPayload returns the new chanlet that was created.
+"""
+type CreateChanletPayload {
+	"""
+	The chanlet that was created.
+	"""
+	chanlet: Channel!
+
+	"""
+	The channelID that the chanlet was created under.
+	"""
+	channelID: ID!
+}
+
+"""
+Result of the createDashboardViewMosaicLayout mutation.
+"""
+type CreateDashboardViewMosaicLayoutPayload {
+	"""
+	Represents an error when attempting to create a layout, if applicable.
+	"""
+	errorCode: CreateDashboardViewMosaicLayoutErrorCode
+
+	"""
+	The the layout that was created.
+	"""
+	layout: ChannelDashboardLayout
+}
+
+"""
+Payload contains the upload ID and URL, as well as the URL to access the uploaded image.
+"""
+type CreateMultiviewContentAttributeImageUploadConfigPayload {
+	"""
+	The channel for which the content attribute belongs to.
+	"""
+	channel: Channel
+
+	"""
+	The URL to access this image once uploaded.
+	"""
+	imageURL: String!
+
+	"""
+	Generated unique identifier for this upload.
+	"""
+	uploadID: ID!
+
+	"""
+	Generated unique URL to upload the image to.
+	"""
+	uploadURL: String!
+}
+
+"""
+Contains the results from the create request.
+"""
+type CreateMultiviewContentAttributesPayload {
+	"""
+	Unprocessed content attributes.
+	"""
+	failedCreates: [MultiviewContentAttribute!]!
+
+	"""
+	Processed content attributes.
+	"""
+	succeededCreates: [MultiviewContentAttribute!]!
+}
+
+"""
+CreateSquadStreamInvitationError is the error associated with a createSquadStreamInvitation.
+"""
+type CreateSquadStreamInvitationError {
+	"""
+	The associated error code.
+	"""
+	code: CreateSquadStreamInvitationErrorCode!
+}
+
+"""
+Outputs from the createSquadStreamInvitation mutation.
+"""
+type CreateSquadStreamInvitationPayload {
+	"""
+	The possible error returned from the service.
+	"""
+	error: CreateSquadStreamInvitationError
+
+	"""
+	The updated squad stream.
+	"""
+	squadStream: SquadStream
+}
+
+"""
+Contains the results from the delete request.
+"""
+type DeleteMultiviewContentAttributesPayload {
+	"""
+	Unprocessed content attributes.
+	"""
+	failedDeletes: [MultiviewContentAttribute!]!
+
+	"""
+	Processed content attributes.
+	"""
+	succeededDeletes: [MultiviewContentAttribute!]!
+}
+
+"""
+Errors from deleteSquadStreamInvitation mutation.
+"""
+type DeleteSquadStreamInvitationError {
+	"""
+	Error from request to delete invitation.
+	"""
+	code: DeleteSquadStreamInvitationErrorCode!
+}
+
+"""
+Outputs from the deleteSquadStreamInvitation mutation.
+"""
+type DeleteSquadStreamInvitationPayload {
+	"""
+	Error from mutation if exists.
+	"""
+	error: DeleteSquadStreamInvitationError
+
+	"""
+	The deleted invitation.
+	"""
+	invitation: SquadStreamInvitation
+}
+
+"""
+Error that may be returned by the DeleteStreamAuthorizedUser mutation.
+"""
+type DeleteStreamAuthorizedUserError {
+	"""
+	Type of mutation error.
+	"""
+	code: DeleteStreamAuthorizedUserErrorCode!
+}
+
+"""
+DeleteStreamAuthorizedUserPayload contains the VideoStreamSettings with updated authorized users.
+"""
+type DeleteStreamAuthorizedUserPayload {
+	"""
+	The updated channel of broadcaster.
+	"""
+	channel: Channel
+
+	"""
+	Error code.
+	"""
+	error: AddStreamAuthorizedUserError
+}
+
+type GuestStarSessionForViewers {
+	guests: [GuestStarSlotForViewers!]!
+}
+
+type GuestStarSlotForViewers {
+	id: ID!
+	user: User!
+}
+
+"""
+IngestFrameDrop represent an event where a video frame is dropped while ingesting a video stream.
+"""
+type IngestFrameDrop {
+	"""
+	Duration of events in seconds.
+	"""
+	durationSeconds: Float!
+
+	"""
+	Start time of the event.
+	"""
+	startedAt: Time!
+}
+
+"""
+IngestSession is a set of stream metadata related to ingest events.
+"""
+type IngestSession {
+	"""
+	Type of live stream.
+	"""
+	broadcastFormat: BroadcastFormat!
+
+	"""
+	Staff-only field. Hostname for the session where ingest stream was received.
+	"""
+	ingestHost: String
+
+	"""
+	Name of Ingest Server PoP that received the broadcast. Ex) IAD or PDX.
+	"""
+	ingestProxy: String!
+
+	"""
+	How many seconds were intentionally delayed in stream as requested by the broadcaster.
+	"""
+	streamDelaySeconds: Int!
+
+	"""
+	The time when the stream was ended.
+	"""
+	streamDownAt: Time
+
+	"""
+	The time when the stream was started.
+	"""
+	streamUpAt: Time
+}
+
+"""
+IngestStarvationEvent represent an event where an expected video frame from broadcaster does not arrive.
+"""
+type IngestStarvationEvent {
+	"""
+	Duration of events in seconds.
+	"""
+	durationSeconds: Float!
+
+	"""
+	Starr time of the event.
+	"""
+	startedAt: Time!
+}
+
+"""
+Set of codes to warn the broadcaster about what is wrong with the stream.
+"""
+type IngestStreamHealth {
+	"""
+	Reasons why the stream is unstable.
+	"""
+	reasons: [IngestStreamHealthReason!]
+
+	"""
+	Indicate whether the stream is at okay, warning or unstable status.
+	"""
+	status: IngestStreamHealthStatus!
+}
+
+"""
+LeaveSquadStreamError is the error associated with a leaveSquadStream.
+"""
+type LeaveSquadStreamError {
+	"""
+	The associated error code.
+	"""
+	code: LeaveSquadStreamErrorCode!
+}
+
+"""
+Outputs from the leaveSquadStream mutation.
+"""
+type LeaveSquadStreamPayload {
+	"""
+	The possible error returned from the service.
+	"""
+	error: LeaveSquadStreamError
+
+	"""
+	The updated squad stream.
+	"""
+	squadStream: SquadStream
+}
+
+"""
+Information about the live up notification of a user.
+"""
+type LiveUpNotificationInfo {
+	"""
+	Whether the user's liveUpNotification field is the default value (i.e. "<user> went live!").
+	"""
+	isDefault: Boolean
+
+	"""
+	The text that will be in the notification that sends when the user starts broadcasting.
+	The default value is currently a translated version of "<user> went live!" when the user has not set a custom value.
+	"""
+	liveUpNotification: String
+}
+
+"""
+Multi-view content attribute(s) are used to augment the multi-view experience.
+they are used for filterings and groupings of chanlets to help viewers find content that they are interested in.
+"""
+type MultiviewContentAttribute {
+	"""
+	childIDs is an optional list of child content attribute ids.
+	"""
+	childIDs: [ID!]
+
+	"""
+	Time when this content attribute is created.
+	"""
+	createdAt: Time
+
+	"""
+	id is a unique identifier generated on the server side.
+	"""
+	id: ID!
+
+	"""
+	URL to the image (icon) of the content attribute.
+	"""
+	imageURL: String
+
+	"""
+	key is a grouping identifier for content attributes of the same type.
+	"""
+	key: String!
+
+	"""
+	name is a human-readable string of the content attribute type.
+	"""
+	name: String!
+
+	"""
+	ownerChannel is the channel that this content attribute is created under.
+	"""
+	ownerChannel: Channel
+
+	"""
+	parentID is an optional pointer to specify the parent attribute.
+	"""
+	parentID: ID
+
+	"""
+	parentKey is an optional pointer to specifiy the key of the parent attribute.
+	"""
+	parentKey: String
+
+	"""
+	Time when this content attribute is last modified.
+	"""
+	updatedAt: Time
+
+	"""
+	value is the human-readble value of the attribute value.
+	"""
+	value: String!
+
+	"""
+	valueShortName is an optional abbreviation of value.
+	"""
+	valueShortName: String
+}
+
+"""
+OwnerChanletAttributes store configuration flags for child chanlets the channel owns.
+"""
+type OwnerChanletAttributes {
+	"""
+	Whether to show the child chanlets.
+	"""
+	isChanletFeatureEnabled: Boolean!
+}
+
+"""
+Access token that determines playback experience for a video.
+"""
+type PlaybackAccessToken {
+	"""
+	The signature of the token.
+	"""
+	signature: String!
+
+	"""
+	Token that encodes information about the user's access to a video.
+	"""
+	value: String!
+}
+
+"""
+Stream metadata for PlayStation.
+"""
+type PlayStation {
+	platform: String
+	title: SCETitle
+	updatedAt: Time
+	user: SCEUser
+}
+
+"""
+RegenerateStreamKeyPayload contains the VideoStreamSettings with updated stream key.
+"""
+type RegenerateStreamKeyPayload {
+	"""
+	The updated video stream for channel.
+	"""
+	channel: Channel
+}
+
+"""
+Errors from rejectSquadStreamInvitation mutation.
+"""
+type RejectSquadStreamInvitationError {
+	"""
+	Error from request to reject invitation.
+	"""
+	code: RejectSquadStreamInvitationErrorCode!
+}
+
+"""
+Outputs from the rejectSquadStreamInvitation mutation.
+"""
+type RejectSquadStreamInvitationPayload {
+	"""
+	Error from mutation if exists.
+	"""
+	error: RejectSquadStreamInvitationError
+
+	"""
+	The rejected invitation.
+	"""
+	invitation: SquadStreamInvitation
+}
+
+"""
+RejectSquadStreamOutOfNetworkInvitationsError is the error associated with a rejectSquadStreamOutOfNetworkInvitations.
+"""
+type RejectSquadStreamOutOfNetworkInvitationsError {
+	"""
+	The associated error code.
+	"""
+	code: RejectSquadStreamOutOfNetworkInvitationsErrorCode!
+}
+
+"""
+Outputs from the rejectSquadStreamOutOfNetworkInvitations mutation.
+"""
+type RejectSquadStreamOutOfNetworkInvitationsPayload {
+	"""
+	The possible error returned from the service.
+	"""
+	error: RejectSquadStreamOutOfNetworkInvitationsError
+}
+
+"""
+RemoveSquadStreamMemberError is the error associated with a removeSquadStreamMember.
+"""
+type RemoveSquadStreamMemberError {
+	"""
+	The associated error code.
+	"""
+	code: RemoveSquadStreamMemberErrorCode!
+}
+
+"""
+Outputs from the removeSquadStreamMember mutation.
+"""
+type RemoveSquadStreamMemberPayload {
+	"""
+	The possible error returned from the service.
+	"""
+	error: RemoveSquadStreamMemberError
+
+	"""
+	The updated squad stream.
+	"""
+	squadStream: SquadStream
+}
+
+"""
+RTMPSession is metadata related to the RTMP data sent by the broadcaster.
+"""
+type RTMPSession {
+	"""
+	Audio codecs of RTMP session.
+	"""
+	audioCodecs: String!
+
+	"""
+	H.264 advanced video codec.
+	"""
+	avcLevel: Int
+
+	"""
+	Staff-only field. The IP address of the broadcaster of the RTMP session.
+	"""
+	clientIP: String
+
+	"""
+	Name of the broadcaster's encoder.
+	"""
+	encoder: String!
+
+	"""
+	H.264 encoder Instantaneous Decoder Refresh interval.
+	"""
+	idrInterval: Int
+
+	"""
+	rtmpExitReason tells how the stream session was terminated.
+	"""
+	rtmpExitReason: String
+
+	"""
+	RTMP request parameters sent by the broadcaster.
+	"""
+	rtmpFlags: String!
+
+	"""
+	A full list of RTMP header sent by the broadcaster.
+	"""
+	rtmpMetadata: String!
+
+	"""
+	Duration of each video frame segment in seconds.
+	"""
+	segmentDurationSeconds: Int!
+
+	"""
+	Video codecs of RTMP session.
+	"""
+	videoCodecs: String!
+
+	"""
+	Video resolution height in pixel.
+	"""
+	videoResolutionHeight: Int!
+
+	"""
+	Video resolution width in pixel.
+	"""
+	videoResolutionWidth: Int!
+}
+
+"""
+Sony Computer Entertainment (SCE) title properties.
+Used as part of stream metadata for PlayStation.
+"""
+type SCETitle {
+	ageRating: Int
+	attribute: String
+	genre: String
+	id: ID
+	isPreset: Boolean
+	language: String
+	metadata: String
+	name: String
+	presetText: [String]
+	presetTextDescription: String
+	productID: String
+	sessionID: String
+	shortName: String
+	storeURL: String
+}
+
+"""
+Outputs to the setSquadStreamPrimaryPlayer mutation.
+"""
+type SetSquadStreamPrimaryPlayerPayload {
+	"""
+	The current primary player of the squad stream.
+	"""
+	primaryPlayer: User
+}
+
+type SocialStream implements RecommendedStream {
+	"""
+	The friend who generated the recommendation.
+	"""
+	friend: User
+
+	"""
+	The recommended stream.
+	"""
+	stream: Stream
+
+	"""
+	The type of recommendation. Different types contain different metadata about why the recommendation was made.
+	"""
+	type: StreamRecommendationType
+}
+
+"""
+A squad stream represents a group of broadcasters that are streaming together.  When a squad
+stream is live, viewers can opt to watch the streams of all its members together from a
+single view.
+
+Squad streams are created by a broadcaster who invites other broadcasters to participate.
+Each broadcaster who accepts an invitation becomes a member of the squad stream and can also
+invite other broadcasters to participate.  At the moment, a squad stream can have up to
+four members and a broadcaster can only belong to a single squad stream.
+
+A squad stream ends when all its members leave or stop streaming.
+"""
+type SquadStream {
+	"""
+	The ID of the squad stream.
+	"""
+	id: ID!
+
+	"""
+	The invitations with the given status that have been sent by members to other users to join to squad stream.
+	"""
+	invitations(status: SquadStreamInvitationStatus!): [SquadStreamInvitation!]
+
+	"""
+	Broadcasters who are currently participating in the squad stream.
+	"""
+	members: [User!]
+
+	"""
+	The owner can remove members from the squad stream.
+	"""
+	owner: User
+
+	"""
+	The current status of the squad stream.
+	"""
+	status: SquadStreamStatus!
+}
+
+"""
+SquadStreamInvitation represents an invitation sent by a member of a squad stream to another user to
+join the squad stream.
+"""
+type SquadStreamInvitation {
+	"""
+	When the invitation was created.
+	"""
+	createdAt: Time!
+
+	"""
+	ID of the invitation.
+	"""
+	id: ID!
+
+	"""
+	Network type of the invitation. This field is only non nil when the invitation
+	is fetched for User.IncomingSquadStreamInvitations.
+	"""
+	networkType: SquadStreamInvitationNetworkType
+
+	"""
+	If the invitation's status is rejected, the reason for the rejection.
+	"""
+	reasonRejected: SquadStreamInvitationRejectedReason
+
+	"""
+	The user that the invitation is sent to.
+	"""
+	recipient: User
+
+	"""
+	The user that sent the invitation.
+	"""
+	sender: User
+
+	"""
+	The squad stream that the recipient is invited to join.
+	"""
+	squadStream: SquadStream
+
+	"""
+	The status of the invitation.
+	"""
+	status: SquadStreamInvitationStatus!
+}
+
+"""
+List of Squad Stream invitations.
+"""
+type SquadStreamInvitationConnection {
+	"""
+	The elements of the list.
+	"""
+	nodes: [SquadStreamInvitation!]
+
+	"""
+	The total count of invitations.
+	"""
+	totalCount: Int
+}
+
+"""
+A user's squad stream settings.
+"""
+type SquadStreamSettings {
+	"""
+	Denotes whether or not a user can access squad management features like
+	accepting/receiving invites and viewing the Squad Stream dashboard widget.
+	"""
+	canAccessSquads: Boolean!
+
+	"""
+	Determines who can send the user invitations to join a squad stream.
+	Resolves for anyone who can access the user's dashboard (editors, staff, etc.).
+	"""
+	incomingInvitePolicy: SquadStreamIncomingInvitePolicy
+}
+
+"""
+Error associated with a failed attempt to start a cloud broadcast.
+"""
+type StartCloudBroadcastError {
+	"""
+	The cause of the error.
+	"""
+	cause: StartCloudBroadcastErrorCause!
+
+	"""
+	An optional error message associated with the error.
+	"""
+	message: String
+}
+
+"""
+Response to start a cloud broadcast.
+"""
+type StartCloudBroadcastPayload {
+	"""
+	If the broadcast was successfully started, properties of that broadcast.
+	"""
+	broadcast: CloudBroadcast
+
+	"""
+	An optional error if the mutation failed, contaning actionable errors.
+	"""
+	error: StartCloudBroadcastError
+}
+
+"""
+An error associated with a failed call to stopCloudBroadcast.
+"""
+type StopCloudBroadcastError {
+	"""
+	The cause of the error.
+	"""
+	cause: StopCloudBroadcastErrorCause!
+
+	"""
+	Optional message associated with an error.
+	"""
+	message: String
+}
+
+"""
+Response to stop a Cloud broadcast.
+"""
+type StopCloudBroadcastPayload {
+	"""
+	If the broadcast was successfully stopped, properties of that broadcast.
+	"""
+	broadcast: CloudBroadcast
+
+	"""
+	Optional error associated with a failed attempt to stop a cloud broadcast.
+	"""
+	error: StopCloudBroadcastError
+}
+
+"""
+A live stream.
+"""
+type Stream {
+	"""
+	The associated archive of the stream.
+	"""
+	archiveVideo: Video
+	averageFPS: Float
+	bitrate: Float
+
+	"""
+	The language the stream is being broadcasted in.
+	"""
+	broadcastLanguage: Language
+
+	"""
+	The user who is broadcasting the live stream.
+	"""
+	broadcaster: User
+
+	"""
+	Software being used for the broadcast.
+	"""
+	broadcasterSoftware: String
+
+	"""
+	channel is deprecated.
+	"""
+	channel: Channel
+		@deprecated(
+			reason: "Channel fields have been merged into User. Use stream.broadcaster instead."
+		)
+
+	"""
+	Number of clips created since stream start.
+	"""
+	clipCount: Int
+	codec: String
+
+	"""
+	The time streaming started.
+	"""
+	createdAt: Time
+
+	"""
+	The stream delay in seconds.
+	"""
+	delayLengthSeconds: Int @deprecated(reason: "Not a supported feature anymore.")
+
+	"""
+	Information about what directories the stream is categorized in.
+	"""
+	directories: [Directory]!
+		@deprecated(
+			reason: "This was made for Communities, but the feature is officially dead. Use 'game' instead"
+		)
+
+	freeformTags: [FreeformTag!]
+
+	"""
+	Information about the game being streamed.
+	"""
+	game: Game
+
+	"""
+	The height of the stream's video, in pixels.
+	"""
+	height: Int
+
+	"""
+	The stream's unique identifier.
+	"""
+	id: ID!
+
+	"""
+	Whether the stream is hidden from its directory.
+	"""
+	isDirectoryHidden: Boolean
+
+	"""
+	Information about whether the channel is encrypted.
+	"""
+	isEncrypted: Boolean
+
+	"""
+	Whether the broadcaster has indicated the stream is intended for mature audiences only.
+	"""
+	isMature: Boolean @deprecated(reason: "Use broadcaster.broadcastSettings.isMature instead")
+
+	"""
+	Whether the broadcaster is partnered with Twitch.
+	"""
+	isPartner: Boolean
+
+	"""
+	Whether or not viewers of this stream can receive drops.
+	Note: Actually earning drops additionally requires that the game have an
+	active drops campaign and is done at the discretion of the developer.
+	"""
+	isStreamDropsEnabled: Boolean
+
+	"""
+	The lanugage setting of the streaming user.
+	"""
+	language: Language
+
+	"""
+	When the stream was last updated.
+	"""
+	lastUpdatedAt: Time
+
+	"""
+	The maximum height of the stream's video, in pixels.
+	"""
+	maxHeight: Int @deprecated(reason: "Not a supported feature anymore")
+
+	"""
+	Platform-specific (e.g. Xbox, PlayStation) metadata.
+	"""
+	platform: Platform
+
+	"""
+	The playback access token that determines whether the user can watch the stream.
+	Fetched for both authed and unauthed users.
+	"""
+	playbackAccessToken(params: PlaybackAccessTokenParams!): PlaybackAccessToken
+
+	"""
+	A URL to a dynamically sized image.
+	If either `height` or `width` are not given, a templated value will be present instead.
+	"""
+	previewImageURL(height: Int, width: Int): String
+
+	"""
+	The restriction that is currently active on the channel for restricting a user's access to it.
+	"""
+	restriction: ResourceRestriction
+		@deprecated(
+			reason: "Use Channel.restriction for full restriction data or Stream.restrictionType for stream's restriction type"
+		)
+
+	"""
+	The list of restriction options that were applied in addition to the restriction type for this stream.
+	"""
+	restrictionOptions: [ResourceRestrictionOption!]!
+
+	"""
+	The type of restriction this stream currently has.
+	"""
+	restrictionType: String
+
+	"""
+	self contains information on the relationship between the current user (anonymous or authenticated) and this stream.
+	"""
+	self: StreamSelfConnection
+
+	"""
+	Tags are used as a discovery and search mechanism for tags and tagged content.
+	The tag data may not be updated immediately after streamers update their tags.
+	Please use User.tags instead if you want real time data from Graffiti.
+	For example, you should use Stream.tags for the channel page and the browse page, but use User.tags for the dashboard.
+	"""
+	tags: [Tag!]
+
+	"""
+	A user-defined title describing the stream.
+	"""
+	title: String
+
+	"""
+	What type of stream this is (e.g. live, playlist, watch_party).
+	"""
+	type: String
+
+	"""
+	The number of viewers currently watching the stream.
+	"""
+	viewersCount: Int
+
+	"""
+	The width of the stream's video, in pixels.
+	"""
+	width: Int
+}
+
+"""
+StreamBitrate represents the bitrate of stream session by time.
+"""
+type StreamBitrate {
+	"""
+	Time of recorded bitrate.
+	"""
+	recordedAt: Time!
+
+	"""
+	Bitrate of video stream in Kbps.
+	"""
+	valueKbps: Float!
+}
+
+"""
+Paginated list of Streams.
+"""
+type StreamConnection {
+	edges: [StreamEdge]
+
+	"""
+	Used for tracking.
+	"""
+	generationID: ID
+	pageInfo: PageInfo
+
+	"""
+	Used for tracking.
+	"""
+	responseID: ID
+}
+
+"""
+Contains information about a Streams's relationship to a given page (connection),
+and the Stream itself.
+"""
+type StreamEdge {
+	cursor: Cursor
+	node: Stream
+
+	"""
+	Unique id per stream response item, used by clients to attribute displays/clicks to items.
+	"""
+	trackingID: ID
+}
+
+"""
+StreamFramerate represents the framerate of strem session by time.
+"""
+type StreamFramerate {
+	"""
+	Time of recorded bitrate.
+	"""
+	recordedAt: Time!
+
+	"""
+	Framerate of video stream in Frame Per Second.
+	"""
+	valueFPS: Float!
+}
+
+"""
+StreamKey represents a RTMP stream key with its expiration date.
+"""
+type StreamKey {
+	"""
+	Stream key expiration date.
+	"""
+	expiresAt: Time
+
+	"""
+	RTMP stream key value.
+	"""
+	value: String!
+}
+
+"""
+StreamKeyError represents the error code and its translated error message
+response that explains why the broadcaster can't start a stream.
+"""
+type StreamKeyError {
+	"""
+	code is the error code for why the broadcaster is not allow to broadcast.
+	"""
+	code: String!
+
+	"""
+	Link is the url link that is associated from the translated message.
+	"""
+	links: [String!]!
+
+	"""
+	message is the translated message for why the broadcaster is not allow to broadcast.
+	"""
+	message: String!
+}
+
+"""
+Mosaic layouts for Dashboard Stream Manager.
+"""
+type StreamManagerMosaicLayout implements ChannelDashboardLayout {
+	"""
+	The actual Mosaic layout data to be stored or fetched.
+	"""
+	data: MosaicData!
+
+	"""
+	A unique identifier to uniquely reference this layout.
+	"""
+	id: ID!
+
+	"""
+	The display name for the layout shown to the user.
+	"""
+	name: String!
+
+	"""
+	A version to identify how the MosaicData was generated,
+	such as for deprecation purposes.
+	"""
+	version: String!
+
+	"""
+	When the layout was last updated
+	"""
+	lastUpdated: Time
+}
+
+"""
+The relationship between the authenticated user and a stream.
+"""
+type StreamSelfConnection {
+	"""
+	Whether or not the requesting user is authorized to view the channel's stream.
+	"""
+	canWatch: Boolean!
+
+	"""
+	Whether the stream is restricted.
+	"""
+	isRestricted: Boolean!
+
+	"""
+	If the stream is restricted, the type indicates how the stream is restricted.
+	"""
+	restrictionType: String
+}
+
+"""
+The start and end time of a stream session for a user.
+"""
+type StreamSession {
+	"""
+	The associated archive of the stream.
+	"""
+	archiveVideo: Video
+
+	"""
+	The end time for the stream session.
+	"""
+	endedAt: Time!
+
+	"""
+	The start time for the stream session.
+	"""
+	startedAt: Time!
+}
+
+"""
+Analytics information for a streaming session.
+"""
+type StreamSummary {
+	"""
+	The associated archives of the stream.
+	"""
+	archiveVideos: [Video!]
+
+	"""
+	Average viewers for the time period.
+	"""
+	averageViewers: Float!
+
+	"""
+	The ID for the streaming channel.
+	"""
+	channelID: ID!
+
+	"""
+	Unique chatters for the time period.
+	"""
+	chatters: Int!
+
+	"""
+	The number of clips created during the stream summary.
+	"""
+	clipsCreated: Int!
+
+	"""
+	The time that the stream session ended.
+	"""
+	endedAt: Time!
+
+	"""
+	Number of follows for the time period.
+	"""
+	follows: Int!
+
+	"""
+	Notification information for a given stream session.
+	"""
+	goLiveNotification: GoLiveNotification
+
+	"""
+	Live views for the time period.
+	"""
+	liveViews: Int!
+
+	"""
+	Max viewers for the time period.
+	"""
+	maxViewers: Int!
+
+	"""
+	New subscriptions for the time period.
+	"""
+	newSubscriptions: Int!
+
+	"""
+	The time that the stream session started.
+	"""
+	startedAt: Time!
+
+	"""
+	Unique chatters for the time period.
+	"""
+	uniqueChatters: Int! @deprecated(reason: "Use chatters instead")
+
+	"""
+	Unique viewers for the time period.
+	"""
+	uniqueViewers: Int!
+}
+
+"""
+Mosaic layouts for Twitch Studio.
+"""
+type TwitchStudioMosaicLayout implements ChannelDashboardLayout {
+	"""
+	The actual Mosaic layout data to be stored or fetched.
+	"""
+	data: MosaicData!
+
+	"""
+	A unique identifier to uniquely reference this layout.
+	"""
+	id: ID!
+
+	"""
+	The display name for the layout shown to the user.
+	"""
+	name: String!
+
+	"""
+	A version to identify how the MosaicData was generated,
+	such as for deprecation purposes.
+	"""
+	version: String!
+
+	"""
+	When the layout was last updated
+	"""
+	lastUpdated: Time
+}
+
+"""
+The result of a updateBroadcastSettings mutation.
+"""
+type UpdateBroadcastSettingsPayload {
+	"""
+	The modified broadcast settings.
+	"""
+	broadcastSettings: BroadcastSettings
+
+	"""
+	Error from updating broadcast settings, if any.
+	"""
+	error: UpdateBroadcastSettingsErrorCode
+}
+
+"""
+Response payload.
+"""
+type UpdateChanletContentAttributesPayload {
+	"""
+	Updated chanlet.
+	"""
+	chanlet: Channel
+}
+
+"""
+Result of the updateDashboardViewMosaicLayout mutation.
+"""
+type UpdateDashboardViewMosaicLayoutPayload {
+	"""
+	Represents an error when attempting to update a layout, if applicable.
+	"""
+	errorCode: UpdateDashboardViewMosaicLayoutErrorCode
+
+	"""
+	The the layout that was updated.
+	"""
+	layout: ChannelDashboardLayout
+}
+
+"""
+Returned after live up notification state is mutated.
+"""
+type UpdateLiveUpNotificationPayload {
+	"""
+	The modified broadcast settings.
+	"""
+	broadcastSettings: BroadcastSettings
+
+	"""
+	If any validation errors occur, this will not be nil.
+	"""
+	error: UpdateLiveUpNotificationValidationError
+}
+
+"""
+Resolver for validation errors that occur on update live up notification.
+"""
+type UpdateLiveUpNotificationValidationError {
+	"""
+	Error code that describes the validation error.
+	"""
+	code: UpdateLiveUpNotificationValidationErrorCode!
+}
+
+"""
+Contains the server response payload.
+"""
+type UpdateMultiviewContentAttributesPayload {
+	"""
+	Unprocssed content attribute updates.
+	"""
+	failedUpdates: [MultiviewContentAttribute!]!
+
+	"""
+	Processed content attribute updates.
+	"""
+	succeededUpdates: [MultiviewContentAttribute!]!
+}
+
+"""
+UpdateOwnerChanletAttributesPayload returns the new chanlet that was created.
+"""
+type UpdateOwnerChanletAttributesPayload {
+	"""
+	Resulted OwnerChanletAttributes from the update. This is expected to match the input.
+	"""
+	ownerChanletAttributes: OwnerChanletAttributes
+}
+
+"""
+UpdateSquadInvitePolicyError is the error associated with an updateSquadInvitePolicy.
+"""
+type UpdateSquadInvitePolicyError {
+	"""
+	The associated error code.
+	"""
+	code: UpdateSquadInvitePolicyErrorCode!
+}
+
+"""
+Returns after the invite policy is mutated.
+"""
+type UpdateSquadInvitePolicyPayload {
+	"""
+	The possible error returned from the service.
+	"""
+	error: UpdateSquadInvitePolicyError
+
+	"""
+	The modified user.
+	"""
+	user: User
+}
+
+"""
+UpdateSquadStreamError is the error associated with a updateSquadStream.
+"""
+type UpdateSquadStreamError {
+	"""
+	The associated error code.
+	"""
+	code: UpdateSquadStreamErrorCode!
+}
+
+"""
+Outputs from the updateSquadStream mutation.
+"""
+type UpdateSquadStreamPayload {
+	"""
+	The possible error returned from the service.
+	"""
+	error: UpdateSquadStreamError
+
+	"""
+	The updated squad stream.
+	"""
+	squadStream: SquadStream
+}
+
+"""
+Payload returned from Visit Stream Manager call.
+"""
+type VisitStreamManagerPayload {
+	"""
+	The channel ID of the stream manager visited.
+	"""
+	channelID: ID
+
+	"""
+	The success/failure of the client.
+	"""
+	isSuccess: Boolean
+
+	"""
+	The viewer ID trying to view the stream manager.
+	"""
+	viewerID: ID
+}

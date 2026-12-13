@@ -1,0 +1,681 @@
+"""
+Required input to acknowledge an unban request on a channel.
+"""
+input AcknowledgeUnbanRequestInput {
+	"""
+	ID of the unban request to be acknowledged.
+	"""
+	id: ID!
+}
+
+"""
+AddChannelBlockedTermInput takes in the channel, phrases, and if the term should be editable by mods.
+"""
+input AddChannelBlockedTermInput {
+	"""
+	channelID is the channelID owner of terms.
+	"""
+	channelID: ID!
+
+	"""
+	isModEditable is if the term is viewable or editable by mods.
+	"""
+	isModEditable: Boolean!
+
+	"""
+	phrase defines the string that is to be blocked.
+	"""
+	phrase: String
+
+	"""
+	phrases is the strings that are blocked.
+	"""
+	phrases: [String!]!
+}
+
+"""
+AddChannelPermittedTermInput takes in the channel, phrases, and if the term should be editable by mods.
+"""
+input AddChannelPermittedTermInput {
+	"""
+	channelID is the owner of the permitted terms.
+	"""
+	channelID: ID!
+
+	"""
+	phrase defines the string that is to be permitted.
+	"""
+	phrase: String
+
+	"""
+	phrases are the strings that are permitted in a channel.
+	"""
+	phrases: [String!]!
+}
+
+input AllowRejectedChatMessageInput {
+	id: ID!
+}
+
+"""
+Input to the allowRejectedCheer mutation.
+"""
+input AllowRejectedCheerInput {
+	"""
+	Client-generated unique ID used to prevent a cheer from being re-sent (thus spending double bits).
+	The server will reject any request with an ID that has already been used.
+	"""
+	id: ID!
+
+	"""
+	ID of the user whose message is automodded.
+	"""
+	targetUserID: ID!
+}
+
+"""
+Required input to approve an unban request on a channel.
+"""
+input ApproveUnbanRequestInput {
+	"""
+	ID of the unban request to be resolved.
+	"""
+	id: ID!
+
+	"""
+	Optional message from the resolver to be shown to the unban requester.
+	"""
+	resolverMessage: String
+}
+
+"""
+AutoModContentInput is the input of query AutoModContent.
+"""
+input AutoModContentInput {
+	"""
+	channel ID is where the text enforcement will be tested.
+	"""
+	channelID: ID!
+
+	"""
+	text is the original raw string that needs evaluation by automod.
+	"""
+	text: String!
+
+	"""
+	overallLevel is the override overall level that will be passed in (0-4).
+	"""
+	overallLevel: Int
+
+	"""
+	autoModSettings is the override automod settings that will be passed in.
+	"""
+	autoModSettings: DetailedAutoModLevelsInput
+}
+
+input BanUserFromChatRoomInput {
+	bannedUserLogin: String!
+	channelID: ID!
+
+	"""
+	This argument accepts a string specifying a duration.
+	It takes a succession of a number (positive integer) and a time unit, one of:
+	s[econd[s]], m[inute[s]], h[our[s]], d[ay[s]], w[eek[s]], mo[nth[s]].
+	Number/unit pairs can be contiguous or separated by spaces.
+	Valid examples: "3d4h" "11 minutes" "2month", "1s", "12 second"
+	If not provided, target is banned permanently.
+	"""
+	expiresIn: String
+
+	"""
+	The reason that the user has been banned or timed out.
+	"""
+	reason: String
+}
+
+input BanVideoCommenterInput {
+	"""
+	The id of the channel from where to ban commenter from.
+	"""
+	channelID: ID!
+
+	"""
+	The id of the commenter to ban.
+	"""
+	commenterID: ID!
+}
+
+"""
+Required input to bulk approve a list of unban requests on a channel.
+"""
+input BulkApproveUnbanRequestInput {
+	"""
+	IDs of the unban requests to be approved.
+	"""
+	ids: [ID!]!
+}
+
+"""
+Required input to deny a list of unban requests on a channel.
+"""
+input BulkDenyUnbanRequestInput {
+	"""
+	IDs of the unban requests to be denied.
+	"""
+	ids: [ID!]!
+}
+
+"""
+Required input to cancel an unban request.
+"""
+input CancelUnbanRequestInput {
+	"""
+	ID of the unban request to be canceled.
+	"""
+	id: ID!
+}
+
+"""
+The required input to create a moderator comment on a channel.
+"""
+input CreateModeratorCommentInput {
+	"""
+	The channel where the moderator comment was created.
+	"""
+	channelID: ID!
+
+	"""
+	The target of the moderator comment.
+	"""
+	targetID: ID!
+
+	"""
+	The body of the comment.
+	"""
+	text: String!
+}
+
+"""
+Required input to create an unban request on a channel.
+"""
+input CreateUnbanRequestInput {
+	"""
+	Channel on which requester is requesting an unban.
+	"""
+	channelID: ID!
+
+	"""
+	Custom message from unban requester to attach to unban request.
+	"""
+	requesterMessage: String!
+}
+
+"""
+CreateVideoAppealInput details needed to create a video appeal.
+"""
+input CreateVideoAppealInput {
+	"""
+	city is the appeal city.
+	"""
+	city: String!
+
+	"""
+	country is the appeal country.
+	"""
+	country: String!
+
+	"""
+	fullName is the appeal full name.
+	"""
+	fullName: String!
+
+	"""
+	state is the appeal state.
+	"""
+	state: String!
+
+	"""
+	streetAddress1 is the appeal street address 1.
+	"""
+	streetAddress1: String!
+
+	"""
+	streetAddress2 is the appeal street address 2.
+	"""
+	streetAddress2: String
+
+	"""
+	trackAppeals is list of tracks that are being appealed.
+	"""
+	trackAppeals: [TrackAppealRequestInput!]!
+
+	"""
+	videoID is the id of the vod that this appeal is for.
+	"""
+	videoID: ID!
+
+	"""
+	zipcode is the appeal zipcode.
+	"""
+	zipcode: String!
+}
+
+"""
+Inputs for the mutation. channel ID and a list of phrases to be deleted.
+"""
+input DeleteChannelBlockedTermInput {
+	"""
+	channelID is the owner of the term being deleted.
+	"""
+	channelID: ID!
+
+	"""
+	phrases is the strings representation of the term being deleted.
+	"""
+	phrases: [String!]!
+}
+
+"""
+Inputs for the mutation. channel ID and a list of phrases to be deleted.
+"""
+input DeleteChannelPermittedTermInput {
+	"""
+	channelID is the ID of the owner of the permitted term being deleted.
+	"""
+	channelID: ID!
+
+	"""
+	phrases is the string representation of the term being deleted.
+	"""
+	phrases: [String!]!
+}
+
+"""
+Output from the DeleteModeratorComment mutation.
+"""
+input DeleteModeratorCommentInput {
+	"""
+	ID of the comment to be deleted.
+	"""
+	ID: ID!
+}
+
+input DenyRejectedChatMessageInput {
+	id: ID!
+}
+
+"""
+Input to the denyRejectedCheer mutation.
+"""
+input DenyRejectedCheerInput {
+	"""
+	Client-generated unique ID used to prevent a cheer from being re-sent (thus spending double bits).
+	The server will reject any request with an ID that has already been used.
+	"""
+	id: ID!
+
+	"""
+	ID of the user whose message is automodded.
+	"""
+	targetUserID: ID!
+}
+
+"""
+Required input to deny an unban request on a channel.
+"""
+input DenyUnbanRequestInput {
+	"""
+	ID of the unban request to be resolved.
+	"""
+	id: ID!
+
+	"""
+	Optional message from the resolver to be shown to the unban requester.
+	"""
+	resolverMessage: String
+}
+
+"""
+Defines AutoMod category levels for a Channel.
+"""
+input DetailedAutoModLevelsInput {
+	"""
+	This field will be a value between 0 and 4, inclusive.
+	"""
+	ableismLevel: Int
+
+	"""
+	This field will be a value between 0 and 4, inclusive.
+	"""
+	aggressionLevel: Int
+
+	"""
+	This field will be a value between 0 and 4, inclusive.
+	"""
+	homophobiaLevel: Int
+
+	"""
+	This field will be a value between 0 and 4, inclusive.
+	"""
+	misogynyLevel: Int
+
+	"""
+	This field will be a value between 0 and 4, inclusive.
+	"""
+	nameCallingLevel: Int
+
+	"""
+	This field will be a value between 0 and 4, inclusive.
+	"""
+	profanityLevel: Int
+
+	"""
+	This field will be a value between 0 and 4, inclusive.
+	"""
+	racismLevel: Int
+
+	"""
+	This field will be a value between 0 and 4, inclusive.
+	"""
+	sexualityLevel: Int
+}
+
+"""
+ModUserInput contains the parameters to add a user as a moderator to a channel.
+"""
+input ModUserInput {
+	"""
+	The channel that the user will be added as a moderator to.
+	"""
+	channelID: ID!
+
+	"""
+	The ID of the user that will be added as a moderator.
+	Either targetID or targetLogin must be provided.
+	"""
+	targetID: ID
+
+	"""
+	The login of the user that will be added as a moderator.
+	Either targetID or targetLogin must be provided.
+	"""
+	targetLogin: String
+}
+
+input ReportContentInput {
+	"""
+	Content type being reported.
+	"""
+	content: ReportContentType!
+
+	"""
+	ID of the content being reported.
+	"""
+	contentID: ID!
+
+	"""
+	The description of the report.
+	"""
+	description: String!
+
+	"""
+	Extra (content specific) data for the report.
+	"""
+	extra: String!
+
+	"""
+	Extra arguments required for NetzDG reporting.
+	"""
+	netzDGArgs: ReportContentNetzDGInput
+
+	"""
+	The reason ID for the report.
+	"""
+	reason: ID!
+
+	"""
+	ID of the user being reported.
+	"""
+	targetID: ID!
+
+	"""
+	The path taken through the report wizard.
+	"""
+	wizardPath: [String!]
+}
+
+"""
+Extra fields that are required for NetzDG reporting.
+"""
+input ReportContentNetzDGInput {
+	"""
+	Who the reporter thinks the offending content is directed to.
+	"""
+	contentDirectedTo: ReportContentNetzDGContentDirectedTo!
+
+	"""
+	The email address of the reporter.
+	"""
+	reporterEmail: String!
+
+	"""
+	Who the reporter is reporting on behalf of.
+	"""
+	reportingFor: ReportContentNetzDGReportingFor!
+}
+
+"""
+Input to the reportWhisper mutation.
+"""
+input ReportWhisperInput {
+	"""
+	The description of the report.
+	"""
+	description: String!
+
+	"""
+	The reason option for the report.
+	"""
+	reason: String!
+
+	"""
+	ID of the user being reported.
+	"""
+	targetID: ID!
+
+	"""
+	The path taken through the report wizard.
+	"""
+	wizardPath: [String!]
+}
+
+input ReportWhisperThreadInput {
+	"""
+	Reason why the user is reporting the thread.
+	"""
+	reason: String
+
+	"""
+	ID of user being reported.
+	"""
+	targetUserID: ID!
+
+	"""
+	ID of thread to report.
+	"""
+	threadID: ID!
+}
+
+input SetChannelShieldModeStatusInput {
+	channelID: ID!
+	shieldModeStatus: ShieldModeStatus!
+}
+
+"""
+The required input to set a user's deleted message display setting.
+"""
+input SetDeletedMessageDisplaySettingInput {
+	"""
+	The desired deleted message display setting to be saved.
+	"""
+	deletedMessageDisplaySetting: DeletedMessageDisplaySetting!
+}
+
+"""
+The required input to set a role's moderator logs' access.
+"""
+input SetModLogsAccessInput {
+	"""
+	The access level to moderator logs to be given to the role.
+	"""
+	accessLevel: ModLogsAccessLevel!
+
+	"""
+	The Channel for which to set moderator log access.
+	"""
+	channelID: ID!
+
+	"""
+	The user role for which to set the moderator log access permission.
+	"""
+	channelRole: ChannelUserRole!
+}
+
+"""
+The required input to set a user's mod view settings relating to turorial.
+"""
+input SetModViewSettingsInput {
+	"""
+	The time the tutorial on the mod view page was seen.
+	"""
+	tutorialSeenAt: Time!
+
+	"""
+	The viewed state of the tutorial on the mod view page.
+	"""
+	tutorialState: TutorialState!
+}
+
+"""
+Required input to set unban requests settings on a channel.
+"""
+input SetUnbanRequestsSettingsInput {
+	"""
+	The channel on which to update settings for.
+	"""
+	channelID: ID!
+
+	"""
+	The amount of time after a ban before an unban request can be made.
+	"""
+	cooldownMinutes: Int!
+
+	"""
+	Whether unban requests are allowed to be created on the channel.
+	"""
+	isEnabled: Boolean!
+}
+
+"""
+TrackAppealRequestInput the details needs about which track to appeal.
+"""
+input TrackAppealRequestInput {
+	"""
+	audibleMagicResponseID is the ID of the audible magic response.
+	"""
+	audibleMagicResponseID: ID!
+
+	"""
+	reason is the reason the track is being appealed.
+	"""
+	reason: String!
+}
+
+"""
+Optional filters that can be applied to an unban requests query.
+"""
+input UnbanRequestsOptions {
+	"""
+	The order of the results, either oldest first or newest first.
+	"""
+	order: UnbanRequestsSortOrder = NEWEST
+
+	"""
+	Filter results to only requests of this status.
+	"""
+	status: UnbanRequestStatus
+
+	"""
+	Filter results to only requests from this user.
+	"""
+	userID: ID
+}
+
+input UnbanUserFromChatRoomInput {
+	bannedUserLogin: String!
+	channelID: ID!
+}
+
+"""
+UnmodUserInput contains the parameters to remove a user as a moderator to a channel.
+"""
+input UnmodUserInput {
+	"""
+	The channel that the user will be removed as a moderator to.
+	"""
+	channelID: ID!
+
+	"""
+	The ID of the user that will be removed as a moderator.
+	Either targetID or targetLogin must be provided.
+	"""
+	targetID: ID
+
+	"""
+	The login of the user that will be removed as a moderator.
+	Either targetID or targetLogin must be provided.
+	"""
+	targetLogin: String
+}
+
+"""
+Defines AutoMod category level settings for a Channel, either overallLevel or detailedAutoModLevels should be non null.
+"""
+input UpdateAutoModLevelsInput {
+	"""
+	String ID of the channel AutoModProperties are being updated for.
+	"""
+	channelID: ID!
+
+	"""
+	This field represents the detailed AutoMod category settings, which may map to an overallLevel.
+	"""
+	detailedLevels: DetailedAutoModLevelsInput
+
+	"""
+	This field will be a value between 0 and 4, inclusive, it is not required.
+	"""
+	overallLevel: Int
+}
+
+input UpdateAutoModPropertiesInput {
+	"""
+	These fields should be values between 0 and 6 inclusive.
+	"""
+	aggressiveLevel: Int!
+
+	"""
+	String ID of the channel AutoModProperties are being updated for.
+	"""
+	channelID: String!
+	identityLevel: Int!
+	profanityLevel: Int!
+	sexualLevel: Int!
+}
+
+input WarnUserInChatRoomInput {
+	channelID: ID!
+	targetUserLogin: String!
+	reason: String!
+	chatRulesCited: [String!]!
+}

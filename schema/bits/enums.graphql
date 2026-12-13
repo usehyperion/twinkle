@@ -1,0 +1,521 @@
+"""
+Represents the state of the notification.
+"""
+enum BitsBadgeTierNotificationState {
+	"""
+	User dismissed the notification.
+	"""
+	SKIPPED
+
+	"""
+	User shared the notification with chat.
+	"""
+	SHARED
+
+	"""
+	Notification should be shown to user.
+	"""
+	SHOW
+}
+
+"""
+Possible sort orders for lists of bits events.
+"""
+enum BitsEventSort {
+	"""
+	Sort the bits events by amount.
+	"""
+	AMOUNT
+
+	"""
+	Sort the bits events by date.
+	"""
+	DATE
+}
+
+"""
+Possible sort directions for lists of bits events.
+"""
+enum BitsEventSortDirection {
+	"""
+	Sort in descending order.
+	"""
+	DESC
+
+	"""
+	Sort in ascending order.
+	"""
+	ASC
+}
+
+"""
+Bits event type.
+"""
+enum BitsEventType {
+	"""
+	Event for giving bits to broadcaster.
+	"""
+	GIVE_BITS_TO_BROADCASTER
+
+	"""
+	Event for using bits on extension.
+	"""
+	USE_BITS_ON_EXTENSION
+
+	"""
+	Event for using bits on poll.
+	"""
+	USE_BITS_ON_POLL
+
+	"""
+	Unknown event type.
+	"""
+	UNKNOWN
+}
+
+"""
+BitsOfferType is the kind of offer.
+"""
+enum BitsOfferType {
+	"""
+	AD is an advertisement or other engagement that can be watched to earn bits.
+	"""
+	AD
+
+	"""
+	BUNDLE is a standard package of bits that can be purchased for a price.
+	"""
+	BUNDLE
+}
+
+"""
+Enum of payment method types.
+"""
+enum BitsPaymentMethodType {
+	"""
+	Paypal.
+	"""
+	PAYPAL
+
+	"""
+	Amazon Pay.
+	"""
+	AMAZON_PAY
+
+	"""
+	Xsolla.
+	"""
+	XSOLLA
+}
+
+"""
+An enumerable that identifies the checkout provider the customer is using.
+"""
+enum BitsProductProvider {
+	"""
+	Amazon checkout.
+	"""
+	AMAZON
+
+	"""
+	Android IAP.
+	"""
+	ANDROID
+
+	"""
+	iOS IAP.
+	"""
+	IOS
+
+	"""
+	Paypal checkout.
+	"""
+	PAYPAL
+
+	"""
+	Xsolla checkout.
+	"""
+	XSOLLA
+}
+
+"""
+Possible errors when retrieving bits product purchase info.
+"""
+enum BitsProductPurchaseInfoErrorCode {
+	"""
+	An unexpected internal server error occurred.
+	"""
+	INTERNAL_SERVER_ERROR
+
+	"""
+	The user is unauthorized to view purchase info.
+	"""
+	USER_UNAUTHORIZED
+
+	"""
+	The Pricing ID is not found (404).
+	"""
+	PRICING_ID_NOT_FOUND
+
+	"""
+	Cannot determine User Residence. Either billing address and IP doesn't match or
+	user doesn't have country of resident declared (409).
+	"""
+	UNKNOWN_USER_RESIDENCE
+
+	"""
+	The billing info could not be found for the user and provider (410).
+	"""
+	BILLING_INFO_NOT_FOUND
+
+	"""
+	User is not eligible to purchase bits in this region (422).
+	"""
+	PURCHASE_INELIGIBLE
+}
+
+"""
+An enumerable that identifies bits product types.
+"""
+enum BitsProductType {
+	"""
+	A product that has to be purchased.
+	"""
+	PURCHASED_PRODUCT
+
+	"""
+	An unknown product type.
+	"""
+	UNKNOWN
+}
+
+"""
+An enumerable that dictates user's Bits usage state.
+"""
+enum BitsUserState {
+	"""
+	The user has never used or acquired Bits.
+	"""
+	NEW_USER
+
+	"""
+	The user has acquired Bits (purchased, watched ads, etc.) but has never used it.
+	"""
+	ACQUIRED
+
+	"""
+	The user has never used or acquired Bits, but clicked "Skip" button to skip the first user experience.
+	"""
+	SKIPPED
+
+	"""
+	The user has cheered before.
+	"""
+	CHEERED
+
+	"""
+	The user state is unknown.
+	"""
+	UNKNOWN
+}
+
+"""
+The supported cheermote tier thresholds.
+"""
+enum CheermoteTierThreshold {
+	"""
+	Cheermote tier threshold requiring at least 1 Bit.
+	"""
+	TIER_1
+
+	"""
+	Cheermote tier threshold requiring at least 100 Bits.
+	"""
+	TIER_100
+
+	"""
+	Cheermote tier threshold requiring at least 1000 Bits.
+	"""
+	TIER_1000
+
+	"""
+	Cheermote tier threshold requiring at least 5000 Bits.
+	"""
+	TIER_5000
+
+	"""
+	Cheermote tier threshold requiring at least 10000 Bits.
+	"""
+	TIER_10000
+}
+
+"""
+CheermoteType is the kind of cheermore (custom vs 1st- or 3rd-party global).
+"""
+enum CheermoteType {
+	"""
+	The type for the generic "Cheer" action.
+	"""
+	DEFAULT
+
+	"""
+	Custom Channel Cheermotes.
+	"""
+	CUSTOM
+
+	"""
+	Sponsored Cheermotes.
+	"""
+	SPONSORED
+
+	"""
+	Charity Cheermotes.
+	"""
+	CHARITY
+
+	"""
+	First Party Cheermotes, like Kappa and BibleThump.
+	"""
+	FIRST_PARTY
+
+	"""
+	Third Party Cheermotes, like Muxy and BitBoss.
+	"""
+	THIRD_PARTY
+
+	"""
+	Cheermotes for display only. The cannot be cheered, but will be rendered in Chat.
+	"""
+	DISPLAY_ONLY
+
+	"""
+	The type for the anonymous cheer action.
+	"""
+	ANONYMOUS
+
+	"""
+	Unknown cheermote type, we only return this if we get a bad cheermote,
+	we decided this is better than erroring the whole response, the front end should treat this the same as DISPLAY_ONLY.
+	"""
+	UNKNOWN
+}
+
+"""
+Possible error codes for DeleteCheermoteTierError.
+"""
+enum DeleteCheermoteTierErrorCode {
+	"""
+	The user is not allowed to delete this cheermote tier.
+	"""
+	PERMISSION_DENIED
+
+	"""
+	Unknown error.
+	"""
+	UNKNOWN
+}
+
+"""
+Validation error status codes.
+"""
+enum SendCheerValidationErrorCode {
+	"""
+	Bits amount is below the minimum.
+	"""
+	AMOUNT_BELOW_MIN_BITS
+
+	"""
+	The message was auto modded.
+	"""
+	AUTO_MOD_MESSAGE
+
+	"""
+	The channel was ineligible for receiving bits.
+	"""
+	CHANNEL_INELIGIBLE
+
+	"""
+	The emote amount was below the minimum bits emote amount.
+	"""
+	EMOTE_AMOUNT_BELOW_MIN_BITS
+
+	"""
+	The user has insufficient balance.
+	"""
+	INSUFFICIENT_BALANCE
+
+	"""
+	The bits amount is invalid.
+	"""
+	INVALID_BITS_AMOUNT
+
+	"""
+	The bits message is invalid.
+	"""
+	INVALID_BITS_MESSAGE
+
+	"""
+	The event ID is invalid, probably because it's been used.
+	"""
+	INVALID_EVENT_ID
+
+	"""
+	The message length is greater than the max message length.
+	"""
+	MESSAGE_LENGTH_EXCEEDED
+
+	"""
+	The request has been throttled.
+	"""
+	REQUEST_THROTTLED
+
+	"""
+	The bits emotes that were sent were greater than the max allowed.
+	"""
+	TOO_LARGE_BITS_EMOTE
+
+	"""
+	The cheer was over the maximum cheer limit.
+	"""
+	TOO_LARGE_CHEER
+
+	"""
+	An unknown error has occurred, but it was a validation error.
+	"""
+	UNKNOWN
+
+	"""
+	The user is banned from bits.
+	"""
+	USER_BANNED
+
+	"""
+	The user is ineligible to send bits.
+	"""
+	USER_INELIGIBLE
+
+	"""
+	The use is suspended from sending bits.
+	"""
+	USER_SUSPENDED
+
+	"""
+	The message contained Zalgo text.
+	"""
+	ZALGO_MESSAGE
+
+	"""
+	The message was not processed due to an automodded pending cheer.
+	"""
+	AUTO_MOD_PENDING
+
+	"""
+	The message contained term(s) blocked by the channel.
+	"""
+	CHANNEL_BLOCKED_TERMS
+
+	"""
+	The anonymous message contained text that is invalid.
+	"""
+	INVALID_ANONYMOUS_MESSAGE
+
+	"""
+	The bits message contained an anonymous cheermote when it's not allowed (ex: in public cheers).
+	"""
+	ANONYMOUS_CHEERMOTE_NOT_ALLOWED
+}
+
+"""
+Trigger type determines what type of events activate the trigger.
+"""
+enum TriggerType {
+	"""
+	CHEER type trigger is activated by cheer events.
+	"""
+	CHEER
+}
+
+"""
+Possible error codes returned for updating bits badges.
+"""
+enum UpdateBitsBadgeTiersErrorCode {
+	"""
+	Invalid parameters in the request.
+	"""
+	INVALID_PARAMETER
+
+	"""
+	Badge title is too long.
+	"""
+	BADGE_TITLE_EXCEEDS_CHARACTER_LIMIT
+
+	"""
+	Badge title did not pass moderation check.
+	"""
+	BADGE_TITLE_FAILED_MODERATION
+
+	"""
+	The emote code submitted collides with an existing emote code.
+	"""
+	EMOTE_CODE_ALREADY_EXISTS
+
+	"""
+	The emote code submitted is unacceptable (contains offensive, banned, or "bad" words, which violates guidelines).
+	"""
+	EMOTE_CODE_UNACCEPTABLE
+
+	"""
+	Data for least one of the image sizes is not provided.
+	"""
+	INCOMPLETE_BADGE_IMAGE_DATA
+
+	"""
+	Other errors returned from the service.
+	"""
+	UNKNOWN_ERROR
+}
+
+"""
+Possible error codes returned for updating a cheermote tier.
+"""
+enum UpdateCheermoteTierErrorCode {
+	"""
+	Only the cheermote owner is allowed to upload cheermotes.
+	"""
+	INVALID_OWNER
+
+	"""
+	The uploaded image assets could not be parsed.
+	"""
+	INVALID_IMAGE_UPLOAD
+
+	"""
+	The uploaded image assets could not be found.
+	"""
+	EMOTE_IMAGE_NOT_FOUND
+
+	"""
+	There were not enough image assets supplied for the cheermote.
+	"""
+	NOT_ENOUGH_EMOTE_IMAGE_ASSETS
+
+	"""
+	There were more image assets supplied than required for the cheermote.
+	"""
+	TOO_MANY_EMOTE_IMAGE_ASSETS
+
+	"""
+	A static image asset was not supplied, but is required for the cheermote.
+	"""
+	EMOTE_MISSING_STATIC_ASSET
+
+	"""
+	An animated image asset was not supplied, but is required for the cheermote.
+	"""
+	EMOTE_MISSING_ANIMATED_ASSET
+
+	"""
+	Other errors returned from the service.
+	"""
+	UNKNOWN_ERROR
+}

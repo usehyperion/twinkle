@@ -1,0 +1,530 @@
+"""
+AcceptProgramAgreementPayload is the payload returned after accepting a program agreement.
+"""
+type AcceptProgramAgreementPayload {
+	"""
+	Describes error that occured while accepting a program agreement.
+	"""
+	error: AcceptProgramAgreementError
+
+	"""
+	New workflow state.
+	"""
+	workflow: PayoutOnboardingWorkflow
+}
+
+"""
+Information regarding an Amazon Associates store.
+"""
+type AssociatesStore {
+	ID: ID!
+
+	"""
+	Whether the owner of this store is enabled to recieve payments.
+	"""
+	isPayoutEnabled: Boolean
+
+	"""
+	The store ID tag.
+	"""
+	storeID: String
+}
+
+"""
+CancelPayoutOnboardingWorkflowPayload is the payload returned after canceling a payout onboarding workflow.
+"""
+type CancelPayoutOnboardingWorkflowPayload {
+	"""
+	A new workflow status.
+	"""
+	workflow: PayoutOnboardingWorkflow
+}
+
+"""
+Whether or not the partnership application submission to was successful.
+The result of a createPartnershipApplicationInput mutation.
+"""
+type CreatePartnershipApplicationPayload {
+	"""
+	A successful creation returns the partnership application.
+	A failed creation returns null.
+	"""
+	partnershipApplication: PartnershipApplication
+}
+
+"""
+DEPRECATED.
+"""
+type Partnership {
+	isPartner: Boolean @deprecated
+}
+
+"""
+PartnershipApplication is a submitted partnership application.
+"""
+type PartnershipApplication {
+	"""
+	ID of the user that submitted the application,
+	provided purely for the convenience of invalidating GraphQL client caches.
+	"""
+	id: ID!
+
+	"""
+	A submitted application currently can only be unresolved or resolved:
+
+	- A null resolvedAt timestamp means that the application is unresolved and may be under review.
+
+	- A non-null resolvedAt means that the application has been resolved, either approved or rejected.
+	  A user with an approved application may now start the partnership on-boarding flow.
+	"""
+	resolvedAt: Time
+}
+
+"""
+Associated metrics for the "Path to Affiliate" quest.
+"""
+type PathToAffiliate {
+	"""
+	Average viewers needed to complete the quest.
+	"""
+	averageViewers: QuestGoalFloat
+
+	"""
+	Image URL for the quest's badge.
+	"""
+	badgeURL: String
+
+	"""
+	Time that this quest was completed.
+	"""
+	completedAt: Time
+
+	"""
+	Number of followers needed to complete the quest. Evaluated at a 6 month
+	period. All other metrics are evaluated in 30 day periods.
+	"""
+	followers: QuestGoalInt
+
+	"""
+	Number of hours streamed needed to complete the quest.
+	"""
+	hoursStreamed: QuestGoalFloat
+
+	"""
+	Number of unique days needed to complete the quest.
+	"""
+	uniqueDaysStreamed: QuestGoalInt
+
+	"""
+	Current state of the user's affiliate invitation.
+	"""
+	affiliateInvitationStatus: AffiliateInvitationStatus
+}
+
+"""
+Payout Status is the payout status of the creator for all non-earnings related issues.
+"""
+type PayableStatus {
+	"""
+	Whether or not the user is able to be paid out.
+	"""
+	isPayable: Boolean!
+}
+
+"""
+Payout Information.
+"""
+type Payout {
+	"""
+	Payout History Information.
+	"""
+	history: PayoutHistory
+}
+
+"""
+Payout Balance is the amount accrued by the user since their last Payout.
+"""
+type PayoutBalance {
+	"""
+	Currency for the user.
+	"""
+	currency: String!
+
+	"""
+	Amount of total earnings accrued since last payout for user.
+	"""
+	currentPayoutBalanceAmount: Float!
+
+	"""
+	Month for the current payout balance.
+	"""
+	month: Int!
+
+	"""
+	Year for the current payout balance.
+	"""
+	year: Int!
+}
+
+"""
+Payout History Information.
+"""
+type PayoutHistory {
+	"""
+	Url for Tipalti payout history iframe.
+	"""
+	iframeURL: String
+}
+
+"""
+PayoutInvite describes a user's invite to a payout program.
+"""
+type PayoutInvite {
+	"""
+	The payout program category the user has been invited to.
+	"""
+	category: PayoutOnboardingCategory
+
+	"""
+	A PayoutInvite's unique ID.
+	"""
+	id: ID!
+
+	"""
+	Whether or not this payout invite is for the affiliate program.
+	"""
+	isForAffiliate: Boolean!
+
+	"""
+	Whether or not this payout invite is for the extensions developer program.
+	"""
+	isForExtensionsDeveloper: Boolean!
+
+	"""
+	Whether or not this payout invite is for the partner program.
+	"""
+	isForPartner: Boolean!
+
+	"""
+	Whether or not the payout invite was created through the legacy onboarding flow.
+	"""
+	isLegacy: Boolean!
+
+	"""
+	The payout onboarding workflow for this payout invite.
+	"""
+	workflow: PayoutOnboardingWorkflow
+}
+
+"""
+PayoutOnboardingWorkflow describes the workflow details while a user is onboarding into a payout program.
+"""
+type PayoutOnboardingWorkflow {
+	"""
+	The current step at which this workflow is at.
+	"""
+	currentStep: PayoutOnboardingStep!
+
+	"""
+	A PayoutOnboardingWorkflow's unique ID.
+	"""
+	id: ID!
+
+	"""
+	The URL for a user to update their payout settings. A redirectURL is the URL
+	where the user will be redirected to after updating their payout settings.
+	"""
+	payoutSettingsURL(redirectURL: String): String!
+
+	"""
+	The registration information submitted by the user for this workflow.
+	"""
+	registration: PayoutRegistration
+
+	"""
+	Describes a user's tax interview information while completing their payout onboarding.
+	"""
+	taxInterview(type: TaxInterviewType!, returnURL: String!): TaxInterview
+
+	"""
+	Lists the fields that were mismatched during the registration and tax interview steps.
+	"""
+	taxMismatchErrors: [TaxMismatchError!]
+
+	"""
+	The timestamp when the workflow was most recently updated.
+	"""
+	timestamp: Time!
+}
+
+"""
+Describes the payout plan a user has when enrolled into a payout program.
+"""
+type PayoutPlan {
+	"""
+	The category applied for this payout plan.
+	"""
+	category: PayoutCategory!
+
+	"""
+	Describes whether or not this payout plan is receiving revenue.
+	"""
+	isReceivingRevenue: Boolean!
+
+	"""
+	Lists tags to further describe this type of payout plan.
+	"""
+	tags: [PayoutPlanTag!]
+}
+
+"""
+PayoutRegistration describes the personal information a user submitted while onboarding into a payout program.
+"""
+type PayoutRegistration {
+	"""
+	Birthdate submitted by the user while registering into a payout program.
+	"""
+	birthdate: Time!
+
+	"""
+	City submitted by the user while registering into a payout program.
+	"""
+	city: String!
+
+	"""
+	Company Name submitted by the user while registering into a payout program.
+	"""
+	companyName: String
+
+	"""
+	Country Code (ISO-3166) submitted by the user while registering into a payout program.
+	"""
+	countryCode: String!
+
+	"""
+	Email submitted by the user while registering into a payout program.
+	"""
+	email: String!
+
+	"""
+	First Name submitted by the user while registering into a payout program.
+	"""
+	firstName: String!
+
+	"""
+	Last Name submitted by the user while registering into a payout program.
+	"""
+	lastName: String!
+
+	"""
+	Middle Name submitted by the user while registering into a payout program.
+	"""
+	middleName: String
+
+	"""
+	Parent Email submitted by the under age user while registering into a payout program.
+	"""
+	parentEmail: String
+
+	"""
+	Parent Name submitted by the under age user while registering into a payout program.
+	"""
+	parentName: String
+
+	"""
+	Postal submitted by the user while registering into a payout program.
+	"""
+	postal: String
+
+	"""
+	State Code submitted by the user while registering into a payout program.
+	"""
+	stateCode: String
+
+	"""
+	Primary Address submitted by the user while registering into a payout program.
+	"""
+	streetAddress: String!
+
+	"""
+	Secondary Address submitted by the user while registering into a payout program.
+	"""
+	streetAddress2: String
+}
+
+"""
+ProgramAgreement describes the End User License Agreement associated with a user's current payout plan.
+"""
+type ProgramAgreement {
+	"""
+	Agreement body in HTML.
+	"""
+	body: String!
+
+	"""
+	Agreement type accepted by the user.
+	"""
+	type: PayoutOnboardingCategory!
+
+	"""
+	Agreement version (e.g. "v1").
+	"""
+	version: String!
+}
+
+"""
+RegisterPayoutInformationError describes the error that occured when registering
+a user's payout information during payout onboarding.
+"""
+type RegisterPayoutInformationError {
+	"""
+	Code to describe error that occurred while registering payout information.
+	"""
+	code: RegisterPayoutInformationErrorCode!
+
+	"""
+	Lists any field names that have an invalid format.
+	"""
+	invalidFields: [RegisterPayoutInformationFieldName!]
+}
+
+"""
+RegisterPayoutInformationPayload is the updated workflow after registration is accepted.
+"""
+type RegisterPayoutInformationPayload {
+	"""
+	Describes error that occured when registering payout information.
+	"""
+	error: RegisterPayoutInformationError
+
+	"""
+	New workflow state.
+	"""
+	workflow: PayoutOnboardingWorkflow
+}
+
+"""
+Revenue configuration data related to a subscription product.
+"""
+type RevenueConfig {
+	"""
+	Unique identifier for the revenue configuration.
+	"""
+	id: ID!
+
+	"""
+	0-100 percent value of revenue the broadcaster will earn.
+	"""
+	splitPercent: Int!
+
+	"""
+	Start time of when the revenue split configuration takes effect.
+	"""
+	startAt: Time
+}
+
+"""
+StartPayoutOnboardingWorkflowPayload returns a new workflow when starting payout onboarding.
+"""
+type StartPayoutOnboardingWorkflowPayload {
+	"""
+	A new workflow status.
+	"""
+	workflow: PayoutOnboardingWorkflow
+}
+
+"""
+TaxInterview describes the information for a user's Amazon tax interview during payout onboarding.
+"""
+type TaxInterview {
+	"""
+	Amazon tax interview account ID.
+	"""
+	accountID: ID! @deprecated(reason: "Use interview options instead")
+
+	"""
+	Amazon tax interview client ID.
+	"""
+	clientID: ID! @deprecated(reason: "Use interview options")
+
+	"""
+	Legal name of the user completing the Amazon tax interview.
+	"""
+	governmentAlias: String! @deprecated(reason: "Use interview options")
+
+	"""
+	The preferred locale for user in the accepted format to initate the Amazon tax interview (e.g. "en_US").
+	"""
+	locale: String! @deprecated(reason: "Use interview options instead")
+
+	"""
+	List of key value pairs that were used to generate the signature.
+	"""
+	options: [TaxInterviewOption!]
+
+	"""
+	Unique signature to initiate the Amazon tax interview.
+	"""
+	signature: String!
+
+	"""
+	The type of Amazon tax interview.
+	"""
+	type: TaxInterviewType! @deprecated(reason: "Use interview options instead")
+
+	"""
+	The URL for user to begin their Amazon tax interview.
+	"""
+	url: String!
+}
+
+"""
+TaxInterviewOption is a key value pair type used by the tax interview.
+Each option represents a form value that musted be passed to the argon website.
+"""
+type TaxInterviewOption {
+	"""
+	The name of the option.
+	"""
+	key: String!
+
+	"""
+	The option value.
+	"""
+	value: String!
+}
+
+"""
+Represents a tax jurisdiction from which a final price was calculated.
+"""
+type TaxRegion {
+	"""
+	Tax country, required for the TaxRegion object type.
+	"""
+	countryCode: String!
+
+	"""
+	Tax state if applicable.
+	"""
+	state: String
+
+	"""
+	Tax zip code if applicable.
+	"""
+	zipCode: String
+}
+
+"""
+Withholding Tax Detail is the withholding tax rates for the creator.
+"""
+type WithholdingTaxDetail {
+	"""
+	Government royalty tax rate applied to user's earnings.
+	"""
+	royaltyTaxRate: Float!
+
+	"""
+	Government service tax rate applied to user's earnings.
+	"""
+	serviceTaxRate: Float!
+}

@@ -1,0 +1,2024 @@
+"""
+The result of an activateExtension mutation.
+"""
+type ActivateExtensionPayload {
+	"""
+	The resulting list of installed extensions after the activation.
+	"""
+	installedExtensions: [ExtensionInstallation!]!
+}
+
+"""
+A list of all installed extensions on the channel after an applyExtensionActivations mutation.
+"""
+type ApplyExtensionActivationsPayload {
+	"""
+	The list of all installed extensions on the channel after an applyExtensionActivations mutation
+	with their new activation state.
+	"""
+	installedExtensions: [ExtensionInstallation!]!
+}
+
+"""
+AssignExtensionBillingManagerError is the error associated with AssignExtensionBillingManager.
+"""
+type AssignExtensionBillingManagerError {
+	"""
+	The associated error code.
+	"""
+	code: AssignExtensionBillingManagerErrorCode!
+}
+
+"""
+Payload retuned from the mutation.
+"""
+type AssignExtensionBillingManagerPayload {
+	"""
+	The possible error returned from the service.
+	"""
+	error: AssignExtensionBillingManagerError
+
+	"""
+	The updated extension.
+	"""
+	extensionClient: ExtensionClient
+}
+
+"""
+The result of a BeginUseBitsInExtension mutation.
+"""
+type BeginUseBitsInExtensionPayload {
+	"""
+	The user's balance.
+	"""
+	balance: Int
+
+	"""
+	How many bits are required for this.
+	"""
+	bitsRequired: Int
+
+	"""
+	Does the front end need to prompt the user.
+	"""
+	isPromptRequired: Boolean
+
+	"""
+	The new transaction ID for this spend.
+	"""
+	transactionID: ID
+}
+
+"""
+CloneExtensionDiscoveryDataPayload returns any errors that occur during the copying of the discovery data.
+"""
+type CloneExtensionDiscoveryDataPayload {
+	"""
+	The error when the mutation fails to update an extension.
+	"""
+	error: CloneExtensionDiscoveryDataError
+
+	"""
+	The updated extension discovery data.
+	"""
+	manifest: ExtensionVersionDiscoveryManifest
+}
+
+"""
+CloneExtensionManifestPayload returns any errors that occur during update and the new manifest.
+"""
+type CloneExtensionManifestPayload {
+	"""
+	The error when the mutation fails to update an extension.
+	"""
+	error: CloneExtensionManifestError
+
+	"""
+	The updated extension manifest.
+	"""
+	manifest: ExtensionManifest
+}
+
+"""
+The view configuration of an extension if the component anchor is supported.
+"""
+type ComponentView implements ExtensionView {
+	"""
+	Specifies the width of a component extension in relation to it's targetHeight and aspectRatioY.
+
+	NOTE:  targetHeight and aspectRatio will replace aspectHeight and aspectWidth.
+	       however, since both will be used for a short time during the rollout of the new UI,
+	       aspectWidth and aspectHeight will not be deprecated until later.
+	"""
+	aspectRatioX: Int!
+
+	"""
+	Specifies the height of a component extension in relation to it's targetHeight and aspectRatioX.
+
+	NOTE:  targetHeight and aspectRatio will replace aspectHeight and aspectWidth,
+	       however, since both will be used for a short time during the rollout of the new UI,
+	       aspectWidth and aspectHeight will not be deprecated until later.
+	"""
+	aspectRatioY: Int!
+
+	"""
+	Specifies whether or not the extension has the ability to link to external websites.
+	"""
+	canLinkExternalContent: Boolean!
+
+	"""
+	Specifies whether to automatically scale the extension iframe using css zoom as the video
+	player dimensions change.
+	"""
+	hasAutoscale: Boolean!
+
+	"""
+	If Autoscale is true, this indicates the baseline width of the extension.
+	This fields is optional, but is required if hasAutoscale is true.
+	"""
+	scalePixels: Int
+
+	"""
+	The percentage of the available space (0-100) (between the top and bottom player controls)
+	that the extension aims to consume.
+
+	NOTE:  targetHeight and aspectRatio will replace aspectHeight and aspectWidth,
+	       however, since both will be used for a short time during the rollout of the new UI,
+	       aspectWidth and aspectHeight will not be deprecated until later.
+	"""
+	targetHeight: Int!
+
+	"""
+	Relative path of the HTML file to load for this view, used by devsite to specify the layout of assets.
+	"""
+	viewerPath: String!
+
+	"""
+	The URL which should be loaded in for the extension.
+	"""
+	viewerURL: String!
+}
+
+"""
+ConfigView holds the view configuration of an extension if the config page is supported.
+"""
+type ConfigView implements ExtensionView {
+	"""
+	Specifies whether or not the extension has the ability to link to external websites.
+	"""
+	canLinkExternalContent: Boolean!
+
+	"""
+	Relative path of the HTML file to load for this view, used by devsite to specify the layout of assets.
+	"""
+	viewerPath: String!
+
+	"""
+	The URL which should be loaded in for the extension.
+	"""
+	viewerURL: String!
+}
+
+"""
+CreateBitsChallengeConditionForExtensionPayload returns the new condition that was created.
+"""
+type CreateBitsChallengeConditionForExtensionPayload {
+	"""
+	The newly created condition.
+	"""
+	condition: ChallengeCondition
+
+	"""
+	If present, there was an error in the request.
+	"""
+	error: CreateChallengeConditionError
+}
+
+"""
+CreateBitsChallengeConditionParticipantForExtensionPayload returns the new condition participant that was created.
+"""
+type CreateBitsChallengeConditionParticipantForExtensionPayload {
+	"""
+	The newly created condition participant.
+	"""
+	conditionParticipant: ChallengeConditionParticipant
+
+	"""
+	If present, there was an error in the request.
+	"""
+	error: CreateChallengeConditionParticipantError
+}
+
+"""
+CreateExtensionClientPayload returns the created extension ID.
+"""
+type CreateExtensionClientPayload {
+	"""
+	The created extension client.
+	"""
+	client: ExtensionClient
+
+	"""
+	The error when the mutation fails to create an extension client.
+	"""
+	error: CreateExtensionClientError
+}
+
+"""
+CreateExtensionImageUploadInfoError is wrapper for error associated with the createExtensionImageUploadInfo mutation.
+"""
+type CreateExtensionImageUploadInfoError {
+	"""
+	Error code.
+	"""
+	code: CreateExtensionImageUploadInfoErrorCode!
+
+	"""
+	On TOO_MANY_UPLOAD_DISCOVERY_IMAGE, TOO_MANY_UPLOAD_LOGO_IMAGE
+	,TOO_MANY_UPLOAD_SCREENSHOT_IMAGE, TOO_MANY_UPLOAD_TASKBAR_IMAGE, the maximum
+	number of specific image allowed (existing + incoming).
+	"""
+	maximum: Int
+
+	"""
+	On NOT_ENOUGH_UPLOAD_DISCOVERY_IMAGE, NOT_ENOUGH_UPLOAD_LOGO_IMAGE
+	,NOT_ENOUGH_UPLOAD_SCREENSHOT_IMAGE, NOT_ENOUGH_UPLOAD_TASKBAR_IMAGE, the
+	minimum number of screenshots allowed (existing + incoming).
+	"""
+	minimum: Int
+}
+
+"""
+Returned information about images upload including URL to upload the image to.
+"""
+type CreateExtensionImageUploadInfoPayload {
+	"""
+	Url and UploadId for discovery.
+	"""
+	discovery: ExtensionImageUploadResponse
+
+	"""
+	The error when the mutation fails to create upload information.
+	"""
+	error: CreateExtensionImageUploadInfoError
+
+	"""
+	Url and UploadId for logo.
+	"""
+	logo: ExtensionImageUploadResponse
+
+	"""
+	Urls and UploadIds for screenshots.
+	"""
+	screenshots: [ExtensionImageUploadResponse]
+
+	"""
+	Url and UploadId for taskbar.
+	"""
+	taskbar: ExtensionImageUploadResponse
+}
+
+"""
+Returned information about zip file upload including URL to upload the zip to.
+"""
+type CreateExtensionZipUploadInfoPayload {
+	"""
+	The error when the mutation fails to upload a zip file.
+	"""
+	error: CreateExtensionZipUploadInfoError
+
+	"""
+	Url and UploadId for zip file.
+	"""
+	response: ExtensionZipUploadResponse
+}
+
+"""
+The resulting payload after a deactivateExtension mutation.
+"""
+type DeactivateExtensionPayload {
+	"""
+	The resulting extension installation record from the deactivate.
+	"""
+	installedExtension: ExtensionInstallation!
+}
+
+"""
+DeleteExtensionImagePayload returns the update Extension manifest.
+"""
+type DeleteExtensionImagePayload {
+	"""
+	The error when the mutation fails to update an extension.
+	"""
+	error: DeleteExtensionImageError
+
+	"""
+	The updated extension manifest.
+	"""
+	manifest: ExtensionManifest
+}
+
+"""
+The returned payload from the deleteExtension mutation.
+"""
+type DeleteExtensionPayload {
+	"""
+	Error response from the deleteExtension mutation.
+	null if the delete was successful.
+	"""
+	error: DeleteExtensionError
+}
+
+"""
+Returns nothing but an error, should one occur.
+"""
+type DeleteExtensionSecretsPayload {
+	"""
+	An useful error for the user.
+	"""
+	error: DeleteExtensionSecretsError
+}
+
+"""
+The result of a EndUseBitsInExtension mutation.
+"""
+type EndUseBitsInExtensionPayload {
+	"""
+	The user's new bits balance.
+	"""
+	balance: Int
+}
+
+"""
+Twitch Extension.
+"""
+type Extension {
+	"""
+	The anchor point the extension expects to render into on the client.
+	"""
+	anchor: ExtensionAnchor!
+
+	"""
+	A list of assets which the extension must have uploaded to the Twitch Extensions CDN.
+	"""
+	assetURLs: [String!]!
+
+	"""
+	The author of the extension as specified by the developer's extension manifest.
+	"""
+	authorName: String!
+
+	"""
+	The bits support level required by the broadcaster for the extension to operate.
+	"""
+	bitsSupportLevel: ExtensionBitsSupportLevel!
+
+	"""
+	The list of categories that the developer has set for the extension.
+	"""
+	categories: [ExtensionCategory!]!
+
+	"""
+	A single challenge condition associated with the specified extension.
+	"""
+	challengeCondition(input: ExtensionChallengeConditionByIDInput!): ChallengeCondition
+
+	"""
+	The list of challenge condition participants that are associated with this
+	extension for a particular condition participant owner and condition owner.
+	"""
+	challengeConditionParticipants(
+		first: Int = 100
+		after: Cursor
+		input: ExtensionChallengeConditionParticipantsInput!
+	): ExtensionChallengeConditionParticipantConnection
+
+	"""
+	The list of challenge conditions that are associated with this extension.
+	"""
+	challengeConditions(
+		first: Int = 100
+		after: Cursor
+		input: ExtensionChallengeConditionsInput!
+	): ExtensionChallengeConditionConnection
+
+	"""
+	The client ID of the extension. Also used as the non-composite, non-unique ID of an extension internally.
+	"""
+	clientID: ID!
+
+	"""
+	The URL which is used to preset the configuration experience of the extension.
+	"""
+	configURL: String!
+		@deprecated(
+			reason: "configURL should be captured from the config ExtensionView: Extension.views.config.viewerURL"
+		)
+
+	"""
+	The list of games that an extension is content-matched to. This list is managed internally by Twitch.
+	"""
+	contentMatchedGames: [Game!]
+
+	"""
+	The description of the extension specified by the developer's extension manifest
+	(max-length: 1024 characters).
+	"""
+	description: String!
+
+	"""
+	The list of games that an extension is associated to. This list is managed by the extension developer.
+	"""
+	games: [Game!]
+
+	"""
+	Whether the extension developer has turned on chat support for this extension.
+	"""
+	hasChatSupport: Boolean!
+
+	"""
+	Represents whether or not the developer of the extension would like to provide users with
+	the ability to link their identity with the extension.
+	"""
+	hasIdentityLinking: Boolean!
+
+	"""
+	The extension icon URLs used to visually represent the extension.
+	"""
+	iconURLs: ExtensionIcons!
+
+	"""
+	The extension ID which is a composite form of <clientID>:<version>.
+	"""
+	id: ID!
+
+	"""
+	Represents whether or not the extension supports bits monetization.
+	"""
+	isBitsEnabled: Boolean!
+
+	"""
+	The URL which is used to preset the live-dashboard experience of the extension.
+	"""
+	liveConfigURL: String!
+		@deprecated(
+			reason: "liveConfigURL should be captured from the liveConfig ExtensionView: Extension.views.liveConfig.viewerURL"
+		)
+
+	"""
+	The name of the extension specified by the developer's extension manifest
+	(max-length: 40 characters).
+	"""
+	name: String!
+
+	"""
+	The panel height specified by the developer's extension manifest -or- 300.
+	"""
+	panelHeight: Int!
+		@deprecated(
+			reason: "panelHeight should be captured from the panel ExtensionView: Extension.views.panel.height"
+		)
+
+	"""
+	The link to the extension's privacy policy as specified by the developer's extension manifest.
+	"""
+	privacyPolicyURL: String!
+
+	"""
+	Screenshots of the URL used to showcase the extension on extension details pages.
+	"""
+	screenshotURLs: [String!]!
+
+	"""
+	Represents whether the requesting user is able to install the extension.
+	"""
+	self: ExtensionSelfConnection
+
+	"""
+	The sku of the extension for monetizable extensions.
+	"""
+	sku: String!
+
+	"""
+	The current state of the extension in our approval process.
+	"""
+	state: ExtensionState!
+
+	"""
+	The subscription support level required by the broadcaster for the extension to operate.
+	"""
+	subscriptionsSupportLevel: ExtensionSubscriptionsSupportLevel!
+
+	"""
+	The summary of the extension specified by the developer's extension manifest
+	(max-length: 140 characters).
+	"""
+	summary: String!
+
+	"""
+	The support contact email as specified by the developer's extension manifest.
+	"""
+	supportEmail: String!
+
+	"""
+	End-user license agreement terms of service URL.
+	"""
+	termsURL: String!
+
+	"""
+	The vendor code of the extension for monetizable extensions.
+	"""
+	vendorCode: String!
+
+	"""
+	The current version of the extension specified by the developer's extension manifest.
+	"""
+	version: String!
+
+	"""
+	The URL which is used to preset the viewer experience of the extension.
+	"""
+	viewerURL: String!
+		@deprecated(
+			reason: "viewerURL should be captured from the ExtensionView corresponding with the Extension's specified anchor"
+		)
+
+	"""
+	The UI configurations of each supported view of the extension.
+	"""
+	views: ExtensionViews!
+
+	"""
+	The list of URLs an extension can link to while loaded in the configuration experience.
+	"""
+	whitelistedConfigURLs: [String!]!
+
+	"""
+	The list of URLs a panel extension can link to while loaded in the viewer experience.
+	"""
+	whitelistedPanelURLs: [String!]!
+}
+
+"""
+The current activation configuration for an installed extension.
+"""
+type ExtensionActivationConfig {
+	"""
+	The anchor that the installation has been activated into. If not activated into a slot,
+	the value will be null.
+	"""
+	anchor: ExtensionAnchor
+
+	"""
+	The slot that the installation has been activated into. If not activated into a slot,
+	the value will be null.
+	"""
+	slot: String
+
+	"""
+	The activation state of the extension installation.
+	"""
+	state: ActivationState!
+
+	"""
+	The horizontal positioning of the left side of the component extension from the left side
+	of the visible video space as a fixed-point percentage (ie: 5742 would represent 57.42 percent).
+	"""
+	x: Int
+
+	"""
+	The vertical positioning of the top side of the component extension from the top side
+	of the visible video space as a fixed-point percentage (ie: 5742 would represent 57.42 percent).
+	"""
+	y: Int
+}
+
+"""
+ExtensionAssetManifest is data related to the assets of an extension.
+"""
+type ExtensionAssetManifest {
+	"""
+	Hash of the asset zip file.
+	"""
+	assetHash: String!
+
+	"""
+	Base URI used for extensions out of local test.
+	"""
+	baseURI: String
+
+	"""
+	The name of the file that was uploaded.
+	"""
+	fileName: String
+
+	"""
+	The size of the file that was uploaded.
+	"""
+	fileSize: String
+
+	"""
+	The time that the assets were uploaded.
+	"""
+	uploadedAt: Time
+
+	"""
+	The user that uploaded the assets.
+	"""
+	uploader: User
+}
+
+"""
+ExtensionCapabilities contains data about what an Extension can do, in general, and at the time of interaction.
+"""
+type ExtensionCapabilities {
+	"""
+	The bit support level required by the broadcaster for the extension to operate. Defaults to "NONE".
+	"""
+	bitsSupportLevel: ExtensionBitsSupportLevel!
+
+	"""
+	Location of configuration.
+	"""
+	configurationLocation: ExtensionConfigurationLocation!
+
+	"""
+	Does this extension use bits.
+	"""
+	hasBitsSupport: Boolean!
+
+	"""
+	Does this extension support chat.
+	"""
+	hasChatSupport: Boolean!
+
+	"""
+	Required configuration string.
+	"""
+	requiredConfiguration: String!
+
+	"""
+	The subscription support level required by the broadcaster for the extension to operate. Defaults to "NONE".
+	"""
+	subscriptionsSupportLevel: ExtensionSubscriptionsSupportLevel!
+
+	"""
+	Whitelists for restricting extension access and behavior.
+	"""
+	whitelists: ExtensionWhitelists
+
+	"""
+	Will this extension request an identity link.
+	"""
+	willRequestIdentityLink: Boolean!
+}
+
+"""
+An extension carousel.
+"""
+type ExtensionCarousel {
+	"""
+	List of entries associated with the carousel.
+	"""
+	entries: [ExtensionCarouselEntry!]!
+
+	"""
+	Unique ID of the carousel.
+	"""
+	id: ID!
+}
+
+"""
+An extension carousel entry.
+"""
+type ExtensionCarouselEntry {
+	"""
+	URL the user is directed to when clicking the carousel entry.
+	"""
+	clickThroughURL: String!
+
+	"""
+	Unique ID of the entry.
+	"""
+	id: ID!
+
+	"""
+	URL of the image to display for the carousel entry.
+	"""
+	imageURL: String!
+
+	"""
+	Text associated with the carousel entry.
+	"""
+	title: String!
+}
+
+"""
+An extension category.
+"""
+type ExtensionCategory {
+	"""
+	Description for what kind of extensions this category represents.
+	"""
+	description: String!
+
+	"""
+	The paginated list of extensions in the category.
+	"""
+	extensions(first: Int = 10, after: Cursor): ExtensionConnection
+
+	"""
+	The category ID which is uniquely generated.
+	"""
+	id: ID!
+
+	"""
+	Boolean value representing whether a category has been deleted.
+	"""
+	isDeleted: Boolean!
+
+	"""
+	Denotes that no updates can be made to the category and no extensions can be added to it.
+	"""
+	isReadOnly: Boolean!
+
+	"""
+	Boolean value representing whether this category should be hidden from listings.
+	"""
+	isVisible: Boolean!
+
+	"""
+	Human readable name for the Category.
+	"""
+	name: String!
+
+	"""
+	Display order for this category. Categories are returned in ascending order.
+	"""
+	order: Float!
+
+	"""
+	The URL-safe slug for the category. This slug may be used as the identifier to retrieve
+	categories from the root Query.
+	"""
+	slug: ID
+
+	"""
+	Enumerated value specifying how this category's content should be ordered. Popularity, manual, etc.
+	"""
+	sortKey: ExtensionCategorySortKey!
+
+	"""
+	Category Type which can be curated or developer.
+	"""
+	type: ExtensionCategoryType!
+}
+
+"""
+A paginated list of extension categories, and their metadata.
+"""
+type ExtensionCategoryConnection {
+	"""
+	The list of extension categories in this page.
+	"""
+	edges: [ExtensionCategoryEdge!]!
+
+	"""
+	Information about this page of extension categories.
+	"""
+	pageInfo: PageInfo!
+
+	"""
+	The total number of extension categories.
+	"""
+	totalCount: Int!
+}
+
+"""
+An element in a paginated list of extension categories and its metadata.
+"""
+type ExtensionCategoryEdge {
+	"""
+	Cursor represents the position of the current edge/node.
+	"""
+	cursor: Cursor!
+
+	"""
+	Node represents the extension category for the current edge.
+	"""
+	node: ExtensionCategory!
+}
+
+"""
+A paginated list of extension challenge conditions.
+"""
+type ExtensionChallengeConditionConnection {
+	"""
+	The elements of the paginated list.
+	"""
+	edges: [ExtensionChallengeConditionEdge!]!
+
+	"""
+	Information about this page.
+	"""
+	pageInfo: PageInfo!
+}
+
+"""
+An element in a paginated list of extension challenge conditions.
+"""
+type ExtensionChallengeConditionEdge {
+	"""
+	An opaque cursor identifying the edge's position in the paginated list.
+	"""
+	cursor: Cursor!
+
+	"""
+	The element node.
+	"""
+	node: ChallengeCondition!
+}
+
+"""
+A paginated list of extension challenge conditionParticipants.
+"""
+type ExtensionChallengeConditionParticipantConnection {
+	"""
+	The elements of the paginated list.
+	"""
+	edges: [ExtensionChallengeConditionParticipantEdge!]!
+
+	"""
+	Information about this page.
+	"""
+	pageInfo: PageInfo!
+}
+
+"""
+An element in a paginated list of extension challenge conditionParticipants.
+"""
+type ExtensionChallengeConditionParticipantEdge {
+	"""
+	An opaque cursor identifying the edge's position in the paginated list.
+	"""
+	cursor: Cursor!
+
+	"""
+	The element node.
+	"""
+	node: ChallengeConditionParticipant!
+}
+
+"""
+ExtensionClient is the authorization component of an extension.
+"""
+type ExtensionClient {
+	"""
+	A organization member assigned as a billing manager for this extension. Null
+	when extension is not an organization or the extension is not monetized.
+	"""
+	assignedBillingManager: OrganizationMember
+
+	"""
+	CreatedAt is the timestamp at which this client was created.
+	"""
+	createdAt: Time!
+
+	"""
+	ID is the OAuth ID representing the extension.
+	"""
+	id: ID!
+
+	"""
+	Name is the name of the extension.
+	"""
+	name: String!
+
+	"""
+	Organization is the Organization entity of the extension, it means which organization the extension belongs to.
+	"""
+	organization: Organization
+
+	"""
+	RedirectURI is the URI used for client redirect on OAuth login.
+	"""
+	redirectURI: String!
+}
+
+"""
+A paginated list of extension clients.
+"""
+type ExtensionClientConnection {
+	"""
+	The list of extension clients in this page.
+	"""
+	edges: [ExtensionClientEdge!]!
+
+	"""
+	Information about this page of extension clients.
+	"""
+	pageInfo: PageInfo!
+}
+
+"""
+An element in a paginated list of extension clients.
+"""
+type ExtensionClientEdge {
+	"""
+	Cursor represents the position of the current edge/node.
+	"""
+	cursor: Cursor!
+
+	"""
+	Node represents the extension client for the current edge.
+	"""
+	node: ExtensionClient!
+}
+
+"""
+ExtensionComment contains the data for the comment of an extension review.
+"""
+type ExtensionComment {
+	"""
+	The review comment text provided by the user.
+	"""
+	content: String!
+
+	"""
+	The ID of the recorded comment.
+	"""
+	id: ID!
+}
+
+"""
+The hosted configuration for an extension that comes from config service.
+"""
+type ExtensionConfiguration {
+	"""
+	The broadcaster-set, per-channel segment of the extension configuration.
+	"""
+	broadcaster: ExtensionConfigurationRecord
+
+	"""
+	The developer-set, per-channel segment of the extension configuration.
+	"""
+	developer: ExtensionConfigurationRecord
+
+	"""
+	The id of the extension that this configuration document belongs to.
+	"""
+	extensionID: ID!
+
+	"""
+	The developer-set segment of the extension configuration that affects all
+	installs of the extension.
+	"""
+	global: ExtensionConfigurationRecord
+}
+
+"""
+A single segment from the extensions configuration service.
+"""
+type ExtensionConfigurationRecord {
+	"""
+	The content of the configuration segment.
+	"""
+	content: String!
+
+	"""
+	The version of the configuration segment.
+	"""
+	version: String!
+}
+
+"""
+A paginated list of extensions, and its metadata.
+"""
+type ExtensionConnection {
+	"""
+	The list of extensions in this page.
+	"""
+	edges: [ExtensionEdge!]!
+
+	"""
+	Information about this page of extensions.
+	"""
+	pageInfo: PageInfo!
+
+	"""
+	The total number of extensions in the larger collection.
+	"""
+	totalCount: Int!
+}
+
+"""
+ExtensionDeveloperManifest is the developer specific extension data.
+"""
+type ExtensionDeveloperManifest {
+	"""
+	Author email.
+	"""
+	authorEmail: String!
+
+	"""
+	Time when an extension was created.
+	"""
+	createdAt: String!
+
+	"""
+	Time when an extensions version was last transitioned.
+	"""
+	lastTransitionedAt: Time
+
+	"""
+	Testing uri for extension development.
+	"""
+	testingBaseURI: String!
+
+	"""
+	Current state of this version in the development timeline.
+	"""
+	versionState: ExtensionState!
+}
+
+"""
+Extension metadata used for discovery.
+"""
+type ExtensionDiscoveryManifest {
+	"""
+	Name of the extension author.
+	"""
+	authorName: String!
+
+	"""
+	Extension categories.
+	"""
+	categories: [ExtensionCategory!]!
+
+	"""
+	Games that an extension is content-matched to. This list is managed internally by Twitch.
+	"""
+	contentMatchedGames: [Game!]
+
+	"""
+	Extension descriprion. 1024 character limit.
+	"""
+	description: String!
+
+	"""
+	Games that an extension is associated to. This list is managed by the extension developer.
+	"""
+	games: [Game!]!
+
+	"""
+	Icon urls for extensions.
+	"""
+	iconURLs: ExtensionIcons
+
+	"""
+	name of the extension.
+	"""
+	name: String!
+
+	"""
+	Url to an extensions privacy policy.
+	"""
+	privacyPolicyURL: String!
+
+	"""
+	Extension screenshot urls.
+	"""
+	screenshotURLs: [String!]!
+
+	"""
+	Extension summary. 140 character limit.
+	"""
+	summary: String!
+
+	"""
+	Extension developers support email.
+	"""
+	supportEmail: String!
+
+	"""
+	Extension eula/tos url.
+	"""
+	termsURL: String!
+
+	"""
+	Extension viewer summary.
+	"""
+	viewerSummary: String!
+}
+
+"""
+An element in a paginated extensions of videos, and its metadata.
+"""
+type ExtensionEdge {
+	"""
+	Cursor represents the position of the current edge/node.
+	"""
+	cursor: Cursor!
+
+	"""
+	Node represents the extension for the current edge.
+	"""
+	node: Extension!
+}
+
+"""
+The complete set of potential icons provided by a developer to represent their Extension on the site.
+"""
+type ExtensionIcons {
+	"""
+	300x200 splash image used in extension discovery & management.
+	"""
+	discoverySplash: String!
+
+	"""
+	Square 100x100 icon used in extension discovery & management.
+	"""
+	square100: String!
+
+	"""
+	Square 24x24 icon used in video player taskbar.
+	"""
+	square24: String!
+}
+
+"""
+Url and UploadId provided by Upload Service.
+"""
+type ExtensionImageUploadResponse {
+	"""
+	Upload ID.
+	"""
+	uploadID: ID!
+
+	"""
+	Upload URL.
+	"""
+	url: String!
+}
+
+"""
+Extension Installation are models which contain an Extension and it's associated installation metadata.
+"""
+type ExtensionInstallation {
+	"""
+	The abilities this extension can use for the channel it is installed on.
+	"""
+	abilities: ExtensionInstallationAbilities!
+
+	"""
+	The current activation metadata for the extension.
+	"""
+	activationConfig: ExtensionActivationConfig!
+
+	"""
+	The extension which the installation record is for.
+	"""
+	extension: Extension!
+
+	"""
+	The the composite extension installation ID in the form of <clientID>:<version>:<channelID>.
+	"""
+	id: ID!
+
+	"""
+	The installer's decision whether to allow an extension to use a particular feature.
+	"""
+	permittedFeatures: ExtensionInstallationFeatureFlags!
+
+	"""
+	The required, if any, for the installed extension after an activation.
+	"""
+	requiredActions: [ExtensionRequiredAction!]
+
+	"""
+	The self connection of the extension installation.
+	"""
+	self: ExtensionInstallationSelfConnection
+}
+
+"""
+The set of abilities an extension is authorized to use.
+"""
+type ExtensionInstallationAbilities {
+	"""
+	Whether the extension can use bits in the current context.
+	"""
+	isBitsEnabled: Boolean!
+
+	"""
+	Whether the extension can send chat messages in the current context.
+	"""
+	isChatEnabled: Boolean!
+
+	"""
+	Whether the extension has access to subscription status in the current context.
+	"""
+	isSubscriptionStatusAvailable: Boolean!
+}
+
+"""
+The dynamic management setting for a content-matched game on an extension installation.
+"""
+type ExtensionInstallationDynamicManagement {
+	"""
+	The game that the setting is for.
+	"""
+	game: Game
+
+	"""
+	Whether or not dynamic management is turned on for this extensions.
+	"""
+	isManaged: Boolean!
+}
+
+"""
+The set of extension features an installer can opt in or out of.
+"""
+type ExtensionInstallationFeatureFlags {
+	"""
+	Whether the installer has granted the extension access to their subscriptions list.
+	"""
+	canRetrieveSubscriptionStatus: Boolean!
+
+	"""
+	Whether the installer has opted in or out of chat capabilities in extensions.
+	"""
+	canSendChat: Boolean!
+
+	"""
+	Whether the installer has opted in or out of bit capabilities in extensions.
+	"""
+	canUseBits: Boolean!
+
+	"""
+	The dynamic management settings for the extension installation.
+	"""
+	dynamicManagement: [ExtensionInstallationDynamicManagement!]
+}
+
+"""
+The connection a user has to an Installed Extension.
+"""
+type ExtensionInstallationSelfConnection {
+	"""
+	Represents whether the requesting user can activate the extension.
+	"""
+	canActivate: Boolean!
+}
+
+"""
+The data that links the active user with a particular extension
+installation on a channel.
+"""
+type ExtensionInstallationSelfEdge {
+	"""
+	The extension installation.
+	"""
+	installation: ExtensionInstallation
+
+	"""
+	Authentication information that links the active user and the installation.
+	"""
+	token: ExtensionToken
+
+	"""
+	Configurations set for this extension/user pair.
+	"""
+	configuration: ExtensionConfiguration
+
+	"""
+	The time this response was issuedAt, so the client can set a timer for when
+	the token needs to be refreshed.
+	"""
+	issuedAt: Time
+}
+
+"""
+Extension Link User Error.
+"""
+type ExtensionLinkUserError {
+	"""
+	The error code.
+	"""
+	code: ExtensionLinkUserErrorCode
+}
+
+"""
+The result of a ExtensionLinkUser mutation.
+"""
+type ExtensionLinkUserPayload {
+	"""
+	Error from an Extension Link User Call.
+	"""
+	error: ExtensionLinkUserError
+
+	"""
+	The user's new token reflecting their now linked/unlinked status.
+	"""
+	token: ExtensionToken
+}
+
+"""
+ExtensionManifest is the data that represents an entire extension manfiest.
+"""
+type ExtensionManifest {
+	"""
+	ExtensionAssetManifest is data related to the assets of an extension.
+	"""
+	assetManifest: ExtensionAssetManifest!
+
+	"""
+	Data about what an Extension can do, in general, and at the time of interaction.
+	"""
+	capabilities: ExtensionCapabilities!
+
+	"""
+	ExtensionDeveloperManifest is the developer specific extension data.
+	"""
+	developerManifest: ExtensionDeveloperManifest!
+
+	"""
+	Extension metadata used for discovery.
+	"""
+	discoveryManifest: ExtensionDiscoveryManifest!
+
+	"""
+	Extension id.
+	"""
+	id: ID!
+
+	"""
+	Extension version.
+	"""
+	version: String!
+
+	"""
+	Extension views.
+	"""
+	views: ExtensionViews!
+}
+
+"""
+A paginated list of extension manifests.
+"""
+type ExtensionManifestConnection {
+	"""
+	The list of extension manifests in this page.
+	"""
+	edges: [ExtensionManifestEdge!]!
+
+	"""
+	Information about this page of extension manifests.
+	"""
+	pageInfo: PageInfo!
+}
+
+"""
+An element in a paginated list of extension manifests.
+"""
+type ExtensionManifestEdge {
+	"""
+	Cursor represents the position of the current edge/node.
+	"""
+	cursor: Cursor!
+
+	"""
+	Node represents the extension manifest for the current edge.
+	"""
+	node: ExtensionManifest
+}
+
+"""
+A summary of extension state and the associated manifests.
+"""
+type ExtensionManifestsSummary {
+	"""
+	The global deleted state of the extension.
+	"""
+	isDeleted: Boolean!
+
+	"""
+	The list of extension manifests.
+	"""
+	manifests: ExtensionManifestConnection
+}
+
+"""
+ExtensionPanel is a placeholder in the panel list for arbitrary iframed content.
+"""
+type ExtensionPanel implements Panel {
+	"""
+	id is a unique identifier for the panel.
+	"""
+	id: ID!
+
+	"""
+	slotID is an identifier to map extensions content from `User.extensions` to the proper place in the `User.panels` list.
+	"""
+	slotID: ID!
+
+	"""
+	type is `PanelType.EXTENSION`.
+	"""
+	type: PanelType!
+}
+
+"""
+ExtensionRating contains the information of a user's rating of a Twitch extension.
+"""
+type ExtensionRating {
+	"""
+	The ID of the recorded rating.
+	"""
+	id: ID!
+
+	"""
+	Whether the user recommended the extension or not.
+	"""
+	isRecommended: Boolean!
+
+	"""
+	Where the user submitted the rating.
+	"""
+	location: ExtensionRatingLocation!
+}
+
+"""
+A holder for the presigned S3 URL for an extension ratings report.
+"""
+type ExtensionRatingsCSVReportPresignedURL {
+	"""
+	The presigned URL, if one is ready.  Otherwise empty string.
+	"""
+	presignedURL: String
+}
+
+"""
+The action a user must take to complete an activation of an extension installation.
+"""
+type ExtensionRequiredAction {
+	"""
+	On PROMPT_FOR_PERMISSIONS the redirectURI to load for OAuth.
+	"""
+	redirectURI: String
+		@deprecated(reason: "PROMPT_FOR_PERMISSIONS is no longer a valid required action")
+
+	"""
+	The action the user must take in order to complete the activation.
+	"""
+	type: ExtensionRequiredActionType!
+}
+
+"""
+The shared secret between the extension and the extension validator service.
+"""
+type ExtensionSecret {
+	"""
+	When the secret was activated.
+	"""
+	activeAt: Time!
+
+	"""
+	The actual content of the secret.
+	"""
+	content: String!
+
+	"""
+	When the secret expires.
+	"""
+	expiresAt: Time!
+}
+
+"""
+The extensions secrets information.
+"""
+type ExtensionSecretsInfo {
+	"""
+	A user-friendly error, should one occur.
+	"""
+	error: GetExtensionSecretsError
+
+	"""
+	A list of secrets.
+	"""
+	secrets: [ExtensionSecret!]
+}
+
+"""
+The connection a user has to an Extension object.
+"""
+type ExtensionSelfConnection {
+	"""
+	Represents whether the requesting user is able to install extensions.
+	"""
+	canInstall: Boolean!
+}
+
+"""
+The user-specific token for an installed extension on a channel.
+"""
+type ExtensionToken {
+	"""
+	The ID of the extension associated with this token.
+	"""
+	extensionID: ID!
+
+	"""
+	The JWT token for the requesting user.
+	"""
+	jwt: String!
+}
+
+"""
+ExtensionVersionDiscoveryManifest is the data that represents an extension discovery manifest.
+"""
+type ExtensionVersionDiscoveryManifest {
+	"""
+	Extension metadata used for discovery.
+	"""
+	discoveryManifest: ExtensionDiscoveryManifest!
+
+	"""
+	Extension id.
+	"""
+	id: ID!
+
+	"""
+	Extension version.
+	"""
+	version: String!
+}
+
+"""
+The potential anchor-specific configurations and extension can have.
+"""
+type ExtensionViews {
+	"""
+	The developer configuration of the extension as a component extension, if supported.
+	"""
+	component: ComponentView
+
+	"""
+	The developer configuration of the extension's configuration view, if supported.
+	"""
+	config: ConfigView
+
+	"""
+	The configuration for a hidden extension. The only hidden extension is used for load testing.
+	"""
+	hidden: HiddenView
+
+	"""
+	The developer configuration of the extension's live configuration dashboard view, if supported.
+	"""
+	liveConfig: LiveConfigView
+
+	"""
+	The developer configuration of the extension as a mobile extension, if supported.
+	"""
+	mobile: MobileView
+
+	"""
+	The developer configuration of the extension as a panel extension, if supported.
+	"""
+	panel: PanelView
+
+	"""
+	The developer configuration of the extension as a video overlay extension, if supported.
+	"""
+	videoOverlay: VideoOverlayView
+}
+
+"""
+Whitelists for restricting extension access and behavior.
+"""
+type ExtensionWhitelists {
+	"""
+	List of broadcaster account IDs allowed to install an extension after release.
+	If this is empty or missing, all broadcasters can use this extension.
+	"""
+	broadcasters: [ID!]!
+
+	"""
+	URLs which are permitted to be opened from the configuration dialog.
+	"""
+	configURLs: [String!]!
+
+	"""
+	URLs which are permitted to be opened from an extension set as a panel.
+	"""
+	panelURLs: [String!]!
+
+	"""
+	List of account IDs which should have access to a version of an extension.
+	Users in this list are ignored by the broadcaster whitelist check.
+	"""
+	testers: [ID!]!
+}
+
+"""
+Url and UploadId provided by Upload Service.
+"""
+type ExtensionZipUploadResponse {
+	"""
+	Upload ID.
+	"""
+	uploadID: ID!
+
+	"""
+	Upload URL.
+	"""
+	url: String!
+}
+
+"""
+GenerateExtensionRatingsCSVPayload returns the filename that the CSV report will have when it is completed, and gives
+the caller something to poll for.
+"""
+type GenerateExtensionRatingsCSVReportPayload {
+	"""
+	reportFilename is the filename for the generated report.
+	"""
+	reportFilename: String
+}
+
+"""
+HiddenView holds the view configuration of an extension if it is a hidden load test extension.
+"""
+type HiddenView implements ExtensionView {
+	"""
+	Specifies whether or not the extension has the ability to link to external websites.
+	"""
+	canLinkExternalContent: Boolean!
+
+	"""
+	Relative path of the HTML file to load for this view, used by devsite to specify the layout of assets.
+	"""
+	viewerPath: String!
+
+	"""
+	The URL which should be loaded in for the extension.
+	"""
+	viewerURL: String!
+}
+
+"""
+InstallExtensionError is wrapper for error associated with the installExtension mutation.
+"""
+type InstallExtensionError {
+	"""
+	Error code.
+	"""
+	code: InstallExtensionErrorCode!
+
+	"""
+	The installation id if got EXTENSION_ALREADY_INSTALLED error.
+	"""
+	installationID: ID
+}
+
+"""
+The result of an installExtension mutation.
+"""
+type InstallExtensionPayload {
+	"""
+	The error when the mutation fails to install extension.
+	"""
+	error: InstallExtensionError
+
+	"""
+	The resulting extension installation record from the install.
+	"""
+	installedExtension: ExtensionInstallation
+}
+
+"""
+LiveConfigView holds the view configuration of an extension if the live config dashboard page is supported.
+"""
+type LiveConfigView implements ExtensionView {
+	"""
+	Specifies whether or not the extension has the ability to link to external websites.
+	"""
+	canLinkExternalContent: Boolean!
+
+	"""
+	Relative path of the HTML file to load for this view, used by devsite to specify the layout of assets.
+	"""
+	viewerPath: String!
+
+	"""
+	The URL which should be loaded in for the extension.
+	"""
+	viewerURL: String!
+}
+
+"""
+MobileView holds the view configuration of an extension if mobile is supported.
+"""
+type MobileView implements ExtensionView {
+	"""
+	Relative path of the HTML file to load for this view, used by devsite to specify the layout of assets.
+	"""
+	viewerPath: String!
+
+	"""
+	The URL which should be loaded in for the extension.
+	"""
+	viewerURL: String!
+}
+
+"""
+URL info that can be used to upload the image.
+"""
+type PresignDevInsightsReportURLPayload {
+	"""
+	URL to be used by the client to download the CSV report.
+	Expires in 5 minutes.
+	"""
+	url: String
+}
+
+"""
+The result of a rateExtension mutation.
+"""
+type RateExtensionPayload {
+	"""
+	The error if the mutation fails to submit the extension rating.
+	"""
+	error: RateExtensionError
+
+	"""
+	The resulting ExtensionRating record.
+	"""
+	rating: ExtensionRating
+}
+
+"""
+The result of a RefreshExtensionToken mutation.
+"""
+type RefreshExtensionTokenPayload {
+	"""
+	Error from an RefreshExtensionToken Call.
+	"""
+	error: String
+
+	"""
+	The user's new token.
+	"""
+	token: ExtensionToken
+}
+
+"""
+RotateExtensionSecretsPayload returns the new extension secrets information.
+"""
+type RotateExtensionSecretsPayload {
+	"""
+	A user-friendly error, should one occur.
+	"""
+	error: RotateExtensionSecretsError
+
+	"""
+	All the existing secrets for the extension.
+	"""
+	secrets: [ExtensionSecret!]
+}
+
+"""
+SaveExtensionManifestPayload returns the update Extension manifest.
+"""
+type SaveExtensionManifestPayload {
+	"""
+	The error when the mutation fails to update an extension.
+	"""
+	error: SaveExtensionManifestError
+
+	"""
+	The updated extension manifest.
+	"""
+	manifest: ExtensionManifest
+}
+
+"""
+Error type.
+"""
+type SendExtensionMessageError {
+	"""
+	Error code.
+	"""
+	code: SendExtensionMessageErrorCode!
+}
+
+"""
+Payload returned from the sendExtensionMessage mutation.
+"""
+type SendExtensionMessagePayload {
+	"""
+	error, if any.
+	"""
+	error: SendExtensionMessageError
+
+	"""
+	Information about what rate limits, if any, were applied to this send.
+	"""
+	rateLimitsApplied: [SendExtensionMessageThrottleData!]
+}
+
+"""
+Information about a rate limit throttle.
+"""
+type SendExtensionMessageThrottleData {
+	"""
+	Was the rate limit exceeded.
+	"""
+	isLimitExceeded: Boolean!
+
+	"""
+	The limit itself.
+	"""
+	limit: String!
+
+	"""
+	Name of the rate limiter applied.
+	"""
+	rateLimiterName: String!
+
+	"""
+	How much quota remains.
+	"""
+	remainingQuota: Int!
+
+	"""
+	Time when this rate limit will reset.
+	"""
+	resetsAt: Time
+}
+
+"""
+SetExtensionConfigurationError returns an error code for the frontend to handle.
+"""
+type SetExtensionConfigurationError {
+	"""
+	The standardized code used by the frontend.
+	"""
+	code: SetExtensionConfigurationErrorCode!
+}
+
+"""
+SetExtensionConfiguration returns the Input as the extensions configuration endpoint returns a 204.
+"""
+type SetExtensionConfigurationPayload {
+	"""
+	The channel to which this configuration applies to.
+	"""
+	channelID: ID
+
+	"""
+	The version of the configuration.
+	"""
+	configVersion: String
+
+	"""
+	The configuration string to post.
+	"""
+	content: String
+
+	"""
+	Error code for the frontend to handle.
+	"""
+	error: SetExtensionConfigurationError
+
+	"""
+	The extension ID.
+	"""
+	extensionID: ID
+}
+
+"""
+SetExtensionFeatureFlagsError is wrapper for error associated with the setExtensionFeatureFlags mutation.
+"""
+type SetExtensionFeatureFlagsError {
+	"""
+	Error code.
+	"""
+	code: SetExtensionFeatureFlagsErrorCode!
+
+	"""
+	The missing installation id if got EXTENSION_NOT_INSTALLED error.
+	"""
+	missingInstallationID: ID
+}
+
+"""
+The result of setting feature flags on an installation.
+"""
+type SetExtensionFeatureFlagsPayload {
+	"""
+	The error when the mutation fails to set feature flags.
+	"""
+	error: SetExtensionFeatureFlagsError
+
+	"""
+	The new state of the installation after the setExtensionFeatureFlags mutation.
+	"""
+	installedExtension: ExtensionInstallation
+}
+
+"""
+The resulting installedExtension state after setting OAuth.
+"""
+type SetExtensionInstallationOAuthPayload {
+	"""
+	The new state of the installation after the setExtensionInstallationOAuth mutation.
+	"""
+	installedExtension: ExtensionInstallation
+}
+
+"""
+The result of a submitExtensionFeedback mutation.
+"""
+type SubmitExtensionFeedbackPayload {
+	"""
+	The ExtensionRating record that the feedback was attached to.
+	"""
+	comment: ExtensionComment
+
+	"""
+	The error when the mutation fails to submit the extension feedback.
+	"""
+	error: SubmitExtensionFeedbackError
+}
+
+"""
+TransitionExtensionStatePayload returns any errors that occur during update.
+"""
+type TransitionExtensionStatePayload {
+	"""
+	The error when the mutation fails to update an extension.
+	"""
+	error: TransitionExtensionStateError
+
+	"""
+	The updated extension manifest.
+	"""
+	manifest: ExtensionManifest
+}
+
+"""
+UninstallExtensionError is wrapper for error associated with the uninstallExtension mutation.
+"""
+type UninstallExtensionError {
+	"""
+	Error code.
+	"""
+	code: UninstallExtensionErrorCode!
+}
+
+"""
+The resulting payload of an uninstallExtension mutation.
+"""
+type UninstallExtensionPayload {
+	"""
+	The error when the mutation fails to set feature flags.
+	"""
+	error: UninstallExtensionError
+
+	"""
+	The id of the extension which was uninstalled.
+	"""
+	id: ID!
+}
+
+"""
+UpdateExtensionDiscoveryDataPayload returns the update Extension discovery metadata.
+"""
+type UpdateExtensionDiscoveryDataPayload {
+	"""
+	The error when the mutation fails to update an extension.
+	"""
+	error: UpdateExtensionDiscoveryDataError
+
+	"""
+	The updated extension discovery data.
+	"""
+	manifest: ExtensionVersionDiscoveryManifest
+}
+
+"""
+UpdateExtensionManifestPayload returns the update Extension manifest.
+"""
+type UpdateExtensionManifestPayload {
+	"""
+	The error when the mutation fails to update an extension.
+	"""
+	error: UpdateExtensionManifestError
+
+	"""
+	The updated extension manifest.
+	"""
+	manifest: ExtensionManifest
+}

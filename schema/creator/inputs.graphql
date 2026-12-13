@@ -1,0 +1,124 @@
+"""
+Input for readAllCreatorNotifications mutation.
+"""
+input MarkAllCreatorNotificationsAsReadInput {
+	"""
+	The ID of the user performing the reading.
+	"""
+	userID: ID!
+}
+
+"""
+Inputs to the SetDashboardAlertQueueActivityStatus mutation.
+"""
+input SetDashboardAlertQueueActivityStatusInput {
+	"""
+	The ID corresponding to the activity whose alert queue activity status should be updated.
+	"""
+	activityID: ID!
+
+	"""
+	The value to set the status to.
+	"""
+	alertStatus: DashboardActivityFeedActivityAlertStatus!
+
+	"""
+	The ID corresponding to the user whose alert queue activity status should be updated.
+	"""
+	userID: ID!
+}
+
+"""
+Inputs to the SetDashboardAlertQueuePreference mutation. Only one of the boolean settings should be set at once.
+"""
+input SetDashboardAlertQueuePreferenceInput {
+	"""
+	If true, cannot publish alerts to the user.
+	"""
+	shouldEnableDNDMode: Boolean
+
+	"""
+	If true, cannot publish bits alerts to the user.
+	"""
+	shouldHideBits: Boolean
+
+	"""
+	If true, cannot publish follows alerts to the user.
+	"""
+	shouldHideFollows: Boolean
+
+	"""
+	If true, cannot publish subscription gift alerts to the user.
+	"""
+	shouldHideGiftSubscriptions: Boolean
+
+	"""
+	If true, cannot publish hosts alerts to the user.
+	"""
+	shouldHideHosts: Boolean
+
+	"""
+	If true, cannot publish raids alerts to the user.
+	"""
+	shouldHideRaids: Boolean
+
+	"""
+	If true, cannot publish regular subscriptions alerts to the user (gift subs are still shown).
+	"""
+	shouldHideSubscriptions: Boolean
+
+	"""
+	The ID corresponding to the user whose alert queue preference should be updated.
+	"""
+	userID: ID!
+}
+
+"""
+SubmitCSATFeedbackInput creates or updates a currently authenticated user's rating/feedback of Twitch Developer Products.
+"""
+input SubmitCSATFeedbackInput {
+	"""
+	The action that prompted the CSAT callout to appear.
+	"""
+	actionPrompted: CSATActionPrompted
+
+	"""
+	The company ID, if the user is submitting the feedback through an organization's console.
+	"""
+	companyID: ID
+
+	"""
+	The additional feedback that the user submits after the rating.
+	"""
+	feedback: String
+
+	"""
+	The GUID used when updating a CSAT Feedback entry with additional feedback or changes.
+	"""
+	guid: ID
+
+	"""
+	The rating that the user submits.
+	"""
+	rating: CSATRating
+
+	"""
+	The page in Twilight that the user responds to the CSAT callout from.
+	"""
+	source: String!
+}
+
+"""
+Updates the list of streamer onboarding content that a user has seen.
+"""
+input UpdateSeenCreatorOnboardingContentInput {
+	"""
+	A list of content IDs that should be marked as seen.
+	"""
+	onboardingContentIDs: [ID!]!
+
+	"""
+	UserID for the user to update seen content.
+	"""
+	userID: ID!
+}

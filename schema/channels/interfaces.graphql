@@ -1,0 +1,24 @@
+"""
+InterruptScheduleError is a wrapper for error associated with the CreateScheduleSegment mutation.
+"""
+interface InterruptScheduleError {
+	"""
+	Error code.
+	"""
+	code: InterruptScheduleErrorCode!
+}
+
+"""
+Panel is information about a single info panel for a channel.
+"""
+interface Panel {
+	"""
+	id is a unique identifier for the panel.
+	"""
+	id: ID!
+
+	"""
+	type is the kind of panel.
+	"""
+	type: PanelType!
+}

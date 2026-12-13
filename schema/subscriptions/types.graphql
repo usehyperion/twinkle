@@ -1,0 +1,2011 @@
+"""
+AcknowledgeSubscriptionStatePayload returns the state of the subscription.
+"""
+type AcknowledgeSubscriptionStatePayload {
+	"""
+	The current state of the subscription. One of "active", "will_not_renew", or "canceled".
+	"""
+	state: UnacknowledgedSubscriptionEventState
+}
+
+"""
+The returned payload from the mutation for canceling a Subscription Gift.
+"""
+type CancelSubscriptionGiftPayload {
+	"""
+	SubscriptionGift object that was deleted.
+	"""
+	gift: SubscriptionGift
+}
+
+"""
+Error code for an error that occurs while claiming prime offer.
+"""
+type ClaimPrimeOfferError {
+	"""
+	Error code for error that occurred while claiming prime offer.
+	"""
+	code: ClaimPrimeOfferErrorCode!
+}
+
+"""
+Data that was mutated after claiming the prime offer, in this case, the entitlement.
+"""
+type ClaimPrimeOfferPayload {
+	"""
+	The possible error returned from the service.
+	"""
+	error: ClaimPrimeOfferError
+
+	"""
+	The connection for whether the user is entitled to the offer.
+	"""
+	self: PrimeOfferSelfConnection
+}
+
+"""
+The container for creator gifts the creator has. This will be null if the creator
+does not have this feature enabled.
+"""
+type CreatorGifting {
+	"""
+	The identifier for the creator gifting type. This is the user's ID.
+	"""
+	id: ID!
+
+	"""
+	The balance of gift subscriptions the creator has to give. These subscriptions do not pay out to the creator.
+	"""
+	subscriptionsBalance: Int
+}
+
+"""
+CurrentPrimePayout is the detail breakdown of the payout that will be made in this specific payout cycle.
+"""
+type CurrentPrimePayout {
+	"""
+	pastCyclePayoutAmount is the part of the payout that was earned in previous payout cycle(s).
+	"""
+	pastCyclePayoutAmount: Int!
+
+	"""
+	thisCyclePayoutAmount is the part of the payout that was earned in this payout cycle itself.
+	"""
+	thisCyclePayoutAmount: Int!
+
+	"""
+	totalPayoutAmount is the total amount for this payout.
+	"""
+	totalPayoutAmount: Int!
+}
+
+"""
+DeferredPrimePayout is the earning that has been deferred to future payout cycles.
+"""
+type DeferredPrimePayout {
+	"""
+	totalPayoutAmount is the total amount for this payout.
+	"""
+	totalPayoutAmount: Int!
+}
+
+"""
+Data about an inactive subscription to a broadcaster.
+"""
+type ExpiredSubscription {
+	"""
+	The channel that the expired subscription belongs to.
+	"""
+	channelOwner: User
+
+	"""
+	The unique identifier.
+	"""
+	id: ID!
+
+	"""
+	Resolves the product that the expired subscription is to.
+	"""
+	product: SubscriptionProduct
+
+	"""
+	The total tenure of a user to a broadcaster.
+	"""
+	tenure: SubscriptionTenure!
+}
+
+"""
+A paginated list of expired subscriptions.
+"""
+type ExpiredSubscriptionConnection {
+	"""
+	The list of expired subscriptions.
+	"""
+	edges: [ExpiredSubscriptionEdge!]
+
+	"""
+	Information about this page of expired subs.
+	"""
+	pageInfo: PageInfo!
+}
+
+"""
+An element in a paginated list of expired subscriptions.
+"""
+type ExpiredSubscriptionEdge {
+	"""
+	Opaque cursor describing this edge's position in the paginated list.
+	"""
+	cursor: Cursor!
+
+	"""
+	The element node.
+	"""
+	node: ExpiredSubscription
+}
+
+type Founder {
+	user: User
+}
+
+"""
+GenerateSubscribersCSVPayload returns the channelID it currently generating
+a CSV for.
+"""
+type GenerateSubscribersCSVPayload {
+	"""
+	channelID that a subscribers CSV is being generated for.
+	"""
+	channelID: ID!
+}
+
+"""
+GiftCardCode that can be claimed to add a monetary balance to a user's account.
+"""
+type GiftCardCode implements Claimable {
+	"""
+	A description of what is claimable for the code.
+	"""
+	description: String!
+
+	"""
+	The ID of the Gift Card code.
+	"""
+	id: ID!
+
+	"""
+	The field that gives us claim information for the logged in user.
+	"""
+	self: SelfClaimEdge
+
+	"""
+	The type is `ClaimableType.GIFT_CARD_CODE`.
+	"""
+	type: ClaimableType!
+}
+
+"""
+User edge relating the pin's status to the user.
+"""
+type GiftCardCodeSelfClaimEdge implements SelfClaimEdge {
+	"""
+	If the user is eligible to claim the key code.
+	"""
+	canClaim: Boolean!
+
+	"""
+	Nullable field for the country where the user redeemed the claimable.
+	"""
+	countryOfResidence: String
+
+	"""
+	The user ID that is claiming the code.
+	"""
+	id: ID!
+
+	"""
+	Nullable status code for if the user cannot claim the key code.
+	"""
+	statusCode: String
+}
+
+"""
+Data about a paid upgrade for a subscription.
+ie. a user upgrades a 1-month gift to a recurring subscription.
+"""
+type PaidUpgrade {
+	"""
+	The id of the paid upgrade purchase. Used to cancel the paid upgrade.
+	"""
+	originID: ID!
+
+	"""
+	The formatted price of the paid upgrade in USD.
+	"""
+	price: String! @deprecated(reason: "Transitioning to priceInfo instead")
+
+	"""
+	PriceInfo holds the paid upgrade's pricing information such as currency, cost, and tax information.
+	"""
+	priceInfo(taxCountry: String): PriceInfo!
+
+	"""
+	The date the paid upgrade begins.
+	"""
+	startsAt: Time!
+
+	"""
+	Tier of upgraded product.
+	"""
+	tier: String!
+}
+
+"""
+Data about a pending future subscription.
+ie. a user turns a 1-month gift into a recurring subscription.
+"""
+type PendingSubscription {
+	"""
+	Whether the pending sub is cancelable.
+	"""
+	isCancelable: Boolean!
+
+	"""
+	The id of the pending subscription purchase. Used to cancel the paid upgrade.
+	"""
+	originID: ID!
+
+	"""
+	The formatted price of the pending subscription in USD.
+	"""
+	price: String! @deprecated(reason: "Transitioning to priceInfo instead")
+
+	"""
+	PriceInfo holds the pending subscription's pricing information such as currency, cost, and tax information.
+	"""
+	priceInfo(taxCountry: String): PriceInfo!
+
+	"""
+	The date the pending subscription begins.
+	"""
+	startsAt: Time!
+
+	"""
+	Tier of pending subscription.
+	"""
+	tier: String!
+
+	"""
+	The type of pending subscription. Ie GIFT_TO_PAID for a gift to paid conversion.
+	"""
+	type: PendingSubType!
+}
+
+"""
+Prime Digital Content Offers are displayed to users on Twitch via Offers in the top nav.
+"""
+type PrimeOffer {
+	"""
+	Unique Identifier for an offer used by the Catalog service.
+	"""
+	catalogOfferID: ID!
+
+	"""
+	Hint describing the current availability state of the claim for the user.
+	"""
+	claimHint: ClaimHint!
+
+	"""
+	Instructions string in Markdown displayed after offer is claimed to use or redeem.
+	"""
+	claimInstructions: String!
+
+	"""
+	Content metadata for the given offer.
+	"""
+	content: PrimeOfferContent
+
+	"""
+	The method of offer entitlement.
+	"""
+	deliveryMethod: OfferDeliveryMethod!
+
+	"""
+	Description string in Markdown used in info block for Offer.
+	"""
+	description: String!
+
+	"""
+	Unique Identifier for an offer.
+	"""
+	id: ID!
+
+	"""
+	Offer image asset URL.
+	"""
+	imageURL: String!
+
+	"""
+	Ranking for which the offer should be displayed, ordered ASC -1 through 99 where -1 value indicates top priority.
+	"""
+	priority: Int!
+
+	"""
+	The connection for whether the user is entitled to the offer.
+	"""
+	self: PrimeOfferSelfConnection
+
+	"""
+	Tags related to the offer such as Free Games with Prime (FGWP).
+	"""
+	tags: [String!]!
+
+	"""
+	Primary Title for Offer.
+	"""
+	title: String!
+}
+
+"""
+An Object containing metadata for Digital Content.
+"""
+type PrimeOfferContent {
+	"""
+	Content Categories for the game, displayed in info.
+	"""
+	categories: [String!]!
+
+	"""
+	If the content has an external marketing page (Blizzard, Retail, etc), some offers will have no external URL.
+	"""
+	externalURL: String
+
+	"""
+	The Game metadata.
+	"""
+	game: Game
+
+	"""
+	The publisher of the content.
+	"""
+	publisher: String!
+
+	"""
+	Content SKU list for the offer.
+	"""
+	skus: [String!]!
+}
+
+"""
+The requesting user's eligibility for a given Prime Gaming content offer.
+These fields map directly to eligibility rules used by SCES to calculate eligibility.
+They are true if the user is eligible under the specified rule.
+"""
+type PrimeOfferEligibility {
+	"""
+	Boolean indicating if the user can claim the offer, determined by the included eligibility rules.
+	"""
+	canClaim: Boolean!
+
+	"""
+	LinkedAccountRule
+	True if the user has the required account link, if applicable.
+	"""
+	hasRequiredAccount: Boolean!
+
+	"""
+	Boolean indicating if the user has already claimed the offer.
+	"""
+	isClaimed: Boolean!
+
+	"""
+	MarketplaceRule
+	True if the user is in one of the offer's eligible marketplaces.
+	"""
+	isInEligibleMarketplace: Boolean!
+
+	"""
+	PrimeGamingRule
+	True if the user is Prime Gaming enabled.
+	"""
+	isPrimeGaming: Boolean!
+
+	"""
+	ClaimLimitRule
+	True if the user has not exceeded the claim limit for the offer.
+	"""
+	isUnderClaimLimit: Boolean!
+
+	"""
+	OfferWindowRule
+	True if the time is within the offer's available window.
+	"""
+	isWithinOfferWindow: Boolean!
+
+	"""
+	State of the offer: EXPIRED, LIVE, FUTURE.
+	"""
+	offerState: OfferState!
+
+	"""
+	The visual status of the offer to the user, UNSEEN, SEEN, CLAIMED, DISMISSED, OVERRIDDEN, ERROR.
+	"""
+	status: OfferStatus!
+}
+
+"""
+The connection between the user and their offer entitlement state.
+"""
+type PrimeOfferSelfConnection {
+	"""
+	The data (link, text, or claim code) for the entitlement that was created.
+	"""
+	claimData: String!
+
+	"""
+	Indicates whether the user has the entitlement to the offer.
+	"""
+	hasEntitlement: Boolean!
+
+	"""
+	The visual status of the offer to the user, UNSEEN, SEEN, CLAIMED, DISMISSED, OVERRIDDEN.
+	"""
+	status: String!
+}
+
+"""
+Represents a Prime Gaming content offer with the requesting user's eligibility information.
+These offers are displayed on the Crown menu on Twitch.tv.
+"""
+type PrimeOfferWithEligibility {
+	"""
+	Unique Identifier for an offer used by the Catalog service.
+	"""
+	catalogOfferID: ID!
+
+	"""
+	Instructions string in Markdown displayed after offer is claimed to use or redeem.
+	"""
+	claimInstructions: String!
+
+	"""
+	Content metadata for the given offer.
+	"""
+	content: PrimeOfferContent
+
+	"""
+	The method of offer entitlement.
+	"""
+	deliveryMethod: OfferDeliveryMethod!
+
+	"""
+	Description string in Markdown used in info block for Offer.
+	"""
+	description: String!
+
+	"""
+	Unique Identifier for an offer.
+	"""
+	id: ID!
+
+	"""
+	Offer image asset URL.
+	"""
+	imageURL: String!
+
+	"""
+	Describes the user's eligibility for the requested offer.
+	"""
+	offerEligibility: PrimeOfferEligibility
+
+	"""
+	Ranking for which the offer should be displayed, ordered ASC -1 through 99 where -1 value indicates top priority.
+	"""
+	priority: Int!
+
+	"""
+	Tags related to the offer such as Free Games with Prime (FGWP).
+	"""
+	tags: [String!]!
+
+	"""
+	Primary Title for Offer.
+	"""
+	title: String!
+}
+
+"""
+PrimePayoutDetail shows the detailed breakdown of the prime payouts for a given user.
+"""
+type PrimePayoutDetail {
+	"""
+	currency for the payout number above.
+	"""
+	currency: Currency!
+
+	"""
+	currentPrimePayout is the payout that will be made in this specific payout cycle.
+	"""
+	currentPrimePayout: CurrentPrimePayout!
+
+	"""
+	deferredPrimePayout is part of the earning that was earned this month but will not be paid out this month.
+	"""
+	deferredPrimePayout: DeferredPrimePayout!
+
+	"""
+	month when this payout will be made.
+	"""
+	month: Int!
+
+	"""
+	year when this payout will be made.
+	"""
+	year: Int!
+}
+
+"""
+PrimePayoutDetails shows the history of prime payout detail.
+"""
+type PrimePayoutDetails {
+	"""
+	primePayoutHistory is the history of prime payout details for a user.
+	"""
+	primePayoutHistory: [PrimePayoutDetail!]!
+}
+
+"""
+Metadata relevant to Prime copy or marketing that needs to be scheduled.
+"""
+type PrimePromotion {
+	"""
+	externalURL is a string with the destination URL.
+	"""
+	externalURL: String
+
+	"""
+	id is the unique identifier for the PrimePromotion.
+	"""
+	id: ID!
+
+	"""
+	isExternalLink is boolean that indicates whether the text should be a link.
+	"""
+	isExternalLink: Boolean!
+
+	"""
+	text is a string field containing the user visible text for a dynamic/changing string.
+	"""
+	text: String!
+}
+
+"""
+Prime Settings related data for a given user.
+"""
+type PrimeSettings {
+	"""
+	This type's unique identifier.
+	"""
+	id: ID!
+
+	"""
+	If true, chat notifications will be sent on Prime Credit Token Channel Subscriptions.
+	"""
+	isSubCreditChatNotificationEnabled: Boolean!
+
+	"""
+	The currently chosen Emoticon Set for the Prime User that are Smilies.
+	"""
+	primeEmoticons: PrimeEmoticons
+}
+
+"""
+Information about the authenticated user's Prime subscription credit benefit.
+"""
+type PrimeSubCreditBenefit {
+	"""
+	Checks when the authenticated user's Prime subscription credit will renew.
+	"""
+	renewalDate: Time
+
+	"""
+	Checks if the authenticated user has the Prime benefit for 30-day subscription credit renewals.
+	"""
+	willRenew: Boolean
+}
+
+"""
+Information about the Amazon user's Prime Video benefit.
+"""
+type PrimeVideoBenefit {
+	"""
+	Error when the authentication token is expired.
+	"""
+	error: WatchPartyError
+
+	"""
+	True if the user has valid access.
+	"""
+	isValid: Boolean
+}
+
+"""
+Contains rating information for Prime Video content.
+"""
+type PrimeVideoRating {
+	"""
+	Number of votes.
+	"""
+	count: Int!
+
+	"""
+	Fractional number of stars.
+	"""
+	stars: Float!
+}
+
+"""
+RedeemCreatorGiftsPayload the output of redeeming subscriptions from a creator's balance.
+"""
+type RedeemCreatorGiftsPayload {
+	"""
+	The container for creator gifts the creator has.
+	"""
+	creatorGifting: CreatorGifting
+}
+
+"""
+RedeemSubscriptionPayload returns a status code indicating whether the update was successful or not.
+"""
+type RedeemSubscriptionPayload {
+	"""
+	A code indicating why the redemption of subscription failed, if it did.
+	"""
+	errorCode: RedeemSubscriptionResponseErrorCode
+
+	"""
+	The Subscription Product that the user has been entitled to.
+	"""
+	product: SubscriptionProduct
+}
+
+"""
+A recent resub token to use for sending a special message.
+"""
+type ResubNotification {
+	"""
+	The number of months of total subbing.
+	"""
+	cumulativeTenureMonths: Int!
+
+	"""
+	A unique ID for the resub notification.
+	"""
+	id: ID!
+
+	"""
+	The number of months of consecutive subbing.
+	"""
+	months: Int!
+
+	"""
+	The number of months of consecutive subbing.
+	"""
+	streakTenureMonths: Int!
+
+	"""
+	The token to use when submitting a sub/resub message.
+	"""
+	token: String!
+
+	"""
+	If the resub notification is caused by a gift or not
+	"""
+	isGiftSubscription: Boolean!
+
+	"""
+	Gifter who gave the gift, null if no gifter or anon
+	"""
+	gifter: User
+}
+
+"""
+Error returned when attempting to spend subscription credit.
+"""
+type SpendSubscriptionCreditError {
+	"""
+	Error code for error that occured while attempting to spend subscription credit.
+	"""
+	code: SpendSubscriptionCreditErrorCode!
+}
+
+"""
+Mutated data after spending the subscription credit.
+"""
+type SpendSubscriptionCreditPayload {
+	"""
+	Possible error returned from the service.
+	"""
+	error: SpendSubscriptionCreditError
+
+	"""
+	The modified subscription benefit data.
+	"""
+	subscriptionBenefit: SubscriptionBenefit
+
+	"""
+	Twitch user ID.
+	"""
+	userID: ID!
+}
+
+"""
+Sub Count Series shows a user's sub counts broken down by type, tier, and date.
+"""
+type SubCountSeries {
+	"""
+	The duration each datapoint spans (ex: Day).
+	"""
+	period: TimeSeriesPeriod!
+
+	"""
+	The datapoints in the timeseries, ordered ascending order by timestamp.
+	"""
+	subCountSeriesDataPoints: [SubCountSeriesDataPoint!]!
+
+	"""
+	The total number of subscriptions for the given time period (ex: 957).
+	"""
+	totalCount: Int!
+}
+
+"""
+A single data point in the time series.
+"""
+type SubCountSeriesDataPoint {
+	"""
+	The breakdown of which tiers contributed how much to the total gift sub count.
+	"""
+	giftSubTierBreakdown: [SubCountTierDataPoint!]!
+
+	"""
+	The breakdown of which tiers contributed how much to the total multi month sub count.
+	"""
+	multiMonthSubTierBreakdown: [SubCountTierDataPoint!]!
+
+	"""
+	The breakdown of which tiers contributed how much to the total paid sub count.
+	"""
+	paidSubTierBreakdown: [SubCountTierDataPoint!]!
+
+	"""
+	The timestamp associated with this data point.
+	"""
+	timeStamp: Time!
+
+	"""
+	The total number of gifted subscriptions captured during this period.
+	"""
+	totalGiftSubCount: Int!
+
+	"""
+	The total number of multi month subscriptions captured during this period.
+	"""
+	totalMultiMonthSubCount: Int!
+
+	"""
+	The number of paid subscriptions captured during this period.
+	"""
+	totalPaidSubCount: Int!
+
+	"""
+	The number of Prime subscriptions captured during this period.
+	"""
+	totalPrimeSubCount: Int!
+}
+
+"""
+SubCountTierDataPoint shows the breakdown of subcount by tier.
+"""
+type SubCountTierDataPoint {
+	"""
+	How many of this type of subscription were captured in this time period.
+	"""
+	count: Int!
+
+	"""
+	The type of subscription, i.e. Tier 1, Tier 2, Tier 3.
+	"""
+	tier: String!
+}
+
+"""
+A list of channels subscribed to by a user.
+"""
+type SubscribedChannelConnection {
+	"""
+	The subscribed channels.
+	"""
+	edges: [SubscribedChannelEdge!]
+
+	"""
+	Pagination.
+	"""
+	pageInfo: PageInfo!
+
+	"""
+	The total number of subscribed channels.
+	"""
+	totalCount: Int
+}
+
+"""
+A broadcaster user with cursor.
+"""
+type SubscribedChannelEdge {
+	"""
+	Cursor represents the position of the current edge/node.
+	"""
+	cursor: Cursor!
+
+	"""
+	Node represents the user for the current edge.
+	"""
+	node: User
+}
+
+"""
+Breakdown of number of subscriptions by tier.
+"""
+type SubscriberCountBreakdown {
+	"""
+	The number of subscriptions to the product.
+	"""
+	count: Int!
+
+	"""
+	The tier of the product.
+	"""
+	tier: String!
+}
+
+"""
+Information pertaining to user's subscriber score.
+Contains subscription count, sub points, emote limits, and information about the next subscriber level.
+"""
+type SubscriberScore {
+	"""
+	Breakdown of subscriber score by product tier.
+	"""
+	breakdown: [SubscriberScoreBreakdown!]
+
+	"""
+	Current subscriber count.
+	"""
+	count: Int!
+
+	"""
+	Breakdown of total subs by product tier.
+	"""
+	countBreakdown: [SubscriberCountBreakdown!]
+
+	"""
+	Current subscriber score.
+	"""
+	current: Int!
+
+	"""
+	Current number of emotes unlocked.
+	"""
+	currentEmoteLimit: Int!
+
+	"""
+	Next goal to unlock more emotes.
+	Will be null if max score already reached.
+	"""
+	next: Int
+
+	"""
+	Emote limit after reaching nextScoreGoal.
+	Will be null if max emote limit reached.
+	"""
+	nextEmoteLimit: Int
+}
+
+"""
+Breakdown of score by tier.
+"""
+type SubscriberScoreBreakdown {
+	"""
+	The score of the product.
+	"""
+	score: Int!
+
+	"""
+	The tier of the product.
+	"""
+	tier: String!
+}
+
+"""
+Data about a user's subscription to a broadcaster.
+"""
+type SubscriptionBenefit {
+	"""
+	The date that the subscription benefit ends.
+	"""
+	endsAt: Time
+
+	"""
+	gift resolves gift info about a SubscriptionBenefit.
+	"""
+	gift: SubscriptionGift
+
+	"""
+	The unique identifier.
+	"""
+	id: ID!
+
+	"""
+	For a recurring subscription, the price is charged at every interval i months.
+	"""
+	intervalNumber: Int!
+
+	"""
+	Whether the sub is set to "do not renew".
+	"""
+	isDNRd: Boolean!
+
+	"""
+	Whether this subscription has been extended. This means that a non-recurring
+	subscription has been extended with additional months.
+	"""
+	isExtended: Boolean!
+
+	"""
+	Whether the subscription is in the grace period to be cancelled and refunded.
+	"""
+	isRefundable: Boolean!
+
+	"""
+	The id of where the subscription originated from. Used when DNRing a recurring subscription.
+	"""
+	originID: String
+
+	"""
+	If the subscriptionBenefit has a future dated paid upgrade. (ie. a user has
+	upgraded a 1-month gift to a recurring subscription).
+	"""
+	paidUpgrade: PaidUpgrade
+		@deprecated(reason: "gift to paid upgrades will now be in the pendingSubscription schema")
+
+	"""
+	If the subscriptionBenefit has a pending future dated paid subscription.
+	"""
+	pendingSubscription: PendingSubscription
+
+	"""
+	The platform the subscription was purchased on.
+	"""
+	platform: SubscriptionPlatform!
+
+	"""
+	Resolves the product that the subscription benefit is to.
+	"""
+	product: SubscriptionProduct
+
+	"""
+	Whether this benefit was achieved using a Twitch Prime subscription.
+	"""
+	purchasedWithPrime: Boolean!
+
+	"""
+	The date that the subscription benefit will renew. Will be nil if the subscription benefit
+	is not going to renew.
+	"""
+	renewsAt: Time
+
+	"""
+	The states this benefit has transitioned through. Captures both user-initiated states
+	such as initiating a DNR request, as well as system-initiated states such as completing a DNR request.
+	"""
+	states: [SubscriptionBenefitStateHistory!]
+
+	"""
+	Exposes the third party SKU for managing third party subscriptions from the client.
+	Will be nil if there is not a thirdPartySKU associated with this subscription benefit.
+	"""
+	thirdPartySKU: String
+
+	"""
+	The subscription tier.
+	"""
+	tier: String!
+
+	"""
+	The user who is subscribed to.
+	"""
+	user: User
+}
+
+"""
+A paginated list of subscription benefits.
+"""
+type SubscriptionBenefitConnection {
+	"""
+	The list of subscription benefits on this page.
+	"""
+	edges: [SubscriptionBenefitEdge!]
+
+	"""
+	Information about this page of payment transactions.
+	"""
+	pageInfo: PageInfo!
+}
+
+"""
+An element in a paginated list of subscription benefits.
+"""
+type SubscriptionBenefitEdge {
+	"""
+	Opaque cursor describing this edge's position in the paginated list.
+	"""
+	cursor: Cursor!
+
+	"""
+	The element node.
+	"""
+	node: SubscriptionBenefit
+}
+
+"""
+Data about the states a Subscription Benefit has transitioned through. Captures both user-initiated states
+such as initiating a DNR request, as well as system-initiated states such as completing a DNR request.
+"""
+type SubscriptionBenefitStateHistory {
+	"""
+	When the benefit transitioned to this state.
+	"""
+	createdAt: Time
+
+	"""
+	The logical state the benefit occupied.
+	"""
+	state: SubscriptionBenefitState!
+}
+
+"""
+Configs that help initiate the subscription checkout flow.
+"""
+type SubscriptionCheckoutConfigs {
+	"""
+	Lists any additional actions for a subscription checkout session.
+	"""
+	actions: [CheckoutAction!]!
+
+	"""
+	Whether the initiated checkout flow can complete/succeed and gift the recipient the product.
+	"""
+	canGift: Boolean!
+
+	"""
+	Whether the initiated checkout flow can proceed with a purchase.
+	"""
+	canPurchase: Boolean!
+
+	"""
+	Whether the purchaser is eligible for a one-time promotion in the subscription purchase checkout flow.
+	"""
+	isOneMonthFreeEligible: Boolean!
+
+	"""
+	Holds configuration necessary for initializing payment provider client libraries and facilitate checkout flow.
+	"""
+	paymentProviderConfigs: PaymentProviderConfigs!
+
+	"""
+	Purchase Ineligibility reason details.
+	"""
+	purchaseIneligibilityReason: PurchaseIneligibilityReason!
+}
+
+"""
+An Offer for purchasing community gift subscriptions with associated metadata about the Offer.
+Composes the "model" (Offer) with the "view" metadata about the offer.
+"""
+type SubscriptionCommunityGifting {
+	"""
+	The image assets for this offer.
+	"""
+	assets: SubscriptionCommunityGiftingAssets!
+
+	"""
+	The Offer document for this Community Gift offer.
+	"""
+	offer: Offer
+
+	"""
+	The default number of subscriptions that this offer is offering.
+	"""
+	quantity: Int!
+
+	"""
+	The type of this community gifting offer.
+	"""
+	type: SubscriptionCommunityGiftingType!
+}
+
+"""
+Groups image assets related to the community gifting Offer.
+"""
+type SubscriptionCommunityGiftingAssets {
+	"""
+	The link to the 1x pixel density image asset for this community gifting offer.
+	"""
+	imageURL1x: String!
+
+	"""
+	The link to the 2x pixel density image asset for this community gifting offer.
+	"""
+	imageURL2x: String!
+
+	"""
+	The link to the 3x pixel density image asset for this community gifting offer.
+	"""
+	imageURL3x: String!
+
+	"""
+	The link to the 4x pixel density image asset for this community gifting offer.
+	"""
+	imageURL4x: String!
+}
+
+"""
+Gift information for a subscription benefit.
+"""
+type SubscriptionGift {
+	"""
+	giftDate is the date that the gift was given.
+	"""
+	giftDate: Time
+
+	"""
+	Gifter is the user who sent the gift. Will be nil if isGift is false or is the gift is anonymous.
+	"""
+	gifter: User
+
+	"""
+	isGift says whether the subscription benefit is a gift or not.
+	"""
+	isGift: Boolean!
+}
+
+"""
+A parent field for grouping the different types of gift subscriptions.
+"""
+type SubscriptionGifting {
+	"""
+	Offers and associated metadata for purchasing community gift subscriptions.
+	"""
+	community: [SubscriptionCommunityGifting!]
+
+	"""
+	Offers for purchasing a gift subscription to the given user.
+	This will prefer the ID if both login and ID are provided.
+	If neither are provided, this will return null.
+	"""
+	standard(recipientID: ID, recipientLogin: String): [SubscriptionStandardGifting!]
+}
+
+"""
+A gift offer that is available on a particular subscription based
+on gift type and platform.
+"""
+type SubscriptionGiftOffer {
+	"""
+	Unique identifier of a subscription gift offer.
+	"""
+	id: ID!
+
+	"""
+	The subscription gift offer price info which contains information about currency, cost and tax information.
+	"""
+	priceInfo(taxCountry: String): PriceInfo!
+
+	"""
+	The available promotions on this gift offer.
+	"""
+	promotion: SubscriptionGiftPromotion
+
+	"""
+	The amount of gifts in this offer.
+	"""
+	quantity: Int!
+
+	"""
+	thirdPartySKU represents the purchasable third party SKU of the gift the user will purchase.
+	Will return an nil if the user has no purchasable skus.
+	Will return nil if not on a platform with an external subscription gift offer or if the country is not supported.
+	"""
+	thirdPartySKU: String
+
+	"""
+	The type of gift this offer is for.
+	"""
+	type: SubscriptionGiftType!
+}
+
+"""
+The promotion offer on a subscription gift offer.
+"""
+type SubscriptionGiftPromotion {
+	"""
+	The subscription gift's discount type for this promotion(e.g. "PERCENT_OFF").
+	"""
+	discountType: SubscriptionPromotionDiscountType!
+
+	"""
+	The discount value of the subscription gift product (e.g. "50").
+	"""
+	discountValue: String!
+
+	"""
+	Unique identifier of a subscription gift promotion.
+	"""
+	id: ID!
+
+	"""
+	The subscription gift offer price info which contains information about currency, cost and tax information.
+	"""
+	priceInfo(taxCountry: String): PriceInfo!
+
+	"""
+	The quantity of gifts this promotion is for(ex: 11 gifts for a promotion on 10 gifts).
+	"""
+	quantity: Int!
+
+	"""
+	Promotion consumable SKU used by third party that the user will purchase.
+	"""
+	thirdPartySKU: String
+}
+
+"""
+Represents the interval of a subscription product.
+"""
+type SubscriptionInterval {
+	"""
+	The unit-less amount of time a subscription lasts for.
+	"""
+	duration: Int!
+
+	"""
+	Denotes the unit of the interval.
+	"""
+	unit: SubscriptionIntervalUnit!
+}
+
+"""
+Subscription pricing information.
+"""
+type SubscriptionOffer {
+	"""
+	Currency the offer is for.
+	"""
+	currency: String!
+
+	"""
+	Exponent to use when shifting the currency.
+	"""
+	exponent: Int!
+
+	"""
+	Id for offer on subscription product.
+	"""
+	id: ID!
+
+	"""
+	Price for the offer.
+	"""
+	price: Int!
+
+	"""
+	Promotion description.
+	"""
+	promoDescription: String
+}
+
+"""
+A subscription that is purchasable by users.
+Once purchased, the subscription entitles the user to use special emote sets on Twitch.
+"""
+type SubscriptionProduct {
+	"""
+	The subscription product's display name.
+	"""
+	displayName: String
+
+	"""
+	The maximum number of Emotes that can be associated with this product.
+	"""
+	emoteLimit: Int
+
+	"""
+	The maximum number of animated Emotes that can be associated with this product.
+	"""
+	animatedEmoteLimit: Int
+
+	"""
+	The emote modifiers associated with the product.
+	"""
+	emoteModifiers: [EmoteModifier!]
+
+	"""
+	The identifier of the static EmoteSet that a user gains access to use on Twitch,
+	when they purchase this product.
+	"""
+	emoteSetID: ID
+		@deprecated(
+			reason: "Products can have more than one emote set now so use emoteGroups instead."
+		)
+
+	"""
+	The emote groups that the user gains access to use on Twitch when they purchase this product.
+	When using the ALL filter the data is uncached and should only be used on the creator dashboard.
+	"""
+	emoteGroups(state: EmoteStateFilter = ACTIVE): [EmoteSet!]
+
+	"""
+	A list of Emotes the user gains access to use on Twitch when they purchase
+	this product.
+	"""
+	emotes(state: EmoteStateFilter = ACTIVE): [Emote]
+
+	"""
+	A list of GiftOffers that are available on this subscription product
+	depending on which platform and gift type is given
+	Used by clients to display different gift prices, quantities and gift promotion information.
+	"""
+	giftOffers(
+		platform: SubscriptionGiftOfferPlatform
+		type: SubscriptionGiftType!
+	): [SubscriptionGiftOffer!]
+
+	"""
+	The subscription product's promotion if it is active.
+	"""
+	giftPromotion: SubscriptionPromotion
+
+	"""
+	The different types of gift subscriptions ("Community" vs "Standard").
+	"""
+	gifting: SubscriptionGifting!
+
+	"""
+	Whether the subscription hides ads for the channel.
+	"""
+	hasAdFree: Boolean!
+
+	"""
+	Whether the subscribers of this product are affected by slow chat mode.
+	"""
+	hasFastChat: Boolean
+
+	"""
+	Whether the channel has sub only chatroom restriction.
+	"""
+	hasSubOnlyChat: Boolean
+
+	"""
+	Whether the subscribers of this product are able to see the subs-only video archive.
+	"""
+	hasSubonlyVideoArchive: Boolean
+
+	"""
+	The subscription product's identifier.
+	"""
+	id: ID!
+
+	"""
+	The interval that the product lasts for. Includes unit + duration.
+	"""
+	interval: SubscriptionInterval!
+
+	"""
+	The subscription product's name.
+	"""
+	name: String!
+
+	"""
+	Available offers for a subscription product.
+	"""
+	offers: [Offer!]
+
+	"""
+	The Twitch user that is the owner of the channel associated with this subscription product.
+	This is null for SubscriptionProducts like 'turbo' that are not associated with any user.
+	"""
+	owner: User
+
+	"""
+	The subscription's USD-formatted price, e.g. "$9.99".
+	"""
+	price: String!
+		@deprecated(reason: "Transitioning to priceInfo instead to support multi region pricing")
+
+	"""
+	PriceInfo holds the products pricing information such as currency, cost, and tax information.
+	"""
+	priceInfo(taxCountry: String): PriceInfo!
+
+	"""
+	The subscription product's promotion if it is active.
+	"""
+	promotion: SubscriptionPromotion
+
+	"""
+	The currently active revenue configuration record for the subscription product.
+	"""
+	revenueConfig: RevenueConfig
+
+	"""
+	The connection for user to the subscription product.
+	"""
+	self: SubscriptionProductSelfConnection
+
+	"""
+	The avaliability state of the product. e.g. "active" or "inactive".
+	"""
+	state: SubscriptionState!
+
+	"""
+	ThirdPartytemplateSKU is used by the frontend to retrieve third party product information such
+	as price. templateSKU is exposed separately from purchaseSKU since retrieving purchaseSKU is a
+	more expensive operation. A user may not be able to purchase the templateSKU. Use purchaseSKU
+	when the user has indiciated they want to purchase.
+	Uses Client-ID to determine platform information and IP address to determine location.
+	"""
+	thirdPartyTemplateSKU(platform: String): String
+
+	"""
+	The tier of the product.
+	"""
+	tier: String!
+
+	"""
+	The type of subscription, e.g. "chansub" or "teamsub".
+	"""
+	type: SubscriptionProductType!
+
+	"""
+	The URL for this subscription's purchase page.
+	"""
+	url: String!
+}
+
+"""
+A set of subscription products.
+"""
+type SubscriptionProductsConnection {
+	"""
+	The resolved subscription products.
+	"""
+	nodes: [SubscriptionProduct!]!
+}
+
+"""
+The connection between the user and subscription product.
+"""
+type SubscriptionProductSelfConnection {
+	"""
+	This user's subscription benefit information for the subscription product.
+	"""
+	benefit: SubscriptionBenefit
+
+	"""
+	True if the user in this connection is allowed to gift the product in this connection.
+	"""
+	canGiftInChannel: Boolean!
+
+	"""
+	True if the user in this connection can gift the product in this connection to the user with the supplied user ID.
+	"""
+	canGiftTo(recipientID: ID!): Boolean!
+
+	"""
+	True if the user in this connection can gift the product in this connection to the user with the supplied login.
+	Since this requires an additonal lookup to get the user ID from the login, this is less preferable than canGift.
+	"""
+	canGiftToLogin(recipientLogin: String!): Boolean!
+
+	"""
+	Holds configuration necessary to start subscription purchase checkout flow for this product for current user.
+	"""
+	checkoutConfiguration(config: CheckoutConfigurationInput!): SubscriptionCheckoutConfigs
+
+	"""
+	The subscription's discount type (e.g. "percent_off").
+	"""
+	discountType: DiscountType! @deprecated(reason: "Transitioning to promotion field instead")
+
+	"""
+	The discount value of the subscription product (e.g. "50").
+	"""
+	discountValue: String! @deprecated(reason: "Transitioning to promotion field instead")
+
+	"""
+	A list of GiftOffers that are available on this subscription product
+	depending on which platform, giftType and user that is authenticated.
+	Exposed on the self connection as well since user based promotions can be given in the future
+	Used by clients to display different gift prices, quantities and user based gift promotion information.
+	"""
+	giftOffers(
+		platform: SubscriptionGiftOfferPlatform
+		type: SubscriptionGiftType!
+	): [SubscriptionGiftOffer!]
+
+	"""
+	If the product is eligible for a discount.
+	"""
+	isEligibleForDiscount: Boolean! @deprecated(reason: "Transitioning to promotion field instead")
+
+	"""
+	The subscription's USD-formatted price after discount (e.g. "$2.49").
+	"""
+	newPrice: String! @deprecated(reason: "Transitioning to promotion field instead")
+
+	"""
+	The subscription's USD-formatted price before discount (e.g. "$4.99").
+	"""
+	oldPrice: String! @deprecated(reason: "Transitioning to promotion field instead")
+
+	"""
+	If the subscription product is eligible for a paid upgrade promotion.
+	"""
+	paidUpgradePromotion: SubscriptionPromotion
+
+	"""
+	Contains information on the final checkout price of this subscription product.
+	"""
+	productPurchase(quantity: Int!, paymentProvider: PaymentProvider!): ProductPurchase
+
+	"""
+	The subscription product's promotion for user if eligible.
+	"""
+	promotion: SubscriptionPromotion
+
+	"""
+	This user's subscription purchase details for the subscription product. If this user is not
+	subscribed to the product, then the result's state is 'inactive'. If a compatible purchase exists,
+	then the result's "compatiblePurchase" field is present.
+	"""
+	purchase: SubscriptionPurchase
+
+	"""
+	Subscription tenure data for the user to this subscription product.
+	"""
+	subscriptionTenure(tenureMethod: SubscriptionTenureMethod!): SubscriptionTenure
+
+	"""
+	ThirdPartyPurchaseSKU is different from templateSKU since it represents the SKU of the exact item the
+	user will purchase. It is more expensive to retrieve purchaseSKU than templateSKU, so only
+	use purchaseSKU when the user has indicated they want to checkout. Use templateSKU on channel
+	page load to retrieve product information.
+
+	Will return an error if the user has no purchasable skus. Will return nil if not on a platform
+	with an external subscription product or if the country is not supported.
+	Uses Client-ID to determine platform information and IP address to determine location.
+	"""
+	thirdPartyPurchaseSKU(platform: String): String
+}
+
+"""
+A subscription products error.
+"""
+type SubscriptionProductsError {
+	"""
+	A code representing the error state.
+	"""
+	code: SubscriptionProductsErrorCode!
+}
+
+"""
+The promotion offer on subscription product.
+"""
+type SubscriptionPromotion {
+	"""
+	Contains information on the final checkout price for this promotion.
+	"""
+	checkoutPrice(quantity: Int!, paymentProvider: PaymentProvider!): ProductPurchase
+
+	"""
+	The subscription's discount type (e.g. "PERCENT_OFF").
+	"""
+	discountType: SubscriptionPromotionDiscountType! @deprecated(reason: "No longer supported.")
+
+	"""
+	The discount value of the subscription product (e.g. "50").
+	"""
+	discountValue: String! @deprecated(reason: "No longer supported.")
+
+	"""
+	The subscription's USD-formatted price after discount (e.g. "$2.49").
+	"""
+	newPrice: String! @deprecated(reason: "Use SubscriptionPromotion.previewPrice instead.")
+
+	"""
+	The subscription's USD-formatted price before discount (e.g. "$4.99").
+	"""
+	oldPrice: String! @deprecated(reason: "Use SubscriptionProduct.priceInfo instead.")
+
+	"""
+	The price for the promotion.
+	"""
+	previewPrice: PriceInfo!
+}
+
+"""
+A user's subscription purchase details, part of the Subscription Checkout workflow.
+"""
+type SubscriptionPurchase {
+	"""
+	A compatible purchase exists if this user bought a subscription product of a different tier for the
+	channel in question.
+
+	i.e. this user doesn't have this subscription purchase for the $4.99 sub but they do have a
+	     compatible purchase for the $9.99 subscription.
+	"""
+	compatiblePurchases: [SubscriptionPurchaseDetails!]
+
+	"""
+	The purchase details for a Twitch purchaser - Subscription product combination.
+	"""
+	details: SubscriptionPurchaseDetails
+}
+
+"""
+The receipt details for a subscription purchase.
+"""
+type SubscriptionPurchaseDetails {
+	"""
+	Date the purchase was cancelled at, if applicable, else null.
+	"""
+	cancelledAt: Time
+
+	"""
+	Currency for the price, e.g. "USD".
+	"""
+	currency: String!
+
+	"""
+	Divisor for the price based on the currency. e.g. Divisor for USD is 100.
+	"""
+	divisor: Int!
+
+	"""
+	Purchase's payment provider.
+	"""
+	paymentProvider: PaymentProvider!
+
+	"""
+	Price in smallest subunit of currency, e.g. "499" cents.
+	"""
+	price: Int!
+
+	"""
+	The tier of the subscription purchase product.
+	"""
+	productTier: String
+
+	"""
+	The type of subscription purchase.
+	"""
+	productType: SubscriptionProductType!
+
+	"""
+	Purchase state.
+	"""
+	state: SubscriptionPurchaseState!
+}
+
+"""
+An Offer for purchasing a Standard (AKA "single" or "targetted") gift subscription for a specific user.
+This type exists as a futureproofing measure as gifting will evolve over time.
+"""
+type SubscriptionStandardGifting {
+	"""
+	The Offer document for this Standard Gift offer.
+	"""
+	offer: Offer
+}
+
+"""
+Simple summary of subscription product.
+"""
+type SubscriptionSummary {
+	"""
+	Emotes included with subscription.
+	"""
+	emotes: [Emote]
+
+	"""
+	Subscription product id, for now is the same as the ticket product id.
+	"""
+	id: ID!
+
+	"""
+	Emote modifiers available at this tier.
+	"""
+	modifiers: [EmoteModifier!]
+
+	"""
+	Channel's custom name for their subscription.
+	"""
+	name: String!
+
+	"""
+	Pricing information about subscription, filtered to what is available for user.
+	"""
+	offers: [SubscriptionOffer!]
+
+	"""
+	Info specific to the user.
+	"""
+	self: SubscriptionSummarySelf!
+
+	"""
+	Tier of subscription, either 1, 2, or 3.
+	"""
+	tier: SubscriptionSummaryTier!
+
+	"""
+	URL for checkout page.
+	"""
+	url: String!
+}
+
+"""
+Most of the user specific fields for SubscriptionSummary.
+"""
+type SubscriptionSummarySelf {
+	"""
+	What is the cumulative tenure for this user.
+	"""
+	cumulativeTenure: Int!
+
+	"""
+	The tier the user is subbed to (if they have a sub).
+	"""
+	subscribedTier: SubscriptionSummaryTier
+}
+
+"""
+Tenure to a subscription product.
+"""
+type SubscriptionTenure {
+	"""
+	The days remaining in a user's current tenure period.
+	"""
+	daysRemaining: Int!
+
+	"""
+	The days elapsed in a user's current tenure period.
+	"""
+	elapsedDays: Int!
+
+	"""
+	The ending date of a user's tenure.
+	"""
+	end: Time
+
+	"""
+	The method used to calculate the user's tenure.
+	"""
+	method: SubscriptionTenureMethod!
+
+	"""
+	The total duration of a user's tenure.
+	"""
+	months: Int!
+
+	"""
+	The starting date of a user's tenure.
+	"""
+	start: Time
+}
+
+"""
+Token that a User uses for redeeming Subscriptions.
+"""
+type SubscriptionToken {
+	"""
+	Current token balance of user.
+	"""
+	balance: Int
+}
+
+"""
+A SubscriptionTokenBundleProduct can contain multiple Offers.
+ex) A Bundle of size 3 tokens, can have 3 other offers such as:
+  - Normal offer: "Pay $16.99 for the bundle
+  - Discounted, one-time buy offer: "Pay $14.99 for the bundle, but a one-time purchase only"
+  - Bits: Use X amount of Bits to purchase this Bundle.
+"""
+type SubscriptionTokenBundleProduct {
+	"""
+	Assets assocaited with a certain Token Bundle Product.
+	"""
+	assets: [TokenBundleAsset!]
+
+	"""
+	Subscription token bundle product's identifier.
+	"""
+	id: ID!
+
+	"""
+	List of available offers for this bundle product.
+	Displays the cheapest offer to the user, if there are promotions to be applied.
+	"""
+	offers: [Offer!]
+
+	"""
+	Quantity of tokens the bundle.
+	"""
+	quantity: Int!
+}
+
+"""
+Describes configurable values for the token product line.
+"""
+type SubscriptionTokenProductConfig {
+	"""
+	Max token balance a user can have.
+	"""
+	maxBalance: Int
+}
+
+"""
+Assets for a TokenBundleProduct.
+Each asset will have a 1x, 2x, 3x sizing w/ their respective URLs.
+Different sizing is required for mobile clients.
+"""
+type TokenBundleAsset {
+	"""
+	URL of asset of size 1x.
+	"""
+	imageURL1x: String!
+
+	"""
+	URL of asset size 2x.
+	"""
+	imageURL2x: String!
+
+	"""
+	URL of asset size 3x.
+	"""
+	imageURL3x: String!
+
+	"""
+	Key identifier for an asset.
+	ex) "bundleImg", "promoImg", etc.
+	"""
+	key: String!
+}
+
+"""
+Used to provide info on the subscription events that might have happened in another device
+and not acknowledged in the current device.
+"""
+type UnacknowledgedSubscriptionEvent {
+	"""
+	The user of the channel the subscription was for.
+	"""
+	channel: User
+
+	"""
+	The time that the subscription benefits will expire.
+	"""
+	endDate: Time
+
+	"""
+	The external product id.
+	"""
+	externalProductID: ID!
+
+	"""
+	The current status of the subscription. One of "active", "will_not_renew", or "canceled".
+	"""
+	status: UnacknowledgedSubscriptionEventState!
+
+	"""
+	The UUID of the subscription.
+	"""
+	subscriptionID: ID!
+}
+
+"""
+Error code for an error that occurs while updating prime offer status.
+"""
+type UpdatePrimeOfferStatusError {
+	"""
+	Error code for error that occurred while updating prime offer status.
+	"""
+	code: UpdatePrimeOfferStatusErrorCode!
+}
+
+"""
+The returned value for an update prime offer status query.
+"""
+type UpdatePrimeOfferStatusPayload {
+	"""
+	The possible error returned from the service.
+	"""
+	error: UpdatePrimeOfferStatusError
+
+	"""
+	The connection for the status of the offer for the user.
+	"""
+	self: [PrimeOfferSelfConnection!]!
+}
+
+"""
+Data that was mutated.
+"""
+type UpdatePrimeSettingsPayload {
+	"""
+	The mutated PrimeSettings.
+	"""
+	primeSettings: PrimeSettings
+}
+
+"""
+Output from the updateSubscriptionProduct mutation.
+"""
+type UpdateSubscriptionProductPayload {
+	"""
+	Subscription product output.
+	"""
+	product: SubscriptionProduct
+
+	"""
+	User/channel to update the subscription product.
+	"""
+	targetUser: User
+}
+
+"""
+UpdateUserSubscriptionGiftSettingsPayload returns the user's current gift settings.
+"""
+type UpdateUserSubscriptionSettingsPayload {
+	subscriptionSettings: UserSubscriptionSettings
+}
+
+"""
+UserSubscriptionSettings displays the users subscription settings.
+"""
+type UserSubscriptionSettings {
+	"""
+	If the user only wants to receive gifts to channels they follow.
+	"""
+	giftsToFollowedChannelsOnly: Boolean!
+
+	"""
+	If the user wants to hide Badge Modifier.
+	"""
+	isBadgeModifierHidden: Boolean!
+
+	"""
+	If the user wants to hide their Founder Badges.
+	"""
+	isFounderBadgesHidden: Boolean!
+
+	"""
+	If the user wants to hide the number of gifts they've gifted.
+	"""
+	isGiftCountHidden: Boolean!
+
+	"""
+	If the user wants to hide their subscription tenure and status in the chat viewer card.
+	"""
+	isSubscriptionStatusHidden: Boolean!
+}

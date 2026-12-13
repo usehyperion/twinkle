@@ -1,0 +1,2441 @@
+"""
+The response from adding an item to a collection.
+"""
+type AddCollectionItemPayload {
+	"""
+	The newly updated collection.
+	"""
+	collection: Collection
+}
+
+"""
+Grouping of referral sources with name and count -- e.g. ("UK", 1437).
+"""
+type AggregatedReferrals {
+	"""
+	Count of the referrals from the named source (1437).
+	"""
+	count: Int!
+
+	"""
+	Name of the referral source ("UK").
+	"""
+	name: String!
+}
+
+"""
+ChannelClipsCreationRestrictedTo contains the roles that are allowed to create Clips on a channel
+that has isClipsEnabled set to true.
+"""
+type ChannelClipsCreationRestrictedTo {
+	"""
+	Clip creation is restricted to users that are followers.
+	"""
+	isFollower: Boolean!
+
+	"""
+	Clip creation is restricted to users that are subscribers.
+	"""
+	isSubscriber: Boolean!
+}
+
+"""
+ChannelClipsCreationRestrictionOptions are the additional options for the auth restrictions.
+"""
+type ChannelClipsCreationRestrictionOptions {
+	"""
+	The time requirement in minutes, of how long a follower needs to be following to create clips.
+	"""
+	followingLengthMinutes: Int
+}
+
+"""
+ChannelClipsSettings are the clips setting for the channel, including restriction settings for clip creation.
+"""
+type ChannelClipsSettings {
+	"""
+	If isClipsEnabled is true, allow the following roles to create Clips on the channel.
+	"""
+	creationRestrictedTo: ChannelClipsCreationRestrictedTo
+
+	"""
+	If there are clip creation restrictions, use the following to add options to those restrictions.
+	"""
+	creationRestrictionOptions: ChannelClipsCreationRestrictionOptions
+
+	"""
+	Set whether or not users can create Clips on this channel.
+	"""
+	isClipsCreationEnabled: Boolean!
+}
+
+"""
+The shelves that are shown on a channel's home page.
+"""
+type ChannelHomeShelves {
+	"""
+	A list of categories displayed on a channel home's Category Shelf.
+	"""
+	categoryShelf(first: Int = 20): ChannelHomeCategoryShelf
+
+	"""
+	A list of suggested categories to display on a channel home's Category Shelf.
+	"""
+	categoryShelfSuggestions(first: Int = 20): ChannelHomeCategorySuggestionsShelf
+
+	"""
+	The type and, if applicable, the list of users displayed in a channel home's Streamer Shelf.
+	"""
+	streamerShelf(first: Int = 20): ChannelHomeStreamerShelf
+}
+
+"""
+A recorded, replayable part of a live broadcast.
+"""
+type Clip {
+	"""
+	The broadcast of the clip. This should only be used to fetch the ID of the broadcast.
+	Because not all videos have broadcasts (e.g. uploads), not all clips will have a broadcast.
+	"""
+	broadcast: Broadcast
+
+	"""
+	The broadcaster from which the clip originated.
+	"""
+	broadcaster: User
+
+	"""
+	The curator's clip champ badge if it has been attained on the broadcaster's channel.
+	This has been deprecated and will be always be null.
+	"""
+	champBadge: Badge @deprecated(reason: "Clip Champ Badges are no longer being awarded")
+
+	"""
+	The time when the clip was created.
+	"""
+	createdAt: Time!
+
+	"""
+	Different video qualities are being created in the background.
+	The creation state indicates when the source quality clip is playable
+	and transcoding of the clip in other video qualities has begun.
+	"""
+	creationState: ClipCreationState
+
+	"""
+	The user who created the clip.
+	"""
+	curator: User
+
+	"""
+	The duration of the clip, in seconds.
+	"""
+	durationSeconds: Int!
+
+	"""
+	The URL used in the embed player.
+	"""
+	embedURL: String!
+
+	"""
+	The game depicted in the clip.
+	"""
+	game: Game
+
+	"""
+	The clip's unique identifier.
+	"""
+	id: ID!
+
+	"""
+	Whether or not the clip has been published.
+	"""
+	isPublished: Boolean
+
+	"""
+	The language of the clip.
+	"""
+	language: Language!
+
+	"""
+	The playback access token that determines whether the user can watch the clip.
+	Fetched for both authed and unauthed users.
+	"""
+	playbackAccessToken(params: PlaybackAccessTokenParams!): PlaybackAccessToken
+
+	"""
+	Metadata around the raw media.
+	"""
+	rawMedia: ClipRawMedia!
+
+	"""
+	The different quality options of this clip's raw media used for editing.
+	"""
+	rawVideoQualities: [ClipVideoQuality!]
+
+	"""
+	The reactions associated with this clips.
+	"""
+	reactions: [Reaction]
+
+	"""
+	Lists of related clips based on different algorithms.
+	"""
+	relatedClips: ClipRelatedClips
+
+	"""
+	A URL-friendly identifier.
+	"""
+	slug: String!
+
+	"""
+	A URL to a thumbnail image.
+	Valid sizes are "86x45", "260x147", and "480x272".
+	"""
+	thumbnailURL(width: Int = 260, height: Int = 147): String!
+
+	"""
+	The title of the clip.
+	"""
+	title: String!
+
+	"""
+	A URL to the clip's page.
+	"""
+	url: String!
+
+	"""
+	The video of the clip. Because not all broadcasts are archived, not all clips will
+	have a video.
+	"""
+	video: Video
+
+	"""
+	The number of seconds into a VOD this clip was generated from.
+	"""
+	videoOffsetSeconds: Int
+
+	"""
+	The different quality options of this clip available for playback.
+	The clip will first be available in the source video quality, indicated by when the
+	clipCreationState is 'CREATED'. videoQualities will gradually be added to afterwards as
+	more video quality options become playable.
+	"""
+	videoQualities: [ClipVideoQuality!]
+
+	"""
+	The number of times this clip has been viewed.
+	"""
+	viewCount: Int!
+}
+
+"""
+A list of clips related to the subject.
+"""
+type ClipConnection {
+	"""
+	The clips.
+	"""
+	edges: [ClipEdge]
+
+	"""
+	Information about pagination in this connection.
+	"""
+	pageInfo: PageInfo
+}
+
+type ClipEdge {
+	"""
+	Uniquely identifies this clip's position in a connection.
+	"""
+	cursor: Cursor
+
+	"""
+	The clip.
+	"""
+	node: Clip
+}
+
+"""
+ClipRawMedia describes metadata about the clip's raw media used in clip editing.
+"""
+type ClipRawMedia {
+	"""
+	Default Offset is the seconds into the raw clip media the default clip begins at.
+	"""
+	defaultClipInitialOffset: Float!
+
+	"""
+	Total duration of the raw media.
+	"""
+	duration: Float!
+
+	"""
+	Total number of frames displayed in the spritesheet film strip.
+	"""
+	filmStripFrames: Int!
+
+	"""
+	Seconds covered by each frame in the spritesheet film strip.
+	"""
+	filmStripSecondsPerFrame: Int!
+
+	"""
+	Height of the frames displayed.
+	"""
+	frameHeight: Int!
+
+	"""
+	Width of the frames displayed.
+	"""
+	frameWidth: Int!
+
+	"""
+	Spritesheet displayed to user for clip editing.
+	"""
+	spritesheetURL: String!
+
+	"""
+	Status of the clip's raw media.
+	"""
+	status: ClipCreationState!
+
+	"""
+	URL link to the video mp4 containing to upwards of 90 seconds of the raw video from which the clip can be created from.
+	"""
+	videoURL: String!
+}
+
+"""
+There are different algorithms that return a different set of related clips.
+They only return up to 4 clips per list.
+"""
+type ClipRelatedClips {
+	"""
+	Up-to 4  randomly selected, top viewed clips from the same broadcaster created within the last 4 days.
+	"""
+	broadcaster: [Clip!]
+
+	"""
+	Up-to 10 clips, in order, combined from the other returned clip sets.
+	Clips are included in the priority of similar, broadcaster, game, and then top.
+	"""
+	combined: [Clip!]
+
+	"""
+	Up-to 4  randomly selected, top viewed clips from the same user created within the last 4 days.
+	"""
+	curator: [Clip!]
+
+	"""
+	Up-to 4  randomly selected, top viewed clips from the same game created within the last 4 days.
+	"""
+	game: [Clip!]
+
+	"""
+	Up-to 4 similar clips, based on the recommendations service.
+	Deprecated: The underlying recommendations service that determined similar clips has been deprecated.
+	"""
+	similar: [Clip!] @deprecated(reason: "Similar clips relied on a deprecated backend service.")
+
+	"""
+	Up-to 4 randomly selected, top viewed clips created within the last 4 days.
+	"""
+	top: [Clip!]
+}
+
+"""
+ClipVideoQuality describes metadata about an available playback source for a clip.
+"""
+type ClipVideoQuality {
+	"""
+	Frame rate is the number of frames per second of this video.
+	This value is a 64-bit float, with a default value of 30.0,
+	and is used for supporting different playback speeds.
+	Frame rate will be empty for raw media video qualities.
+	"""
+	frameRate: Float
+
+	"""
+	Clips can have multiple playback qualities via transcoding.
+	Some examples of qualities include "1080", "720", "480", "360", and "source".
+	"""
+	quality: String!
+
+	"""
+	The source video URL for the clip in this specific playback quality.
+	"""
+	sourceURL: String!
+}
+
+"""
+Collection (a.k.a. Playlist) is a backend concept for a list of videos.
+"""
+type Collection {
+	"""
+	The user-supplied description of the collection.
+	"""
+	description: String!
+
+	"""
+	The collection's identifier.
+	"""
+	id: ID!
+
+	"""
+	The paginated items in the collection. At this time, they will all be VoDs.
+	"""
+	items(first: Int = 10, after: Cursor): CollectionConnection!
+
+	"""
+	Total length of the collection as summed from all video lengths.
+	"""
+	lengthSeconds: Int!
+
+	"""
+	The owner of the collection.
+	"""
+	owner: User
+
+	"""
+	The thumbnailURL for the collection.
+	If either `height` or `width` are not given, a templated value (i.e.
+	`{height}`, `{width}`) will be present in the URL instead.
+	"""
+	thumbnailURL(height: Int, width: Int): String
+
+	"""
+	The user-supplied title of the collection.
+	"""
+	title: String!
+
+	"""
+	The type of collection, either a series or default collection which is ''.
+	"""
+	type: CollectionType!
+
+	"""
+	Time when the collection was last updated.
+	"""
+	updatedAt: Time!
+
+	"""
+	The total view count of a collection.
+	"""
+	viewCount: Int
+}
+
+"""
+A paginated list of videos, and its metadata.
+"""
+type CollectionConnection {
+	"""
+	The list of items in this page.
+	"""
+	edges: [CollectionItemEdge]!
+
+	"""
+	Information about this page of videos.
+	"""
+	pageInfo: PageInfo!
+
+	"""
+	The total number of items in the collection.
+	"""
+	totalCount: Int!
+}
+
+"""
+A page entry, that contains a collection item and a cursor to return
+from the query to allow pagination.
+"""
+type CollectionItemEdge {
+	cursor: Cursor!
+	node: CollectionItem!
+}
+
+"""
+These two types allow clients to query for a LIST of COLLECTIONS
+(i.e. a two-dimensional array of videos).
+"""
+type CollectionsConnection {
+	edges: [CollectionsItemEdge]!
+	pageInfo: PageInfo!
+}
+
+type CollectionsItemEdge {
+	cursor: Cursor
+	node: Collection!
+}
+
+"""
+CreateClipError is an error associated with the createClip mutation.
+"""
+type CreateClipError {
+	"""
+	The associated error code.
+	"""
+	code: CreateClipErrorCode
+}
+
+"""
+CreateClipPayload returns the created clip or any error that prevented the clip creation.
+"""
+type CreateClipPayload {
+	"""
+	The created clip has all fields execpt for durationSeconds and viewCount.
+	"""
+	clip: Clip
+
+	"""
+	The error when a clip fails to create.
+	"""
+	error: CreateClipError
+}
+
+"""
+The response from creating a new collection.
+"""
+type CreateCollectionPayload {
+	"""
+	The newly created collection.
+	"""
+	collection: Collection
+}
+
+"""
+Response of highlight creation, the new highlight entering the creation process.
+"""
+type CreateMultiVideoHighlightPayload {
+	"""
+	The created Video representing the Highlight.
+	"""
+	highlight: Video
+}
+
+"""
+CreateVideoBookmarkError is the error associated with a createVideoBookmark.
+"""
+type CreateVideoBookmarkError {
+	"""
+	The associated error code.
+	"""
+	code: CreateVideoBookmarkErrorCode
+}
+
+"""
+Response for creating a bookmark, the bookmark that was created.
+"""
+type CreateVideoBookmarkPayload {
+	"""
+	Error of the create video bookmark request.
+	"""
+	error: CreateVideoBookmarkError
+
+	"""
+	The bookmark that was created.
+	"""
+	videoBookmark: VideoBookmark
+}
+
+type CreateVideoCommentPayload {
+	"""
+	The comment that was created.
+	"""
+	comment: VideoComment!
+}
+
+type CreateVideoHighlightPayload {
+	"""
+	The created Video representing the Highlight.
+	"""
+	highlight: Video!
+}
+
+"""
+Output from CreateVideoThumbnailUploadRequest mutation.
+"""
+type CreateVideoThumbnailUploadRequestPayload {
+	"""
+	The created thumbnail upload request url.
+	"""
+	url: String
+}
+
+"""
+The returned payload from the DeleteAllChannelVideos mutation.
+"""
+type DeleteAllChannelVideosPayload {
+	"""
+	The status for this mutation.
+	"""
+	status: DeleteAllChannelVideosStatus
+}
+
+"""
+Status associated with mutation DeleteAllChannelVideos.
+"""
+type DeleteAllChannelVideosStatus {
+	"""
+	Error code.
+	"""
+	code: DeleteAllChannelVideosStatusCode!
+}
+
+"""
+The returned payload from the mutation.
+"""
+type DeleteChannelClipsPayload {
+	"""
+	channelID is the channel's ID.
+	"""
+	channelID: ID!
+}
+
+"""
+DeleteClipsPayload returns the deleted clips. Only the slug and id can be accessed
+from the returned list of deleted clips.
+"""
+type DeleteClipsPayload {
+	"""
+	The clips that were deleted. Only Slug and ID can be accessed.
+	"""
+	clips: [Clip]!
+
+	"""
+	The amount of clips that were deleted.
+	"""
+	count: Int!
+}
+
+"""
+DeleteCollectionPayload resolves the deleted collection.
+"""
+type DeleteCollectionPayload {
+	"""
+	The collection that was just deleted.
+	"""
+	collection: Collection!
+}
+
+"""
+The returned payload from the mutation.
+"""
+type DeleteUserClipsPayload {
+	"""
+	userID is the user's ID.
+	"""
+	userID: ID!
+}
+
+type DeleteVideoCommentPayload {
+	"""
+	The comment that was deleted.
+	"""
+	comment: VideoComment!
+}
+
+"""
+The returned payload from the DeleteVideos mutation.
+"""
+type DeleteVideosPayload {
+	"""
+	The list of videos deleted.
+	"""
+	videos: [Video!]
+}
+
+"""
+Response to a request to delete a video thumbnail.
+"""
+type DeleteVideoThumbnailPayload {
+	"""
+	Video representing the video from which a thumbnail was deleted.
+	"""
+	video: Video
+}
+
+"""
+Ouput for dismissing a video's suggested highlight.
+"""
+type DismissVideoSuggestedHighlightPayload {
+	"""
+	Video whos automated highlight suggestions were dismissed.
+	"""
+	video: Video
+}
+
+"""
+Episode metadata.
+"""
+type EpisodeDetails {
+	"""
+	Total length of the content.
+	"""
+	durationSeconds: Int
+
+	"""
+	The episode number.
+	"""
+	episode: Int
+
+	"""
+	The season number.
+	"""
+	season: Int
+
+	"""
+	The name of the series.
+	"""
+	series: String
+}
+
+"""
+Response to a request to export a video to Youtube.
+"""
+type ExportVideoToYoutubePayload {
+	"""
+	Video representing the exported video.
+	"""
+	video: Video
+}
+
+"""
+Information about the flagged track of copyrighted music.
+"""
+type FlaggedTrack {
+	"""
+	Title of the album of the flagged track.
+	"""
+	albumTitle: String!
+
+	"""
+	The appeal for track's usage.
+	"""
+	appeal: FlaggedTrackAppeal
+
+	"""
+	ID of the flagged track.
+	"""
+	id: ID!
+
+	"""
+	Duration in seconds of the mute. Standard length is 360 (6 mins).
+	This can be null if the flagged track was succesfully appealed.
+	"""
+	muteDurationSeconds: Int
+
+	"""
+	Offset is how many seconds into the video the mute begins. 0 indicates the beginning of the video is muted.
+	This can be null if the flagged track was succesfully appealed.
+	"""
+	muteOffsetSeconds: Int
+
+	"""
+	Performer of the flagged track.
+	"""
+	performer: String!
+
+	"""
+	Title of the flagged track.
+	"""
+	title: String!
+}
+
+"""
+Movie metadata.
+"""
+type MovieDetails {
+	"""
+	Total length of the content.
+	"""
+	durationSeconds: Int
+}
+
+"""
+DEPRECATED.
+"""
+type Premiere {
+	"""
+	The Premiere’s identifier.
+	"""
+	id: ID! @deprecated(reason: "Premieres as a product has been deprecated")
+
+	"""
+	The paginated items in the premiere. At this time, they will all be VoDs.
+	A maximum of 100 items will be returned per request.
+	"""
+	items(first: Int = 10, after: Cursor): PremiereConnection
+		@deprecated(reason: "Premieres as a product has been deprecated")
+
+	"""
+	The archived video. Only populated if the premiere is in state SUCCESS.
+	"""
+	pastPremiere: Video @deprecated(reason: "Premieres as a product has been deprecated")
+
+	"""
+	Status of the premiere.
+	"""
+	status: PremiereStatus! @deprecated(reason: "Premieres as a product has been deprecated")
+
+	"""
+	The user who this premiere belongs to.
+	"""
+	user: User @deprecated(reason: "Premieres as a product has been deprecated")
+}
+
+"""
+DEPRECATED.
+Paginated list of videos.
+"""
+type PremiereConnection {
+	"""
+	The list of items in this page.
+	"""
+	edges: [PremiereItemEdge] @deprecated(reason: "Premieres as a product has been deprecated")
+
+	"""
+	Information about this page of videos.
+	"""
+	pageInfo: PageInfo @deprecated(reason: "Premieres as a product has been deprecated")
+
+	"""
+	The total number of items in the premiere.
+	"""
+	totalCount: Int @deprecated(reason: "Premieres as a product has been deprecated")
+}
+
+"""
+DEPRECATED.
+A page entry, that contains a premiere item and a cursor to return
+from the query to allow pagination.
+NOTE: this should have been named PremiereEdge.
+"""
+type PremiereItemEdge {
+	"""
+	Cursor is a cursor.
+	"""
+	cursor: Cursor! @deprecated(reason: "Premieres as a product has been deprecated")
+
+	"""
+	Node is a node.
+	"""
+	node: PremiereItem! @deprecated(reason: "Premieres as a product has been deprecated")
+}
+
+"""
+PublishClipError is an error associated with the publishClip mutation.
+"""
+type PublishClipError {
+	message: String
+}
+
+"""
+PublishClipPayload returns the edited clip or an error.
+"""
+type PublishClipPayload {
+	"""
+	The clip with its updated properties.
+	"""
+	clip: Clip
+
+	"""
+	The error when the clip fails to publish.
+	"""
+	error: PublishClipError
+}
+
+"""
+The response from removing an item from a collection.
+"""
+type RemoveCollectionItemPayload {
+	"""
+	The newly updated collection.
+	"""
+	collection: Collection
+}
+
+"""
+The response from reordering an item in a collection.
+"""
+type ReorderCollectionItemPayload {
+	"""
+	The newly updated collection.
+	"""
+	collection: Collection
+}
+
+"""
+Season metadata.
+"""
+type SeasonDetails {
+	"""
+	Number of episodes.
+	"""
+	episodeCount: Int
+
+	"""
+	The season number.
+	"""
+	season: Int
+}
+
+"""
+Series metadata.
+"""
+type SeriesDetails {
+	"""
+	Number of seasons.
+	"""
+	seasonCount: Int
+}
+
+"""
+Output of the setChannelTrailer mutation.
+"""
+type SetChannelTrailerPayload {
+	"""
+	The channel whose trailer vod was modified.
+	"""
+	channel: Channel
+
+	"""
+	The error if the mutation failed in an expected way, or null if the mutation was successful.
+	"""
+	error: SetChannelTrailerErrorCode
+}
+
+"""
+A short video from a ShortVideoFeed and its relevant metadata.
+"""
+type ShortVideo {
+	"""
+	The actual short form video content to display.
+	"""
+	content: ShortVideoContent
+
+	"""
+	The ID of the short form video.
+	"""
+	id: ID!
+
+	"""
+	All of the reactions on this short form video.
+	"""
+	reactions: [ShortVideoReaction!]!
+}
+
+"""
+A paginated list of short videos.
+"""
+type ShortVideoFeedConnection {
+	"""
+	The list edges contain ShortVideoFeedEdges with pagination information.
+	"""
+	edges: [ShortVideoFeedEdge!]!
+
+	"""
+	Information about pagination in this connection.
+	"""
+	pageInfo: PageInfo!
+}
+
+"""
+An element in a paginated list of short videos.
+"""
+type ShortVideoFeedEdge {
+	"""
+	Uniquely identifies this item's position in a connection.
+	"""
+	cursor: Cursor!
+
+	"""
+	The short video.
+	"""
+	node: ShortVideo
+}
+
+"""
+Returns the new Watch Party and all decoration/details.
+"""
+type StartWatchPartyPayload {
+	"""
+	Error if the user's token expired.
+	"""
+	error: WatchPartyError
+
+	"""
+	The watch party that was started.
+	"""
+	watchParty: WatchParty
+}
+
+"""
+Returns LWA authentication errors.
+"""
+type StopWatchPartyPayload {
+	"""
+	Error if the user's token expired.
+	"""
+	error: WatchPartyError
+
+	"""
+	The watch party that was stopped.
+	"""
+	watchParty: WatchParty
+}
+
+type ThumbnailOEmbed {
+	height: Int!
+	url: String!
+	width: Int!
+}
+
+"""
+A trailer is a video meant to introduce viewers to the creator and the type
+of content they produce.
+"""
+type Trailer {
+	"""
+	The trailer video. This may be null if the channel has no trailer.
+	"""
+	video: Video
+}
+
+"""
+TranscodeSession is session metadata related to transcode.
+"""
+type TranscodeSession {
+	"""
+	Transcoded audio codecs.
+	"""
+	audioCodecs: String!
+
+	"""
+	Staff-only field. Hostname of which transcode was processed.
+	"""
+	host: String
+
+	"""
+	Staff-only field. The location of transcode origin.
+	"""
+	ingestOrigin: String
+
+	"""
+	Staff-only field. Profile of transcode.
+	"""
+	profile: String
+
+	"""
+	Transcoded video codecs.
+	"""
+	videoCodecs: String!
+}
+
+"""
+The returned payload from the UpdateAllChannelVideosViewability mutation.
+"""
+type UpdateAllChannelVideosViewabilityPayload {
+	"""
+	The status for this mutation.
+	"""
+	status: UpdateAllChannelVideosViewabilityStatus
+}
+
+"""
+Status associated with mutation UpdateAllChannelVideosViewability.
+"""
+type UpdateAllChannelVideosViewabilityStatus {
+	"""
+	Error code.
+	"""
+	code: UpdateAllChannelVideosViewabilityStatusCode!
+}
+
+"""
+The result of a updateChannelClipsSetting mutation.
+"""
+type UpdateChannelClipsSettingPayload {
+	"""
+	The updated channel.
+	"""
+	channel: Channel
+}
+
+"""
+UpdateClipError is an error associated with the updateClip mutation.
+"""
+type UpdateClipError {
+	"""
+	The error when the clip fails to update a clip.
+	"""
+	message: String
+}
+
+"""
+UpdateClipPayload returns the updated clip.
+"""
+type UpdateClipPayload {
+	"""
+	The clip with its updated properties.
+	"""
+	clip: Clip!
+
+	"""
+	The error when the clip fails to update a clip.
+	"""
+	error: UpdateClipError
+}
+
+"""
+UpdateClipViewCount returns the clip that was updated.
+"""
+type UpdateClipViewCountPayload {
+	"""
+	The clip that was updated.
+	The views field is the only field that is updated, and the change is not reflected immediately.
+	"""
+	clip: Clip
+}
+
+"""
+UpdateCollectionPayload resolves the updated collection.
+"""
+type UpdateCollectionPayload {
+	"""
+	The collection that was just updated.
+	"""
+	collection: Collection!
+}
+
+"""
+Error information in the update user video shelves response.
+"""
+type UpdateUserVideoShelvesError {
+	"""
+	An http error code to identify the error response.
+	"""
+	code: Int!
+
+	"""
+	The translated error response message for this given error.
+	"""
+	message: String
+}
+
+"""
+Response to a request to update a user's video shelves.
+"""
+type UpdateUserVideoShelvesPayload {
+	"""
+	The error response for this update request.
+	"""
+	error: UpdateUserVideoShelvesError
+
+	"""
+	The list of shelves for this user.
+	"""
+	shelves: [VideoShelf]
+}
+
+"""
+Response to a request to update a resume watching entry for a specified user and video.
+"""
+type UpdateUserViewedVideoPayload {
+	"""
+	The video returned from the request.
+	"""
+	video: Video
+}
+
+type UpdateVideoCommentPayload {
+	"""
+	The comment that was updated.
+	"""
+	comment: VideoComment!
+}
+
+"""
+Response to a request to update a video.
+"""
+type UpdateVideoPayload {
+	"""
+	The video with updated fields.
+	"""
+	video: Video
+}
+
+"""
+Error that may be returned by the UpdateVideoStreamSettings mutation.
+"""
+type UpdateVideoStreamSettingsError {
+	"""
+	Type of mutation error.
+	"""
+	code: UpdateVideoStreamSettingsErrorCode!
+}
+
+"""
+UpdateVideoStreamSettingsPayload returns the updated video stream settings for the broadcaster.
+"""
+type UpdateVideoStreamSettingsPayload {
+	"""
+	The updated Channel for the broadcaster.
+	"""
+	channel: Channel
+
+	"""
+	Error code.
+	"""
+	error: UpdateVideoStreamSettingsError
+}
+
+"""
+Error associated with mutation UpdateVideosViewability.
+"""
+type UpdateVideosViewabilityError {
+	"""
+	Error code.
+	"""
+	code: UpdateVideosViewabilityErrorCode!
+}
+
+"""
+The returned payload from the DeleteVideos mutation.
+"""
+type UpdateVideosViewabilityPayload {
+	"""
+	The possible error returned from service.
+	"""
+	error: UpdateVideosViewabilityError
+}
+
+type Video {
+	"""
+	A link to an image which contains an animated preview of the video.
+	"""
+	animatedPreviewURL: String
+
+	"""
+	A list of bookmarks for this video.
+	"""
+	bookmarks(first: Int, after: Cursor): VideoBookmarkConnection
+
+	"""
+	The type of broadcast the video originated from.
+	"""
+	broadcastType: BroadcastType
+
+	"""
+	A paginated list of clips for this video.
+	When criteria is not specified, the default values are used.
+	"""
+	clips(first: Int = 10, after: Cursor, curatorIDs: [ID!], sort: SortOrder = ASC): ClipConnection
+
+	"""
+	A paginated list of comments against this video.
+	"""
+	comments(
+		first: Int
+		after: Cursor
+		last: Int
+		Before: Cursor
+		contentOffsetSeconds: Int
+	): VideoCommentConnection
+
+	"""
+	A list of tags describing the video.
+	"""
+	contentTags: [Tag!]
+
+	"""
+	The time the video metadata record was created.
+	"""
+	createdAt: Time
+
+	"""
+	The user who created this video.
+	This will be either the broadcaster or one of their editors.
+	"""
+	creator: User
+
+	"""
+	NOTE: named `deleteAt` in Vinyl.
+	"""
+	deletedAt: Time
+
+	"""
+	A description of the video, formatted in markdown.
+	"""
+	description: String
+
+	"""
+	Download information of the video. NOTE: Request this field only when a user is requesting a download
+	since it will go through a process to generate a download URL on the backend.
+	"""
+	download: VideoDownload
+
+	"""
+	The length of the video.
+	"""
+	duration: Duration @deprecated(reason: "Use length instead, as it's easier to parse.")
+
+	"""
+	The game the video is depicting.
+	"""
+	game: Game
+
+	"""
+	The video's identifier.
+	"""
+	id: ID!
+
+	"""
+	Whether the video has been soft deleted.
+	"""
+	isDeleted: Boolean!
+
+	"""
+	Which language the video is in.
+	"""
+	language: String
+
+	"""
+	The length of the video, as an int, in seconds.
+	"""
+	lengthSeconds: Int
+
+	"""
+	A list of moments for this video.
+	"""
+	moments(
+		first: Int = 10
+		after: Cursor
+		sort: SortOrder = ASC
+		types: [VideoMomentType]
+		momentRequestType: VideoMomentRequestType
+	): VideoMomentConnection
+
+	"""
+	Publicly available muted segment info, detailing which parts of the video
+	have had audio removed.
+	"""
+	muteInfo: VideoMuteInfo
+
+	"""
+	For highlights, the number of seconds offset from the beginning of the past broadcast the highlight starts.
+	For past broadcasts and uploads, this means nothing.
+	"""
+	offsetSeconds: Int
+
+	"""
+	The owner of the video.
+	"""
+	owner: User
+
+	"""
+	The playback access token that determines whether the user can watch the video.
+	Fetched for both authed and unauthed users.
+	"""
+	playbackAccessToken(params: PlaybackAccessTokenParams!): PlaybackAccessToken
+
+	"""
+	The URL to the thumbnail which should be displayed for the video.
+	If either `height` or `width` are not given, a templated value (i.e.
+	`{height}`, `{width}`) will be present in the URL instead.
+	"""
+	previewThumbnailURL(height: Int, width: Int): String!
+
+	"""
+	The time when the archive/highlight/upload was first ever available to public,
+	even if it is not currently public.
+	"""
+	publishedAt: Time
+
+	"""
+	The reactions associated with this video.
+	"""
+	reactions: [Reaction]
+
+	"""
+	The time the video was recorded.
+	"""
+	recordedAt: Time
+
+	"""
+	The reason a video is restricted if the given video is a restricted video.
+	For a video that is not restricted, this field can be null.
+	"""
+	resourceRestriction: ResourceRestriction
+
+	"""
+	The reason a video is restricted if the given video is a restricted video.
+	For a video that is not restricted, this field can be null.
+	"""
+	restriction: VideoRestriction
+		@deprecated(reason: "Restriction will be moved over to resourceRestriction instead")
+
+	"""
+	Either PRIVATE or PUBLIC.
+	"""
+	scope: VideoPrivacyScope
+
+	"""
+	A link to a sprite sheet image made up of preview thumbnails when seeking the video timeline.
+	"""
+	seekPreviewsURL: String
+
+	"""
+	The authenticated user's relationship with this video.
+	"""
+	self: VideoSelfEdge
+
+	"""
+	When broadcastType is:
+	- ARCHIVE: status goes from RECORDING to RECORDED.
+	- HIGHLIGHT: status goes from UNPROCESSED to RECORDED.
+	- UPLOAD: status goes from CREATED to UPLOADING, to PENDING_TRANSCODE, to RECORDED, or FAILED if anything goes wrong.
+	- PREMIERE_UPLOAD: status goes from CREATED to UPLOADING, to
+	PENDING_TRANSCODE, to RECORDED, or FAILED if anything goes wrong for this
+	legacy broadcast type.
+	- PAST_PREMIERE: status goes from RECORDING to RECORDED for this legacy broadcast type.
+	"""
+	status: VideoStatus
+
+	"""
+	The suggested details for creating an automated highlight from this video.
+	"""
+	suggestedHighlight: VideoSuggestedHighlight
+
+	"""
+	An array of tags describing the video. This field will be deprecated soon. Please use `Video.contentTag` instead.
+	"""
+	tags: [String]
+
+	"""
+	A list of thumbnail URLs for the video, ordered by descending priority.
+	Owners can insert custom thumbnails into this list.
+	If either `height` or `width` are not given, a templated value (i.e.
+	`{height}`, `{width}`) will be present in the URL instead.
+	"""
+	thumbnailURLs(height: Int, width: Int): [String]
+
+	"""
+	The title of the video.
+	"""
+	title: String
+
+	"""
+	A paginated list of clips featuring this vod that is, by default, ordered by view count descending.
+	When criteria is not specified, the default values are used.
+	"""
+	topClips(first: Int = 10, after: Cursor, criteria: VideoTopClipsInput): ClipConnection
+
+	"""
+	The most recent time the video data was updated.
+	"""
+	updatedAt: Time
+
+	"""
+	The numer of views this video has. Can be delayed by up to 15 minutes.
+	"""
+	viewCount: Int
+
+	"""
+	For a scheduled video, the time when the video will be made available to the
+	public (the time when the scope will be automatically set to "public").
+	For a video that is public or not scheduled, is null.
+	"""
+	viewableAt: Time
+}
+
+"""
+A video bookmark.
+"""
+type VideoBookmark {
+	"""
+	channel the VOD belongs to.
+	"""
+	channel: User!
+
+	"""
+	Time at which the bookmark was created.
+	"""
+	createdAt: Time!
+
+	"""
+	Description of the bookmark.
+	"""
+	description: String!
+
+	"""
+	ID of the bookmark.
+	"""
+	id: ID!
+
+	"""
+	Relative offset in the video.
+	"""
+	positionSeconds: Int!
+
+	"""
+	user who created the bookmark.
+	"""
+	user: User!
+}
+
+"""
+A paginated list of video bookmarks.
+"""
+type VideoBookmarkConnection {
+	"""
+	The elements of the paginated list.
+	"""
+	edges: [VideoBookmarkEdge]!
+
+	"""
+	Error of the get video bookmarks request.
+	"""
+	error: VideoBookmarkConnectionError
+
+	"""
+	Information about this page.
+	"""
+	pageInfo: PageInfo!
+}
+
+"""
+VideoBookmarkConnectionError is the error associated with a getVideoBookmarks.
+"""
+type VideoBookmarkConnectionError {
+	"""
+	The associated error code.
+	"""
+	code: VideoBookmarkConnectionErrorCode
+}
+
+"""
+A video bookmark.
+"""
+type VideoBookmarkEdge {
+	"""
+	Uniquely identifies this clip's position in a connection.
+	"""
+	cursor: Cursor!
+
+	"""
+	The bookmark.
+	"""
+	node: VideoBookmark!
+}
+
+"""
+Comment on a video.
+"""
+type VideoComment {
+	"""
+	Author of the comment.
+	"""
+	commenter: User
+
+	"""
+	Position of the video where this comment was added.
+	"""
+	contentOffsetSeconds: Int!
+
+	"""
+	The time the comment was created.
+	"""
+	createdAt: Time!
+
+	"""
+	The comments's unique identifier.
+	"""
+	id: ID!
+
+	"""
+	The message of the comment.
+	"""
+	message: VideoCommentMessage
+
+	"""
+	DEPRECATED. List of replies on this comment.
+	"""
+	replies(first: Int, after: Cursor): VideoCommentConnection @deprecated
+
+	"""
+	Where the comment originated.
+	"""
+	source: VideoCommentSource!
+
+	"""
+	Current state of the comment.
+	"""
+	state: VideoCommentState!
+
+	"""
+	The last time this comment was updated.
+	"""
+	updatedAt: Time!
+
+	"""
+	The video on which this comment was added.
+	"""
+	video: Video
+}
+
+"""
+Paginated list of comments.
+"""
+type VideoCommentConnection {
+	edges: [VideoCommentEdge]
+	pageInfo: PageInfo!
+}
+
+"""
+Video comment edge with cursor and the comment node.
+"""
+type VideoCommentEdge {
+	cursor: Cursor
+	node: VideoComment
+}
+
+"""
+A paginated list of videos, and its metadata.
+"""
+type VideoConnection {
+	"""
+	The list of videos in this page.
+	"""
+	edges: [VideoEdge]
+
+	"""
+	Information about this page of videos.
+	"""
+	pageInfo: PageInfo
+
+	"""
+	The total number of videos in the larger collection.
+	"""
+	totalCount: Int
+}
+
+"""
+Video download information.
+"""
+type VideoDownload {
+	"""
+	Status of the download process.
+	"""
+	status: VideoDownloadStatus!
+
+	"""
+	Generated URL from which to download the video.
+	"""
+	url: String!
+}
+
+"""
+An element in a paginated list of videos, and its metadata.
+"""
+type VideoEdge {
+	cursor: Cursor
+	node: Video
+}
+
+"""
+Video Ingest Session Metadata for the current or past broadcasts.
+"""
+type VideoIngestSession {
+	"""
+	Stream session metadata related to broadcaster's backup ingest session.
+	"""
+	backupIngestSession: BackupIngestSession
+
+	"""
+	Bitrates of session by time. Recorded every 3 to 5 seconds.
+	"""
+	bitrates(startedAt: Time, endedAt: Time): [StreamBitrate!]
+
+	"""
+	Broadcaster of the stream.
+	"""
+	broadcaster: User
+
+	"""
+	Recorded framedrop events in stream session.
+	"""
+	frameDrops: [IngestFrameDrop!]
+
+	"""
+	Framerates of session by time. Recorded every 3 to 5 seconds.
+	"""
+	framerates(startedAt: Time, endedAt: Time): [StreamFramerate!]
+
+	"""
+	The ID of the stream ingest session.
+	"""
+	id: ID!
+
+	"""
+	Stream session metadata related to broadcaster's ingest session.
+	"""
+	ingestSession: IngestSession!
+
+	"""
+	Stream session metadata related to broadcaster's RTMP session.
+	"""
+	rtmpSession: RTMPSession!
+
+	"""
+	Recorded starvation events in stream session.
+	"""
+	starvationEvents: [IngestStarvationEvent!]
+
+	"""
+	Set of codes to indicate what is wrong with ingested stream.
+	"""
+	streamHealth: IngestStreamHealth
+
+	"""
+	Stream session metadata related to broadcaster's transcode session.
+	"""
+	transcodeSessions: [TranscodeSession!]
+}
+
+"""
+A video moment represents either a point in time, or a duration of time,
+during which structured metadata is present.
+"""
+type VideoMoment {
+	"""
+	channel the VOD belongs to.
+	"""
+	channel: User!
+
+	"""
+	Time at which the moment was created.
+	"""
+	createdAt: Time!
+
+	"""
+	The displayable context of this moment (translated, where applicable). For
+	instance, the stream marker comment, game name for game change, or “Pack opening”
+	for Hearthstone VCA. Can be null.
+	"""
+	description: String
+
+	"""
+	A union of the fields that are specific to individual moments, such as Game Mode
+	inside Hearthstone VCA data.
+	"""
+	details: VideoMomentDetails
+
+	"""
+	The duration, in ms, that this moment is applicable, or zero if no duration.
+	"""
+	durationMilliseconds: Int!
+
+	"""
+	ID of the moment.
+	"""
+	id: ID!
+
+	"""
+	Moments that cover a time range can also contain moments for that time range.
+	"""
+	moments: VideoMomentConnection
+
+	"""
+	The time, in ms, after the start of the video when this moment occurs.
+	"""
+	positionMilliseconds: Int!
+
+	"""
+	The additional displayable context of this moment (translated, where applicable).
+	Can be null.
+	"""
+	subDescription: String
+
+	"""
+	The url to the thumbnail for this moment.
+	Can be null.
+	"""
+	thumbnailURL: String
+
+	"""
+	The underlying moment type.
+	"""
+	type: VideoMomentType!
+
+	"""
+	The id of the video this moment is contained in.
+	"""
+	video: Video
+}
+
+"""
+A paginated list of video moments.
+"""
+type VideoMomentConnection {
+	"""
+	The elements of the paginated list.
+	"""
+	edges: [VideoMomentEdge!]!
+
+	"""
+	Information about this page.
+	"""
+	pageInfo: PageInfo!
+}
+
+"""
+A video moment.
+"""
+type VideoMomentEdge {
+	"""
+	Uniquely identifies this moment's position in the connection.
+	"""
+	cursor: Cursor!
+
+	"""
+	The moment.
+	"""
+	node: VideoMoment!
+}
+
+"""
+Information about one contiguous muted portion of video.
+"""
+type VideoMutedSegment {
+	"""
+	Duration in seconds of the mute. Standard length is 360 (6 mins).
+	"""
+	duration: Int!
+
+	"""
+	Offset is how many seconds into the video the mute begins. 0 indicates the beginning of the video is muted.
+	"""
+	offset: Int!
+}
+
+"""
+A list of all sections of the video that are muted.
+If pagination is required at any point in the future, put edges and pageInfo
+in this type.
+"""
+type VideoMutedSegmentConnection {
+	"""
+	No pagination functionality. All data returned in initial call.
+	"""
+	nodes: [VideoMutedSegment!]
+}
+
+"""
+Details about automatic mutes applied to this video.
+"""
+type VideoMuteInfo {
+	"""
+	List of segments muted.
+	"""
+	mutedSegmentConnection: VideoMutedSegmentConnection
+
+	"""
+	List of tracks that are flagged for copyrighted music.
+	"""
+	tracks: [FlaggedTrack!]
+}
+
+type VideoOEmbed implements OEmbed {
+	authorName: String
+	authorURL: String
+	cacheAge: Int
+	height: Int!
+	html: String!
+	inputURL: String!
+	providerName: String
+	providerURL: String
+	thumbnail: ThumbnailOEmbed
+	title: String
+	type: String!
+	version: String!
+	width: Int!
+}
+
+"""
+VideoOverlayView holds the view configuration of an extension if the videoOverlay anchor is supported.
+"""
+type VideoOverlayView implements ExtensionView {
+	"""
+	Specifies whether or not the extension has the ability to link to external websites.
+	"""
+	canLinkExternalContent: Boolean!
+
+	"""
+	Relative path of the HTML file to load for this view, used by devsite to specify the layout of assets.
+	"""
+	viewerPath: String!
+
+	"""
+	The URL which should be loaded in for the extension.
+	"""
+	viewerURL: String!
+}
+
+"""
+Endpoints for different video referral sources, based on channel and time range.
+"""
+type VideoPlayReferrals {
+	"""
+	The referral groups and respective counts.
+	"""
+	items: [AggregatedReferrals!]
+
+	"""
+	Sum of all referrals for a given date range.
+	"""
+	total: Int!
+}
+
+"""
+Restrictions for viewing of a video. Resolves if a video is restricted, null otherwise.
+"""
+type VideoRestriction {
+	"""
+	The product "short name" a user needs to purchase to view the video.
+	"""
+	productName: String!
+
+	"""
+	The name of the product shown to users.
+	"""
+	productTitle: String!
+
+	"""
+	The reason a video is restricted.
+	"""
+	reason: String!
+
+	"""
+	The type of restriction the video has.
+	"""
+	type: String!
+}
+
+"""
+The relationship between the authenticated user and a video.
+"""
+type VideoSelfEdge {
+	"""
+	Can a user watch a restricted video.
+	"""
+	isRestricted: Boolean!
+
+	"""
+	User's viewing history against a video.
+	"""
+	viewingHistory: VideoViewingHistory
+}
+
+"""
+A video shelf contains items (clips, videos) from a user to display on their videos page.
+"""
+type VideoShelf {
+	"""
+	The associated collection if the shelf items are from a specified collection.
+	"""
+	collection: Collection
+
+	"""
+	A description of what the video shelf contains.
+	"""
+	description: String
+
+	"""
+	The associated game with the shelf if the items are from a specified game.
+	"""
+	game: Game
+
+	"""
+	ID of the video shelf.
+	"""
+	id: ID!
+
+	"""
+	Videos/clips in the video shelf.
+	"""
+	items: [VideoShelfItem!]
+
+	"""
+	The title of the video shelf.
+	"""
+	title: String!
+
+	"""
+	The type of items the video shelf contains.
+	"""
+	type: VideoShelfType!
+}
+
+"""
+A paginated list of video shelves with metadata.
+"""
+type VideoShelfConnection {
+	"""
+	The list of video shelves available.
+	"""
+	edges: [VideoShelfEdge!]
+
+	"""
+	The max number of shelves configuration.
+	"""
+	maxShelfCount: Int
+
+	"""
+	Information about this page of video shelves.
+	"""
+	pageInfo: PageInfo!
+
+	"""
+	The total number of shelves available.
+	"""
+	totalCount: Int!
+}
+
+"""
+A video shelf.
+"""
+type VideoShelfEdge {
+	"""
+	Cursor represents the position of the current edge/node.
+	"""
+	cursor: Cursor!
+
+	"""
+	Uniquely identifies this video shelf's position in a connection.
+	"""
+	node: VideoShelf
+}
+
+"""
+Video stream settings for ingesting a stream such as stream key, latency mode, or vod save preference.
+Represents a user's channel setting when starting a streamm.
+"""
+type VideoStreamSettings {
+	"""
+	A list of Twitch users who are authorized to stream on behalf of a broadcaster.
+	"""
+	authorizedUsers: [User!]
+
+	"""
+	A list of stream keys to be used for backup redundant stream.
+	"""
+	backupStreamKeys: [StreamKeyResult!]!
+
+	"""
+	The number of seconds delay for a stream. When this is set, a stream will be ingested with specified delay in seconds.
+	"""
+	delaySeconds: Int!
+
+	"""
+	The number of seconds to display the disconnect slate while the stream is unstable.
+	"""
+	disconnectSlateDurationSeconds: Int!
+
+	"""
+	When isBackupEnabled is true, streamers can stream a backup stream using the streamkey on backupStreamKeys.
+	"""
+	isBackupEnabled: Boolean!
+
+	"""
+	When isDelayEnabled is true, streamers can stream with specified delay seconds on delaySeconds.
+	"""
+	isDelayEnabled: Boolean!
+
+	"""
+	When isDisconnectSlateEnabled is true, streams will show a disconnect slate
+	for the period specified on delaySeconds when a stream disconnects temporarily.
+	"""
+	isDisconnectSlateEnabled: Boolean!
+
+	"""
+	Whether or not a stream should be started as a low latency stream.
+	"""
+	isLowLatency: Boolean!
+
+	"""
+	Whether or not the broadcaster prefers to archive the vod for a stream.
+	"""
+	shouldArchiveVODs: Boolean!
+
+	"""
+	The RTMP stream key for the user's channel. This key is required to stream a video to Twitch.
+	"""
+	streamKey: StreamKeyResult!
+}
+
+"""
+Details about creating an automated highlight from this video.
+"""
+type VideoSuggestedHighlight {
+	"""
+	Boolean for whether this set of suggested segments were addressed and dismissed.
+	"""
+	isDismissed: Boolean!
+
+	"""
+	List of suggested video segments.
+	"""
+	segments: [VideoSuggestedSegment]!
+
+	"""
+	Status of the segments.
+	"""
+	status: SegmentsStatusType
+}
+
+"""
+Information for one suggested video segment.
+"""
+type VideoSuggestedSegment {
+	"""
+	Ending time of the suggested segment in milliseconds.
+	"""
+	endMS: Int!
+
+	"""
+	Starting time of the suggested segment in milliseconds.
+	"""
+	startMS: Int!
+}
+
+"""
+User's viewing history against a video. All fields are null if no viewing history is available.
+"""
+type VideoViewingHistory {
+	"""
+	Position in seconds since the start of the video.
+	"""
+	position: Int
+
+	"""
+	When the viewing history was last updated.
+	"""
+	updatedAt: Time
+}
+
+"""
+A paginated list of viewed videos, their histories, and metadata.
+"""
+type ViewedVideosConnection {
+	"""
+	The list of videos and their viewing histories in this page.
+	"""
+	edges: [ViewedVideosEdge]
+}
+
+"""
+An element in a paginated list of viewing histories, and its metadata.
+"""
+type ViewedVideosEdge {
+	"""
+	Viewing history of user against the video.
+	"""
+	history: VideoViewingHistory!
+
+	"""
+	Video this viewing history belongs to.
+	"""
+	node: Video!
+}
+
+"""
+Contains all information for Prime Video Watch Parties.
+"""
+type WatchParty {
+	"""
+	Enum representing the restrictions on this Watch Party.
+	"""
+	contentRestriction: WatchPartyContentRestriction!
+
+	"""
+	Option Watch Party decoration.
+	"""
+	decoration: WatchPartyDecoration
+
+	"""
+	The catalog item id played for this watch party.
+	"""
+	gti: ID! @deprecated(reason: "Use decoration.item.id")
+
+	"""
+	Unique ID of the watch party.
+	"""
+	id: ID!
+
+	"""
+	Progress of the current state, null for offline watch parties.
+	"""
+	progress: WatchPartyProgress
+
+	"""
+	Current state of the watch party.
+	"""
+	state: WatchPartyState!
+
+	"""
+	Current title of the watch party.
+	"""
+	title: String!
+
+	"""
+	CCVs for the watch party.
+	"""
+	viewersCount: Int!
+}
+
+"""
+Decoration information for a Watch Party.
+"""
+type WatchPartyDecoration {
+	"""
+	Fully decorated item for a watch party.
+	"""
+	item: WatchPartyItem!
+
+	"""
+	Authenticated: filled in only if the user is authorized to watch the content.
+	"""
+	player: WatchPartyPlayer
+}
+
+"""
+Information to communicate to the user about an error state.
+"""
+type WatchPartyError {
+	"""
+	Error code.
+	"""
+	code: WatchPartyErrorCode!
+}
+
+"""
+Contains all fields needed to render a watch party item.
+"""
+type WatchPartyItem {
+	"""
+	String representing the age rating.
+	"""
+	contentRating: String
+
+	"""
+	Enum representing the restrictions on this item. When available, defer to
+	the Watch Party content restriction.
+	"""
+	contentRestriction: WatchPartyContentRestriction!
+
+	"""
+	Additional details based on the item type.
+	"""
+	details: WatchPartyItemDetails
+
+	"""
+	List of genres.
+	"""
+	genres: [String!]!
+
+	"""
+	Whether or not this item has children content.
+	"""
+	hasChildren: Boolean!
+
+	"""
+	Unique GTI.
+	"""
+	id: ID!
+
+	"""
+	If the content is mature.
+	"""
+	isMature: Boolean!
+
+	"""
+	If this is a child, ID of the parent.
+	"""
+	parentID: ID
+
+	"""
+	Link to continue watching on PV.
+	"""
+	primeVideoLink: String
+
+	"""
+	Prime video rating.
+	"""
+	primeVideoRating: PrimeVideoRating
+
+	"""
+	Null if user is logged out, contains eligibility information.
+	"""
+	self: WatchPartyItemSelfEdge
+
+	"""
+	List of actors and actresses.
+	"""
+	starring: [String!]!
+
+	"""
+	Localized summary.
+	"""
+	summary: String
+
+	"""
+	Localized box art.
+	"""
+	thumbnailURL: String!
+
+	"""
+	Localized title.
+	"""
+	title: String!
+
+	"""
+	Video content type, i.e. episode or series.
+	"""
+	type: WatchPartyItemType!
+
+	"""
+	Publication year.
+	"""
+	yearPublished: Int
+
+	"""
+	Whether the content has parental control restrictions enabled.
+	"""
+	isParentalControlRestricted: Boolean
+}
+
+"""
+Watch party items, returned in a query.
+"""
+type WatchPartyItemConnection {
+	"""
+	One item per edge.
+	"""
+	edges: [WatchPartyItemEdge!]!
+
+	"""
+	Used for user authentication errors.
+	"""
+	error: WatchPartyError
+
+	"""
+	Amazon link.
+	"""
+	homepageBrowseLink: String!
+
+	"""
+	Pagination info.
+	"""
+	pageInfo: PageInfo!
+}
+
+"""
+Represents a single item for a watch party.
+"""
+type WatchPartyItemEdge {
+	"""
+	Cursor to continue querying from here.
+	"""
+	cursor: Cursor!
+
+	"""
+	Item information.
+	"""
+	node: WatchPartyItem!
+}
+
+"""
+Contains information about viewer eligibility, likely to change.
+"""
+type WatchPartyItemEligibility {
+	"""
+	Whether the viewer can watch this content.
+	"""
+	canView: Boolean!
+
+	"""
+	Localized string explaining why if canView is false.
+	"""
+	reason: String
+}
+
+"""
+Used for upselling Prime, populated from authentication or geotoken.
+"""
+type WatchPartyItemSelfEdge {
+	"""
+	Info about whether or not the user can view this piece of content.
+	"""
+	eligibility: WatchPartyItemEligibility!
+
+	"""
+	True if the content is PV gated and we will upsell.
+	"""
+	willShowPrimeUpsell: Boolean!
+}
+
+"""
+Contains information needed to initialize a PV player and play content.
+"""
+type WatchPartyPlayer {
+	"""
+	Device Proxy URL to initialize the PV player.
+	"""
+	deviceProxyBaseURL: String!
+
+	"""
+	Parameters to initialize the PV player.
+	"""
+	sdkInit: String!
+
+	"""
+	Token to initialize the PV player.
+	"""
+	token: String!
+}
+
+"""
+Tracks the current state.
+"""
+type WatchPartyProgress {
+	"""
+	Total duration of the current state.
+	"""
+	durationSeconds: Int!
+
+	"""
+	Current position in seconds of the state.
+	"""
+	positionSeconds: Int!
+
+	"""
+	Wall clock time for the start of the current state.
+	"""
+	start: Time!
+}
+
+"""
+Wrapper to allow passing back errors.
+"""
+type WatchPartyResult {
+	"""
+	Used for user authentication errors.
+	"""
+	error: WatchPartyError
+
+	"""
+	Can be null if the channel is offline or for authentication errors.
+	"""
+	session: WatchParty
+}

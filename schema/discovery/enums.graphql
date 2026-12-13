@@ -1,0 +1,550 @@
+"""
+An enumeration on the different content type that enable tagging.
+"""
+enum ContentType {
+	"""
+	Clip will enable tagging in v2.
+	"""
+	CLIP
+
+	"""
+	User is enabled for tagging in v1.
+	"""
+	USER
+	LIVE_CHANNEL @deprecated(reason: "Use 'USER' instead")
+
+	"""
+	VOD will enable tagging in v2.
+	"""
+	VOD
+
+	"""
+	Games and other stream categories.
+	"""
+	CATEGORY
+}
+
+"""
+The set of types of directory.
+"""
+enum DirectoryType {
+	"""
+	A game.
+	"""
+	GAME
+}
+
+"""
+ESRBRating for a given game.
+"""
+enum ESRBRating {
+	"""
+	Game category that has not set an ESRB Rating.
+	"""
+	UNSET
+
+	"""
+	Game category that has ESRB Rating of Rating Pending (RP).
+	"""
+	RP
+
+	"""
+	Game category that has ESRB Rating of EC.
+	"""
+	EC
+
+	"""
+	Game category that has ESRB Rating of E.
+	"""
+	E
+
+	"""
+	Game category that has ESRB Rating of E10.
+	"""
+	E10
+
+	"""
+	Game category that has ESRB Rating of T.
+	"""
+	T
+
+	"""
+	Game category that has ESRB Rating of M.
+	"""
+	M
+
+	"""
+	Game category that has ESRB Rating of AO.
+	"""
+	AO
+}
+
+"""
+Possible ways of sorting collections of categories.
+"""
+enum GameSort {
+	"""
+	Sort by number of concurrent viewers, descending (most viewers first).
+	"""
+	VIEWER_COUNT
+
+	"""
+	Sort by relevance to the current user.
+	"""
+	RELEVANCE
+}
+
+"""
+An enumeration of user language tags (shortened BCP 47) available on Twitch.
+This should not be confused with Language, which is broadcaster language.
+"""
+enum LanguageTag {
+	"""
+	Arabic.
+	"""
+	AR
+
+	"""
+	Bulgarian.
+	"""
+	BG
+
+	"""
+	Czech.
+	"""
+	CS
+
+	"""
+	Danish.
+	"""
+	DA
+
+	"""
+	German.
+	"""
+	DE
+
+	"""
+	Greek.
+	"""
+	EL
+
+	"""
+	English.
+	"""
+	EN
+
+	"""
+	English - Great Britain.
+	"""
+	EN_GB
+
+	"""
+	Spanish.
+	"""
+	ES
+
+	"""
+	Spanish - Mexico.
+	"""
+	ES_MX
+
+	"""
+	Finnish.
+	"""
+	FI
+
+	"""
+	French.
+	"""
+	FR
+
+	"""
+	Hindi.
+	"""
+	HI
+
+	"""
+	Hungarian.
+	"""
+	HU
+
+	"""
+	Italian.
+	"""
+	IT
+
+	"""
+	Japanese.
+	"""
+	JA
+
+	"""
+	Korean.
+	"""
+	KO
+
+	"""
+	Dutch.
+	"""
+	NL
+
+	"""
+	Norwegian.
+	"""
+	NO
+
+	"""
+	Polish.
+	"""
+	PL
+
+	"""
+	Portuguese.
+	"""
+	PT
+
+	"""
+	Portuguese - Brazil.
+	"""
+	PT_BR
+
+	"""
+	Romanian.
+	"""
+	RO
+
+	"""
+	Russian.
+	"""
+	RU
+
+	"""
+	Slovak.
+	"""
+	SK
+
+	"""
+	Swedish.
+	"""
+	SV
+
+	"""
+	Thai.
+	"""
+	TH
+
+	"""
+	Turkish.
+	"""
+	TR
+
+	"""
+	Vietnamese.
+	"""
+	VI
+
+	"""
+	Chinese - China.
+	"""
+	ZH_CN
+
+	"""
+	Chinese - Taiwan.
+	"""
+	ZH_TW
+
+	"""
+	Chinese.
+	"""
+	ZH
+}
+
+"""
+The location that a piece of text should link to.
+"""
+enum LinkType {
+	"""
+	Do not link to anything.
+	"""
+	NO_LINK
+
+	"""
+	Link to the categories directory (on web: https://www.twitch.tv/directory).
+	"""
+	CATEGORIES_DIRECTORY
+
+	"""
+	Link to the streams directory (on web: https://www.twitch.tv/directory/all).
+	"""
+	STREAMS_DIRECTORY
+}
+
+"""
+Describes how to label channels in combined sections. This enum is closely related
+to - but separate from - the PersonalSectionType enum. Some sections may not have labels
+and some labels may not have sections.
+"""
+enum PersonalSectionChannelLabel {
+	"""
+	Use no label.
+	"""
+	NONE
+
+	"""
+	Use label for recommended channel.
+	"""
+	RECOMMENDED
+
+	"""
+	Use label for similar channel.
+	"""
+	SIMILAR
+
+	"""
+	Use label for followed channel.
+	"""
+	FOLLOWED
+
+	"""
+	Use label for popular channel.
+	"""
+	POPULAR
+}
+
+"""
+Describes the type in personal sections.
+"""
+enum PersonalSectionType {
+	"""
+	Returns the list of followed channels if the user is authenticated.
+	"""
+	FOLLOWED_SECTION
+
+	"""
+	Returns the list of recommended channels.
+	"""
+	RECOMMENDED_SECTION
+
+	"""
+	Returns the list of popular channels.
+	"""
+	POPULAR_SECTION
+
+	"""
+	Returns the list of similar channels.
+	"""
+	SIMILAR_SECTION
+}
+
+"""
+Reason for feedback.
+"""
+enum RecommendationFeedbackCategory {
+	"""
+	Only returned when there is an issue. Shouldn't be returned, should not be used for fetching.
+	"""
+	UNSPECIFIED
+
+	"""
+	The user is not interested in this type of content.
+	"""
+	NOT_INTERESTED
+
+	"""
+	The user finds this type of content to be offensive.
+	"""
+	OFFENSIVE
+
+	"""
+	The user has already seen this content.
+	"""
+	ALREADY_WATCHED
+
+	"""
+	Used when the other reasons do not capture the reason a user is giving feedback.
+	"""
+	OTHER
+}
+
+"""
+Feedback target type.
+"""
+enum RecommendationFeedbackType {
+	"""
+	Only returned when there is an issue. Shouldn't be returned, should not be used for fetching.
+	"""
+	UNSPECIFIED
+
+	"""
+	Feedback given about channels.
+	"""
+	CHANNEL
+
+	"""
+	Feedback given about a game / category.
+	"""
+	CATEGORY
+
+	"""
+	Feedback given about a shelf.
+	"""
+	SHELF
+
+	"""
+	Feedback given about a video.
+	"""
+	VOD
+}
+
+"""
+Enumeration of indexes a search query can target.
+"""
+enum SearchIndex {
+	"""
+	Game index.
+	"""
+	GAME
+
+	"""
+	User index.
+	"""
+	USER
+
+	"""
+	Video on demand index.
+	"""
+	VOD
+
+	"""
+	Live channel index.
+	"""
+	LIVE
+
+	"""
+	Channel index.
+	"""
+	CHANNEL
+}
+
+"""
+The type of source the shelf content is coming from.
+"""
+enum SourceType {
+	"""
+	The target source is from promotional campaign that is free.
+	"""
+	PROMOTION
+
+	"""
+	The target source is from recommendations.
+	"""
+	RECOMMENDED
+
+	"""
+	The target source is from a promotional campaign that is paid.
+	"""
+	SPONSORED
+
+	"""
+	The target source is from a fallback candidate.
+	"""
+	POPULAR
+
+	"""
+	The target source is from a boost promotional campaign.
+	"""
+	COMMUNITY_BOOST
+
+	"""
+	The target source is unknown so we default to UNKNOWN.
+	"""
+	UNKNOWN_SOURCE_TYPE
+}
+
+"""
+The type of streamer shelf to display.
+"""
+enum StreamerShelfType {
+	"""
+	Shows the streamer's autohost list.
+	"""
+	AUTOHOST
+
+	"""
+	Shows the streamer's team members.
+	"""
+	TEAM
+
+	"""
+	Disables the shelf.
+	"""
+	DISABLED
+}
+
+enum StreamRecommendationType {
+	"""
+	A SocialStream.
+	"""
+	SOCIAL
+}
+
+"""
+An enumeration on the different scope of a tag.
+"""
+enum TagScope {
+	"""
+	Tags that can be applied to all content types.
+	"""
+	ALL
+
+	"""
+	Tags that can only be applied to the CATEGORY content type.
+	"""
+	CATEGORY
+}
+
+"""
+An enumeration on the different tag types of a category.
+"""
+enum TagType {
+	"""
+	Tags applied to the category.
+	"""
+	CONTENT
+
+	"""
+	The most popular tags used by other channels streaming this game/category.
+	"""
+	TOP
+}
+
+"""
+The types of vertical shelves supported.
+"""
+enum VerticalShelfType {
+	"""
+	A list of categories to be selected.
+	"""
+	CATEGORY_SELECTOR
+
+	"""
+	Live matches.
+	"""
+	LIVE_MATCHES
+
+	"""
+	Live professionals.
+	"""
+	LIVE_PROS
+
+	"""
+	Replays.
+	"""
+	REPLAYS
+
+	"""
+	Collection.
+	"""
+	COLLECTION
+}

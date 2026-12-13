@@ -1,0 +1,230 @@
+extend type Query {
+	"""
+	Get the current set of emote modifiers.
+	"""
+	emoteModifiers: [CommunityPointsEmoteModifier!]
+
+	"""
+	Returns a Prediction Event by its ID.
+	"""
+	predictionEvent(id: ID!): PredictionEvent
+}
+
+extend type Mutation {
+	"""
+	Acknowledge the result of a Prediction. Only the user who made the Prediction can acknowledge the result.
+	This should be triggered automatically when the result of a Prediction is displayed on screen, either from a
+	User Notice or by viewing the Channel Points panel. Because this has the potential to trigger a thundering herd, as
+	every participant in a Prediction Event will see the results at the same time, clients should automatically jitter
+	this call by waiting a random duration between 0-60 seconds before making this mutation.
+	"""
+	acknowledgePredictionResult(
+		input: AcknowledgePredictionResultInput!
+	): AcknowledgePredictionResultPayload
+
+	"""
+	archiveCommunityPointsCommunityGoal archives a Community Points Community Goal.
+	"""
+	archiveCommunityPointsCommunityGoal(
+		input: ArchiveCommunityPointsCommunityGoalInput!
+	): ArchiveCommunityPointsCommunityGoalPayload
+
+	"""
+	Cancel a Prediction Event.
+	"""
+	cancelPredictionEvent(input: CancelPredictionEventInput!): CancelPredictionEventPayload
+
+	"""
+	claimCommunityPoints allows a user to claim community points that they have available in a channel.
+	If the user does not have a claim available, an error will be returned.
+	"""
+	claimCommunityPoints(input: ClaimCommunityPointsInput!): ClaimCommunityPointsPayload
+
+	"""
+	contributeCommunityPointsCommunityGoal contributes Community Points towards a Community Goal.
+	"""
+	contributeCommunityPointsCommunityGoal(
+		input: ContributeCommunityPointsCommunityGoalInput!
+	): ContributeCommunityPointsCommunityGoalPayload
+
+	"""
+	createCommunityPointsCommunityGoal creates a Community Points Community Goal.
+	"""
+	createCommunityPointsCommunityGoal(
+		input: CreateCommunityPointsCommunityGoalInput!
+	): CreateCommunityPointsCommunityGoalPayload
+
+	"""
+	Create a custom Community Points reward in a channel.
+	"""
+	createCommunityPointsCustomReward(
+		input: CreateCommunityPointsCustomRewardInput!
+	): CreateCommunityPointsCustomRewardPayload
+
+	"""
+	Generate image upload information (URL and upload ID) for uploading a Community Points image.
+	Can upoload a new Community Points icon, an automatic reward icon, or a custom reward icon.
+	"""
+	createCommunityPointsImageUploadInfo(
+		input: CreateCommunityPointsImageUploadInfoInput!
+	): CreateCommunityPointsImageUploadInfoPayload
+
+	"""
+	Create a new Prediction Event.
+	"""
+	createPredictionEvent(input: CreatePredictionEventInput!): CreatePredictionEventPayload
+
+	"""
+	deleteCommunityPointsCommunityGoal deletes a Community Points Community Goal.
+	"""
+	deleteCommunityPointsCommunityGoal(
+		input: DeleteCommunityPointsCommunityGoalInput!
+	): DeleteCommunityPointsCommunityGoalPayload
+
+	"""
+	Deletes a custom Community Points reward from a channel.
+	"""
+	deleteCommunityPointsCustomReward(
+		input: DeleteCommunityPointsCustomRewardInput
+	): DeleteCommunityPointsCustomRewardPayload
+
+	"""
+	Update a Prediction Event from ACTIVE to LOCKED, so that users can no longer make predictions on it.
+	"""
+	lockPredictionEvent(input: LockPredictionEventInput!): LockPredictionEventPayload
+
+	"""
+	Make a prediction on an active Prediction Event.
+	"""
+	makePrediction(input: MakePredictionInput!): MakePredictionPayload
+
+	"""
+	Redeem a Community Points custom reward in a channel.
+	"""
+	redeemCommunityPointsCustomReward(
+		input: RedeemCommunityPointsCustomRewardInput!
+	): RedeemCommunityPointsCustomRewardPayload
+
+	"""
+	Resolve a Prediction Event by specifying the winning option.
+	"""
+	resolvePredictionEvent(input: ResolvePredictionEventInput!): ResolvePredictionEventPayload
+
+	"""
+	Sets the emote modifier groups for a user.
+	"""
+	setEmoteModifierGroups(input: SetEmoteModifierGroupsInput!): SetEmoteModifierGroupsPayload
+
+	"""
+	Unlock a chosen modified subscriber emote using Community Points.
+	"""
+	unlockChosenModifiedSubscriberEmote(
+		input: UnlockChosenModifiedSubscriberEmoteInput!
+	): UnlockChosenModifiedSubscriberEmotePayload
+
+	"""
+	Unlock a chosen subscriber emote using Community Points.
+	"""
+	unlockChosenSubscriberEmote(
+		input: UnlockChosenSubscriberEmoteInput!
+	): UnlockChosenSubscriberEmotePayload
+
+	"""
+	Unlock a random subscriber emote using Community Points.
+	"""
+	unlockRandomSubscriberEmote(
+		input: UnlockRandomSubscriberEmoteInput!
+	): UnlockRandomSubscriberEmotePayload
+
+	"""
+	Update a channel's Prediction Settings.
+	"""
+	updateChannelPredictionSettings(
+		input: UpdateChannelPredictionSettingsInput!
+	): UpdateChannelPredictionSettingsPayload
+
+	"""
+	Update an automatic Community Points reward in a channel.
+	"""
+	updateCommunityPointsAutomaticReward(
+		input: UpdateCommunityPointsAutomaticRewardInput!
+	): UpdateCommunityPointsAutomaticRewardPayload
+
+	"""
+	Update a channel's Community Points channel settings.
+	"""
+	updateCommunityPointsChannelSettings(
+		input: UpdateCommunityPointsChannelSettingsInput!
+	): UpdateCommunityPointsChannelSettingsPayload
+
+	"""
+	updateCommunityPointsCommunityGoal updates a Community Points Community Goal.
+	"""
+	updateCommunityPointsCommunityGoal(
+		input: UpdateCommunityPointsCommunityGoalInput!
+	): UpdateCommunityPointsCommunityGoalPayload
+
+	"""
+	Update a custom Community Points reward in a channel.
+	"""
+	updateCommunityPointsCustomReward(
+		input: UpdateCommunityPointsCustomRewardInput!
+	): UpdateCommunityPointsCustomRewardPayload
+
+	"""
+	Update the status of a Community Points redemption (for example, from unfulfilled to fulfilled).
+	"""
+	updateCommunityPointsCustomRewardRedemptionStatus(
+		input: UpdateCommunityPointsCustomRewardRedemptionStatusInput!
+	): UpdateCommunityPointsCustomRewardRedemptionStatusPayload
+
+	"""
+	Update the status of all Community Points redemptions for a channel.
+	"""
+	updateCommunityPointsCustomRewardRedemptionStatusesByChannel(
+		input: UpdateCommunityPointsCustomRewardRedemptionStatusesByChannelInput!
+	): UpdateCommunityPointsCustomRewardRedemptionStatusesByChannelPayload
+
+	"""
+	Update the status of the Community Points redemptions from the provided list.
+	"""
+	updateCommunityPointsCustomRewardRedemptionStatusesByRedemptions(
+		input: UpdateCommunityPointsCustomRewardRedemptionStatusesByRedemptionsInput!
+	): UpdateCommunityPointsCustomRewardRedemptionStatusesByRedemptionsPayload
+
+	"""
+	Update the status of all Community Points redemptions for a reward.
+	"""
+	updateCommunityPointsCustomRewardRedemptionStatusesByReward(
+		input: UpdateCommunityPointsCustomRewardRedemptionStatusesByRewardInput!
+	): UpdateCommunityPointsCustomRewardRedemptionStatusesByRewardPayload
+
+	"""
+	Allows users to sign up for or remove themselves from the Community Points early access program.
+	"""
+	updateCommunityPointsEarlyAccessSettings(
+		input: UpdateCommunityPointsEarlyAccessSettingsInput!
+	): UpdateCommunityPointsEarlyAccessSettingsPayload
+		@deprecated(reason: "Early access period is over.")
+
+	"""
+	Update the last viewed timestamp of a user for Community Points content.
+	"""
+	updateCommunityPointsLastViewedContent(
+		input: UpdateCommunityPointsLastViewedContentInput!
+	): UpdateCommunityPointsLastViewedContentPayload
+
+	"""
+	Update an automatic Community Points reward cost acknowledgements.
+	"""
+	updateCommunityPointsSmartCostsAcknowledgements(
+		input: UpdateCommunityPointsSmartCostsAcknowledgementsInput!
+	): UpdateCommunityPointsSmartCostsAcknowledgementsPayload
+
+	"""
+	Update a user's Prediction Settings.
+	"""
+	updateUserPredictionSettings(
+		input: UpdateUserPredictionSettingsInput!
+	): UpdateUserPredictionSettingsPayload
+}

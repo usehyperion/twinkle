@@ -1,0 +1,4 @@
+"""
+Someone or something that is capable of performing actions on a Prediction Event.
+"""
+union PredictionEventActor = ExtensionClient | User

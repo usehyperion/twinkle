@@ -1,0 +1,71 @@
+extend type Query {
+	"""
+	Get a list of the most recent changelog items.
+	"""
+	changelogEntries(limit: Int = 15): [ChangelogEntry!]
+
+	"""
+	Get a Creator Camp article.
+	"""
+	creatorCampArticle(id: ID!, category: String!): CreatorCampArticle
+
+	"""
+	Get a Creator Camp category.
+	"""
+	creatorCampCategory(id: ID!): CreatorCampCategory
+
+	"""
+	Get information populated in the Creator Dashboard.
+	"""
+	creatorDashboard(startAt: Time!, endAt: Time!, period: TimeSeriesPeriod!): CreatorDashboard
+
+	"""
+	Get information for the Creator Home page.
+	"""
+	creatorHome: CreatorHome
+
+	"""
+	Whether or not the Twitch Developers CSAT callout should appear for the currently authenticated user.
+	"""
+	shouldShowDevsiteCSAT: Boolean
+}
+
+extend type Mutation {
+	"""
+	ReadAllCreatorNotifications marks all creator notifications as read.
+	"""
+	markAllCreatorNotificationsAsRead(
+		input: MarkAllCreatorNotificationsAsReadInput!
+	): MarkAllCreatorNotificationsAsReadPayload
+
+	"""
+	setDashboardAlertQueueActivityStatus updates the specified activity's status for the dashboard alert queue.
+	"""
+	setDashboardAlertQueueActivityStatus(
+		input: SetDashboardAlertQueueActivityStatusInput!
+	): SetDashboardAlertQueueActivityStatusPayload
+
+	"""
+	setDashboardAlertQueuePreference updates the preference specified for the dashboard alert queue.
+	"""
+	setDashboardAlertQueuePreference(
+		input: SetDashboardAlertQueuePreferenceInput!
+	): SetDashboardAlertQueuePreferencePayload
+
+	"""
+	Submit CSAT (customer satisfaction) feedback.
+	"""
+	submitCSATFeedback(input: SubmitCSATFeedbackInput!): SubmitCSATFeedbackPayload
+
+	"""
+	updateChangelogReadTime marks the changelog as read for a user.
+	"""
+	updateChangelogReadTime: UpdateChangelogReadTimePayload
+
+	"""
+	UpdateSeenCreatorOnboardingContent updates the list of streamer onboarding content that a user has seen.
+	"""
+	updateSeenCreatorOnboardingContent(
+		input: UpdateSeenCreatorOnboardingContentInput!
+	): UpdateSeenCreatorOnboardingContentPayload
+}

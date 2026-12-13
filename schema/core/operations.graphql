@@ -1,0 +1,24 @@
+"""
+Root fields to access the Twitch API.
+"""
+type Query {
+	"""
+	Experiment properties for temporary use.
+	"""
+	experiment: Experiment
+
+	"""
+	Metadata about the request to the API.
+	"""
+	requestInfo: RequestInfo!
+
+	"""
+	Get localized metadata for any twitch's website url.
+	"""
+	urlMetadata(url: String!): URLMetadata
+}
+
+"""
+Operations to update data in the Twitch API.
+"""
+type Mutation

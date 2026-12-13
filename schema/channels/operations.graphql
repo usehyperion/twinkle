@@ -1,0 +1,227 @@
+extend type Query {
+	"""
+	Get a channel by ID or name.
+	"""
+	channel(id: ID, name: String): Channel
+
+	"""
+	Get a channel/viewer pair by login.
+	"""
+	channelViewer(userLogin: String!, channelLogin: String!): ChannelViewer
+
+	"""
+	Get a list of channels, either by IDs or by their names.
+	"""
+	channels(ids: [ID!], names: [String!]): [Channel]
+
+	"""
+	Get the chanel/viewer pair with the current user and the channelID.
+	"""
+	currentChannelViewer(channelID: ID!): ChannelViewer
+
+	"""
+	Get a schedule segment by ID. Additional options can be provided to get the segment relative to a
+	different time or timezone.
+	"""
+	scheduleSegment(id: ID!, options: ScheduleSegmentOptions): ScheduleSegment
+
+	"""
+	Gets a team by its Twitch name.
+	"""
+	team(name: String!): Team
+}
+
+extend type Mutation {
+	"""
+	Adds to a user's list of channelIDs to autohost.
+	"""
+	addAutohostChannels(input: AddAutohostChannelsInput!): AddAutohostChannelsPayload
+
+	"""
+	Grant a user the editor status for a given channel.
+	"""
+	addEditor(input: AddEditorInput!): AddEditorPayload
+
+	"""
+	Cancel a raid.
+	"""
+	cancelRaid(input: CancelRaidInput!): CancelRaidPayload
+
+	"""
+	createPanel removes a panel.
+	"""
+	createPanel(input: CreatePanelInput!): CreatePanelPayload
+
+	"""
+	Creates the url that a panel image gets uploaded to.
+	"""
+	createPanelImageUploadInfo(
+		input: CreatePanelImageUploadInfoInput!
+	): CreatePanelImageUploadInfoPayload
+
+	"""
+	Create a raid.
+	"""
+	createRaid(input: CreateRaidInput!): CreateRaidPayload
+
+	"""
+	Create a new schedule.
+	"""
+	createSchedule(input: CreateScheduleInput!): CreateSchedulePayload
+
+	"""
+	Create a new schedule segment.
+	"""
+	createScheduleSegment(input: CreateScheduleSegmentInput!): CreateScheduleSegmentPayload
+
+	"""
+	createSocialMedia creates new social media items for a Channel.
+	"""
+	createSocialMedia(input: CreateSocialMediaInput!): CreateSocialMediaPayload
+
+	"""
+	deletePanel removes a panel.
+	"""
+	deletePanel(input: DeletePanelInput!): DeletePanelPayload
+
+	"""
+	Delete the entire schedule of a user.
+	"""
+	deleteSchedule(input: DeleteScheduleInput!): DeleteSchedulePayload
+
+	"""
+	Delete a segment of a schedule of a user.
+	"""
+	deleteScheduleSegment(input: DeleteScheduleSegmentInput!): DeleteScheduleSegmentPayload
+
+	"""
+	deleteSocialMedia deletes a social media item for a Channel.
+	"""
+	deleteSocialMedia(input: DeleteSocialMediaInput!): DeleteSocialMediaPayload
+
+	"""
+	Start a raid.
+	"""
+	goRaid(input: GoRaidInput!): GoRaidPayload
+
+	"""
+	Grant the VIP status to a user for a channel.
+	"""
+	grantVIP(input: GrantVIPInput!): GrantVIPPayload
+
+	"""
+	Host a target channel from a channel.
+	"""
+	hostTargetChannel(input: HostTargetChannelInput!): HostTargetChannelPayload
+
+	"""
+	Disable the schedule of a user.
+	"""
+	interruptSchedule(input: InterruptScheduleInput!): InterruptSchedulePayload
+
+	"""
+	Add a viewer to a source channel's raid. The viewer will be redirected to the target channel when the raid starts.
+	"""
+	joinRaid(input: JoinRaidInput!): JoinRaidPayload
+
+	"""
+	Leave a raid for a viewer.
+	"""
+	leaveRaid(input: LeaveRaidInput!): LeaveRaidPayload
+
+	"""
+	Removes channels from a user's AutoHost list.
+	"""
+	removeAutohostChannels(input: RemoveAutohostChannelsInput!): RemoveAutohostChannelsPayload
+
+	"""
+	Revoke the editor status from a user for a given channel.
+	"""
+	removeEditor(input: RemoveEditorInput!): RemoveEditorPayload
+
+	"""
+	Respond to a team invitation by accepting or declining.
+	"""
+	respondToTeamInvitation(input: RespondToTeamInvitationInput!): RespondToTeamInvitationPayload
+
+	"""
+	Enable the schedule of a user.
+	"""
+	resumeSchedule(input: ResumeScheduleInput!): ResumeSchedulePayload
+
+	"""
+	Revoke the VIP status of a user from a channel.
+	"""
+	revokeVIP(input: RevokeVIPInput!): RevokeVIPPayload
+
+	"""
+	Sets the user's list of channelIDs to autohost.
+	"""
+	setAutohostChannels(input: SetAutohostChannelsInput!): SetAutohostChannelsPayload
+
+	"""
+	setChannelNotificationSetting allows a user to set a notification setting.
+	"""
+	setChannelNotificationSetting(
+		input: SetChannelNotificationSettingInput!
+	): SetChannelNotificationSettingPayload
+
+	"""
+	setResourceRestriction can create or update a restriction on a resource.
+	"""
+	setResourceRestriction(input: SetResourceRestrictionInput!): SetResourceRestrictionPayload
+
+	"""
+	setScheduleReminder toggles on or off a user's set reminder for a given scheduled event.
+	"""
+	setScheduleReminder(input: SetScheduleReminderInput!): SetScheduleReminderPayload
+
+	"""
+	Unhost from a channel.
+	"""
+	unhost(input: UnhostInput!): UnhostPayload
+
+	"""
+	Update a user's autohost settings.
+	"""
+	updateAutohostSettings(input: UpdateAutohostSettingsInput!): UpdateAutohostSettingsPayload
+
+	"""
+	updateChannelHomePreferences updates a streamer's channel home preferences.
+	"""
+	updateChannelHomePreferences(
+		input: UpdateChannelHomePreferencesInput!
+	): UpdateChannelHomePreferencesPayload
+
+	"""
+	updateOnboardingSkippedChannels updates skipped channel IDs during onboarding for a given user.
+	"""
+	updateOnboardingSkippedChannels(
+		input: UpdateOnboardingSkippedChannelsInput!
+	): UpdateOnboardingSkippedChannelsPayload @deprecated(reason: "This feature is retired")
+
+	"""
+	updatePanel updates the data for a given panel.
+	"""
+	updatePanel(input: UpdatePanelInput!): UpdatePanelPayload
+
+	"""
+	Update a user's raid settings.
+	"""
+	updateRaidSettings(input: UpdateRaidSettingsInput!): UpdateRaidSettingsPayload
+
+	"""
+	Update a schedule segment.
+	"""
+	updateScheduleSegment(input: UpdateScheduleSegmentInput!): UpdateScheduleSegmentPayload
+
+	"""
+	updateSocialMedia updates an existing social media item for a Channel.
+	"""
+	updateSocialMedia(input: UpdateSocialMediaInput!): UpdateSocialMediaPayload
+
+	"""
+	updateUserTeamMembership updates the team membership preferences for target user.
+	"""
+	updateUserTeamMembership(input: UpdateUserTeamMembershipInput!): UpdateUserTeamMembershipPayload
+}

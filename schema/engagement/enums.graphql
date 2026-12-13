@@ -1,0 +1,889 @@
+"""
+Area in which the celebration will show.
+"""
+enum CelebrationArea {
+	"""
+	Celebration will show everywhere over the channel page.
+	"""
+	EVERYWHERE
+
+	"""
+	Celebration will show only over the video.
+	"""
+	VIDEO_ONLY
+
+	"""
+	Celebration will show over the video and panel.
+	"""
+	VIDEO_AND_PANEL
+
+	"""
+	Unknown celebration area.
+	"""
+	UNKNOWN
+}
+
+"""
+Type of effect that can show during a celebration.
+"""
+enum CelebrationEffect {
+	"""
+	Will show fireworks when the celebration triggers.
+	"""
+	FIREWORKS
+
+	"""
+	Will show an emote rain when the celebration triggers.
+	"""
+	RAIN
+
+	"""
+	Will show an flamethrowers when the celebration triggers.
+	"""
+	FLAMETHROWERS
+
+	"""
+	Unknown effect.
+	"""
+	UNKNOWN
+}
+
+"""
+Vote in celebration error code.
+"""
+enum CelebrationErrorCode {
+	"""
+	Attempted to preform operation on celebration that does not exist.
+	"""
+	CELEBRATION_NOT_FOUND
+
+	"""
+	A celebration with that same event type and threshold already exists.
+	"""
+	CELEBRATION_ALREADY_EXISTS
+
+	"""
+	Requesting user does not have permission.
+	"""
+	PERMISSION_DENIED
+
+	"""
+	The user has reached the limit (20) of celebrations they can have.
+	"""
+	OVER_CELEBRATION_LIMIT
+
+	"""
+	An unknown error occurred.
+	"""
+	UNKNOWN
+}
+
+"""
+Type of event that can trigger a celebration.
+"""
+enum CelebrationEventType {
+	"""
+	Cheering with bits.
+	"""
+	BITS_CHEER
+
+	"""
+	Gifting subscriptions to other users.
+	"""
+	SUBSCRIPTION_GIFT
+
+	"""
+	Unknown event type.
+	"""
+	UNKNOWN
+}
+
+"""
+Type of intensity of a celebration.
+"""
+enum CelebrationIntensity {
+	"""
+	A small intensity celebration.
+	"""
+	SMALL
+
+	"""
+	A medium intensity celebration.
+	"""
+	MEDIUM
+
+	"""
+	A large intensity celebration.
+	"""
+	LARGE
+
+	"""
+	Unknown intensity.
+	"""
+	UNKNOWN
+}
+
+"""
+Final state of the condition participant.
+"""
+enum ChallengeConditionParticipantEndState {
+	"""
+	Pending completion of associated condition.
+	"""
+	PENDING
+
+	"""
+	Associated condition expired.
+	"""
+	CONDITION_EXPIRED
+
+	"""
+	Associated condition was canceled.
+	"""
+	CONDITION_CANCELED
+
+	"""
+	Associated condition was satisfied.
+	"""
+	CONDITION_SATISFIED
+
+	"""
+	Condition participant expired before associated condition could be satisfied.
+	"""
+	EXPIRED
+
+	"""
+	Condition participant was canceled.
+	"""
+	CANCELED
+
+	"""
+	Condition participant failed validation prior to being processed.
+	"""
+	FAILED_VALIDATION
+
+	"""
+	Unknown state.
+	"""
+	UNKNOWN
+}
+
+"""
+Whether or not the condition participant was successfully processed upon condition completion.
+"""
+enum ChallengeConditionParticipantProcessingState {
+	"""
+	Pending completion of associated condition.
+	"""
+	PENDING
+
+	"""
+	Condition participant processed successfully.
+	"""
+	SUCCESS
+
+	"""
+	Error processing condition participant.
+	"""
+	ERROR
+
+	"""
+	Unknown state.
+	"""
+	UNKNOWN
+}
+
+"""
+The current state of the condition.
+"""
+enum ChallengeConditionState {
+	"""
+	New condition participants can be associated with this condition.
+	"""
+	ACTIVE
+
+	"""
+	Condition was manually terminated. New condition participants cannot be associated.
+	"""
+	CANCELED
+
+	"""
+	Condition was satisfied for the final time. New condition participants cannot be associated with this condition.
+	"""
+	INACTIVE
+
+	"""
+	Condition was automatically terminated. New condition participants cannot be associated.
+	"""
+	EXPIRED
+
+	"""
+	Unknown state.
+	"""
+	UNKNOWN
+}
+
+"""
+The type of effect.
+"""
+enum ChallengeEffectType {
+	"""
+	Type of effect that results in using a user's bits.
+	"""
+	USE_BITS
+
+	"""
+	Unknown type.
+	"""
+	UNKNOWN
+}
+
+"""
+Possible sort orders for lists of challenges.
+"""
+enum ChannelChallengeSort {
+	"""
+	Sort the challenges by time.
+	"""
+	START_TIME
+
+	"""
+	Sort the challenges by time.
+	"""
+	END_TIME
+}
+
+"""
+The status of the challenge.
+"""
+enum ChannelChallengeStatus {
+	"""
+	Encountered some challenge status that we do not know how to handle.
+	"""
+	UNKNOWN
+
+	"""
+	Challenge is active. Users can contribute bits, with the challenge information publicly visible.
+	"""
+	ACTIVE
+
+	"""
+	Challenge was manually ended by a user and marked as "completed". Users cannot
+	contribute bits. Challenge information publicly visible.
+	"""
+	COMPLETED
+
+	"""
+	Challenge was manually ended by a user and marked as "failed". Users cannot
+	contribute bits. Challenge information publicly visible.
+	"""
+	FAILED
+
+	"""
+	Challenge has ended and is no longer publicly visible. Users cannot contribute
+	bits. Challenge information publicly visible.
+	"""
+	TIMED_OUT
+}
+
+"""
+Contribute to challenge error code.
+"""
+enum ContributeToChallengeErrorCode {
+	"""
+	User tried to contribute to a challenge that doesn't exist i.e. there is no indicated challenge at all).
+	"""
+	CHALLENGE_NOT_FOUND
+
+	"""
+	User tried to contribute to a challenge that is not active.
+	"""
+	CHALLENGE_NOT_ACTIVE
+
+	"""
+	Request is for a channel ID that is invalid (e.g. banned channel, channel doesn't exist).
+	"""
+	INVALID_CHANNEL_ID
+
+	"""
+	User's bits balance is too low to perform request (e.g. they only have 10 bits and they request to spend 100).
+	"""
+	INSUFFICIENT_BITS_BALANCE
+
+	"""
+	User is not allowed to contribute to the challenge (e.g. they're banned in the channel).
+	"""
+	USER_FORBIDDEN
+
+	"""
+	An unknown error occurred.
+	"""
+	UNKNOWN
+}
+
+"""
+Create Challenge Condition error code.
+"""
+enum CreateChallengeConditionErrorCode {
+	"""
+	User tried to create a condition with a bits recipient that is ineligible to receive bits.
+	"""
+	BITS_RECIPIENT_INELIGIBLE
+
+	"""
+	An unknown error occurred.
+	"""
+	UNKNOWN
+}
+
+"""
+Create Challenge Condition Participant error code.
+"""
+enum CreateChallengeConditionParticipantErrorCode {
+	"""
+	User tried to create a condition participant with a USE_BITS effect type, but they are ineligible to use bits.
+	"""
+	BITS_BENEFACTOR_INELIGIBLE
+
+	"""
+	User tried to create a condition participant with a USE_BITS effect type, but they lacked sufficient bits.
+	"""
+	INSUFFICIENT_BITS_BALANCE
+
+	"""
+	User tried to create a condition participant for an inactive condition.
+	"""
+	CONDITION_NOT_ACTIVE
+
+	"""
+	User tried to create a condition participant for a non-existent condition.
+	"""
+	CONDITION_NOT_FOUND
+
+	"""
+	User tried to create a condition participant with an effect type that is not supported by the associated condition.
+	"""
+	EFFECT_TYPE_UNSUPPORTED_BY_CONDITION
+
+	"""
+	An unknown error occurred.
+	"""
+	UNKNOWN
+}
+
+"""
+Vote in poll error code.
+"""
+enum CreatePollErrorCode {
+	"""
+	User attempted to create poll with restricted content.
+	"""
+	AUTOMOD_FAILED
+
+	"""
+	User attempted to create poll when a poll was already active.
+	"""
+	POLL_ALREADY_ACTIVE
+
+	"""
+	User attempted to create poll with bits on a channel where bits are not enabled.
+	"""
+	CHANNEL_NOT_BITS_ENABLED
+
+	"""
+	An unknown error occurred.
+	"""
+	UNKNOWN
+}
+
+enum DismissRitualTokenErrorCode {
+	"""
+	Token is not in a status that can be dismissed.
+	"""
+	TOKEN_NOT_AVAILABLE
+
+	"""
+	Token does not exist.
+	"""
+	TOKEN_NOT_FOUND
+}
+
+"""
+The conductor type of the Hype Train reward.
+"""
+enum HypeTrainConductorType {
+	"""
+	The current conductor of an active hype train.
+	"""
+	CURRENT
+
+	"""
+	The former conductor of a hype train.
+	"""
+	FORMER
+
+	"""
+	An unknown conductor type.
+	"""
+	UNKNOWN
+}
+
+"""
+The difficulty a Hype Train can be set to.
+"""
+enum HypeTrainDifficulty {
+	"""
+	Easy, the easiest difficulty level.
+	"""
+	EASY
+
+	"""
+	Medium, the middle difficulty level.
+	"""
+	MEDIUM
+
+	"""
+	Hard, the hard difficulty level.
+	"""
+	HARD
+
+	"""
+	Super Hard, the harder difficulty level.
+	"""
+	SUPER_HARD
+
+	"""
+	Insane, the hardest difficulty level.
+	"""
+	INSANE
+
+	"""
+	An unknown difficulty.
+	"""
+	UNKNOWN
+}
+
+"""
+The enumerated end reasons for a Hype Train.
+"""
+enum HypeTrainEndReason {
+	"""
+	The Hype Train expired, which means that the Hype Train never completed level 1 after being started.
+	"""
+	EXPIRED
+
+	"""
+	The Hype Train is in progress, which means it has not ended.
+	"""
+	IN_PROGRESS
+
+	"""
+	The Hype Train was completed, which means that any level was completed.
+	"""
+	COMPLETED
+
+	"""
+	An unknown ending reason.
+	"""
+	UNKNOWN
+}
+
+"""
+An enumeration of event types for Hype Train Activity Feeds.
+"""
+enum HypeTrainEventType {
+	"""
+	Event of when a Hype Train started for the given channel.
+	"""
+	HYPE_TRAIN_STARTED
+
+	"""
+	Event of when a Hype Train ended for the given channel.
+	"""
+	HYPE_TRAIN_ENDED
+
+	"""
+	Notification of when another Hype Train can start.
+	"""
+	HYPE_TRAIN_COOL_DOWN_EXPIRED
+}
+
+"""
+The participation action of events in a Hype Train.
+"""
+enum HypeTrainParticipationAction {
+	"""
+	A Cheer event.
+	"""
+	CHEER
+
+	"""
+	A use of bits in extensions.
+	"""
+	BITS_ON_EXTENSION
+
+	"""
+	A poll bits usage.
+	"""
+	POLLS
+
+	"""
+	A tier 1 sub purchase.
+	"""
+	TIER_1_SUB
+
+	"""
+	A tier 2 sub purchase.
+	"""
+	TIER_2_SUB
+
+	"""
+	A tier 3 sub purchase.
+	"""
+	TIER_3_SUB
+
+	"""
+	A tier 1 sub gift.
+	"""
+	TIER_1_GIFTED_SUB
+
+	"""
+	A tier 2 sub gift.
+	"""
+	TIER_2_GIFTED_SUB
+
+	"""
+	A tier 3 sub gift.
+	"""
+	TIER_3_GIFTED_SUB
+
+	"""
+	An unkonwn action.
+	"""
+	UNKNOWN
+}
+
+"""
+The Hype Train participation source that denotes the commerce types that can occur.
+"""
+enum HypeTrainParticipationSource {
+	"""
+	Bits source, like cheering.
+	"""
+	BITS
+
+	"""
+	Subs source, like subbing to twitch.tv/michael on stream.
+	"""
+	SUBS
+
+	"""
+	An unknown source.
+	"""
+	UNKNOWN
+}
+
+"""
+The enumerated types of rewards that can be entitled.
+"""
+enum HypeTrainRewardType {
+	"""
+	Emote rewards.
+	"""
+	EMOTE
+
+	"""
+	Badge rewards.
+	"""
+	BADGE
+
+	"""
+	An unknown reward type.
+	"""
+	UNKNOWN
+}
+
+"""
+LeaderboardTimePeriodType enumerates the various types of supported Leaderboards.
+"""
+enum LeaderboardTimePeriodType {
+	"""
+	Daily leaderboards reset at midnight PT.
+	"""
+	DAY
+
+	"""
+	Weekly leaderboards reset at midnight PT between Sunday and Monday.
+	"""
+	WEEK
+
+	"""
+	Monthly leaderboards reset at midnight PT on the last day of the month.
+	"""
+	MONTH
+
+	"""
+	All time leaderboards are cumulative back to when Bits launched in June of 2016.
+	"""
+	ALLTIME
+}
+
+"""
+LeaderboardType enumerates the various types of supported Leaderboards.
+"""
+enum LeaderboardType {
+	"""
+	Bits cheering leaderboards.
+	"""
+	CHEER
+
+	"""
+	Sub gifting leaderboards.
+	"""
+	SUBGIFT
+}
+
+"""
+Possible sort orders for lists of polls.
+"""
+enum PollSort {
+	"""
+	Sort the polls by time.
+	"""
+	START_TIME
+}
+
+"""
+The status of the poll.
+"""
+enum PollStatus {
+	"""
+	Encountered some poll status that we do not know how to handle BibleThump.
+	"""
+	UNKNOWN
+
+	"""
+	Poll is running. Users can vote. Results are publicly visible.
+	"""
+	ACTIVE
+
+	"""
+	Poll ran its entire duration and "naturally" completed. Users cannot vote. Results are publicly visible.
+	"""
+	COMPLETED
+
+	"""
+	Poll was manually ended ("terminated") by a user. Users cannot vote. Results are publicly visible.
+	"""
+	TERMINATED
+
+	"""
+	Poll has ended and is no longer publicly visible. Users cannot vote. Results are not publicly visible.
+	"""
+	ARCHIVED
+
+	"""
+	Poll has been moderated by Twitch and is no longer viewable, even to the poll
+	owner. Users cannot vote. Results are not visible to any user.
+	"""
+	MODERATED
+}
+
+"""
+Possible sort orders for lists of voters.
+"""
+enum PollVoterConnectionSort {
+	"""
+	Sort the voters by # of votes.
+	"""
+	VOTES
+
+	"""
+	Sort the voters by time of creation.
+	"""
+	CREATED_DATE
+
+	"""
+	Sort the voters by amount of Bits on vote.
+	"""
+	BITS
+
+	"""
+	Sort the voters by amount of channel points.
+	"""
+	CHANNEL_POINTS
+}
+
+"""
+Possible sort directions for lists of voters.
+"""
+enum PollVoterConnectionSortDirection {
+	"""
+	Sort in descending order.
+	"""
+	DESC
+
+	"""
+	Sort in ascending order.
+	"""
+	ASC
+}
+
+enum RedeemRitualTokenErrorCode {
+	"""
+	Token is not in a status that can be redeemed.
+	"""
+	TOKEN_NOT_AVAILABLE
+
+	"""
+	Token does not exist.
+	"""
+	TOKEN_NOT_FOUND
+
+	"""
+	User is not a follower and tried redeeming the token in a follower-only chat.
+	"""
+	FOLLOWER_ONLY_MODE_ENFORCEMENT_FAILED
+
+	"""
+	User is not a subscriber and tried redeeming the token in a subs-only chat.
+	"""
+	SUB_ONLY_MODE_ENFORCEMENT_FAILED
+
+	"""
+	User is banned in the channel.
+	"""
+	USER_CHAT_BANNED
+
+	"""
+	User is timed out in the channel.
+	"""
+	USER_CHAT_TIMED_OUT
+}
+
+enum RequestRitualTokenErrorCode {
+	"""
+	Token is not in a status that can be requested.
+	"""
+	TOKEN_NOT_AVAILABLE
+
+	"""
+	Token does not exist.
+	"""
+	TOKEN_NOT_FOUND
+}
+
+enum RitualTokenStatus {
+	"""
+	ELIGIBLE means a user does not have this token, but can request one.
+	"""
+	ELIGIBLE
+
+	"""
+	AVAILABLE means a user has been granted this token and it can be redeemed.
+	"""
+	AVAILABLE
+
+	"""
+	DISMISSED means a user has opted out of redeeming this token.
+	"""
+	DISMISSED
+
+	"""
+	REDEEMED means a user has successfully consumed this token.
+	"""
+	REDEEMED
+}
+
+enum RitualTokenType {
+	"""
+	NEW_CHATTER is granted 5 minutes after a user joins a channel for the first time.
+	"""
+	NEW_CHATTER
+}
+
+"""
+Vote in poll error code.
+"""
+enum VoteInPollErrorCode {
+	"""
+	User tried to vote in a poll that doesn't exist i.e. there is no poll running at all).
+	"""
+	POLL_NOT_FOUND
+
+	"""
+	User tried to vote in a poll that is not active.
+	"""
+	POLL_NOT_ACTIVE
+
+	"""
+	Request has a vote ID that is in progress or has already been submitted.
+	"""
+	VOTE_ID_CONFLICT
+
+	"""
+	User is trying to vote for another choice in a poll that only allows one choice.
+	"""
+	MULTI_CHOICE_VOTE_FORBIDDEN
+
+	"""
+	Request is for a channel ID that is invalid (e.g. banned channel, channel doesn't exist).
+	"""
+	INVALID_CHANNEL_ID
+
+	"""
+	Request is for a choice index that is invalid (e.g. there are 3 choices and the request is for index 10).
+	"""
+	INVALID_CHOICE_INDEX
+
+	"""
+	Request is for a choice ID that invalid.
+	"""
+	INVALID_CHOICE_ID
+
+	"""
+	Request is for an invalid bits amount (e.g. -100 bits, or request is not for a multiple of the Bits cost).
+	"""
+	INVALID_BITS_AMOUNT
+
+	"""
+	Request is for an invalid Community Points amount (e.g. -100 Points, or request is not for a multiple of the Points cost).
+	"""
+	INVALID_COMMUNITY_POINTS_AMOUNT
+
+	"""
+	User's bits balance is too low to perform request (e.g. they only have 10 bits and they request to spend 100).
+	"""
+	INSUFFICIENT_BITS_BALANCE
+
+	"""
+	Users's Community Points balance is too low to perform request (e.g. they only
+	have 10 points and they request to spend 100).
+	"""
+	INSUFFICIENT_COMMUNITY_POINTS_BALANCE
+
+	"""
+	User has already used their base votes, so in order to continue voting, they must use tokens (bits or channel points).
+	"""
+	TOKENS_REQUIRED
+
+	"""
+	User is not allowed to vote in poll (e.g. they're banned in the channel).
+	"""
+	USER_FORBIDDEN
+
+	"""
+	User is not allowed to vote in their own poll with bits.
+	"""
+	SELF_BITS_VOTE_NOT_ALLOWED
+
+	"""
+	User cannot vote because they have hit a per-user or per-poll rate limit. The user can try again later.
+	"""
+	RATE_LIMITED
+
+	"""
+	An unknown error occurred.
+	"""
+	UNKNOWN
+}

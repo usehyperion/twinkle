@@ -1,0 +1,569 @@
+"""
+AdPlatform describes the type of device.
+"""
+enum AdPlatform {
+	"""
+	Ios iphone app.
+	"""
+	IOS_PHONE
+
+	"""
+	Ios tablet app.
+	"""
+	IOS_TABLET
+
+	"""
+	Android phone app.
+	"""
+	ANDROID_PHONE
+
+	"""
+	Android tablet app.
+	"""
+	ANDROID_TABLET
+}
+
+"""
+The type of content playing when the ad was requested.
+"""
+enum AdRequestContentType {
+	"""
+	Live streams.
+	"""
+	LIVE
+
+	"""
+	VOD playback.
+	"""
+	VOD
+}
+
+"""
+The type of ad break being requested.
+"""
+enum AdrollType {
+	"""
+	Ad that runs prior to seeing a stream/vod.
+	"""
+	PREROLL
+
+	"""
+	Ad that runs in the middle of a stream/vod.
+	"""
+	MIDROLL
+
+	"""
+	Ad that runs after a stream/vod.
+	"""
+	POSTROLL
+}
+
+"""
+Possible errors from the mutation.
+"""
+enum AllocateKeysForBountyErrorCode {
+	"""
+	The provided input is invalid.
+	"""
+	INVALID_ARGUMENT
+
+	"""
+	The bounty or required key metadata was not found.
+	"""
+	NOT_FOUND
+
+	"""
+	Unknown error being returned from service.
+	"""
+	UNKNOWN_ERROR
+}
+
+"""
+Represents the user's status on Bounty Board.
+"""
+enum BountyBoardUserStatus {
+	"""
+	The user has been invited to join the Bounty Board program but cannot participate in bounties yet.
+	"""
+	INVITED
+
+	"""
+	The user has been accepted into the Bounty Board program and can participate in bounties.
+	"""
+	ACCEPTED
+
+	"""
+	The user has been banned from the Bounty Board program.
+	"""
+	BANNED
+
+	"""
+	The user is not part of the Bounty Board program.
+	"""
+	NONE
+}
+
+"""
+The status of a bounty campaign.
+"""
+enum BountyCampaignStatus {
+	"""
+	The campaign is pending approval.
+	"""
+	PENDING
+
+	"""
+	The campaign has been approved.
+	"""
+	APPROVED
+
+	"""
+	The campaign has been rejected.
+	"""
+	REJECTED
+
+	"""
+	The campaign is live.
+	"""
+	LIVE
+
+	"""
+	The campaign is done.
+	"""
+	COMPLETED
+}
+
+"""
+Represents the type of the campaign.
+"""
+enum BountyCampaignType {
+	"""
+	A user is paid to stream themselves playing a game.
+	"""
+	PAY_TO_STREAM
+
+	"""
+	A user is paid to stream a game trailer.
+	"""
+	GAME_TRAILER
+
+	"""
+	A user is paid to stream a non-game trailer (ie. a movie trailer).
+	"""
+	MISC_TRAILER
+
+	"""
+	Invalid campaign type.
+	"""
+	UNKNOWN
+}
+
+"""
+Possible upload types for bounty campaigns.
+"""
+enum BountyCampaignUploadType {
+	"""
+	Upload type related to the box art image.
+	"""
+	BOX_ART
+
+	"""
+	Upload type related to the cover image.
+	"""
+	COVER
+}
+
+"""
+Represents all the currently possible key product types.
+"""
+enum BountyKeyProductType {
+	"""
+	The key is a coupon code.
+	"""
+	COUPON
+
+	"""
+	The key is for downloadable content or a game expansion.
+	"""
+	DLC
+
+	"""
+	The key is a game code.
+	"""
+	GAME
+
+	"""
+	The key is for a gift card.
+	"""
+	GIFTCARD
+
+	"""
+	The key is a code for a giveaway.
+	"""
+	GIVEAWAY
+
+	"""
+	The key is for in game content - character skins, customization, etc.
+	"""
+	IGC
+
+	"""
+	The key is for something else.
+	"""
+	OTHER
+}
+
+"""
+The reason why bounty failed moderation.
+"""
+enum BountyModerationFailReason {
+	"""
+	Moderation failed because broadcast does not meet minimal stream length requirement.
+	"""
+	MINIMUM_TIME_NOT_MET
+
+	"""
+	Moderation failed because broadcast is not with required content.
+	"""
+	INCORRECT_CONTENT
+
+	"""
+	Moderation failed because broadcaster did badmouthing during stream.
+	"""
+	BADMOUTHING
+
+	"""
+	Moderation failed because other content layered over/under required content.
+	"""
+	OTHER_CONTENT_VISIBLE
+
+	"""
+	Moderation failed because broadcaster had exessive idle time during sponsored stream.
+	"""
+	IDLE
+
+	"""
+	Moderation failed because missing sponsored stream VOD.
+	"""
+	NO_VOD
+
+	"""
+	Other reason caused moderation failed.
+	"""
+	OTHER
+}
+
+"""
+The moderation status of the bounty.
+"""
+enum BountyModerationStatus {
+	"""
+	The bounty has passed the moderation check.
+	"""
+	PASS
+
+	"""
+	The bounty is waiting for moderation check.
+	"""
+	PENDING_REVIEW
+
+	"""
+	The bounty has failed the moderation check.
+	"""
+	FAIL
+}
+
+"""
+Represents all the possible bounty statuses.
+"""
+enum BountyStatus {
+	"""
+	The bounty can be claimed by the user.
+	"""
+	AVAILABLE
+
+	"""
+	The bounty has been claimed by the user and is in progress.
+	"""
+	LIVE
+
+	"""
+	The bounty was completed successfully.
+	"""
+	COMPLETED
+
+	"""
+	The bounty was cancelled before it was completed.
+	"""
+	CANCELLED
+}
+
+"""
+Error types recognized.
+"""
+enum CancelActiveBoostOrdersErrorCode {
+	"""
+	Invalid parameter in the request.
+	"""
+	INVALID_PARAMETER
+
+	"""
+	Internal error being returned from service.
+	"""
+	INTERNAL_ERROR
+}
+
+"""
+Error types recognized.
+"""
+enum CancelBountyErrorCode {
+	"""
+	Invalid parameter in the request.
+	"""
+	INVALID_PARAMETER
+
+	"""
+	Bounty isn't live, thus cannot be canceled.
+	"""
+	BOUNTY_NOT_LIVE
+
+	"""
+	Unknown error being returned from service.
+	"""
+	UNKNOWN_ERROR
+}
+
+"""
+Error types recognized.
+"""
+enum ClaimBountyErrorCode {
+	"""
+	Invalid parameter in the request.
+	"""
+	INVALID_PARAMETER
+
+	"""
+	User reached the maximum number of bounties.
+	"""
+	BOUNTY_LIMIT_REACHED
+
+	"""
+	User already claimed that bounty.
+	"""
+	BOUNTY_ALREADY_CLAIMED
+
+	"""
+	Unknown error being returned from service.
+	"""
+	UNKNOWN_ERROR
+}
+
+"""
+Enumeration of RecordAdEvent error status codes.
+"""
+enum RecordAdEventErrorCode {
+	"""
+	The RAd token in the request was not valid.
+	"""
+	INVALID_TOKEN
+
+	"""
+	The event payload was invalid.
+	"""
+	INVALID_JSON
+
+	"""
+	An internal error has occurred, other than a 500.
+	"""
+	UNKNOWN_ERROR
+}
+
+"""
+Errors that can result from running multiplayer ads.
+"""
+enum RunMultiplayerAdErrorCode {
+	"""
+	The channel is not live, so ads cannot be run on it.
+	"""
+	CHANNEL_NOT_LIVE
+
+	"""
+	At least one of the multiplayer ad offers has expired.
+	"""
+	OFFER_EXPIRED
+
+	"""
+	At least one of the multiplayer ad offers was not found.
+	"""
+	OFFER_NOT_FOUND
+
+	"""
+	An unknown error has occurred.
+	"""
+	UNKNOWN
+}
+
+"""
+StartAdErrorCode ...
+"""
+enum StartAdErrorCode {
+	"""
+	The user has requested an ad break before the rate limit timer has expired.
+	"""
+	RATE_LIMITED
+
+	"""
+	The user is not authorized to run an ad break on the requested channel.
+	"""
+	USER_NOT_AUTHORIZED
+
+	"""
+	An unknown error occured while trying to run an ad break.
+	"""
+	UNKNOWN_ERROR
+}
+
+"""
+Error types recognized.
+"""
+enum StartBountyErrorCode {
+	"""
+	Invalid parameter in the request.
+	"""
+	INVALID_PARAMETER
+
+	"""
+	The bounty cannot be started because it is not live.
+	"""
+	BOUNTY_NOT_LIVE
+
+	"""
+	The stream title contains banned words.
+	"""
+	STREAM_TITLE_BANNED_WORDS
+
+	"""
+	The stream title is too long.
+	"""
+	STREAM_TITLE_TOO_LONG
+
+	"""
+	The user is not authorized to start the bounty.
+	"""
+	UNAUTHORIZED
+
+	"""
+	Unknown error being returned from service.
+	"""
+	UNKNOWN_ERROR
+}
+
+"""
+Error types recognized.
+"""
+enum StopBountyErrorCode {
+	"""
+	Invalid parameter in the request.
+	"""
+	INVALID_PARAMETER
+
+	"""
+	The user is not authorized to stop the bounty.
+	"""
+	UNAUTHORIZED
+
+	"""
+	Unknown error being returned from service.
+	"""
+	UNKNOWN_ERROR
+}
+
+"""
+The type of the tracking pixel.
+"""
+enum TrackingPixelType {
+	"""
+	Digital Ad Ratings, a Nielsen product that provides demographic data.
+	"""
+	DAR
+
+	"""
+	DoubleClick Campaign Manager, a Google product to track ad performance.
+	"""
+	DCM
+
+	"""
+	An impression tracking product.
+	"""
+	SIZMEK
+}
+
+"""
+Error types recognized.
+"""
+enum UpdateBoostSettingsErrorCode {
+	"""
+	Invalid parameter in the request.
+	"""
+	INVALID_PARAMETER
+
+	"""
+	Internal error being returned from service.
+	"""
+	INTERNAL_ERROR
+}
+
+"""
+Error types for captcha verification.
+"""
+enum VerifyRewardedVideoEligibilityCaptchaErrorCode {
+	"""
+	The input provided by the user was rejected.
+	"""
+	INVALID_PARAMETER
+
+	"""
+	The service had an issue unrelated to your input.
+	"""
+	INTERNAL_ERROR
+}
+
+"""
+Vote in poll error code.
+"""
+enum VoteInAdPollErrorCode {
+	"""
+	User tried to vote in a poll that doesn't exist i.e. there is no poll running at all).
+	"""
+	POLL_NOT_FOUND
+
+	"""
+	User tried to vote in a poll that is not active.
+	"""
+	POLL_NOT_ACTIVE
+
+	"""
+	Request has a vote ID that is in progress or has already been submitted.
+	"""
+	VOTE_ID_CONFLICT
+
+	"""
+	Voter is trying to vote more times than the maximum number of times that the poll allows.
+	"""
+	MAX_VOTE_LIMIT_ERROR
+
+	"""
+	User is trying to vote for another choice in a poll that only allows one choice.
+	"""
+	MULTI_CHOICE_VOTE_FORBIDDEN
+
+	"""
+	Request is for a choice ID that invalid.
+	"""
+	INVALID_CHOICE_ID
+
+	"""
+	An unknown error occurred.
+	"""
+	UNKNOWN
+}

@@ -1,0 +1,145 @@
+extend type Query {
+	"""
+	Get a chat message by its id.
+	"""
+	message(id: ID!): Message
+
+	"""
+	Get a room by its ID.
+	"""
+	room(id: ID!): Room
+}
+
+extend type Mutation {
+	"""
+	addReaction allows a user to create a reaction for any reactable item in a feed.
+	"""
+	addReaction(input: AddReactionInput!): AddReactionPayload @deprecated
+
+	"""
+	Creates a new chatroom.
+	"""
+	createRoom(input: CreateRoomInput!): CreateRoomPayload @deprecated
+
+	createShoutout(input: CreateShoutoutInput!): CreateShoutoutPayload
+
+	"""
+	deleteChatMessage deletes a single message from stream chat.
+	"""
+	deleteChatMessage(input: DeleteChatMessageInput!): DeleteChatMessagePayload
+
+	"""
+	Deletes a chatroom.
+	"""
+	deleteRoom(input: DeleteRoomInput!): DeleteRoomPayload @deprecated
+
+	"""
+	Deletes an existing message in a chatroom.
+	"""
+	deleteRoomMessage(input: DeleteRoomMessageInput!): DeleteRoomMessagePayload
+
+	"""
+	Deletes a user's creator colors.
+	"""
+	deleteUserColors(input: DeleteUserColorsInput!): DeleteUserColorsPayload
+
+	"""
+	Edits an existing message in a chatroom.
+	"""
+	editRoomMessage(input: EditRoomMessageInput!): EditRoomMessagePayload @deprecated
+
+	"""
+	Joins the channel's chatrooms.
+	"""
+	joinChannelRooms(input: JoinChannelRoomsInput!): JoinChannelRoomsPayload @deprecated
+
+	"""
+	Leaves the channel's chatrooms.
+	"""
+	leaveChannelRooms(input: LeaveChannelRoomsInput!): LeaveChannelRoomsPayload @deprecated
+
+	pinChatMessage(input: PinChatMessageInput!): PinChatMessagePayload
+
+	"""
+	removeReaction removes a reaction created with addReaction.
+	"""
+	removeReaction(input: RemoveReactionInput!): RemoveReactionPayload @deprecated
+
+	sendAnnouncementMessage(input: SendAnnouncementMessageInput!): SendAnnouncementMessagePayload
+
+	sendChatMessage(input: SendChatMessageInput!): SendChatMessagePayload
+
+	"""
+	Send a chat message through subscribers-only mode with Channel Points.
+	"""
+	sendChatMessageThroughSubscriberMode(
+		input: SendChatMessageThroughSubscriberModeInput!
+	): SendChatMessageThroughSubscriberModePayload
+
+	sendGifMessage(input: SendGifMessageInput!): SendGifMessagePayload
+
+	"""
+	Send a highlighted chat message with Channel Points.
+	"""
+	sendHighlightedChatMessage(
+		input: SendHighlightedChatMessageInput!
+	): SendHighlightedChatMessagePayload
+
+	sendPinnedChatMessage(input: SendPinnedChatMessageInput!): SendPinnedChatMessagePayload
+
+	"""
+	Sends a message to a chatroom.
+	"""
+	sendRoomMessage(input: SendRoomMessageInput!): SendRoomMessagePayload @deprecated
+
+	"""
+	Set a user's Chat Pause setting.
+	"""
+	setChatPauseSetting(input: SetChatPauseSettingInput!): SetChatPauseSettingPayload
+
+	"""
+	Set a user's readable chat colors UI setting.
+	"""
+	setReadableChatColorsEnabled(
+		input: SetReadableChatColorsEnabledInput!
+	): SetReadableChatColorsEnabledPayload
+
+	unpinChatMessage(input: UnpinChatMessageInput!): UnpinChatMessagePayload
+
+	"""
+	Updates a user's chat color.
+	"""
+	updateChatColor(input: UpdateChatColorInput!): UpdateChatColorPayload
+
+	"""
+	Set different chat settings (i.e. disable globalBannedWordsOptOut).
+	"""
+	updateChatSettings(input: UpdateChatSettingsInput!): UpdateChatSettingsPayload
+
+	updatePinnedChatMessage(input: UpdatePinnedChatMessageInput!): UpdatePinnedChatMessagePayload
+
+	"""
+	Updates an existing chatroom.
+	"""
+	updateRoom(input: UpdateRoomInput!): UpdateRoomPayload @deprecated
+
+	"""
+	Updates the room modes (slow mode, emotes only mode, etc.) for the room.
+	"""
+	updateRoomModes(input: UpdateRoomModesInput!): UpdateRoomModesPayload @deprecated
+
+	"""
+	Update's a user's room view for a chatroom.
+	"""
+	updateRoomView(input: UpdateRoomViewInput!): UpdateRoomViewPayload @deprecated
+
+	"""
+	Updates a user's creator colors.
+	"""
+	updateUserColors(input: UpdateUserColorsInput!): UpdateUserColorsPayload
+
+	"""
+	Uses a chat notification token.
+	"""
+	useChatNotificationToken(input: UseChatNotificationTokenInput!): UseChatNotificationTokenPayload
+}

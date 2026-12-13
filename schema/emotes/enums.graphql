@@ -1,0 +1,888 @@
+"""
+The available animated emote generation presets.
+"""
+enum AnimatedEmotePreset {
+	"""
+	Shake makes the source image shake.
+	"""
+	SHAKE
+
+	"""
+	Roll makes the source image roll across.
+	"""
+	ROLL
+
+	"""
+	Spin makes the source image spin around in place.
+	"""
+	SPIN
+
+	"""
+	Rave makes the source image change colors.
+	"""
+	RAVE
+
+	"""
+	Slide in makes the source image slide in from the left.
+	"""
+	SLIDE_IN
+
+	"""
+	Slide out makes the source image slide out to the right.
+	"""
+	SLIDE_OUT
+}
+
+"""
+Possible error codes for AssignEmoteToBitsTierError.
+"""
+enum AssignEmoteToBitsTierErrorCode {
+	"""
+	The specified emote does not exist.
+	"""
+	EMOTE_NOT_FOUND
+
+	"""
+	The user is not allowed to assign this emote.
+	"""
+	PERMISSION_DENIED
+
+	"""
+	The bits tier has no available empty emote slots.
+	"""
+	EMOTE_LIMIT_REACHED
+
+	"""
+	The emote is not in a valid state to be assigned.
+	"""
+	INVALID_EMOTE_STATE
+
+	"""
+	An active or pending emote is already using this emote's code.
+	"""
+	EMOTE_CODE_ALREADY_EXISTS
+
+	"""
+	Emotes are not allowed in the specified bits tier.
+	"""
+	EMOTES_NOT_ALLOWED_IN_TIER
+
+	"""
+	Unknown error.
+	"""
+	UNKNOWN
+}
+
+"""
+Possible error codes for AssignEmoteToSubscriptionProductError.
+"""
+enum AssignEmoteToSubscriptionProductErrorCode {
+	"""
+	The specified emote does not exist.
+	"""
+	EMOTE_NOT_FOUND
+
+	"""
+	The user is not allowed to assign this emote.
+	"""
+	PERMISSION_DENIED
+
+	"""
+	The product has no available empty emote slots.
+	"""
+	EMOTE_LIMIT_REACHED
+
+	"""
+	The emote is not in a valid state to be assigned.
+	"""
+	INVALID_EMOTE_STATE
+
+	"""
+	An active or pending emote is already using this emote's code.
+	"""
+	EMOTE_CODE_ALREADY_EXISTS
+
+	"""
+	Unknown error.
+	"""
+	UNKNOWN
+}
+
+"""
+Enumerates possible badge click actions.
+"""
+enum BadgeClickAction {
+	"""
+	Go to the user's subscription page.
+	"""
+	SUBSCRIBE
+
+	"""
+	Go to the Twitch Turbo purchasing page.
+	"""
+	GET_TURBO
+
+	"""
+	Go to the Bits purchasing page.
+	"""
+	GET_BITS
+
+	"""
+	Redirect the user to the badge click URL.
+	"""
+	VISIT_URL
+}
+
+"""
+Deprecated: Domains that badges belong to.
+"""
+enum BadgeDomain {
+	"""
+	Badges that were granted via Twitch crates.
+	"""
+	CRATE
+}
+
+"""
+Enumerates valid badge image sizes.
+"""
+enum BadgeImageSize {
+	"""
+	The base badge image size: 18x18.
+	"""
+	NORMAL
+
+	"""
+	Double the normal badge image size: 36x36.
+	"""
+	DOUBLE
+
+	"""
+	Quadruple the normal badge image size: 72x72.
+	"""
+	QUADRUPLE
+}
+
+"""
+A filter for controlling which Bits Badge Tier Emotes to return.
+"""
+enum BadgeTierEmotesFilter {
+	"""
+	Returns all bits badge tier emotes for this channel.
+	"""
+	ALL
+
+	"""
+	Returns all locked bits badge tier emotes for this user in this channel.
+	"""
+	LOCKED
+
+	"""
+	Returns a few of the locked bits badge tier emotes for this user in this channel.
+	Which emotes and the exact number are determined by the back-end.
+	"""
+	LOCKED_PREVIEW
+
+	"""
+	Returns all unlocked bits badge tier emotes for this user in this channel.
+	"""
+	UNLOCKED
+
+	"""
+	Returns highest currently unlocked bits badge tier emote and next to be unlocked by user.
+	"""
+	HIGHEST_UNLOCKED_AND_NEXT
+}
+
+"""
+Possible error codes returned for creating emotes.
+"""
+enum CreateArchivedEmoteErrorCode {
+	"""
+	The creator has reached their limit of archived emotes.
+	"""
+	EMOTE_LIMIT_REACHED
+
+	"""
+	Only the channel owner is allowed to upload archived emotes.
+	"""
+	INVALID_OWNER
+
+	"""
+	The emote code submitted is unacceptable (contains offensive, banned, or "bad" words, which violates guidelines).
+	"""
+	EMOTE_CODE_UNACCEPTABLE
+
+	"""
+	Data for least one of the image sizes is not provided or invalid.
+	"""
+	INCOMPLETE_EMOTE_IMAGE_DATA
+
+	"""
+	The emote code suffix submitted contains invalid characters.
+	"""
+	INVALID_CODE_SUFFIX
+
+	"""
+	The upload emote image could not be parsed.
+	"""
+	INVALID_IMAGE_UPLOAD
+
+	"""
+	The uploaded emote image could not be found.
+	"""
+	EMOTE_IMAGE_NOT_FOUND
+
+	"""
+	There were not enough image assets supplied for the selected asset type.
+	"""
+	NOT_ENOUGH_EMOTE_IMAGE_ASSETS
+
+	"""
+	There were more image assets supplied than required for the selected asset type.
+	"""
+	TOO_MANY_EMOTE_IMAGE_ASSETS
+
+	"""
+	The selected emote asset type was invalid.
+	"""
+	INVALID_EMOTE_ASSET_TYPE
+
+	"""
+	The selected emote state was invalid.
+	"""
+	INVALID_EMOTE_STATE
+
+	"""
+	There were more emote groups supplied than required for the emote state.
+	"""
+	TOO_MANY_EMOTE_GROUPS
+
+	"""
+	A static image asset was not supplied, but is required for the selected asset type.
+	"""
+	EMOTE_MISSING_STATIC_ASSET
+
+	"""
+	An animated image asset was not supplied, but is required for the selected asset type.
+	"""
+	EMOTE_MISSING_ANIMATED_ASSET
+
+	"""
+	Other errors returned from the service.
+	"""
+	UNKNOWN_ERROR
+}
+
+"""
+Error code describing a CreateBadgeFlairError
+"""
+enum CreateBadgeFlairErrorCode {
+	"""
+	Channel ID argument was invalid or empty.
+	"""
+	INVALID_CHANNEL_ID
+
+	"""
+	Image ID for 1x image was invalid or empty.
+	"""
+	INVALID_FLAIR_IMAGE_1X_ID
+
+	"""
+	Image ID for 2x image was invalid or empty.
+	"""
+	INVALID_FLAIR_IMAGE_2X_ID
+
+	"""
+	Image ID for 4x image was invalid or empty.
+	"""
+	INVALID_FLAIR_IMAGE_4X_ID
+
+	"""
+	Tier value was invalid or empty.
+	"""
+	INVALID_TIER
+}
+
+"""
+A code indicating why the create call failed, if it did.
+"""
+enum CreateLoyaltyBadgeResponseCode {
+	"""
+	Only eligible users can create a badge.
+	"""
+	ERR_INVALID_USER
+
+	"""
+	The badge image 1x submitted was not valid.
+	"""
+	ERR_INVALID_BADGE_IMAGE_1X_ID
+
+	"""
+	The badge image 2x submitted was not valid.
+	"""
+	ERR_INVALID_BADGE_IMAGE_2X_ID
+
+	"""
+	The badge image 4x submitted was not valid.
+	"""
+	ERR_INVALID_BADGE_IMAGE_4X_ID
+
+	"""
+	The badge tenure submitted was not valid.
+	"""
+	ERR_INVALID_BADGE_REQUIRED_TENURE_MONTHS
+
+	"""
+	Badge already exists for this tenure.
+	"""
+	ERR_BADGE_EXISTS
+
+	"""
+	User is timed out of badge creation.
+	"""
+	ERR_BADGE_TIMEOUT
+
+	"""
+	Unknown error occurred, most likely a server error.
+	"""
+	ERR_UNKNOWN
+}
+
+"""
+A code indicating why the config call failed, if it did.
+"""
+enum CreateLoyaltyBadgeUploadConfigResponseCode {
+	"""
+	Only eligible users can create a badge upload config.
+	"""
+	ERR_INVALID_USER
+
+	"""
+	The badge submitted was not valid.
+	"""
+	ERR_INVALID_BADGE_SIZE
+
+	"""
+	Unknown error occurred, most likely a server error.
+	"""
+	ERR_UNKNOWN
+}
+
+"""
+Setting for a user's channel that indicates what type of badge flair, if any,
+is available for eligible subscribers to select.
+"""
+enum CreatorBadgeFlairSetting {
+	"""
+	Indicates no badge flair is available.
+	"""
+	NONE
+
+	"""
+	Indicates badge flair using the default Twitch-provided flair asset is available.
+	"""
+	DEFAULT
+
+	"""
+	Indicates badge flair using a custom user-provided flair asset is available.
+	"""
+	CUSTOM
+}
+
+"""
+Valid subscription tiers that custom badge flair can be associated to.
+"""
+enum CreatorBadgeFlairTier {
+	"""
+	Tier 2 subscriptions (sometimes represented with string "2000").
+	"""
+	TIER_2
+
+	"""
+	Tier 3 subscriptions (sometimes represented with string "3000").
+	"""
+	TIER_3
+}
+
+"""
+Possible error codes for DeleteEmoteError.
+"""
+enum DeleteEmoteErrorCode {
+	"""
+	The specified emote does not exist.
+	"""
+	EMOTE_NOT_FOUND
+
+	"""
+	The user is not allowed to delete this emote.
+	"""
+	PERMISSION_DENIED
+
+	"""
+	Unknown error.
+	"""
+	UNKNOWN
+}
+
+"""
+The asset type of the emote (static, animated, etc.).
+"""
+enum EmoteAssetType {
+	"""
+	The emote's asset is animated (e.g. GIF).
+	"""
+	ANIMATED
+
+	"""
+	The emote's asset is static (e.g. PNG).
+	"""
+	STATIC
+
+	"""
+	The emote's asset type is unknown.
+	"""
+	UNKNOWN
+}
+
+"""
+The possible emote group asset types.
+"""
+enum EmoteGroupAssetType {
+	"""
+	STATIC type groups only contain static emotes.
+	"""
+	STATIC
+
+	"""
+	ANIMATED type groups only contain animated emotes.
+	"""
+	ANIMATED
+}
+
+"""
+Enum of supported image sizes.
+"""
+enum EmoteImageSize {
+	"""
+	Lowest supported resolution.
+	"""
+	SIZE_1X
+
+	"""
+	Resolution used for kinda high density displays.
+	"""
+	SIZE_2X
+
+	"""
+	Highest density display support.
+	"""
+	SIZE_4X
+
+	"""
+	Original size, used for resizing functionality.
+	"""
+	SIZE_ORIGINAL
+}
+
+"""
+Enum of supported resizing plans.
+"""
+enum EmoteResizePlan {
+	"""
+	Resize a provided SIZE_ORIGINAL_IMAGE.
+	"""
+	AUTO_RESIZE
+
+	"""
+	Don't resize, use the image as is for 1x, 2x or 4x.
+	"""
+	NO_RESIZE
+}
+
+"""
+Deprecated: Domains that emotes belong to.
+"""
+enum EmoteSetDomain {
+	"""
+	Emotes that were granted via Twitch crates.
+	"""
+	CRATE
+}
+
+"""
+The state of an emote.
+"""
+enum EmoteState {
+	"""
+	Emote has been approved and is active.
+	"""
+	ACTIVE
+
+	"""
+	Emote has been uploaded and is awaiting approval.
+	"""
+	PENDING
+
+	"""
+	Emote is only available in the emote library.
+	"""
+	ARCHIVED
+
+	"""
+	Emote has been uploaded into the emote library and is awaiting approval.
+	"""
+	PENDING_ARCHIVED
+
+	"""
+	Emote is inactive.
+	"""
+	INACTIVE
+
+	"""
+	Emote has an unknown state.
+	"""
+	UNKNOWN
+}
+
+"""
+Used to filter emotes by state.
+"""
+enum EmoteStateFilter {
+	"""
+	Show all emotes, including active and pending.
+	"""
+	ALL
+
+	"""
+	Show only active emotes.
+	"""
+	ACTIVE
+}
+
+enum EmoteType {
+	"""
+	Emote is a channel points reward.
+	"""
+	CHANNEL_POINTS
+
+	"""
+	Emote is a bits badge tier reward.
+	"""
+	BITS_BADGE_TIERS
+
+	"""
+	Emote is a subscription product benefit.
+	"""
+	SUBSCRIPTIONS
+
+	"""
+	Emote is a Twitch Prime benefit.
+	"""
+	PRIME
+
+	"""
+	Emote is a Twitch Turbo benefit.
+	"""
+	TURBO
+
+	"""
+	Two Factor authorization enabled reward emotes.
+	"""
+	TWO_FACTOR
+
+	"""
+	Emote is one of the robot, monkey, or glitch smilies sets.
+	"""
+	SMILIES
+
+	"""
+	Emote is a global emote.
+	"""
+	GLOBALS
+
+	"""
+	Limited time emotes are from a limited window event like FUEL or Esports (like OWL or Heathstone).
+	"""
+	LIMITED_TIME
+
+	"""
+	Limited time emote from a hype train campaign.
+	"""
+	HYPE_TRAIN
+
+	"""
+	Limited time emote from a megacommmerce/megacheer campaign.
+	"""
+	MEGA_COMMERCE
+
+	"""
+	Emotes which have intentionally been given no associated feature because they are only available in the Emotes Library.
+	"""
+	ARCHIVE
+
+	"""
+	Emote has an unknown type.
+	"""
+	UNKNOWN
+}
+
+"""
+State to track if the emote prefix is approved or not.
+"""
+enum EmoticonPrefixState {
+	"""
+	Unknown.
+	"""
+	UNKNOWN
+
+	"""
+	No prefix has been submitted.
+	"""
+	UNSET
+
+	"""
+	Prefix is approved and active.
+	"""
+	ACTIVE
+
+	"""
+	Prefix was rejected by Twitch.
+	"""
+	REJECTED
+
+	"""
+	Prefix is waiting moderation by Twitch.
+	"""
+	PENDING
+}
+
+"""
+The Names for the smilies Emoticon sets supported by Prime.
+"""
+enum PrimeEmoticonsSetName {
+	"""
+	Emotes that are granted to all users with Robot faces. Group id is #0 and emoticons start at id #1.
+	"""
+	ROBOTS
+
+	"""
+	Emotes that are granted via Prime with Turbo faces.
+	"""
+	PURPLE
+
+	"""
+	Emotes that are granted via Prime with Monkey faces.
+	"""
+	MONKEYS
+}
+
+"""
+Possible error codes returned for publishing subscription emotes.
+"""
+enum PublishSubscriptionEmoteErrorCode {
+	"""
+	The product has no available empty emote slots.
+	"""
+	EMOTE_LIMIT_REACHED
+
+	"""
+	Only the product owner is allowed to upload emotes.
+	"""
+	INVALID_OWNER
+
+	"""
+	The emote code submitted collides with an existing emote code.
+	"""
+	EMOTE_CODE_ALREADY_EXISTS
+
+	"""
+	The emote code submitted is unacceptable (contains offensive, banned, or "bad" words, which violates guidelines).
+	"""
+	EMOTE_CODE_UNACCEPTABLE
+
+	"""
+	Data for least one of the image sizes is not provided or invalid.
+	"""
+	INCOMPLETE_EMOTE_IMAGE_DATA
+
+	"""
+	The emote code suffix submitted contains invalid characters.
+	"""
+	INVALID_CODE_SUFFIX
+
+	"""
+	The upload emote image could not be parsed.
+	"""
+	INVALID_IMAGE_UPLOAD
+
+	"""
+	The uploaded emote image could not be found.
+	"""
+	EMOTE_IMAGE_NOT_FOUND
+
+	"""
+	There were not enough image assets supplied for the selected asset type.
+	"""
+	NOT_ENOUGH_EMOTE_IMAGE_ASSETS
+
+	"""
+	There were more image assets supplied than required for the selected asset type.
+	"""
+	TOO_MANY_EMOTE_IMAGE_ASSETS
+
+	"""
+	The selected emote asset type was invalid.
+	"""
+	INVALID_EMOTE_ASSET_TYPE
+
+	"""
+	A static image asset was not supplied, but is required for the selected asset type.
+	"""
+	EMOTE_MISSING_STATIC_ASSET
+
+	"""
+	An animated image asset was not supplied, but is required for the selected asset type.
+	"""
+	EMOTE_MISSING_ANIMATED_ASSET
+
+	"""
+	Other errors returned from the service.
+	"""
+	UNKNOWN_ERROR
+}
+
+"""
+Possible error codes for RemoveEmoteFromGroupError.
+"""
+enum RemoveEmoteFromGroupErrorCode {
+	"""
+	The specified emote does not exist.
+	"""
+	EMOTE_NOT_FOUND
+
+	"""
+	The user is not allowed to remove this emote from its group.
+	"""
+	PERMISSION_DENIED
+
+	"""
+	Unknown error.
+	"""
+	UNKNOWN
+}
+
+"""
+The state a stucco can be in.
+"""
+enum StuccoState {
+	"""
+	- Active: part of a stucco pack.
+	"""
+	ACTIVE
+
+	"""
+	- Inactive: available in the library.
+	"""
+	INACTIVE
+
+	"""
+	- Moderated: stucco was moderated and is no longer available to the broadcaster or viewers.
+	"""
+	MODERATED
+
+	"""
+	- Pending: stucco is currently going through moderation.
+	"""
+	PENDING
+
+	"""
+	- Archived: Archived stucco, no longer visible.
+	"""
+	ARCHIVED
+}
+
+"""
+A code indicating why the prefix submit failed, if it did.
+"""
+enum SubmitEmotePrefixResponseCode {
+	"""
+	Only eligible users can update their emoticon prefix.
+	"""
+	ERR_INVALID_USER
+
+	"""
+	The prefix submitted was not the correct length.
+	"""
+	ERR_INVALID_PREFIX_LENGTH
+
+	"""
+	The prefix submitted does not meet the regular expression requirements.
+	"""
+	ERR_INVALID_PREFIX_REGEX
+
+	"""
+	The prefix is not in a state that it can be updated.
+	"""
+	ERR_INVALID_PREFIX_STATE
+
+	"""
+	Emote prefixes must be unique across the website.
+	"""
+	ERR_PREFIX_NOT_UNIQUE
+
+	"""
+	The prefix was updated recently and can't be updated again for a while.
+	"""
+	ERR_PREFIX_UPDATE_TOO_SOON
+
+	"""
+	The user is not in good standing and therefore cannot update their emoticon prefix.
+	"""
+	ERR_NOT_IN_GOOD_STANDING
+
+	"""
+	Something unexpected happened when submitting the emote prefix.
+	"""
+	ERR_UNKNOWN
+
+	"""
+	The prefix for the affiliate can not be updated. Affiliates can update prefix once every name change.
+	"""
+	ERR_AFFILIATE_PREFIX_UPDATE_TOO_SOON
+
+	"""
+	The prefix submitted for the affiliate does not match the auto generated prefix.
+	"""
+	ERR_SUBMITTED_PREFIX_DOES_NOT_MATCH_AUTO_GENERATED_PREFIX
+}
+
+"""
+The expected errors that can be returned from the UpdateEmoteOrders mutation.
+"""
+enum UpdateEmoteOrdersErrorCode {
+	"""
+	The user is not permitted to update the orders of the requested emotes or group.
+	"""
+	UNAUTHORIZED
+
+	"""
+	No emote was found with the requested emote ID.
+	"""
+	BAD_EMOTE_REQUEST
+
+	"""
+	No group was found with the requested group ID.
+	"""
+	BAD_GROUP_REQUEST
+
+	"""
+	The orders provided result in an invalid set of orders in a particular group.
+	"""
+	BAD_NON_UNIQUE_ORDERS_REQUEST
+
+	"""
+	An unexpected error occurred.
+	"""
+	UNKNOWN_ERROR
+}

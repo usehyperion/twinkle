@@ -1,0 +1,1259 @@
+"""
+ActivationState contains possible activation states found in the ActivationConfig.
+"""
+enum ActivationState {
+	"""
+	The extension is activated into a slot on the channel.
+	"""
+	ACTIVE
+
+	"""
+	The extension has not been activated into a slot or required permsissions/config
+	is not set up yet.
+	"""
+	INACTIVE
+
+	"""
+	The user rejected the permissions required for the extension to be activated.
+	"""
+	REJECTED_PERMISSIONS
+}
+
+"""
+Enums for the difference error codes which can be returned.
+"""
+enum AssignExtensionBillingManagerErrorCode {
+	"""
+	Extension does not belong to the same organization as the assigned billing manager member.
+	"""
+	FAILED_PRECONDITION
+
+	"""
+	The user doesn't meet the requirements to be the assigned billing manager.
+	For example, doesn't have a valid role or did not complete Extension Monetization (TIMs).
+	"""
+	MEMBER_INELIGIBLE
+
+	"""
+	User does not have permission to perform action.
+	"""
+	PERMISSION_DENIED
+}
+
+"""
+CloneExtensionDiscoveryDataError is an error associated with the cloneExtensionDiscoveryData mutation.
+"""
+enum CloneExtensionDiscoveryDataError {
+	"""
+	User is unable to clone the extension.
+	"""
+	UNAUTHORIZED
+
+	"""
+	Version specified is invalid.
+	"""
+	INVALID_NEW_VERSION
+
+	"""
+	The Version to clone from does not exist.
+	"""
+	VERSION_NOT_FOUND
+}
+
+"""
+CloneExtensionManifestError is an error associated with the cloneExtensionManifest mutation.
+"""
+enum CloneExtensionManifestError {
+	"""
+	User is unable to clone the extension.
+	"""
+	UNAUTHORIZED
+
+	"""
+	Version specified is invalid.
+	"""
+	INVALID_NEW_VERSION
+
+	"""
+	The version to clone to already exists.
+	"""
+	VERSION_ALREDY_EXISTS
+
+	"""
+	The Version to clone from does not exist.
+	"""
+	VERSION_NOT_FOUND
+}
+
+"""
+CreateExtensionClientError is an error associated with the createExtensionClient mutation.
+"""
+enum CreateExtensionClientError {
+	"""
+	The specified name was invalid.
+	"""
+	INVALID_NAME
+
+	"""
+	The specified name is already taken by another extension or app.
+	"""
+	NAME_IN_USE
+}
+
+"""
+CreateExtensionImageUploadInfoErrorCode is an error code associated with CreateExtensionImageUploadInfoError.
+"""
+enum CreateExtensionImageUploadInfoErrorCode {
+	"""
+	User is unable to make modifications to the extension.
+	"""
+	UNAUTHORIZED
+
+	"""
+	Version specified is invalid.
+	"""
+	INVALID_VERSION
+
+	"""
+	Not enough discovery image to upload. Must >= 0.
+	"""
+	NOT_ENOUGH_UPLOAD_DISCOVERY_IMAGE
+
+	"""
+	Not enough logo image to upload. Must >= 0.
+	"""
+	NOT_ENOUGH_UPLOAD_LOGO_IMAGE
+
+	"""
+	Not enough screenshot image to upload. Must >= 0.
+	"""
+	NOT_ENOUGH_UPLOAD_SCREENSHOT_IMAGE
+
+	"""
+	Not enough taskbar image to upload. Must >= 0.
+	"""
+	NOT_ENOUGH_UPLOAD_TASKBAR_IMAGE
+
+	"""
+	Too many discovery image to upload. Must <= 1.
+	"""
+	TOO_MANY_UPLOAD_DISCOVERY_IMAGE
+
+	"""
+	Too many logo image to upload. Must <= 1.
+	"""
+	TOO_MANY_UPLOAD_LOGO_IMAGE
+
+	"""
+	Too many screenshot image to upload. Must <= 1.
+	"""
+	TOO_MANY_UPLOAD_SCREENSHOT_IMAGE
+
+	"""
+	Too many taskbar image to upload. Must <= 1.
+	"""
+	TOO_MANY_UPLOAD_TASKBAR_IMAGE
+}
+
+"""
+CreateExtensionZipUploadInfoError is an error associated with the createExtensionZipUploadInfo mutation.
+"""
+enum CreateExtensionZipUploadInfoError {
+	"""
+	User is unable to make modifications to the extension.
+	"""
+	UNAUTHORIZED
+
+	"""
+	Version specified is invalid.
+	"""
+	INVALID_VERSION
+}
+
+"""
+Error types returned for the deleteExtension mutation.
+"""
+enum DeleteExtensionError {
+	"""
+	Returned when the extension id was not specified.
+	"""
+	MISSING_EXTENSION_ID
+
+	"""
+	Returned when the id specified could not be found.
+	"""
+	EXTENSION_NOT_FOUND
+
+	"""
+	Returned when the calling user does not have access to delete the extension.
+	"""
+	UNAUTHORIZED
+}
+
+"""
+DeleteExtensionImageError is an error associated with the deleteExtensionImage mutation.
+"""
+enum DeleteExtensionImageError {
+	"""
+	User is unable to make modifications to the extension.
+	"""
+	UNAUTHORIZED
+
+	"""
+	Version specified is invalid.
+	"""
+	INVALID_VERSION
+
+	"""
+	Cannot find url in the manifest.
+	"""
+	CANNOT_FIND_URL_IN_MANIFEST
+
+	"""
+	Invalid image url.
+	"""
+	INVALID_IMAGE_URL
+}
+
+"""
+DeleteExtensionImageError is an error associated with the deleteExtensionSecrets mutation.
+"""
+enum DeleteExtensionSecretsError {
+	"""
+	User is unable to delete the extension secrets.
+	"""
+	UNAUTHORIZED
+}
+
+"""
+The possible values for an Extension Anchor.
+"""
+enum ExtensionAnchor {
+	"""
+	Component extension anchor.
+	"""
+	COMPONENT
+
+	"""
+	Hidden extensions are used currently for load tests.
+	"""
+	HIDDEN
+
+	"""
+	Panel extension anchor.
+	"""
+	PANEL
+
+	"""
+	Video overlay extension anchor.
+	"""
+	VIDEO_OVERLAY
+}
+
+"""
+The support levels for Bits features.
+"""
+enum ExtensionBitsSupportLevel {
+	"""
+	This extension doesn't have any support for bit features.
+	"""
+	NONE
+
+	"""
+	This extension has support for bit features but can operate in the event
+	the broadcaster disables the permissions.
+	"""
+	OPTIONAL
+
+	"""
+	This extension requires support for bit features and cannot operate in the event
+	the broadcaster disables the permissions.
+	"""
+	REQUIRED
+}
+
+"""
+Enumeration of the different sort keys to sort extensions within a category.
+"""
+enum ExtensionCategorySortKey {
+	"""
+	Manual sort key refers to an arbitrary sorting of extensions.
+	"""
+	MANUAL
+
+	"""
+	Popularity sort key refers to sorting of extensions by popularity.
+	"""
+	POPULARITY
+
+	"""
+	Time sort key refers to sorting of extensions from newest to latest.
+	"""
+	TIME
+}
+
+"""
+Enumeration of the different category types that are currently supported.
+"""
+enum ExtensionCategoryType {
+	"""
+	Curated Category Type is Twitch controlled.
+	"""
+	CURATED
+
+	"""
+	Developer Category Type is developer controlled.
+	"""
+	DEVELOPER
+
+	"""
+	Pseudo Categories are categories whose extensions are generated. Slugs are required
+	on pseudo categories and are often the best way to retrieve them. Example pseudo categories
+	and slugs include "new-releases" and "whitelisted".
+	"""
+	PSEUDO
+}
+
+"""
+Possible locations for Extension Configuration to be hosted.
+"""
+enum ExtensionConfigurationLocation {
+	"""
+	Configuration not required for activation of this extension.
+	"""
+	NONE
+
+	"""
+	Configuration hosted by Twitch using Extensions Configuration service.
+	"""
+	HOSTED
+
+	"""
+	Custom/Own service hosted configuration.
+	"""
+	CUSTOM
+}
+
+"""
+Extension Link User Error Code.
+"""
+enum ExtensionLinkUserErrorCode {
+	"""
+	The current user is not authorized to link / unlink this extension.
+	"""
+	UNAUTHORIZED
+
+	"""
+	The request body was invalid.
+	"""
+	BAD_REQUEST
+
+	"""
+	An unexpected error occurred.
+	"""
+	UNKNOWN
+}
+
+"""
+Enumerates where the user can submit an extension rating.
+"""
+enum ExtensionRatingLocation {
+	"""
+	The global notifications popout.
+	"""
+	NOTIFICATION
+}
+
+"""
+The possible types of required actions after attempting to activate an extension.
+"""
+enum ExtensionRequiredActionType {
+	"""
+	The user must accept the permissions in order to complete the activation.
+	"""
+	PROMPT_FOR_PERMISSIONS
+
+	"""
+	The user must configure the extension in order to complete the activation.
+	"""
+	REQUIRES_CONFIGURATION
+}
+
+"""
+The possible values for ExtensionState.
+"""
+enum ExtensionState {
+	"""
+	IN_TEST extensions are currently being worked on by a developer.
+	"""
+	IN_TEST
+
+	"""
+	READY_FOR_REVIEW extensions are currently being examined by a developer for their readiness
+	to be reviewed (assets hosted on CDN).
+	"""
+	READY_FOR_REVIEW
+
+	"""
+	IN_REVIEW extensions are being looked at by Twitch.
+	"""
+	IN_REVIEW
+
+	"""
+	REJECTED extensions are permanently rejected; no action by the  developer will make them acceptable.
+	"""
+	REJECTED
+
+	"""
+	APPROVED extensions are ready to be released, at the developer's convenience.
+	"""
+	APPROVED
+
+	"""
+	RELEASED extensions are currently available to users.  Only one version of an extension
+	can be in this state at any time.
+	"""
+	RELEASED
+
+	"""
+	DEPRECATED extensions were once released, but a newer version now exists.
+	"""
+	DEPRECATED
+
+	"""
+	PENDING_ACTION extensions are ones that were reviewed by Twitch and returned to the developer for fixing.
+	"""
+	PENDING_ACTION
+
+	"""
+	UPLOADING extensions are in the process of having their assets loaded onto S3.
+	"""
+	UPLOADING
+
+	"""
+	ASSETS_UPLOADED extensions have had their assets uploaded already to S3. This state mirrors
+	the existing READY_FOR_REVIEW state, but doesn't incur an implicit upload.
+	"""
+	ASSETS_UPLOADED
+
+	"""
+	DELETED extensions have been deleted; this is a soft delete so we can undelete things.
+	"""
+	DELETED
+}
+
+"""
+ExtensionStateFilter contains all the valid states to filter the list of extensions by.
+"""
+enum ExtensionStateFilter {
+	"""
+	Released extension.
+	"""
+	RELEASED
+}
+
+"""
+The support levels for subscriptions features.
+"""
+enum ExtensionSubscriptionsSupportLevel {
+	"""
+	This extension doesn't have any support for subscriptions features.
+	"""
+	NONE
+
+	"""
+	This extension has support for subscriptions features but can operate in the event
+	the broadcaster disables the permissions.
+	"""
+	OPTIONAL
+}
+
+"""
+An error describing why the issue happened, when relevant.
+"""
+enum GetExtensionSecretsError {
+	"""
+	User has indicated an invalid extension id.
+	"""
+	INVALID_CLIENT
+
+	"""
+	User is unable to read the extension secrets.
+	"""
+	UNAUTHORIZED
+
+	"""
+	Something went wrong on our side that we need to fix.
+	"""
+	INTERNAL
+}
+
+"""
+InstallExtensionErrorCode is an error code associated with InstallExtensionError.
+"""
+enum InstallExtensionErrorCode {
+	"""
+	User is unable to make modifications to the extension.
+	"""
+	UNAUTHORIZED
+
+	"""
+	Channel id is invalid, for example, is empty.
+	"""
+	INVALID_CHANNEL_ID
+}
+
+"""
+Domain of dev insights report.
+"""
+enum PresignDevInsightsReportURLDomain {
+	"""
+	Report for a game.
+	"""
+	GAME
+
+	"""
+	Report for an extension.
+	"""
+	EXTENSION
+
+	"""
+	Report for a drop.
+	"""
+	DROP
+}
+
+"""
+Type of dev insights report.
+"""
+enum PresignDevInsightsReportURLReportType {
+	"""
+	Default report type, used for games and extensions.
+	"""
+	OVERVIEW_V2
+
+	"""
+	Drops report that returns top 10 streamers for campaigns.
+	"""
+	DROPS_CAMPAIGNS_TOP_STREAMERS
+
+	"""
+	Drops report that returns overview of campaigns.
+	"""
+	DROPS_CAMPAIGNS_OVERVIEW
+
+	"""
+	Drops report that returns overview of drops.
+	"""
+	DROPS_CAMPAIGNS_DROPS_OVERVIEW
+}
+
+"""
+Possible errors returned by the RateExtension mutation.
+"""
+enum RateExtensionError {
+	"""
+	Internal service error eg. database timeout.
+	"""
+	INTERNAL_ERROR
+}
+
+"""
+An error describing why the issue happened, when relevant.
+"""
+enum RotateExtensionSecretsError {
+	"""
+	User has indicated an invalid extension id.
+	"""
+	INVALID_CLIENT
+
+	"""
+	User is unable to delete the extension secrets.
+	"""
+	UNAUTHORIZED
+
+	"""
+	User indicated an Invalid delay; must be greater than zero.
+	"""
+	INVALID_DELAY
+}
+
+"""
+SaveExtensionManifestError is an error associated with the saveExtensionManifest mutation.
+"""
+enum SaveExtensionManifestError {
+	"""
+	User is unable to make modifications to the extension.
+	"""
+	UNAUTHORIZED
+
+	"""
+	Version specified is invalid.
+	"""
+	INVALID_VERSION
+
+	"""
+	At least one anchor must be specified.
+	"""
+	ANCHOR_REQUIRED
+
+	"""
+	HasZoom was specified but ZoomPixels is missing.
+	"""
+	INVALID_ZOOM
+
+	"""
+	The number of whitelisted broadcasters exceeds the limit.
+	"""
+	MAX_BROADCASTERS
+
+	"""
+	The number of whitelisted testing users exceeds the limit.
+	"""
+	MAX_TESTERS
+
+	"""
+	The number of whitelisted config URLs exceeds the limit.
+	"""
+	MAX_WHITELISTED_CONFIG_URLS
+
+	"""
+	The number of whitelisted panel URLs exceeds the limit.
+	"""
+	MAX_WHITELISTED_PANEL_URLS
+
+	"""
+	Extension names must be shorter than 40 characters.
+	"""
+	INVALID_NAME_LENGTH
+
+	"""
+	Extension description must be shorter than 1024 characters.
+	"""
+	INVALID_DESCRIPTION_LENGTH
+
+	"""
+	Extension summary must be shorter than 140 characters.
+	"""
+	INVALID_SUMMARY_LENGTH
+
+	"""
+	Extension author email must not be nil. Lenght must be < 254, Parses a single RFC 5322 address.
+	"""
+	INVALID_AUTHOR_EMAIL
+
+	"""
+	Extension support email must not be nil. Lenght must be < 254, Parses a single RFC 5322 address.
+	"""
+	INVALID_SUPPORT_EMAIL
+
+	"""
+	Extension author name length must be > 40.
+	"""
+	INVALID_AUTHOR_NAME_LENGTH
+
+	"""
+	Extension testing base uri must not be nil and empty scheme. Scheme should be http or https. User should not be nil.
+	"""
+	INVALID_TESTING_BASE_URI
+
+	"""
+	Extension terms uri must not be nil and empty scheme. Scheme should be http or https. User should not be nil.
+	"""
+	INVALID_TERMS_URI
+
+	"""
+	Extension privacy uri must not be nil and empty scheme. Scheme should be http or https. User should not be nil.
+	"""
+	INVALID_PRIVACY_URI
+
+	"""
+	Extension component viewer path must not be nil. Format should be BaseUri/Extension_Path.
+	"""
+	INVALID_COMPONENT_VIEWER_PATH
+
+	"""
+	Extension panel viewer path must not be nil. Format should be BaseUri/Extension_Path.
+	"""
+	INVALID_PANEL_VIEWER_PATH
+
+	"""
+	Extension video overlay viewer path must not be nil. Format should be BaseUri/Extension_Path.
+	"""
+	INVALID_VIDEO_OVERLAY_VIEWER_PATH
+
+	"""
+	Extension config viewer path must not be nil. Format should be BaseUri/Extension_Path.
+	"""
+	INVALID_CONFIG_VIEWER_PATH
+
+	"""
+	Extension live config viewer path must not be nil. Format should be BaseUri/Extension_Path.
+	"""
+	INVALID_LIVE_CONFIG_VIEWER_PATH
+
+	"""
+	Extension mobile viewer path must not be nil. Format should be BaseUri/Extension_Path.
+	"""
+	INVALID_MOBILE_VIEWER_PATH
+
+	"""
+	Extension component aspect width must be < 50 or > 1.
+	"""
+	INVALID_COMPONENT_ASPECT_WIDTH
+
+	"""
+	Extension component aspect height must be < 50 or > 1.
+	"""
+	INVALID_COMPONENT_ASPECT_HEIGHT
+
+	"""
+	Extension panel hiehgt must be < 500 or > 100.
+	"""
+	INVALID_PANEL_HEIGHT
+
+	"""
+	Extension Bits Support Level must ba valid member of the BitsSupportLevelEnum.
+	"""
+	INVALID_BITS_SUPPORT_LEVEL
+
+	"""
+	Scale pixels must be set to a positive integer when autoscale is true.
+	"""
+	INVALID_SCALING_PIXELS
+
+	"""
+	Aspect Ratio X must be set to a positive integer.
+	"""
+	INVALID_COMPONENT_ASPECT_RATIO_X
+
+	"""
+	Aspect Ratio Y must be set to a positive integer.
+	"""
+	INVALID_COMPONENT_ASPECT_RATIO_Y
+
+	"""
+	Target Height must be set to a positve integer.
+	"""
+	INVALID_COMPONENT_TARGET_HEIGHT
+
+	"""
+	Extension viewer summary must be shorter than 140 characters.
+	"""
+	INVALID_VIEWER_SUMMARY_LENGTH
+}
+
+"""
+Possible error reasons returned by sendExtensionMessage mutation.
+"""
+enum SendExtensionMessageErrorCode {
+	"""
+	Unauthorized.
+	"""
+	UNAUTHORIZED
+
+	"""
+	Unknown error.
+	"""
+	UNKNOWN
+}
+
+"""
+The standardized codes used by the frontend.
+"""
+enum SetExtensionConfigurationErrorCode {
+	"""
+	User is unable to set the configuration.
+	"""
+	UNAUTHORIZED
+
+	"""
+	An unknown error occurred.
+	"""
+	UNKNOWN
+}
+
+"""
+SetExtensionFeatureFlagsErrorCode is an error code associated with SetExtensionFeatureFlagsError.
+"""
+enum SetExtensionFeatureFlagsErrorCode {
+	"""
+	User is unable to make modifications to the extension.
+	"""
+	UNAUTHORIZED
+
+	"""
+	Channel id is invalid, for example, is empty.
+	"""
+	INVALID_CHANNEL_ID
+
+	"""
+	The extension is not installed on the channel.
+	"""
+	EXTENSION_NOT_INSTALLED
+}
+
+"""
+Possible errors returned by the SubmitExtensionFeedback mutation.
+"""
+enum SubmitExtensionFeedbackError {
+	"""
+	Internal service error eg. database timeout.
+	"""
+	INTERNAL_ERROR
+}
+
+"""
+TransitionExtensionStateError is an error associated with the transitionExtensionState mutation.
+"""
+enum TransitionExtensionStateError {
+	"""
+	User is unable to make modifications to the extension.
+	"""
+	UNAUTHORIZED
+
+	"""
+	The version does not have an asset hash and it must for the transition.
+	"""
+	MISSING_ASSET_HASH
+
+	"""
+	Review notes were not specified when transitioning an extension to IN_REVIEW.
+	"""
+	MISSING_REVIEW_NOTES
+
+	"""
+	Test channel was not specified when transitioning an extension to IN_REVIEW.
+	"""
+	MISSING_TEST_CHANNEL
+
+	"""
+	Only one version of an Extension can be in a review state (APPROVED, or in IN_REVIEW) at a time.
+	"""
+	MULTIPLE_VERSIONS_IN_REVIEW
+
+	"""
+	Author email cannot be empty when transit to READY_FOR_REVIEW.
+	"""
+	TRANSITION_MISSING_AUTHOR_EMAIL
+
+	"""
+	Author name cannot be empty when transit to READY_FOR_REVIEW.
+	"""
+	TRANSITION_MISSING_AUTHOR_NAME
+
+	"""
+	Category cannot be empty when transit to READY_FOR_REVIEW.
+	"""
+	TRANSITION_MISSING_CATEGORY
+
+	"""
+	Support email cannot be empty when transit to READY_FOR_REVIEW.
+	"""
+	TRANSITION_MISSING_SUPPORT_EMAIL
+
+	"""
+	Name cannot be empty when transit to READY_FOR_REVIEW.
+	"""
+	TRANSITION_MISSING_NAME
+
+	"""
+	Version cannot be empty when transit to READY_FOR_REVIEW.
+	"""
+	TRANSITION_MISSING_VERSION
+
+	"""
+	Testing base URI cannot be empty when transit to READY_FOR_REVIEW.
+	"""
+	TRANSITION_MISSING_TESTING_BASE_URI
+
+	"""
+	Summary cannot be empty when transit to READY_FOR_REVIEW.
+	"""
+	TRANSITION_MISSING_SUMMARY
+
+	"""
+	Description cannot be empty when transit to READY_FOR_REVIEW.
+	"""
+	TRANSITION_MISSING_DESCRIPTION
+
+	"""
+	Screenshot URLs cannot be empy when transit to READY_FOR_REVIEW.
+	"""
+	TRANSITION_MISSING_SCREENSHOT_URLS
+
+	"""
+	Invalid state transition.
+	"""
+	INVALID_STATE_TRANSITION
+
+	"""
+	Version specified is invalid.
+	"""
+	INVALID_VERSION
+
+	"""
+	At least one anchor must be specified.
+	"""
+	ANCHOR_REQUIRED
+
+	"""
+	HasZoom was specified but ZoomPixels is missing.
+	"""
+	INVALID_ZOOM
+
+	"""
+	The number of whitelisted broadcasters exceeds the limit.
+	"""
+	MAX_BROADCASTERS
+
+	"""
+	The number of whitelisted testing users exceeds the limit.
+	"""
+	MAX_TESTERS
+
+	"""
+	The number of whitelisted config URLs exceeds the limit.
+	"""
+	MAX_WHITELISTED_CONFIG_URLS
+
+	"""
+	The number of whitelisted panel URLs exceeds the limit.
+	"""
+	MAX_WHITELISTED_PANEL_URLS
+
+	"""
+	Extension names must be shorter than 40 characters.
+	"""
+	INVALID_NAME_LENGTH
+
+	"""
+	Extension description must be shorter than 1024 characters.
+	"""
+	INVALID_DESCRIPTION_LENGTH
+
+	"""
+	Extension summary must be shorter than 140 characters.
+	"""
+	INVALID_SUMMARY_LENGTH
+
+	"""
+	Extension author email must not be nil. Lenght must be < 254, Parses a single RFC 5322 address.
+	"""
+	INVALID_AUTHOR_EMAIL
+
+	"""
+	Extension support email must not be nil. Lenght must be < 254, Parses a single RFC 5322 address.
+	"""
+	INVALID_SUPPORT_EMAIL
+
+	"""
+	Extension author name length must be > 40.
+	"""
+	INVALID_AUTHOR_NAME_LENGTH
+
+	"""
+	Extension testing base uri must not be nil and empty scheme. Scheme should be http or https. User should not be nil.
+	"""
+	INVALID_TESTING_BASE_URI
+
+	"""
+	Extension terms uri must not be nil and empty scheme. Scheme should be http or https. User should not be nil.
+	"""
+	INVALID_TERMS_URI
+
+	"""
+	Extension privacy uri must not be nil and empty scheme. Scheme should be http or https. User should not be nil.
+	"""
+	INVALID_PRIVACY_URI
+
+	"""
+	Extension component viewer path must not be nil. Format should be BaseUri/Extension_Path.
+	"""
+	INVALID_COMPONENT_VIEWER_PATH
+
+	"""
+	Extension panel viewer path must not be nil. Format should be BaseUri/Extension_Path.
+	"""
+	INVALID_PANEL_VIEWER_PATH
+
+	"""
+	Extension video overlay viewer path must not be nil. Format should be BaseUri/Extension_Path.
+	"""
+	INVALID_VIDEO_OVERLAY_VIEWER_PATH
+
+	"""
+	Extension config viewer path must not be nil. Format should be BaseUri/Extension_Path.
+	"""
+	INVALID_CONFIG_VIEWER_PATH
+
+	"""
+	Extension live config viewer path must not be nil. Format should be BaseUri/Extension_Path.
+	"""
+	INVALID_LIVE_CONFIG_VIEWER_PATH
+
+	"""
+	Extension mobile viewer path must not be nil. Format should be BaseUri/Extension_Path.
+	"""
+	INVALID_MOBILE_VIEWER_PATH
+
+	"""
+	Extension component aspect width must be < 50 or > 1.
+	"""
+	INVALID_COMPONENT_ASPECT_WIDTH
+
+	"""
+	Extension component aspect height must be < 50 or > 1.
+	"""
+	INVALID_COMPONENT_ASPECT_HEIGHT
+
+	"""
+	Extension panel hiehgt must be < 500 or > 100.
+	"""
+	INVALID_PANEL_HEIGHT
+
+	"""
+	Extension Bits Support Level must ba valid member of the BitsSupportLevelEnum.
+	"""
+	INVALID_BITS_SUPPORT_LEVEL
+
+	"""
+	Scale pixels must be set to a positive integer when autoscale is true.
+	"""
+	INVALID_SCALING_PIXELS
+
+	"""
+	Aspect Ratio X must be set to a positive integer.
+	"""
+	INVALID_COMPONENT_ASPECT_RATIO_X
+
+	"""
+	Aspect Ratio Y must be set to a positive integer.
+	"""
+	INVALID_COMPONENT_ASPECT_RATIO_Y
+
+	"""
+	Target Height must be set to a positve integer.
+	"""
+	INVALID_COMPONENT_TARGET_HEIGHT
+}
+
+"""
+UninstallExtensionErrorCode is an error code associated with UninstallExtensionError.
+"""
+enum UninstallExtensionErrorCode {
+	"""
+	User is unable to make modifications to the extension.
+	"""
+	UNAUTHORIZED
+
+	"""
+	Channel id is invalid, for example, is empty.
+	"""
+	INVALID_CHANNEL_ID
+
+	"""
+	The extension is not installed on the channel.
+	"""
+	EXTENSION_NOT_INSTALLED
+}
+
+"""
+UpdateExtensionDiscoveryDataError is an error associated with the updateExtensionDiscoveryData mutation.
+"""
+enum UpdateExtensionDiscoveryDataError {
+	"""
+	User is unable to make modifications to the extension.
+	"""
+	UNAUTHORIZED
+
+	"""
+	Version specified is invalid.
+	"""
+	INVALID_VERSION
+
+	"""
+	Extension names must be shorter than 40 characters.
+	"""
+	INVALID_NAME_LENGTH
+
+	"""
+	Extension description must be shorter than 1024 characters.
+	"""
+	INVALID_DESCRIPTION_LENGTH
+
+	"""
+	Extension summary must be shorter than 140 characters.
+	"""
+	INVALID_SUMMARY_LENGTH
+
+	"""
+	Extension author email must not be nil. Lenght must be < 254, Parses a single RFC 5322 address.
+	"""
+	INVALID_AUTHOR_EMAIL
+
+	"""
+	Extension support email must not be nil. Lenght must be < 254, Parses a single RFC 5322 address.
+	"""
+	INVALID_SUPPORT_EMAIL
+
+	"""
+	Extension author name length must be > 40.
+	"""
+	INVALID_AUTHOR_NAME_LENGTH
+
+	"""
+	Extension testing base uri must not be nil and empty scheme. Scheme should be http or https. User should not be nil.
+	"""
+	INVALID_TESTING_BASE_URI
+
+	"""
+	Extension terms uri must not be nil and empty scheme. Scheme should be http or https. User should not be nil.
+	"""
+	INVALID_TERMS_URI
+
+	"""
+	Extension privacy uri must not be nil and empty scheme. Scheme should be http or https. User should not be nil.
+	"""
+	INVALID_PRIVACY_URI
+}
+
+"""
+UpdateExtensionManifestError is an error associated with the updateExtensionManifest mutation.
+"""
+enum UpdateExtensionManifestError {
+	"""
+	User is unable to make modifications to the extension.
+	"""
+	UNAUTHORIZED
+
+	"""
+	Version specified is invalid.
+	"""
+	INVALID_VERSION
+
+	"""
+	At least one anchor must be specified.
+	"""
+	ANCHOR_REQUIRED
+
+	"""
+	HasZoom was specified but ZoomPixels is missing.
+	"""
+	INVALID_ZOOM
+
+	"""
+	The number of whitelisted broadcasters exceeds the limit.
+	"""
+	MAX_BROADCASTERS
+
+	"""
+	The number of whitelisted testing users exceeds the limit.
+	"""
+	MAX_TESTERS
+
+	"""
+	The number of whitelisted config URLs exceeds the limit.
+	"""
+	MAX_WHITELISTED_CONFIG_URLS
+
+	"""
+	The number of whitelisted panel URLs exceeds the limit.
+	"""
+	MAX_WHITELISTED_PANEL_URLS
+
+	"""
+	Extension names must be shorter than 40 characters.
+	"""
+	INVALID_NAME_LENGTH
+
+	"""
+	Extension description must be shorter than 1024 characters.
+	"""
+	INVALID_DESCRIPTION_LENGTH
+
+	"""
+	Extension summary must be shorter than 140 characters.
+	"""
+	INVALID_SUMMARY_LENGTH
+
+	"""
+	Extension author email must not be nil. Lenght must be < 254, Parses a single RFC 5322 address.
+	"""
+	INVALID_AUTHOR_EMAIL
+
+	"""
+	Extension support email must not be nil. Lenght must be < 254, Parses a single RFC 5322 address.
+	"""
+	INVALID_SUPPORT_EMAIL
+
+	"""
+	Extension author name length must be > 40.
+	"""
+	INVALID_AUTHOR_NAME_LENGTH
+
+	"""
+	Extension testing base uri must not be nil and empty scheme. Scheme should be http or https. User should not be nil.
+	"""
+	INVALID_TESTING_BASE_URI
+
+	"""
+	Extension terms uri must not be nil and empty scheme. Scheme should be http or https. User should not be nil.
+	"""
+	INVALID_TERMS_URI
+
+	"""
+	Extension privacy uri must not be nil and empty scheme. Scheme should be http or https. User should not be nil.
+	"""
+	INVALID_PRIVACY_URI
+
+	"""
+	Extension component viewer path must not be nil. Format should be BaseUri/Extension_Path.
+	"""
+	INVALID_COMPONENT_VIEWER_PATH
+
+	"""
+	Extension panel viewer path must not be nil. Format should be BaseUri/Extension_Path.
+	"""
+	INVALID_PANEL_VIEWER_PATH
+
+	"""
+	Extension video overlay viewer path must not be nil. Format should be BaseUri/Extension_Path.
+	"""
+	INVALID_VIDEO_OVERLAY_VIEWER_PATH
+
+	"""
+	Extension config viewer path must not be nil. Format should be BaseUri/Extension_Path.
+	"""
+	INVALID_CONFIG_VIEWER_PATH
+
+	"""
+	Extension live config viewer path must not be nil. Format should be BaseUri/Extension_Path.
+	"""
+	INVALID_LIVE_CONFIG_VIEWER_PATH
+
+	"""
+	Extension mobile viewer path must not be nil. Format should be BaseUri/Extension_Path.
+	"""
+	INVALID_MOBILE_VIEWER_PATH
+
+	"""
+	Extension component aspect width must be < 50 or > 1.
+	"""
+	INVALID_COMPONENT_ASPECT_WIDTH
+
+	"""
+	Extension component aspect height must be < 50 or > 1.
+	"""
+	INVALID_COMPONENT_ASPECT_HEIGHT
+
+	"""
+	Extension panel hiehgt must be < 500 or > 100.
+	"""
+	INVALID_PANEL_HEIGHT
+
+	"""
+	Extension Bits Support Level must ba valid member of the BitsSupportLevelEnum.
+	"""
+	INVALID_BITS_SUPPORT_LEVEL
+}

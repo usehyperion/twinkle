@@ -1,0 +1,14 @@
+"""
+ExtensionView is the interface which every anchor-specific extension view extends from.
+"""
+interface ExtensionView {
+	"""
+	Relative path of the HTML file to load for this view, used by devsite to specify the layout of assets.
+	"""
+	viewerPath: String!
+
+	"""
+	The URL which should be loaded in for the extension.
+	"""
+	viewerURL: String!
+}

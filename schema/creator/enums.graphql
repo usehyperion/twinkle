@@ -1,0 +1,249 @@
+"""
+What channel feature the dashboard view is for.
+"""
+enum ChannelDashboardViewType {
+	"""
+	Views for Stream Manager layout panels and other components.
+	"""
+	STREAM_MANAGER
+
+	"""
+	Views for Twitch Studio layout panels.
+	"""
+	TWITCH_STUDIO
+}
+
+"""
+Specifies the general trend of this data set vs the previous data set.
+"""
+enum CreatorReferralTrend {
+	"""
+	The new data set has increased relative to the previous data set.
+	"""
+	POSITIVE
+
+	"""
+	The new data set has not changed relative to the previous data set.
+	"""
+	NEUTRAL
+
+	"""
+	The new data set has decreased relative to the previous data set.
+	"""
+	NEGATIVE
+}
+
+"""
+Possible values of actionPrompted in SubmitCSATFeedbackInput.
+"""
+enum CSATActionPrompted {
+	"""
+	The user registers their client app (i.e. save information for an app), in their personal console.
+	"""
+	CLIENT_APP_REGISTER
+
+	"""
+	The user creates a new drop campaign.
+	"""
+	DROP_CREATE_CAMPAIGN
+
+	"""
+	The user moves a drop's state to active.
+	"""
+	DROP_MOVE_STATE_TO_ACTIVE
+
+	"""
+	The user move's a drop's state to testing.
+	"""
+	DROP_MOVE_STATE_TO_TESTING
+
+	"""
+	The user creates a new extension.
+	"""
+	EXTENSION_CREATE
+
+	"""
+	The user changes the state of an extension.
+	"""
+	EXTENSION_STATE_CHANGE
+
+	"""
+	The user views the analytics page of their game.
+	"""
+	GAMES_VIEW_ANALYTICS
+
+	"""
+	The user submits box art for their game.
+	"""
+	GAMES_SUBMIT_BOX_ART
+
+	"""
+	The user creates a new organization.
+	"""
+	ORGANIZATION_CREATE
+
+	"""
+	The user adds another user to their organization.
+	"""
+	ORGANIZATION_ADD_USER
+}
+
+"""
+Possible ratings that the user can submit as part of their feedback.
+"""
+enum CSATRating {
+	"""
+	The user selects "Very Dissatisfied".
+	"""
+	VERY_DISSATISFIED
+
+	"""
+	The user selects "Somewhat Dissatisfied".
+	"""
+	SOMEWHAT_DISSATISFIED
+
+	"""
+	The user selects "Neutral".
+	"""
+	NEUTRAL
+
+	"""
+	The user selects "Somewhat Satisfied".
+	"""
+	SOMEWHAT_SATISFIED
+
+	"""
+	The user selects "Very Satisfied".
+	"""
+	VERY_SATISFIED
+}
+
+"""
+DashboardActivityFeedActivityAlertStatus are the possible alert statuses that an activity's corresponding alert can have.
+"""
+enum DashboardActivityFeedActivityAlertStatus {
+	"""
+	The alert failed to be published.
+	"""
+	FAILED
+
+	"""
+	The alert was received when the channel was offline.
+	"""
+	OFFLINE
+
+	"""
+	The alert has been played and will not be seen again.
+	"""
+	PLAYED
+
+	"""
+	The alert is currently being displayed.
+	"""
+	PLAYING
+
+	"""
+	The alert is in the alert queue, but yet to be seen.
+	"""
+	QUEUED
+
+	"""
+	The alert was not queued and will not be displayed.
+	"""
+	REJECTED
+
+	"""
+	The alert was being displayed, but was skipped by the broadcaster.
+	"""
+	SKIPPED
+
+	"""
+	The alert was purged from the alert queue by the broadcaster, after being queued originally.
+	"""
+	PURGED
+}
+
+"""
+Different types of granularities supported.
+"""
+enum Granularity {
+	"""
+	Bucketed by five minute intervals.
+	"""
+	FIVE_MINUTE
+
+	"""
+	Bucketed by twenty minute intervals.
+	"""
+	TWENTY_MINUTE
+
+	"""
+	Bucketed by forty minute intervals.
+	"""
+	FORTY_MINUTE
+
+	"""
+	Bucketed by day intervals.
+	"""
+	DAY
+
+	"""
+	Bucketed by week intervals.
+	"""
+	WEEK
+
+	"""
+	Bucketed by month intervals.
+	"""
+	MONTH
+}
+
+"""
+SetDashboardAlertQueueActivityStatusErrorCode are the possible errors that this mutation returns.
+"""
+enum SetDashboardAlertQueueActivityStatusErrorCode {
+	"""
+	The input activity ID is invalid.
+	"""
+	INVALID_ACTIVITY_ID
+
+	"""
+	The input alert status is invalid.
+	"""
+	INVALID_ALERT_STATUS
+
+	"""
+	The input channel ID is invalid.
+	"""
+	INVALID_CHANNEL_ID
+
+	"""
+	The alert is not found.
+	"""
+	NOT_FOUND
+}
+
+"""
+SetDashboardAlertQueuePreferenceErrorCode are the possible errors that this mutation returns.
+"""
+enum SetDashboardAlertQueuePreferenceErrorCode {
+	"""
+	The input channel ID is invalid.
+	"""
+	INVALID_CHANNEL_ID
+}
+
+"""
+Possible error codes returned by the submitCSATFeedback mutation.
+"""
+enum SubmitCSATFeedbackErrorCode {
+	"""
+	Unkown backend error.
+	"""
+	UNKNOWN
+
+	"""
+	Invalid argument error, such as exceeding max characters in feedback or providing an invalid GUID.
+	"""
+	INVALID_ARGUMENT
+}

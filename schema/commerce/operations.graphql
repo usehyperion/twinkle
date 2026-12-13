@@ -1,0 +1,61 @@
+extend type Query {
+	"""
+	Get details about a purchasable offer for the current logged in user.
+	This field can only be requested if an OAuth token is supplied with the request.
+	If the OAuth token is not supplied or if the offer does not exist, this will return null.
+	"""
+	purchasableOffer(params: PurchasableOfferParams!): Offer
+
+	"""
+	Holds configuration necessary for calling Recurly.
+	"""
+	recurlyConfigs(paymentSession: PaymentSession): RecurlyConfigs
+}
+
+extend type Mutation {
+	"""
+	Deletes the default payment method for a user.
+	Currently supports the Zuora (credit card) and Recurly (credit card, Pay-with-Amazon, PayPal) payment providers.
+	"""
+	deleteDefaultPaymentMethod(
+		input: DeleteDefaultPaymentMethodInput!
+	): DeleteDefaultPaymentMethodPayload
+
+	"""
+	orderPanels updates the sort order of the provided panels, the input must be a list of panel ids
+	all of which are owned by the acting user otherwise the request will fail and a generic GraphQL
+	error will be returned.
+	"""
+	orderPanels(input: OrderPanelsInput!): OrderPanelsPayload
+
+	"""
+	processAndroidPayment processes an off-platform Android payment (user was charged outside the Twitch platform).
+	See also: processIOSPayment (iOS purchases) and purchaseOffer (on-platform purchases).
+	"""
+	processAndroidPayment(input: ProcessAndroidPaymentInput!): ProcessAndroidPaymentPayload
+
+	"""
+	processIOSPayment processes an off-platform iOS payment (user was charged outside the Twitch platform).
+	See also: processAndroidPayment (Android purchases) and purchaseOffer (on-platform purchases).
+	"""
+	processIOSPayment(input: ProcessIOSPaymentInput!): ProcessIOSPaymentPayload
+
+	"""
+	purchaseOffer completes the purchase of an offer made inside the Twitch platform.
+	See also: processAndroidPayment (Android purchases) and processIOSPayment.
+	"""
+	purchaseOffer(input: PurchaseOfferInput!): PurchaseOfferPayload
+
+	"""
+	Sets the user's auto refill settings.
+	"""
+	setAutoRefillSettings(input: SetAutoRefillSettingsInput!): SetAutoRefillSettingsPayload
+
+	"""
+	Sets the default payment method for a user.
+	Currently supports the Zuora (credit card) and Recurly (credit card, Pay-with-Amazon, PayPal) payment providers
+	This is the final step of the payment method management flow.
+	(User.paymentMethods -> User.paymentMethodConfigs -> this mutation).
+	"""
+	setDefaultPaymentMethod(input: SetDefaultPaymentMethodInput!): SetDefaultPaymentMethodPayload
+}

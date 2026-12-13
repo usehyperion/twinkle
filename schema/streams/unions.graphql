@@ -1,0 +1,9 @@
+"""
+Stream Platform.
+"""
+union Platform = PlayStation
+
+"""
+StreamKeyResult represents StreamKey or StreamKeyError.
+"""
+union StreamKeyResult = StreamKey | StreamKeyError

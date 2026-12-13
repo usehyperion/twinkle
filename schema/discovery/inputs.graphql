@@ -1,0 +1,443 @@
+"""
+Data required to add recommendation feedback.
+"""
+input AddRecommendationFeedbackInput {
+	"""
+	Reason for the feedback (ie. Not interested, offensive, etc).
+	"""
+	category: RecommendationFeedbackCategory!
+
+	"""
+	The id of the item (channelID, gameID, etc).
+	"""
+	itemID: ID!
+
+	"""
+	One of CHANNEL, GAME, SHELF, VOD.
+	"""
+	itemType: RecommendationFeedbackType!
+
+	"""
+	The page this event was fired from.
+	"""
+	sourceItemPage: String!
+
+	"""
+	The unique id given to this request.
+	"""
+	sourceItemRequestID: ID!
+
+	"""
+	The tracking id of the shelf / shelf card.
+	"""
+	sourceItemTrackingID: ID!
+}
+
+"""
+Create new tags associated with CLIP, STREAM, or VOD with contentID.
+"""
+input CreateContentTagsInput {
+	"""
+	ID of the channel owning the content.
+	"""
+	authorID: ID!
+
+	"""
+	ID of content: Channel ID for Streams, Slugs for Clips, and VOD ids for VODs.
+	"""
+	contentID: ID!
+
+	"""
+	Type of content being returned. Can only be of values CLIP, STREAM, or VOD.
+	"""
+	contentType: ContentType!
+
+	"""
+	List of tag IDs to be added to the content.
+	"""
+	tagIDs: [ID!]!
+}
+
+"""
+GameID that needs to upload a box art image.
+"""
+input CreateGameBoxArtUploadURLInput {
+	"""
+	Game identifier.
+	"""
+	gameID: ID!
+}
+
+"""
+Delete tags associated with CLIP, STREAM, or VOD with contentID.
+"""
+input DeleteContentTagsInput {
+	"""
+	ID of the channel owning the content.
+	"""
+	authorID: ID!
+
+	"""
+	ID of content: Channel ID for Streams, Slugs for Clips, and VOD ids for VODs.
+	"""
+	contentID: ID!
+
+	"""
+	Type of content being returned. Can only be of values CLIP, STREAM, or VOD.
+	"""
+	contentType: ContentType!
+
+	"""
+	List of tag IDs to be deleted from the content.
+	"""
+	tagIDs: [ID!]!
+}
+
+"""
+Data required to delete recommendation feedback.
+"""
+input DeleteRecommendationFeedbackInput {
+	"""
+	The id of the feedback.
+	"""
+	feedbackID: ID!
+
+	"""
+	The page this event was fired from.
+	"""
+	sourceItemPage: String!
+}
+
+input DismissFriendRecommendationInput {
+	"""
+	The recommendation to the authenticated user to become friends with a user with ID targetID will be removed.
+	"""
+	targetID: ID!
+}
+
+"""
+Optional input to filter categories.
+Add any additional optional fields to this input.
+"""
+input GameOptions {
+	"""
+	The locale of the user.
+	"""
+	locale: String
+
+	"""
+	If sorted by relevance, this provides additional context used to influence recommendations.
+	"""
+	recommendationsContext: RecommendationsContext
+
+	"""
+	A GUID that is created by the caller for tracking. This should be globally
+	unique per request and is required if sort=RELEVANCE.
+	"""
+	requestID: ID
+
+	"""
+	The sort param can be used to change the default sorting of results.
+	"""
+	sort: GameSort = VIEWER_COUNT
+
+	"""
+	Tags are an array of tag IDs as optional filters for categories.
+	"""
+	tags: [String!]
+}
+
+"""
+Input to personal section query.
+"""
+input PersonalSectionInput {
+	"""
+	Name of the channel the user is watching. Used to present similar channels.
+	"""
+	contextChannelName: String
+
+	"""
+	Provides additional context used to influence recommendations.
+	"""
+	recommendationContext: RecommendationsContext
+
+	"""
+	Requested sections eg: follows, recommendation, popular.
+	"""
+	sectionInputs: [PersonalSectionType!]!
+}
+
+"""
+RecommendationsContext define parameters which can control recommendations logic.
+Clients should strive to fill in as many fields as possible for the highest quality recommendaitons.
+Many of these fields should be identical to what is sent in pageview events:
+https://blueprint.di.xarth.tv/#/schema/pageview.
+"""
+input RecommendationsContext {
+	"""
+	The 'app_window_height' field sent in pageview events.
+	"""
+	appWindowHeight: Int
+
+	"""
+	The 'app_window_width' field sent in pageview events.
+	"""
+	appWindowWidth: Int
+
+	"""
+	The 'client_app' field sent in pageview events.
+	"""
+	clientApp: String
+
+	"""
+	Optional ISO country code, defaults to use the country code from the geoip of the request.
+	"""
+	country: String
+
+	"""
+	The 'location' field sent in pageview events (signifying the location on the site or app).
+	"""
+	location: String
+
+	"""
+	Web, ios, android, etc.
+	"""
+	platform: String
+
+	"""
+	The 'referrer_domain' field sent in pageview events.
+	"""
+	referrerDomain: String
+
+	"""
+	The 'viewport_height' field sent in pageview events.
+	"""
+	viewportHeight: Int
+
+	"""
+	The 'viewport_width' field sent in pageview events.
+	"""
+	viewportWidth: Int
+}
+
+"""
+SearchForOptions allows the user to target specific result types.
+"""
+input SearchForOptions {
+	"""
+	List of indices to run a user's query against.
+	"""
+	targets: [SearchForTarget!]
+}
+
+"""
+Specify which index to run a user's search.
+"""
+input SearchForTarget {
+	"""
+	Pagination cursor for user to optionally provide to request a specific page of results.
+	"""
+	cursor: String
+
+	"""
+	Search index to run a user's query against.
+	"""
+	index: SearchIndex!
+
+	"""
+	Limit the number of results returned.
+	"""
+	limit: Int
+}
+
+"""
+SearchOptions to customize results returned by the search query.
+"""
+input SearchOptions {
+	"""
+	List of indices to run a user's query against. If no targets are specified,
+	the query is run against all the indices listed in SearchIndex.
+	"""
+	targets: [SearchTarget!]
+}
+
+"""
+Specify which index to run a user's search.
+"""
+input SearchTarget {
+	"""
+	When true, response will return  the total number of matching documents in
+	index for a given query. The value for limit is ignored and assumed to be zero.
+	"""
+	countTotalMatches: Boolean
+
+	"""
+	Search index to run a user's query against.
+	"""
+	index: SearchIndex!
+
+	"""
+	Max number of matching documents that will be returned.
+	"""
+	limit: Int!
+}
+
+"""
+Update tags associated with CLIP, STREAM, or VOD with contentID.
+"""
+input SetContentTagsInput {
+	"""
+	ID of the channel owning the content.
+	"""
+	authorID: ID!
+
+	"""
+	ID of content: Channel ID for Streams, Slugs for Clips, and VOD ids for VODs.
+	"""
+	contentID: ID!
+
+	"""
+	Type of content being returned. Can only be of values CLIP, STREAM, or VOD.
+	"""
+	contentType: ContentType!
+
+	"""
+	List of tag IDs to be replaced from the content.
+	"""
+	tagIDs: [ID!]!
+}
+
+"""
+The required input for a setPreferredLanguageTag mutation.
+"""
+input SetPreferredLanguageTagInput {
+	"""
+	The preferred language tag to set onto the user.
+	"""
+	preferredLanguageTag: LanguageTag!
+
+	"""
+	The user to modify.
+	"""
+	userID: ID!
+}
+
+"""
+StreamRecommendationsFilters defines parameters which filter down stream recommendation results.
+"""
+input StreamRecommendationsFilters {
+	"""
+	Stream recommendation results will only include streams with these category ids.
+	Clients can use this filtering option for flows where a user can select categories to filter on.
+	The category IDs should be available from queries in the previous step of the user flow.
+	Example: categoryIDs: ["513143", "33214"] where "513143" and "33214" are
+	coming from categories selected by the user in the previous page.
+	"""
+	categoryIDs: [ID!]
+}
+
+"""
+Data required to undo recommendation feedback.
+"""
+input UndoRecommendationFeedbackInput {
+	"""
+	The id of the feedback.
+	"""
+	feedbackID: ID!
+
+	"""
+	The page this event was fired from.
+	"""
+	sourceItemPage: String!
+
+	"""
+	The unique id given to this request.
+	"""
+	sourceItemRequestID: ID!
+
+	"""
+	The unique tracking id of the shelf / shelf card.
+	"""
+	sourceItemTrackingID: ID!
+}
+
+"""
+Update tags associated with CLIP, STREAM, or VOD with contentID.
+"""
+input UpdateContentTagsInput {
+	"""
+	List of tag IDs to be added from the content.
+	"""
+	addedTagIDs: [ID!]
+
+	"""
+	ID of the channel owning the content.
+	"""
+	authorID: ID!
+
+	"""
+	ID of content: Channel ID for Streams, Slugs for Clips, and VOD ids for VODs.
+	"""
+	contentID: ID!
+
+	"""
+	Type of content being returned. Can only be of values CLIP, STREAM, or VOD.
+	"""
+	contentType: ContentType!
+
+	"""
+	List of tag IDs to be removed from the content.
+	"""
+	removedTagIDs: [ID!]
+}
+
+"""
+The required input for a updateUserDirectoryHidden mutation.
+"""
+input UpdateUserDirectoryHiddenInput {
+	"""
+	The directory hidden boolean to set onto the user.
+	"""
+	IsDirectoryHidden: Boolean!
+}
+
+"""
+The content context of a subdirectory.
+"""
+input VerticalSubDirectoryContentContext {
+	"""
+	The subdirectory content context category ids.
+	"""
+	categoryIDs: [ID!]
+
+	"""
+	The subdirectory content context tag ids.
+	"""
+	tagIDs: [ID!]
+}
+
+"""
+A Video Connection Search input to set params to include search term.
+"""
+input VideoConnectionSearchParams {
+	"""
+	The search term to filter video results by.
+	"""
+	term: String
+}
+
+"""
+Options for querying for catalog items. These fields are mutually exclusive
+and parentID will take precedent if both are specified.
+"""
+input WatchPartyItemSearchOptions {
+	"""
+	Parameter to query for a parent's children items.
+	"""
+	parentID: ID
+
+	"""
+	Search for content based on the input string.
+	"""
+	searchQuery: String
+}

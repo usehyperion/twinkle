@@ -1,0 +1,119 @@
+"""
+Experimental properties that should NOT be used outside of experiments.
+When your property is no longer in use, please mark as deprecated and then formally delete it.
+"""
+type Experiment {
+	"""
+	The selected promoted Stream for placement experiments.
+	"""
+	promotedStream(promoLocation: Int!): Stream
+}
+
+type FeatureFlags {
+	isPulseEnabled: Boolean @deprecated(reason: "Enabled for everyone.")
+}
+
+type Image {
+	"""
+	The original height of the image in pixels.
+	"""
+	height: Int!
+
+	"""
+	The URL source of the image.
+	"""
+	imageURL: String! @deprecated(reason: "Use the 'url' query instead.")
+
+	"""
+	The URL source of the image.
+	"""
+	url(width: Int, height: Int): String!
+
+	"""
+	The original width of the image in pixels.
+	"""
+	width: Int!
+}
+
+"""
+PageInfo is a special field which contains information about the page,
+specifically the cursors which the page starts and ends, and whether or
+not the client can forward-paginate or backward-paginate.
+
+This is part of the Relay Cursor Connections Specification:
+https://facebook.github.io/relay/graphql/connections.htm.
+"""
+type PageInfo {
+	hasNextPage: Boolean!
+	hasPreviousPage: Boolean!
+}
+
+"""
+Metadata about a GraphQL request.
+"""
+type RequestInfo {
+	"""
+	The country code where the request originated. Defaults to "US" if geoip lookup fails.
+	"""
+	countryCode: String!
+
+	"""
+	Whether the request came from a country belonging to the European Union.
+	"""
+	fromEU: Boolean!
+
+	"""
+	The IP address where the request originated.
+	"""
+	ipAddress: String
+
+	"""
+	Whether the request came from a country belonging to the European Economic Area.
+	"""
+	isFromEEA: Boolean!
+}
+
+"""
+The url metadata of a twitch webpage.
+"""
+type URLMetadata {
+	"""
+	The linked data (JSON format) of the page.
+	"""
+	jsonld: String
+
+	"""
+	The list of metatags of the page.
+	"""
+	metatags: [SEOMetatag!]!
+
+	"""
+	The data that power URL sharing.
+	"""
+	share: URLMetadataShare!
+
+	"""
+	The title of the page.
+	"""
+	title: String!
+}
+
+"""
+The data that power URL sharing.
+"""
+type URLMetadataShare {
+	"""
+	The text to share.
+	"""
+	text: String!
+
+	"""
+	The title to share.
+	"""
+	title: String!
+
+	"""
+	The url to share.
+	"""
+	url: String!
+}

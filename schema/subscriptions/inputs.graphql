@@ -1,0 +1,209 @@
+"""
+AcknowledgeSubscriptionStateInput updates the state of the given subscription to aknowledged.
+"""
+input AcknowledgeSubscriptionStateInput {
+	"""
+	ID of the subscription being updated.
+	"""
+	subscriptionID: ID!
+}
+
+"""
+Inputs for the mutation. Gift to be canceled by productID and originID.
+"""
+input CancelSubscriptionGiftInput {
+	"""
+	originID is the origin id created during the gift purchase.
+	"""
+	originID: ID!
+
+	"""
+	productID is the ticket product id for this gift.
+	"""
+	productID: ID!
+}
+
+input ClaimPrimeOfferInput {
+	"""
+	Unique Identifier for an offer.
+	"""
+	offerID: ID!
+}
+
+"""
+GenerateSubscribersCSVInput takes a channelID to generate a CSV of subscribers for.
+Authenticated on channelID.
+"""
+input GenerateSubscribersCSVInput {
+	"""
+	channelID to generate a CSV of subscribers for.
+	"""
+	channelID: String!
+}
+
+"""
+RedeeemCreatorGiftsInput the input for redeeming subscriptions from a creator's balance.
+"""
+input RedeemCreatorGiftsInput {
+	"""
+	The amount of balance to redeem. This value must be greater than 0 and less than the creator's
+	standing balance.
+	"""
+	amount: Int!
+}
+
+"""
+RedeemSubscriptionInput creates a new subscription redemption input.
+"""
+input RedeemSubscriptionInput {
+	"""
+	The channelID to which the user is currently subscribed to and is allowing to redeem a subscription.
+	"""
+	fromChannelID: ID!
+
+	"""
+	The channelID to which the user wants to redeem their subscription to.
+	"""
+	targetChannelID: ID!
+
+	"""
+	The User who is trying to redeem the subscription.
+	"""
+	userID: ID!
+}
+
+"""
+Input requires the broadcaster to be payed and user to deduct credit.
+"""
+input SpendSubscriptionCreditInput {
+	"""
+	The user id of streamer being subscribed to.
+	"""
+	broadcasterID: String!
+
+	"""
+	Twitch user ID.
+	"""
+	userID: ID!
+}
+
+"""
+Criteria for building paginated list of user's all active subscriptions.
+"""
+input SubscriptionBenefitCriteriaInput {
+	"""
+	Only return subscription benefits for a given filter value.
+	"""
+	filter: SubscriptionBenefitFilter = ALL
+
+	"""
+	Platform where subscriptions were purchased.
+	"""
+	platform: SubscriptionPlatform = WEB
+}
+
+"""
+The offer id you wish to update as well as the status for the update.
+"""
+input UpdatePrimeOfferStatusInput {
+	"""
+	The list of offers and statuses to update.
+	"""
+	statusChanges: [OfferAndStatus!]!
+
+	"""
+	The user to update the offer statuses for.
+	"""
+	userID: ID!
+}
+
+"""
+UpdatePrimeSettingsInput contains boolean for setting the users preference on chat notifications,
+and the users preference on the emoticon set name to be selected.
+"""
+input UpdatePrimeSettingsInput {
+	"""
+	The Prime Emoticons Set Name for Prime Emoticons Smilies.
+	"""
+	primeEmoticonsSetName: PrimeEmoticonsSetName
+
+	"""
+	True or False for whether the user wants notifications enabled.
+	"""
+	shouldEnableSubCreditChatNotification: Boolean
+
+	"""
+	The ID of the user who's settings are being updated.
+	"""
+	userID: ID!
+}
+
+"""
+Inputs to the updateSubscriptionProduct mutation.
+"""
+input UpdateSubscriptionProductInput {
+	"""
+	Name of the product.
+	"""
+	displayName: String
+
+	"""
+	Toggle to enable add free viewing.
+	"""
+	hasAdFree: Boolean
+
+	"""
+	Toggle to enable fast chat (or disable slow mode).
+	"""
+	hasFastChat: Boolean
+
+	"""
+	Toggle to enable sub only chat.
+	"""
+	hasSubOnlyChat: Boolean
+
+	"""
+	Toggle to enable sub only video.
+	"""
+	hasSubOnlyVideoArchive: Boolean
+
+	"""
+	The id of the subscription product.
+	"""
+	id: ID!
+
+	"""
+	User the update belongs to.
+	"""
+	targetUserID: ID!
+}
+
+"""
+UpdateUserSubscriptionSettingsInput updates the users subscription settings.
+"""
+input UpdateUserSubscriptionSettingsInput {
+	"""
+	Whether the user only wants to receive gifts to channels they follow.
+	"""
+	giftsInFollowedChannelsOnly: Boolean
+
+	"""
+	Whether the user wants to hide Badge Modifiers.
+	"""
+	isBadgeModifierHidden: Boolean
+
+	"""
+	If the user wants to hide their Founder Badges.
+	"""
+	isFounderBadgesHidden: Boolean
+
+	"""
+	Whether the user wants to show how many gifts they've purchased.
+	"""
+	isGiftCountHidden: Boolean
+
+	"""
+	Whether the user wants to show their subscription tenure and status in the chat viewer card.
+	"""
+	isSubscriptionStatusHidden: Boolean
+}

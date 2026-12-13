@@ -1,0 +1,297 @@
+extend type Query {
+	"""
+	Get a clip by slug.
+	"""
+	clip(slug: ID!): Clip
+
+	"""
+	Get a single collection (playlist) item by its ID.
+	"""
+	collection(id: ID!, options: CollectionOptions): Collection
+
+	"""
+	Fetch shelves to display on the homepage.
+	DEPRECATED field arguments: platform (use context.platform), langWeightedCCU.
+	"""
+	shelves(
+		requestID: String!
+		platform: String!
+		langWeightedCCU: Boolean
+		first: Int
+		itemsPerRow: Int = 12
+		context: RecommendationsContext
+	): ShelfConnection
+
+	"""
+	Get paginated short video feed.
+	"""
+	shortVideoFeed(
+		first: Int = 3
+		after: Cursor
+		options: ShortVideoFeedOptions
+	): ShortVideoFeedConnection @deprecated
+
+	"""
+	Get a video by its ID.
+	By default, Video queries only return public videos.
+	If the owner should also see their own private videos, set includePrivate flag in the `options` input.
+	This flag does not include other people's private videos.
+	"""
+	video(id: ID, options: VideoOptions): Video
+
+	"""
+	A paginated list of comments against id, videoID, or channelID.
+	"""
+	videoComments(
+		first: Int
+		after: Cursor
+		last: Int
+		Before: Cursor
+		id: String
+		videoID: String
+		channelID: String
+	): VideoCommentConnection
+
+	"""
+	Get the current or past video ingest metadata such as bitrates and codecs by its ID and channelID.
+	Optional customerID for staffs.
+	"""
+	videoIngestSession(id: ID!, channelID: ID!, customerID: ID): VideoIngestSession
+
+	"""
+	Get the current video ingest metadata such as bitrates and codecs starting a
+	specified number of seconds ago by channelID. Optional customerID for staffs.
+	"""
+	videoIngestSessionLatest(channelID: ID!, customerID: ID, secondsAgo: Int!): VideoIngestSession
+
+	"""
+	Get the current or past video ingest metadata such as bitrates and codecs by
+	time range and channelID. Optional customerID for staffs.
+	"""
+	videoIngestSessions(
+		channelID: ID!
+		customerID: ID
+		startedAt: Time!
+		endedAt: Time!
+	): [VideoIngestSession!]
+
+	"""
+	The playback access token that determines whether the user can watch the video.
+	Fetched for both authed and unauthed users.
+	"""
+	videoPlaybackAccessToken(id: ID!, params: PlaybackAccessTokenParams!): PlaybackAccessToken
+
+	"""
+	Get a list of videos in order of descending popularity.
+	"""
+	videos(
+		first: Int = 10
+		after: Cursor
+		broadcastType: BroadcastType
+		language: Language
+	): VideoConnection
+
+	"""
+	Get a list of Prime Video items for Watch Parties.
+	"""
+	watchPartyItems(
+		first: Int = 20
+		after: Cursor
+		accessToken: String
+		options: WatchPartyItemSearchOptions
+	): WatchPartyItemConnection
+}
+
+extend type Mutation {
+	"""
+	addCollectionItem adds an item to a collection.
+	"""
+	addCollectionItem(input: AddCollectionItemInput!): AddCollectionItemPayload
+
+	"""
+	createClip creates a new clip with the authenticated user as the curator.
+	"""
+	createClip(input: CreateClipInput!): CreateClipPayload
+
+	"""
+	createCollection creates a collection with a provided collection name.
+	"""
+	createCollection(input: CreateCollectionInput!): CreateCollectionPayload
+
+	"""
+	createMultiVideoHighlight creates a video of type Highlight with multi-segment support from an Archive type video.
+	"""
+	createMultiVideoHighlight(
+		input: CreateMultiVideoHighlightInput!
+	): CreateMultiVideoHighlightPayload
+
+	"""
+	createVideoBookmark creates a video bookmark.
+	"""
+	createVideoBookmark(input: CreateVideoBookmarkInput!): CreateVideoBookmarkPayload
+
+	"""
+	createVideoComment creates a video comment.
+	"""
+	createVideoComment(input: CreateVideoCommentInput!): CreateVideoCommentPayload
+
+	"""
+	createVideoHighlight creates a video of type Highlight from an Archive type video.
+	"""
+	createVideoHighlight(input: CreateVideoHighlightInput!): CreateVideoHighlightPayload
+
+	"""
+	createVideoThumbnailUploadRequest creates a thumbnail upload request url.
+	"""
+	createVideoThumbnailUploadRequest(
+		input: CreateVideoThumbnailUploadRequestInput!
+	): CreateVideoThumbnailUploadRequestPayload
+
+	"""
+	deleteAllChannelVideos deletes all videos for a given channel id for the authenticated users.
+	"""
+	deleteAllChannelVideos(input: DeleteAllChannelVideosInput): DeleteAllChannelVideosPayload
+
+	"""
+	Deletes clips from a channel.
+	"""
+	deleteChannelClips(input: DeleteChannelClipsInput!): DeleteChannelClipsPayload
+
+	"""
+	deleteClips allows a user to delete clips by slugs, video id, or broadcast id.
+	Only the slug and id can be accessed from the list of deleted clips.
+	"""
+	deleteClips(input: DeleteClipsInput!): DeleteClipsPayload
+
+	"""
+	deleteCollection performs a delete on the collection with the provided ID.
+	"""
+	deleteCollection(input: DeleteCollectionInput!): DeleteCollectionPayload
+
+	"""
+	Deletes clips made by user.
+	"""
+	deleteUserClips(input: DeleteUserClipsInput!): DeleteUserClipsPayload
+
+	"""
+	deleteVideoComment performs a delete on the video comment with the provided comment ID.
+	NOTE: this should use an input argument, not define the commentID right here.
+	"""
+	deleteVideoComment(commentID: ID!): DeleteVideoCommentPayload
+
+	"""
+	deleteVideos performs a delete on the list of video ids.
+	"""
+	deleteVideos(input: DeleteVideosInput!): DeleteVideosPayload
+
+	"""
+	deleteVideoThumbnail deletes a thumbnail from a video.
+	"""
+	deleteVideoThumbnail(input: DeleteVideoThumbnailInput!): DeleteVideoThumbnailPayload
+
+	"""
+	dismissVideoSuggestedHighlight dismisses the automated highlight suggestion for a video.
+	"""
+	dismissVideoSuggestedHighlight(
+		input: DismissVideoSuggestedHighlightInput!
+	): DismissVideoSuggestedHighlightPayload
+
+	"""
+	exportVideoToYoutube allows a user to export a video to Youtube.
+	"""
+	exportVideoToYoutube(input: ExportVideoToYoutubeInput!): ExportVideoToYoutubePayload
+
+	"""
+	publishClip allows a user to permanently edit and update their default clip, viewable to the public.
+	"""
+	publishClip(input: PublishClipInput!): PublishClipPayload
+
+	"""
+	removeCollectionItem removes an item from a collection.
+	"""
+	removeCollectionItem(input: RemoveCollectionItemInput!): RemoveCollectionItemPayload
+
+	"""
+	reorderCollectionItem reorders an item's position in a collection.
+	"""
+	reorderCollectionItem(input: ReorderCollectionItemInput!): ReorderCollectionItemPayload
+
+	"""
+	Set a channel's trailer.
+	A channel trailer can only be modified by its corresponding user, a channel editor, or a Twitch admin.
+	"""
+	setChannelTrailer(input: SetChannelTrailerInput!): SetChannelTrailerPayload
+
+	"""
+	Start a Prime Video Watch Party.
+	"""
+	startWatchParty(input: StartWatchPartyInput!): StartWatchPartyPayload
+
+	"""
+	Stop a Prime Video Watch Party.
+	"""
+	stopWatchParty(input: StopWatchPartyInput!): StopWatchPartyPayload
+
+	"""
+	Updates all a channels vidoes to the provided viewability.
+	"""
+	updateAllChannelVideosViewability(
+		input: UpdateAllChannelVideosViewabilityInput!
+	): UpdateAllChannelVideosViewabilityPayload
+
+	"""
+	updateChannelClipsSetting allows a channel owner to enable/disable creation
+	of Clips on their channel.
+	"""
+	updateChannelClipsSetting(
+		input: UpdateChannelClipsSettingInput!
+	): UpdateChannelClipsSettingPayload
+
+	"""
+	updateClip allows a user to update the metadata of a clip.
+	"""
+	updateClip(input: UpdateClipInput!): UpdateClipPayload
+
+	"""
+	updateClipViewCount allows a user to increment the viewcount of a clip.
+	"""
+	updateClipViewCount(input: UpdateClipViewCountInput!): UpdateClipViewCountPayload
+		@deprecated(reason: "Will eventually be replaced by different viewcounting method")
+
+	"""
+	updateCollection performs an update on the collection with the provided ID and updated attributes.
+	"""
+	updateCollection(input: UpdateCollectionInput!): UpdateCollectionPayload
+
+	"""
+	updateUserVideoShelves adds/removes/reorders for a user's video shelves.
+	"""
+	updateUserVideoShelves(input: UpdateUserVideoShelvesInput!): UpdateUserVideoShelvesPayload
+
+	"""
+	updateUserViewedVideo updates a resume watching entry for a specified user and video.
+	"""
+	updateUserViewedVideo(input: UpdateUserViewedVideoInput!): UpdateUserViewedVideoPayload
+
+	"""
+	updateVideo updates a video identified by provided video ID.
+	"""
+	updateVideo(input: UpdateVideoInput!): UpdateVideoPayload
+
+	"""
+	updateVideoComment updates a video comment identified by provided comment ID.
+	"""
+	updateVideoComment(input: UpdateVideoCommentInput!): UpdateVideoCommentPayload
+
+	"""
+	updateVideoStreamSettings updates the broadcaster's video stream settings such as latency mode.
+	"""
+	updateVideoStreamSettings(
+		input: UpdateVideoStreamSettingsInput!
+	): UpdateVideoStreamSettingsPayload
+
+	"""
+	UpdateVideosViewability updates videos to being published or unpublished.
+	"""
+	updateVideosViewability(input: UpdateVideosViewabilityInput!): UpdateVideosViewabilityPayload
+}

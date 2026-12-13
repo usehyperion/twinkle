@@ -1,0 +1,526 @@
+enum AnnouncementMessageColor {
+	PRIMARY
+	BLUE
+	GREEN
+	ORANGE
+	PURPLE
+}
+
+"""
+The status of a chat message.
+"""
+enum CaughtMessageStatus {
+	"""
+	INVALID status.
+	"""
+	INVALID
+
+	"""
+	The caught message is approved by a mod.
+	"""
+	ALLOWED
+
+	"""
+	The caught message is denied by a mod.
+	"""
+	DENIED
+
+	"""
+	The caught message is pending for a while and now it's expired.
+	"""
+	EXPIRED
+
+	"""
+	The caught message is pending review.
+	"""
+	PENDING
+}
+
+"""
+ChatPauseSetting represents the possible settings for the user's preferred way to pause chat when moderating.
+"""
+enum ChatPauseSetting {
+	"""
+	SCROLL_ONLY is the default behavior and pauses chat every time the users scrolls over the chat list.
+	"""
+	SCROLL_ONLY
+
+	"""
+	MOUSEOVER pauses chat whenever a user's mouse hovers over the list, unpauses
+	automatically after 5 seconds if no scroll is performed.
+	"""
+	MOUSEOVER
+
+	"""
+	ALTKEY pauses chat when the user presses the alt key (option for mac users). It unpauses when the key is released.
+	"""
+	ALTKEY
+
+	"""
+	MOUSEOVER_ALTKEY pauses chat on mouse hover and hitting the alt key.
+	"""
+	MOUSEOVER_ALTKEY
+}
+
+"""
+Reasons that a user might not be allowed to chat in a specific channel.
+"""
+enum ChatRestrictedReason {
+	"""
+	The user is prevented from chatting without a verified phone number.
+	They will be prompted to verify one upon chatting.
+	"""
+	REQUIRE_VERIFIED_PHONE_NUMBER
+
+	"""
+	The user is prevented from chatting by subscribers-only mode. They should
+	subscribe to the channel to chat.
+	"""
+	SUBSCRIBERS_ONLY
+
+	"""
+	The user is prevented from chatting by followers-only mode. They should
+	either follow the channel, or wait longer to satisfy the required time.
+	See user.self.follower.followedAt for when the user followed, and
+	user.self.chatSettings.followersOnlyDurationMinutes for the minimum
+	required follow time.
+	"""
+	FOLLOWERS_ONLY
+
+	"""
+	The user is prevented from chatting by verified-only mode. They should
+	verify their account to chat.
+	"""
+	VERIFIED_ONLY
+
+	"""
+	The user can't chat because they've chatted too recently. See
+	user.self.lastRecentChatMessageAt to calculate how much time is remaining
+	before they can chat again.
+	"""
+	SLOW_MODE
+}
+
+"""
+ChatTheme is a client-side UI theme.
+It can be used to provide different images based on the dominant background color they are designed to display on.
+"""
+enum ChatTheme {
+	DARK
+	LIGHT
+}
+
+enum CreateRoomErrorCode {
+	"""
+	Name too short or too long.
+	"""
+	NAME_LENGTH_INVALID
+
+	"""
+	Name contains invalid characters (e.g. spaces).
+	"""
+	NAME_CONTAINS_INVALID_CHARACTERS
+
+	"""
+	Name failed automod check.
+	"""
+	NAME_INAPPROPRIATE
+
+	"""
+	Name was not unique to channel.
+	"""
+	NAME_NOT_UNIQUE
+
+	"""
+	Topic too short or too long.
+	"""
+	TOPIC_LENGTH_INVALID
+
+	"""
+	Topic failed automod check.
+	"""
+	TOPIC_INAPPROPRIATE
+
+	"""
+	User cannot create any more rooms.
+	"""
+	MAX_ROOMS_LIMIT_EXCEEDED
+
+	"""
+	Invalid roles specified (e.g. a more permissive role for send than read).
+	"""
+	ROLES_INVALID
+}
+
+enum CreateShoutoutError {
+	OFFLINE_BROADCASTER
+}
+
+"""
+The response codes for this mutation.
+"""
+enum DeleteChatMessageStatusCode {
+	"""
+	Deletion was successful.
+	"""
+	SUCCESS
+
+	"""
+	Deletion was successful. Target user is staff.
+	"""
+	SUCCESS_STAFF
+
+	"""
+	User does not have permission to delete messages.
+	"""
+	FORBIDDEN
+
+	"""
+	Target is the broadcaster.
+	"""
+	TARGET_IS_BROADCASTER
+
+	"""
+	Target is another moderator.
+	"""
+	TARGET_IS_MODERATOR
+}
+
+enum PinChatMessageType {
+	MOD
+}
+
+"""
+DEPRECATED
+Type of user for grouping users in the rooms member list.
+"""
+enum RoomMemberType {
+	"""
+	User that is the broadcaster.
+	"""
+	BROADCASTER @deprecated(reason: "The Rooms product has been sunset")
+
+	"""
+	User that is staff.
+	"""
+	STAFF @deprecated(reason: "The Rooms product has been sunset")
+
+	"""
+	User that is admin.
+	"""
+	ADMIN @deprecated(reason: "The Rooms product has been sunset")
+
+	"""
+	User that is global moderator.
+	"""
+	GLOBALMOD @deprecated(reason: "The Rooms product has been sunset")
+
+	"""
+	User that is a channel moderator.
+	"""
+	MOD @deprecated(reason: "The Rooms product has been sunset")
+
+	"""
+	User that has no special role.
+	"""
+	REGULAR @deprecated(reason: "The Rooms product has been sunset")
+}
+
+"""
+Represents a group mention, such as @here.
+"""
+enum RoomMessageMentionType {
+	"""
+	An @here mention.
+	"""
+	HERE @deprecated(reason: "The Rooms product has been sunset")
+}
+
+"""
+DEPRECATED
+Describes the role a user must be in order to perform an action, such as sending messages. Roles are
+hierarchical, so users that meet a role also meet all lower roles as well. For example, a moderator
+meets the subscriber role, even if they are not subscribed to the channel. Roles are defined in order
+from highest to lowest in the enum.
+"""
+enum RoomRole {
+	"""
+	The channel owner.
+	"""
+	BROADCASTER @deprecated(reason: "The Rooms product has been sunset")
+
+	"""
+	A moderator for the channel.
+	"""
+	MODERATOR @deprecated(reason: "The Rooms product has been sunset")
+
+	"""
+	A subscriber of the channel.
+	"""
+	SUBSCRIBER @deprecated(reason: "The Rooms product has been sunset")
+
+	"""
+	All users.
+	"""
+	EVERYONE @deprecated(reason: "The Rooms product has been sunset")
+}
+
+"""
+Possible errors from redeeming a chat message Channel Points reward.
+"""
+enum SendCopoMessageErrorCode {
+	"""
+	User has previously sent an identical message.
+	"""
+	MSG_DUPLICATE
+
+	"""
+	The user is suspended from Twitch.
+	"""
+	USER_SUSPENDED
+
+	"""
+	The user is banned in the channel.
+	"""
+	USER_BANNED
+
+	"""
+	The user is timed out in the channel.
+	"""
+	USER_TIMED_OUT
+
+	"""
+	The chat is emote-only mode and the message contained text.
+	"""
+	EMOTE_ONLY
+
+	"""
+	The chat is in slow mode and the user has recently sent a message.
+	"""
+	SLOW_MODE
+
+	"""
+	The chat is in followers-only mode and the user has not been following long enough.
+	"""
+	FOLLOWERS_ONLY
+
+	"""
+	The chat is in followers-only mode and the user is not following.
+	"""
+	FOLLOWERS_ONLY_ZERO
+
+	"""
+	The chat is in subs-only mode and the user is not subbed.
+	"""
+	SUBS_ONLY
+
+	"""
+	The chat is in r9k-only mode (relatively unique messages) and the message was not unique.
+	"""
+	R9K_MODE
+
+	"""
+	The chat is in Blizzard connect mode and the user does not have their Blizzard account connected.
+	"""
+	BLIZZARD_CONNECT_MODE
+
+	"""
+	The chat is in verified account mode and the user's account is not verified.
+	"""
+	VERIFIED_ACCOUNT
+
+	"""
+	The user's message contained a blocked phrase.
+	"""
+	CHANNEL_SETTINGS
+
+	"""
+	The user's message was flagged by Automod and is being reviewed.
+	"""
+	AUTOMOD_HELD @deprecated(reason: "use isHeldByAutomod on the payload instead")
+
+	"""
+	The user's message was rejected for another reason- possibly intentionally hidden, such as IP block.
+	"""
+	MESSAGE_REJECTED
+
+	"""
+	The request failed due to an underlying server error.
+	"""
+	SERVER_ERROR
+
+	"""
+	The user does not have sufficient points to redeem the reward.
+	"""
+	INSUFFICIENT_POINTS
+
+	"""
+	The client is retrying a redemption with a transaction id that has already been redeemed.
+	"""
+	TRANSACTION_ALREADY_COMMITTED
+
+	"""
+	The client is retrying a redemption with a transaction id that is currently being redeemed in another request.
+	"""
+	TRANSACTION_IN_PROGRESS
+
+	"""
+	The reward cost has changed since the user has tried to redeem it.
+	"""
+	REWARD_COST_MISMATCH
+
+	"""
+	The reward is currently disabled.
+	"""
+	REWARD_DISABLED
+
+	"""
+	The user is not allowed to redeem this reward on this channel.
+	"""
+	REWARD_FORBIDDEN
+
+	"""
+	The user's message starts with a '/' like a chat command.
+	"""
+	MESSAGE_IS_COMMAND
+
+	"""
+	An unknown error occurred.
+	"""
+	UNKNOWN
+}
+
+enum SendRoomMessageErrorCode {
+	"""
+	User not allowed to chat in room.
+	"""
+	FORBIDDEN
+
+	"""
+	Message failed automod check.
+	"""
+	AUTO_MOD_ENFORCEMENT_FAILED
+
+	"""
+	Room is in emotes only mode and message contained non-emote text.
+	"""
+	EMOTE_ONLY_MODE_ENFORCEMENT_FAILED
+
+	"""
+	Room is in R9K mode and message was not unique.
+	"""
+	R9K_MODE_ENFORCEMENT_FAILED
+
+	"""
+	User is rate limited.
+	"""
+	RATE_LIMIT_FAILED
+
+	"""
+	Room is in slow mode and user tried to send a message to quickly.
+	"""
+	SLOW_MODE_ENFORCEMENT_FAILED
+
+	"""
+	Message failed spam check.
+	"""
+	SPAM_ENFORCEMENT_FAILED
+
+	"""
+	Message contained zalgo characters.
+	"""
+	ZALGO_ENFORCEMENT_FAILED
+
+	"""
+	User is banned in the channel.
+	"""
+	USER_CHAT_BANNED
+
+	"""
+	User is timed out in the channel.
+	"""
+	USER_CHAT_TIMED_OUT
+
+	"""
+	User is suspended from Twitch.
+	"""
+	USER_SUSPENDED
+}
+
+enum UnpinChatMessageReason {
+	UNPIN
+}
+
+enum UpdateRoomErrorCode {
+	"""
+	User does not have permission to update room.
+	"""
+	FORBIDDEN
+
+	"""
+	Could not find a room with the given room ID.
+	"""
+	ROOM_NOT_FOUND
+
+	"""
+	Name too short or too long.
+	"""
+	NAME_LENGTH_INVALID
+
+	"""
+	Name contains invalid characters (e.g. spaces).
+	"""
+	NAME_CONTAINS_INVALID_CHARACTERS
+
+	"""
+	Name failed automod check.
+	"""
+	NAME_INAPPROPRIATE
+
+	"""
+	Name was not unique to channel.
+	"""
+	NAME_NOT_UNIQUE
+
+	"""
+	Topic too short or too long.
+	"""
+	TOPIC_LENGTH_INVALID
+
+	"""
+	Topic failed automod check.
+	"""
+	TOPIC_INAPPROPRIATE
+
+	"""
+	Invalid roles specified (e.g. a more permissive role for send than read).
+	"""
+	ROLES_INVALID
+}
+
+enum UpdateRoomModesErrorCode {
+	"""
+	RoomID referred to an invalid or the user does not have permissions to see the room.
+	"""
+	ROOM_NOT_FOUND
+
+	"""
+	User did not have permission to update room modes.
+	"""
+	FORBIDDEN
+
+	"""
+	Slow mode duration was too short, too long, or not a number.
+	"""
+	SLOW_MODE_DURATION_INVALID
+}
+
+"""
+The possible types of error codes returned.
+"""
+enum UpdateUserColorsErrorCode {
+	"""
+	Hex string is invalid.
+	"""
+	INVALID_HEX_COLOR
+}

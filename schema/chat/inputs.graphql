@@ -1,0 +1,399 @@
+input AddReactionInput {
+	emoteID: ID!
+	entityID: ID!
+}
+
+input CreateRoomInput {
+	"""
+	Deprecated. Use minimumReadMessagesRole instead.
+	"""
+	isPreviewable: Boolean
+
+	"""
+	Deprecated. Use minimumReadMessagesRole and minimumSendMessagesRole instead.
+	"""
+	minimumAllowedRole: RoomRole
+
+	"""
+	Minimum role required to read messages in the room.
+	"""
+	minimumReadMessagesRole: RoomRole
+
+	"""
+	Minimum role required to send messages in the room.
+	"""
+	minimumSendMessagesRole: RoomRole
+
+	"""
+	The name of the room.
+	"""
+	name: String!
+
+	"""
+	The topic for the room.
+	"""
+	topic: String!
+}
+
+input CreateShoutoutInput {
+	channelLogin: String!
+	callerLogin: String!
+	targetLogin: String!
+}
+
+"""
+The input for deleteChatMessage.
+"""
+input DeleteChatMessageInput {
+	"""
+	The channel the message was sent in.
+	"""
+	channelID: ID!
+
+	"""
+	The UUID of the message to be deleted.
+	"""
+	messageID: ID!
+}
+
+input DeleteRoomInput {
+	roomID: ID!
+}
+
+input DeleteRoomMessageInput {
+	messageID: ID!
+	roomID: ID!
+}
+
+"""
+Inputs for the DeleteUserColors mutation.
+"""
+input DeleteUserColorsInput {
+	"""
+	The ID of the user whose creator color is being deleted.
+	"""
+	userID: ID!
+}
+
+input EditRoomMessageInput {
+	message: String!
+	messageID: ID!
+	roomID: ID!
+}
+
+input JoinChannelRoomsInput {
+	channelID: ID!
+}
+
+input LeaveChannelRoomsInput {
+	channelID: ID!
+}
+
+input PinChatMessageInput {
+	channelID: ID!
+	messageID: ID!
+	durationSeconds: Int
+	type: PinChatMessageType!
+}
+
+input RemoveReactionInput {
+	emoteID: ID!
+	entityID: ID!
+}
+
+input SendAnnouncementMessageInput {
+	channelID: ID!
+	message: String!
+	color: AnnouncementMessageColor!
+}
+
+input SendChatMessageInput {
+	channelID: ID!
+	message: String!
+	nonce: String!
+	replyParentMessageID: ID
+}
+
+"""
+Input for sending a chat message through subscriber-only mode with Channel Points.
+"""
+input SendChatMessageThroughSubscriberModeInput {
+	"""
+	The channel the message is being sent to.
+	"""
+	channelID: ID!
+
+	"""
+	The client's perception of the reward's cost.
+	"""
+	cost: Int!
+
+	"""
+	The user's message.
+	"""
+	message: String!
+
+	"""
+	Client-set identifier for the transaction. This ID should be universally unique.
+	"""
+	transactionID: ID!
+}
+
+input SendGifMessageInput {
+	channelID: ID!
+	gifID: String!
+}
+
+"""
+Input for sending a highlighted chat message with Channel Points.
+"""
+input SendHighlightedChatMessageInput {
+	"""
+	The channel the message is being sent to.
+	"""
+	channelID: ID!
+
+	"""
+	The client's perception of the reward's cost.
+	"""
+	cost: Int!
+
+	"""
+	The user's message.
+	"""
+	message: String!
+
+	"""
+	Client-set identifier for the transaction. This ID should be universally unique.
+	"""
+	transactionID: ID!
+}
+
+input SendPinnedChatMessageInput {
+	channelID: ID!
+	messageText: String!
+}
+
+input SendRoomMessageInput {
+	message: String!
+
+	"""
+	Optional nonce which will be included in the pubsub event for this message.
+	"""
+	nonce: String
+	roomID: ID!
+}
+
+"""
+The required input to set a user's chat pause setting.
+"""
+input SetChatPauseSettingInput {
+	"""
+	The desired method for a user to pause chat.
+	"""
+	chatPauseSetting: ChatPauseSetting!
+}
+
+"""
+The required input to set a user's readable chat colors setting.
+"""
+input SetReadableChatColorsEnabledInput {
+	"""
+	Whether readable chat colors should be enabled for the current user.
+	"""
+	isReadableChatColorsEnabled: Boolean!
+}
+
+input UnpinChatMessageInput {
+	id: ID!
+	reason: UnpinChatMessageReason!
+}
+
+input UpdateChatColorInput {
+	"""
+	Named color for normal users (e.g. "Blue"  or "Coral", see https://help.twitch.tv/customer/portal/articles/659095-twitch-chat-and-moderation-commands)
+	or a hex color for Turbo users (e.g. "#001122").
+	"""
+	color: String!
+}
+
+"""
+Possible chat settings modifiable for the channel specified via ChannelID.
+
+NOTE: Subscribers-only chat mode settings are in the UpdateSubscriptionProduct
+mutation.
+"""
+input UpdateChatSettingsInput {
+	"""
+	autoModLevel is an integer from 0-4 representing the level of automoderation of chat
+	0 is off, 4 is the highest level of moderation.
+
+	Deprecated: No longer used.
+	"""
+	autoModLevel: Int
+
+	"""
+	ID of the channel for which chat settings are being updated.
+	"""
+	channelID: String!
+
+	"""
+	chatDelayInMs is the delay before non-mods see a message.
+	"""
+	chatDelayInMs: Int
+
+	"""
+	followersOnlyDurationMinutes is the number of minutes a user must have
+	followed the broadcaster before being able to chat.
+	"""
+	followersOnlyDurationMinutes: Int
+
+	"""
+	hideLinks indicates if links should be deleted from non-mod messages.
+	"""
+	hideLinks: Boolean
+
+	"""
+	isBroadcasterLanguageModeEnabled indicates if the broadcaster requires chat messages to
+	match their language.
+
+	Deprecated: No longer used.
+	"""
+	isBroadcasterLanguageModeEnabled: Boolean
+
+	"""
+	Indicates whether chat is currently enforcing that messages may only contain
+	emotes.
+	"""
+	isEmoteOnlyModeEnabled: Boolean
+
+	"""
+	If isOptedOutOfGlobalBannedWordsList is true, the legacy twitch banned words list will
+	be inserted into automod if the channel has automod enabled.
+
+	Deprecated: No longer used.
+	"""
+	isOptedOutOfGlobalBannedWordsList: Boolean
+
+	"""
+	Indicates whether chat is currently enforcing that messages must be
+	reasonably unique from recent messages. Previously known as "r9k mode".
+	"""
+	isUniqueChatModeEnabled: Boolean
+
+	"""
+	requireVerifiedAccount indicates if users must be verified to chat.
+	"""
+	requireVerifiedAccount: Boolean
+
+	"""
+	A list of chat rules to display to users when joining a chat channel.
+	"""
+	rules: [String!]
+
+	"""
+	The number of seconds a user must wait in between sending chat messages
+	If value is null, slow mode is not enabled.
+	"""
+	slowModeDurationSeconds: Int
+}
+
+input UpdatePinnedChatMessageInput {
+	id: ID!
+	durationSeconds: Int
+}
+
+input UpdateRoomInput {
+	"""
+	Deprecated. Use minimumReadMessagesRole instead.
+	"""
+	isPreviewable: Boolean
+
+	"""
+	Deprecated. Use minimumReadMessagesRole and minimumSendMessagesRole instead.
+	"""
+	minimumAllowedRole: RoomRole
+
+	"""
+	Minimum role required to read messages in the room.
+	"""
+	minimumReadMessagesRole: RoomRole
+
+	"""
+	Minimum role required to send messages in the room.
+	"""
+	minimumSendMessagesRole: RoomRole
+	name: String
+	roomID: ID!
+	topic: String
+}
+
+input UpdateRoomModesInput {
+	"""
+	Turns emotes only mode on or off.
+	"""
+	enableEmotesOnlyMode: Boolean
+
+	"""
+	Turns r9k mode on or off.
+	"""
+	enableR9KMode: Boolean
+
+	"""
+	Turns slow mode on or off.
+	"""
+	enableSlowMode: Boolean
+	roomID: ID!
+
+	"""
+	If slow mode enabled, the number of seconds users must wait between messages.
+	"""
+	slowModeDurationSeconds: Int
+}
+
+input UpdateRoomViewInput {
+	isArchived: Boolean
+	isMuted: Boolean
+	lastReadAt: Time
+	roomID: ID!
+}
+
+"""
+The required input for a UpdateUserColorsInput mutation.
+"""
+input UpdateUserColorsInput {
+	"""
+	The user's primary color hex string (e.g. "FFFFFF").
+	"""
+	primaryColorHex: String!
+
+	"""
+	The ID of the user whose creator colors are being updated.
+	"""
+	userID: ID!
+}
+
+"""
+UseChatNotificationTokenInput is the input required for the UseChatNotificationToken mutation.
+"""
+input UseChatNotificationTokenInput {
+	"""
+	The channel that this token will be used on.
+	"""
+	channelLogin: String!
+
+	"""
+	Whether or not to include user's streak tenure.
+	"""
+	includeStreak: Boolean!
+
+	"""
+	An optional message that will be displayed when this chat token is used.
+	"""
+	message: String
+
+	"""
+	An optional ID of token to be used.
+	"""
+	tokenID: ID
+}

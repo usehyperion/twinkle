@@ -1,0 +1,167 @@
+extend type Query {
+	"""
+	A list of global chat badges.
+	"""
+	badges: [Badge]
+
+	"""
+	Get an emote by ID.
+	"""
+	emote(id: ID!): Emote
+
+	"""
+	Get an emote set by ID.
+	"""
+	emoteSet(id: ID!): EmoteSet
+}
+
+extend type Mutation {
+	"""
+	Assign an emote to a bits tier.
+	"""
+	assignEmoteToBitsTier(input: AssignEmoteToBitsTierInput!): AssignEmoteToBitsTierPayload
+
+	"""
+	Assign an emote to a subscription product.
+	"""
+	assignEmoteToSubscriptionProduct(
+		input: AssignEmoteToSubscriptionProductInput!
+	): AssignEmoteToSubscriptionProductPayload
+
+	"""
+	createArchivedEmote creates an archived emote object, which is not associated
+	with any products, and associates that emote with a set of image assets.
+	"""
+	createArchivedEmote(input: CreateArchivedEmoteInput!): CreateArchivedEmotePayload
+
+	"""
+	createBadgeFlair creates a custom badge flair asset for a creator's channel and specified tier.
+	"""
+	createBadgeFlair(input: CreateBadgeFlairInput!): CreateBadgeFlairPayload
+
+	"""
+	CreateLoyaltyBadge creates a new badge with these settings.
+	"""
+	createLoyaltyBadge(input: CreateLoyaltyBadgeInput!): CreateLoyaltyBadgePayload
+
+	"""
+	createLoyaltyBadgeUploadConfig creates a config with URL to upload the badge image to.
+	"""
+	createLoyaltyBadgeUploadConfig(
+		input: CreateLoyaltyBadgeUploadConfigInput!
+	): CreateLoyaltyBadgeUploadConfigPayload
+
+	"""
+	createStucco allows a user to create a stucco.
+	"""
+	createStucco(input: CreateStuccoInput!): CreateStuccoPayload
+
+	"""
+	createStuccoPack allows the creation a new stucco pack for the channel.
+	"""
+	createStuccoPack(input: CreateStuccoPackInput!): CreateStuccoPackPayload
+
+	"""
+	Deletes a specified emote.
+	"""
+	deleteEmote(input: DeleteEmoteInput!): DeleteEmotePayload
+
+	"""
+	Deletes a Loyalty Badge of a Channel.
+	"""
+	deleteLoyaltyBadge(input: DeleteLoyaltyBadgeInput!): DeleteLoyaltyBadgePayload
+
+	"""
+	Deselect channel badge (default to global badge).
+	"""
+	deselectChannelBadge(input: DeselectChannelBadgeInput!): DeselectChannelBadgePayload
+
+	"""
+	Deselect global badge (default to no badge).
+	"""
+	deselectGlobalBadge: DeselectGlobalBadgePayload
+
+	"""
+	generateAnimatedEmote kicks off the generation of animated .gif assets from a given animation preset and static image ids.
+	The user will be notified of success or failure on pubsub.
+	"""
+	generateAnimatedEmote(input: GenerateAnimatedEmoteInput!): GenerateAnimatedEmotePayload
+
+	"""
+	getEmoteUploadConfig makes a request to mako to get emote upload configuration for a user to upload a new emote with.
+	"""
+	getEmoteUploadConfig(input: GetEmoteUploadConfigInput!): GetEmoteUploadConfigPayload
+
+	"""
+	Publishes a subscription emote to become available with a subscription product.
+	"""
+	publishSubscriptionEmote(input: PublishSubscriptionEmoteInput!): PublishSubscriptionEmotePayload
+
+	"""
+	Remove an emote from its assigned group.
+	"""
+	removeEmoteFromGroup(input: RemoveEmoteFromGroupInput!): RemoveEmoteFromGroupPayload
+
+	"""
+	removeStucco allows the owner of a stucco to remove an inactive stucco from their library.
+	"""
+	removeStucco(input: RemoveStuccoInput!): RemoveStuccoPayload
+
+	"""
+	Select a user's channel badge for a channel.
+	"""
+	selectChannelBadge(input: SelectChannelBadgeInput!): SelectChannelBadgePayload
+
+	"""
+	Select a user's global badge.
+	"""
+	selectGlobalBadge(input: SelectGlobalBadgeInput!): SelectGlobalBadgePayload
+
+	"""
+	setCreatorBadgeFlair updates the channel-wide setting for a user that determines what
+	type of subscriber badge flair is available to eligible subscribers to that channel.
+	"""
+	setCreatorBadgeFlair(input: SetCreatorBadgeFlairInput!): SetCreatorBadgeFlairPayload
+
+	"""
+	Set a user's emote animations UI setting.
+	"""
+	setEmoteAnimationsEnabled(
+		input: SetEmoteAnimationsEnabledInput!
+	): SetEmoteAnimationsEnabledPayload
+
+	"""
+	Set a user's emote animations callout dismissed setting.
+	"""
+	setEmoteAnimationsSettingCalloutDismissed(
+		input: SetEmoteAnimationsSettingCalloutDismissedInput!
+	): SetEmoteAnimationsSettingCalloutDismissedPayload
+
+	"""
+	Submit a new emote prefix for a given channel. Each channel has a single prefix.
+	Submitting more than once overrides the previously set prefix.
+	"""
+	submitEmotePrefix(input: SubmitEmotePrefixInput!): SubmitEmotePrefixPayload
+
+	"""
+	Submit a new emoticon prefix for a given channel. Each channel has a single prefix. Submitting
+	more than once simply overrides the previously set prefix and putting it in a pending state.
+	"""
+	submitEmoticonPrefix(input: SubmitEmoticonPrefixInput!): SubmitEmoticonPrefixPayload
+		@deprecated(reason: "Use 'submitEmotePrefix' instead")
+
+	"""
+	updateEmoteOrders allows a broadcaster to reorder the emotes within the emote groups they own.
+	"""
+	updateEmoteOrders(input: UpdateEmoteOrdersInput!): UpdateEmoteOrdersPayload
+
+	"""
+	updateStucco allows a user to update a stucco (that is currently not active).
+	"""
+	updateStucco(input: UpdateStuccoInput!): UpdateStuccoPayload
+
+	"""
+	updateStuccoPack allows the updating of a channel's stucco pack. (activating stuccos).
+	"""
+	updateStuccoPack(input: UpdateStuccoPackInput!): UpdateStuccoPackPayload
+}

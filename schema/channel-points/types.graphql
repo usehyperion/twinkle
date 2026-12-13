@@ -1,0 +1,2313 @@
+"""
+An error returned from the acknowledgePredictionResult mutation.
+"""
+type AcknowledgePredictionResultError {
+	"""
+	Code describing the error.
+	"""
+	code: AcknowledgePredictionResultErrorCode!
+}
+
+"""
+Payload for acknowledging the results of a Prediction.
+"""
+type AcknowledgePredictionResultPayload {
+	"""
+	If present, there was an error with the request.
+	"""
+	error: AcknowledgePredictionResultError
+
+	"""
+	The acknowledgged Prediction.
+	"""
+	prediction: Prediction
+}
+
+"""
+Archive community goal error.
+"""
+type ArchiveCommunityPointsCommunityGoalError {
+	"""
+	The error code.
+	"""
+	code: ArchiveCommunityPointsCommunityGoalErrorCode!
+}
+
+"""
+Archive community goal payload.
+"""
+type ArchiveCommunityPointsCommunityGoalPayload {
+	"""
+	The error, if any.
+	"""
+	error: ArchiveCommunityPointsCommunityGoalError
+
+	"""
+	The community goal that was archived.
+	"""
+	goal: CommunityPointsCommunityGoal
+}
+
+"""
+An error returned from the cancelPredictionEvent mutation.
+"""
+type CancelPredictionEventError {
+	"""
+	Code describing the error.
+	"""
+	code: CancelPredictionEventErrorCode!
+}
+
+"""
+Payload for canceling a Prediction Evnet.
+"""
+type CancelPredictionEventPayload {
+	"""
+	If present, there was an error with the request.
+	"""
+	error: CancelPredictionEventError
+
+	"""
+	The canceled Prediction Event.
+	"""
+	predictionEvent: PredictionEvent
+}
+
+"""
+Settings dictating how Prediction Events are run on a channel.
+"""
+type ChannelPredictionSettings {
+	"""
+	Whether channel moderators are allowed to create and resolve Prediction Events.
+	"""
+	canModeratorsManagePredictions: Boolean!
+
+	"""
+	Whether the channel is allowed to run Prediction Events at all.
+	"""
+	isEligibleForPredictions: Boolean!
+}
+
+"""
+An error from claiming community points.
+"""
+type ClaimCommunityPointsError {
+	"""
+	An identifier for the error that occurred.
+	"""
+	code: ClaimCommunityPointsErrorCode
+}
+
+"""
+The response from claiming community points.
+"""
+type ClaimCommunityPointsPayload {
+	"""
+	The points claim that was claimed.
+	"""
+	claim: CommunityPointsClaim
+
+	"""
+	The user's point balance in the channel, after the claim.
+	"""
+	currentPoints: Int
+
+	"""
+	An error that occurred while claiming. If there is an error, the claim did not go through.
+	"""
+	error: ClaimCommunityPointsError
+}
+
+"""
+An automatic community points reward.
+"""
+type CommunityPointsAutomaticReward {
+	"""
+	The background color for the reward icon.
+	"""
+	backgroundColor: String
+
+	"""
+	The point cost of this reward.
+	"""
+	cost: Int
+
+	"""
+	The default background color for this reward.
+	"""
+	defaultBackgroundColor: String!
+
+	"""
+	The default point cost of this reward.
+	"""
+	defaultCost: Int!
+
+	"""
+	The default image for this reward.
+	"""
+	defaultImage: CommunityPointsImage!
+
+	"""
+	Time that the global template for this reward was last updated in a way that
+	should show a new content indicator to viewers.
+	"""
+	globallyUpdatedForIndicatorAt: Time!
+
+	"""
+	The unique identifier of this reward in this channel.
+	"""
+	id: ID!
+
+	"""
+	The custom icon for this reward, if any.
+	"""
+	image: CommunityPointsImage
+
+	"""
+	Whether this reward is turned on or off in this channel at the moment.
+	"""
+	isEnabled: Boolean!
+
+	"""
+	Whether only non-subscribers are allowed to redeem this reward in this channel.
+	"""
+	isHiddenForSubs: Boolean!
+
+	"""
+	The lowest the broadcaster is allowed to set the cost of this reward.
+	"""
+	minimumCost: Int!
+
+	"""
+	The type of automatic reward this is.
+	"""
+	type: CommunityPointsAutomaticRewardType!
+
+	"""
+	Time that this reward was last updated for the channel in a way that should show a new content indicator to viewers.
+	Will be null if the channel hasn't made any updates to override the global settings.
+	"""
+	updatedForIndicatorAt: Time
+}
+
+"""
+Information on how points are earned by viewers in a specific channel.
+"""
+type CommunityPointsChannelEarningSettings {
+	"""
+	The average number of points per hour earned by a regular (non-sub) user on this channel.
+	"""
+	averagePointsPerHour: Int!
+
+	"""
+	The average number of points per hour earned by a subscriber on this channel.
+	"""
+	averagePointsPerHourSubscriber: Int!
+		@deprecated(
+			reason: "Front-end messaging will update to display base averagePointsPerHour value and multipliers instead."
+		)
+
+	"""
+	How many points are earned for cheering in a channel.
+	"""
+	cheerPoints: Int!
+
+	"""
+	How many minutes will pass in between bonus claims becoming available.
+	"""
+	claimPeriodMinutes: Int!
+
+	"""
+	How many points are earned for clicking a bonus claim.
+	"""
+	claimPoints: Int!
+
+	"""
+	How many points are earned for following the channel.
+	"""
+	followPoints: Int!
+
+	"""
+	A unique identifier.
+	"""
+	id: ID!
+
+	"""
+	The possible multipliers users can have on earning points.
+	"""
+	multipliers: [CommunityPointsMultiplier!]!
+
+	"""
+	How many minutes must be watched to earn points for passively watching the channel.
+	"""
+	passiveWatchPeriodMinutes: Int!
+
+	"""
+	How many points are earned for passively watching the channel.
+	"""
+	passiveWatchPoints: Int!
+
+	"""
+	How many points are earned for following a raid by the channel.
+	"""
+	raidPoints: Int!
+
+	"""
+	The earning multiplier applied to subscribers to the channel.
+	This multiplier only applies to "watch" and "claim" actions.
+	"""
+	subscriberMultiplier: Float!
+		@deprecated(
+			reason: "This is the T1 specific multipler value, which is now included in multipliers list."
+		)
+
+	"""
+	How many points are earned for gifting a subscription in a channel.
+	"""
+	subscriptionGiftPoints: Int!
+
+	"""
+	How many points are earned for watching consecutive streams.
+	This list will be sorted from shortest duration to longest duration.
+	Watch streaks beyond the longest duration here will be treated the same as watch streaks of the longest duration.
+	"""
+	watchStreakPoints: [CommunityPointsWatchStreakEarningSettings!]!
+}
+
+"""
+Settings for a channel's Community Points.
+"""
+type CommunityPointsChannelSettings {
+	"""
+	Archived community goals for this channel.
+	"""
+	archivedGoals(first: Int = 10, after: Cursor): CommunityPointsCommunityGoalConnection
+
+	"""
+	Automatic rewards for this channel. If no automatic rewards exist, will be an empty array.
+	"""
+	automaticRewards: [CommunityPointsAutomaticReward!]
+
+	"""
+	The default max contribution to a community goal per user per stream.
+	"""
+	communityGoalMaxContributionPerStream: Int!
+
+	"""
+	The default small contribution to a community goal.
+	"""
+	communityGoalSmallContribution: Int!
+
+	"""
+	Single custom reward by the given id for this channel.
+	"""
+	customReward(id: ID!): CommunityPointsCustomReward
+
+	"""
+	Collections of the custom reward templates for this channel.
+	"""
+	customRewardTemplateCollections: [CommunityPointsCustomRewardTemplateCollection!]
+
+	"""
+	Custom rewards for this channel. If no custom rewards exist, will be an empty array.
+	"""
+	customRewards: [CommunityPointsCustomReward!]
+
+	"""
+	The default image for community points.
+	"""
+	defaultImage: CommunityPointsImage!
+
+	"""
+	Properties concerning the user's participation in the Channel Points early access program.
+	"""
+	earlyAccess: CommunityPointsEarlyAccessSettings
+		@deprecated(reason: "Early Access period is over.")
+
+	"""
+	Information on how points are earned by viewers in this channel.
+	"""
+	earning: CommunityPointsChannelEarningSettings
+
+	"""
+	A list of the emote variants (base emote + modifications) that are available for this channel.
+	"""
+	emoteVariants: [CommunityPointsEmoteVariant!]
+
+	"""
+	Non-archived community goals for this channel.
+	"""
+	goals(includeGoalTypes: [CommunityPointsCommunityGoalType!]): [CommunityPointsCommunityGoal!]
+
+	"""
+	The channel's custom community points icon. Null if they have not set an icon.
+	"""
+	image: CommunityPointsImage
+
+	"""
+	Whether the channel is allowed to turn community points on now.
+	"""
+	isAvailable: Boolean!
+
+	"""
+	Whether the channel will be allowed to turn community points on at full public launch.
+	"""
+	isAvailableAtLaunch: Boolean! @deprecated(reason: "Early Access period is over.")
+
+	"""
+	Whether the channel has community points turned on now.
+	"""
+	isEnabled: Boolean!
+
+	"""
+	Whether the channel will have community points turned on at full public launch.
+	"""
+	isEnabledAtLaunch: Boolean! @deprecated(reason: "Early Access period is over.")
+
+	"""
+	The channel's custom community points name. Null if they have not set a name.
+	"""
+	name: String
+
+	"""
+	The amount of points earned for participating in a raid from the channel.
+	"""
+	raidPointAmount: Int! @deprecated(reason: "Should use earning.raidPoints instead")
+
+	"""
+	A list of Smart Costs acknowledgements.
+	"""
+	smartCostsAcknowledgements: [SmartCostsAcknowledgement!]
+
+	"""
+	A summary of information about unfulfilled redemptions of each custom reward.
+	"""
+	summarizedRewards: [CommunityPointsRewardSummary!]
+
+	"""
+	A list of the progress for all ongoing Update Custom Reward Redemption Statuses requests.
+	"""
+	updateCustomRewardRedemptionStatusesProgress: [CommunityPointsUpdateCustomRewardRedemptionStatusesProgress!]
+}
+
+"""
+Points that are available for a user to click to claim in a channel.
+"""
+type CommunityPointsClaim {
+	"""
+	The claim's unique ID.
+	"""
+	id: ID!
+
+	"""
+	The multipliers that will affect this claim.
+	Multipliers start at a base of 1.0, and are additive.
+	Two multipliers of [0.2] and [0.3] will give a final multiplier of 1.5x.
+	"""
+	multipliers: [CommunityPointsMultiplier!]!
+
+	"""
+	The baseline points this claim will grant, before applying multipliers.
+	"""
+	pointsEarnedBaseline: Int!
+
+	"""
+	The total points this claim will grant.
+	"""
+	pointsEarnedTotal: Int!
+}
+
+"""
+Community goal.
+"""
+type CommunityPointsCommunityGoal {
+	"""
+	The amount of community points that this goal needs to succeed.
+	"""
+	amountNeeded: Int!
+
+	"""
+	The background color of this goal. Should be a hex color string, for example "FF0000".
+	"""
+	backgroundColor: String!
+
+	"""
+	The default image of community goals.
+	"""
+	defaultImage: CommunityPointsImage!
+
+	"""
+	The description of this goal.
+	"""
+	description: String
+
+	"""
+	The *initial* duration the streamer set for the goal.
+	Only really used during the UNSTARTED state; once the goal is started
+	the endedAt timestamp is populated (and updated for extended deadlines).
+	"""
+	durationDays: Int!
+
+	"""
+	When the goal ended / will end.
+	"""
+	endedAt: Time
+
+	"""
+	The id of the goal.
+	"""
+	id: ID!
+
+	"""
+	The image of the goal.
+	"""
+	image: CommunityPointsImage
+
+	"""
+	If this goal is available to be contributed to.
+	true when the goal is active and the streamer is live.
+	For MLP, this is just whether the channel is live.
+	"""
+	isInStock: Boolean!
+
+	"""
+	The max per stream, per user contribution limit.
+	"""
+	perStreamUserMaximumContribution: Int!
+
+	"""
+	The total points contributed to this goal.
+	"""
+	pointsContributed: Int!
+
+	"""
+	The small contribution needed to contribute to the goal. Contribution can only be
+	less than this amount if the goal has less than this amount left to complete or if
+	the viewer has less than this amount to be able to contribute.
+	"""
+	smallContribution: Int!
+
+	"""
+	When the goal started.
+	"""
+	startedAt: Time
+
+	"""
+	The current status of this goal.
+	"""
+	status: CommunityPointsCommunityGoalStatus!
+
+	"""
+	The title of this goal.
+	"""
+	title: String!
+
+	"""
+	The type of this goal.
+	"""
+	type: CommunityPointsCommunityGoalType!
+}
+
+"""
+A paginated list of community goals.
+"""
+type CommunityPointsCommunityGoalConnection {
+	"""
+	The list of community goals in this page.
+	"""
+	edges: [CommunityPointsCommunityGoalEdge!]
+
+	"""
+	Information about this page of community goals.
+	"""
+	pageInfo: PageInfo!
+}
+
+"""
+Community goal contribution.
+"""
+type CommunityPointsCommunityGoalContribution {
+	"""
+	The community goal.
+	"""
+	goal: CommunityPointsCommunityGoal!
+
+	"""
+	The amount of user's channel points contributed to this community goal this stream.
+	"""
+	userPointsContributedThisStream: Int!
+}
+
+"""
+A community goal page entry, contains an item and a cursor.
+"""
+type CommunityPointsCommunityGoalEdge {
+	"""
+	Identifies this community goal's position in a connection.
+	"""
+	cursor: Cursor!
+
+	"""
+	The community goal.
+	"""
+	node: CommunityPointsCommunityGoal!
+}
+
+"""
+A custom community points reward on a channel.
+"""
+type CommunityPointsCustomReward {
+	"""
+	The custom background color for this reward. If no background color specified, will be null.
+	"""
+	backgroundColor: String
+
+	"""
+	The cooldown expires at field indidicates when reward will be able to be redeemed after the cooldown is set.
+	This field will only have a value if the global cooldown feature is enabled and has been recently redeemed.
+	"""
+	cooldownExpiresAt: Time
+
+	"""
+	The point cost of this reward.
+	"""
+	cost: Int!
+
+	"""
+	The default image for community points custom rewards.
+	"""
+	defaultImage: CommunityPointsImage!
+
+	"""
+	The most rewards of this type that can be redeemed per the global cooldown.
+	"""
+	globalCooldownSetting: CommunityPointsCustomRewardGlobalCooldownSetting!
+
+	"""
+	Whether this reward has real world value. Null if the broadcaster has not set this field yet.
+	"""
+	hasRealWorldValue: Boolean
+
+	"""
+	The unique identifier for this reward.
+	"""
+	id: ID!
+
+	"""
+	The custom image for this reward. If no image exists, will be null.
+	"""
+	image: CommunityPointsImage
+
+	"""
+	Whether this reward is enabled in this channel at the moment.
+	"""
+	isEnabled: Boolean!
+
+	"""
+	Whether this reward is in stock at the moment.
+	If the reward has already been redeemed the maximum number of times per stream, this will be false.
+	"""
+	isInStock: Boolean!
+
+	"""
+	Whether redemptions of this reward are temporarily paused.
+	"""
+	isPaused: Boolean!
+
+	"""
+	Whether only subscribers are allowed to redeem this reward in this channel.
+	"""
+	isSubOnly: Boolean!
+
+	"""
+	Whether this reward requires users to enter text input.
+	"""
+	isUserInputRequired: Boolean!
+
+	"""
+	The most rewards of this type that can be redeemed per stream.
+	"""
+	maxPerStreamSetting: CommunityPointsCustomRewardMaxPerStreamSetting!
+
+	"""
+	The most rewards of this type that can be redeemed per user per stream.
+	"""
+	maxPerUserPerStreamSetting: CommunityPointsCustomRewardMaxPerUserPerStreamSetting!
+
+	"""
+	The user-facing prompt for this reward. If no prompt exists, will be null.
+	"""
+	prompt: String
+
+	"""
+	The value of redemptions of the reward for the current stream.
+	This field will only have a value if the max per user per stream is enabled and has been recently redeemed.
+	"""
+	redemptionsRedeemedCurrentStream: Int
+
+	"""
+	Whether redemptions for this reward should skip the broadcaster's request queue and get
+	automatically fulfilled.
+	"""
+	shouldRedemptionsSkipRequestQueue: Boolean!
+
+	"""
+	The id for the CustomReward template this reward was created from. Will be null if not created from a template.
+	"""
+	templateID: ID
+
+	"""
+	The short title displayed for this reward.
+	"""
+	title: String!
+
+	"""
+	Time that this reward was last updated in a way that should show a new content indicator to viewers.
+	"""
+	updatedForIndicatorAt: Time!
+}
+
+"""
+Settings for how often a custom reward may be redeemed per stream.
+"""
+type CommunityPointsCustomRewardGlobalCooldownSetting {
+	"""
+	The most rewards of this type that can be redeemed per the global cooldown.
+	"""
+	globalCooldownSeconds: Int!
+
+	"""
+	Whether the cooldown is being enforced.
+	"""
+	isEnabled: Boolean!
+}
+
+"""
+Settings for how often a custom reward may be redeemed per stream.
+"""
+type CommunityPointsCustomRewardMaxPerStreamSetting {
+	"""
+	Whether the maximum is being enforced.
+	"""
+	isEnabled: Boolean!
+
+	"""
+	The most rewards of this type that can be redeemed per stream.
+	"""
+	maxPerStream: Int!
+}
+
+"""
+Settings for how often a custom reward may be redeemed per stream.
+"""
+type CommunityPointsCustomRewardMaxPerUserPerStreamSetting {
+	"""
+	Whether the maximum is being enforced.
+	"""
+	isEnabled: Boolean!
+
+	"""
+	The most rewards of this type that can be redeemed per user per stream.
+	"""
+	maxPerUserPerStream: Int!
+}
+
+"""
+A community points custom reward that has been redeemed in a channel.
+"""
+type CommunityPointsCustomRewardRedemption {
+	"""
+	The unique ID of this redemption.
+	"""
+	id: ID!
+
+	"""
+	The user-provided text input, if it exists.
+	"""
+	input: String
+
+	"""
+	The custom reward that was redeemed.
+	"""
+	reward: CommunityPointsCustomReward
+		@deprecated(reason: "Use the 'rewardID' and 'rewardTitle' fields instead.")
+
+	"""
+	The unique ID of the reward that was redeemed.
+	"""
+	rewardID: ID!
+
+	"""
+	The title of the custom reward that was redeemed, at the time it was redeemed.
+	"""
+	rewardTitle: String!
+
+	"""
+	The status of this redemption.
+	"""
+	status: CommunityPointsCustomRewardRedemptionStatus!
+
+	"""
+	The time that the reward was redeemed at.
+	"""
+	timestamp: Time!
+
+	"""
+	The user that redeemed the reward.
+	"""
+	user: User
+}
+
+"""
+A paginated list of Community Points redemptions, and its metadata.
+Only returns results for logged-in, authorized users, otherwise returns a nil response.
+"""
+type CommunityPointsCustomRewardRedemptionConnection {
+	"""
+	The list of items in this page.
+	"""
+	edges: [CommunityPointsCustomRewardRedemptionEdge!]!
+
+	"""
+	Information about this page of Community Points redemptions.
+	"""
+	pageInfo: PageInfo!
+}
+
+"""
+A page entry, that contains a CommunityPointsCustomRewardRedemption item and a cursor to
+return from the query to allow pagination.
+"""
+type CommunityPointsCustomRewardRedemptionEdge {
+	"""
+	Cursor used for next query.
+	"""
+	cursor: Cursor!
+
+	"""
+	The underlying Community Points redemption.
+	"""
+	node: CommunityPointsCustomRewardRedemption!
+}
+
+"""
+A template used to create a custom reward.
+"""
+type CommunityPointsCustomRewardTemplate {
+	"""
+	The custom background color for a reward created from this template.
+	"""
+	backgroundColor: String!
+
+	"""
+	The point cost for a reward created from this template.
+	"""
+	cost: Int!
+
+	"""
+	The maximum number of redemptions for the reward created from this
+	template that can be redeemed per the global cooldown.
+	"""
+	globalCooldownSetting: CommunityPointsCustomRewardGlobalCooldownSetting!
+
+	"""
+	The unique identifier for this reward template.
+	"""
+	id: ID!
+
+	"""
+	The default image for a reward created from this template.
+	"""
+	image: CommunityPointsImage!
+
+	"""
+	Whether only subscribers are allowed to redeem the reward created
+	from this template.
+	"""
+	isSubOnly: Boolean!
+
+	"""
+	Whether the reward created from this template requires users to enter
+	text input.
+	"""
+	isUserInputRequired: Boolean!
+
+	"""
+	The maximum number of redemptions for the reward created from this
+	template that can be redeemed per stream.
+	"""
+	maxPerStreamSetting: CommunityPointsCustomRewardMaxPerStreamSetting!
+
+	"""
+	The maximum number of redemptions for the reward created from this
+	template that can be redeemed per user per stream.
+	"""
+	maxPerUserPerStreamSetting: CommunityPointsCustomRewardMaxPerUserPerStreamSetting!
+
+	"""
+	The user-facing prompt for the reward created from this template.
+	If no prompt exists, will be null.
+	"""
+	prompt: String
+
+	"""
+	Whether redemptions for the reward created from this template should
+	skip the broadcaster's request queue and get automatically fulfilled.
+	"""
+	shouldRedemptionsSkipRequestQueue: Boolean!
+
+	"""
+	The short title displayed for the reward created from this template.
+	"""
+	title: String!
+}
+
+"""
+A collection of custom reward templates for a category on a channel.
+"""
+type CommunityPointsCustomRewardTemplateCollection {
+	"""
+	The category these templated custom rewards are for.
+	"""
+	category: CommunityPointsCustomRewardTemplateCollectionCategory!
+
+	"""
+	The templated custom rewards.
+	"""
+	customRewardTemplates: [CommunityPointsCustomRewardTemplate!]!
+}
+
+"""
+Custom reward user redemption.
+"""
+type CommunityPointsCustomRewardUserRedemption {
+	"""
+	The custom reward.
+	"""
+	reward: CommunityPointsCustomReward!
+
+	"""
+	The amount of redempetions per user on this reward during the current stream.
+	"""
+	userRedemptionsCurrentStream: Int!
+}
+
+"""
+Properties concerning the user's participation in the Community Points early access program.
+"""
+type CommunityPointsEarlyAccessSettings {
+	"""
+	Whether the user is eligible to sign up for Community Points early access.
+	"""
+	canSignUp: Boolean!
+
+	"""
+	Whether the user has signed up for Community Points early access.
+	"""
+	isSignedUp: Boolean!
+}
+
+"""
+A community points emote.
+"""
+type CommunityPointsEmote {
+	"""
+	The emote's identifier.
+	"""
+	id: ID!
+
+	"""
+	The text token of the emote.
+	"""
+	token: String!
+}
+
+"""
+A community points emote modification.
+"""
+type CommunityPointsEmoteModification {
+	"""
+	The modified emote.
+	"""
+	emote: CommunityPointsEmote!
+
+	"""
+	Time that the modification was last updated globally in a way that should show a new content indicator to viewers.
+	"""
+	globallyUpdatedForIndicatorAt: Time!
+
+	"""
+	The emote modification's identifier.
+	"""
+	id: ID!
+
+	"""
+	The modifier of the emote.
+	"""
+	modifier: CommunityPointsEmoteModifier!
+
+	"""
+	The dark version of the icon to represent the modification made to the emote.
+	"""
+	modifierIconDark: CommunityPointsImage! @deprecated(reason: "Use field in modifier.")
+
+	"""
+	The light version of the icon to represent the modification made to the emote.
+	"""
+	modifierIconLight: CommunityPointsImage! @deprecated(reason: "Use field in modifier.")
+
+	"""
+	The title for the modification.
+	"""
+	title: String! @deprecated(reason: "Use field in modifier.")
+}
+
+"""
+A community points emote modifier.
+"""
+type CommunityPointsEmoteModifier {
+	"""
+	The dark version of the icon to represent a modification made to an emote.
+	"""
+	iconDark: CommunityPointsImage!
+
+	"""
+	The light version of the icon to represent a modification made to an emote.
+	"""
+	iconLight: CommunityPointsImage!
+
+	"""
+	The emote modifier's identifier.
+	"""
+	id: ID!
+
+	"""
+	The title of the modifier.
+	"""
+	title: String!
+}
+
+"""
+A community points emote variant, includes base emote plus modifications.
+"""
+type CommunityPointsEmoteVariant {
+	"""
+	The base emote for this variant.
+	"""
+	emote: CommunityPointsEmote!
+
+	"""
+	The emote variant's identifier.
+	"""
+	id: ID!
+
+	"""
+	Whether community points can be used to unlock the base emote.
+	"""
+	isUnlockable: Boolean!
+
+	"""
+	The modifications available to be unlocked for this emote.
+	"""
+	modifications: [CommunityPointsEmoteModification!]!
+}
+
+"""
+Image URLs of different sizes for community points rewards.
+"""
+type CommunityPointsImage {
+	"""
+	The URL for the small size image.
+	"""
+	url: String!
+
+	"""
+	The URL for the medium size image.
+	"""
+	url2x: String!
+
+	"""
+	The URL for the large size image.
+	"""
+	url4x: String!
+}
+
+"""
+The information required for the client to upload an image for Community Points.
+"""
+type CommunityPointsImageUploadInfo {
+	"""
+	The upload ID.
+	"""
+	uploadID: ID!
+
+	"""
+	The URL to upload to.
+	"""
+	url: String!
+}
+
+"""
+Holds the last time a content type was viewed.
+"""
+type CommunityPointsLastViewedContentByType {
+	"""
+	The type of content that was viewed at the lastViewedAt time.
+	"""
+	contentType: CommunityPointsContentType!
+
+	"""
+	The time at which the contentType was last viewed. Will be null if the content hasn't been viewed.
+	"""
+	lastViewedAt: Time
+}
+
+"""
+Holds the last time a specific piece of content was viewed.
+"""
+type CommunityPointsLastViewedContentByTypeAndID {
+	"""
+	A unique identifier for the piece of content based on the type of content dictated by contentType.
+	"""
+	contentID: ID!
+
+	"""
+	The type of content that was viewed at the lastViewedAt time.
+	"""
+	contentType: CommunityPointsContentType!
+
+	"""
+	The time at which the content was last viewed. Will be null if the content hasn't been viewed.
+	"""
+	lastViewedAt: Time
+}
+
+"""
+Availability of limited earn actions for a viewer in a specific channel.
+"""
+type CommunityPointsLimitedEarnings {
+	"""
+	Timestamp of when points will become available for cheering on the channel.
+	This will be nil if isCheerAvailable is true and can be nil when isCheerAvailable is false
+	indicating that there is not currently a time in the future when it will become available.
+	"""
+	cheerAvailableAt: Time
+
+	"""
+	A unique identifier.
+	"""
+	id: ID!
+
+	"""
+	Can the user cheer to get points on the channel.
+	"""
+	isCheerAvailable: Boolean!
+
+	"""
+	Can the user follow to get points on the channel.
+	"""
+	isFollowAvailable: Boolean!
+
+	"""
+	Can the user gift a subscription in the channel to get points on the channel.
+	"""
+	isSubscriptionGiftAvailable: Boolean!
+
+	"""
+	Timestamp of when points will become available for gifting subscriptions on the channel.
+	This will be nil if isSubscriptionGiftAvailable is true and can be nil when isSubscriptionGiftAvailable is false
+	indicating that there is not currently a time in the future when it will become available.
+	"""
+	subscriptionGiftAvailableAt: Time
+}
+
+"""
+A multiplier affecting the rate of community points earned for a user in a channel.
+"""
+type CommunityPointsMultiplier {
+	"""
+	The multiplying factor being applied.
+	Multipliers start at a base of 1.0, and are additive.
+	Two multipliers of [0.2] and [0.3] will give a final multiplier of 1.5x.
+	"""
+	factor: Float!
+
+	"""
+	The reason that the multiplier is being applied.
+	"""
+	reasonCode: CommunityPointsMultiplierReason!
+}
+
+"""
+Properties relating to a user's community points in a channel.
+"""
+type CommunityPointsProperties {
+	"""
+	Multipliers currently affecting the logged in user's rate of point gaining in this channel.
+	If there are no multipliers active, will be an empty array.
+	"""
+	activeMultipliers: [CommunityPointsMultiplier!]
+
+	"""
+	Points that are available for the user to click to claim in this channel. Null if there are no points available to claim.
+	"""
+	availableClaim: CommunityPointsClaim
+
+	"""
+	The number of community points this user currently has available to use in this channel.
+	"""
+	balance: Int!
+
+	"""
+	Whether the user can redeem rewards on this channel for free.
+	The main example is broadcasters on their own channels.
+	"""
+	canRedeemRewardsForFree: Boolean!
+
+	"""
+	The community goal contributions.
+	"""
+	goalContributions: [CommunityPointsCommunityGoalContribution!]
+
+	"""
+	Timestamps of when the user last viewed the different types of community points content on the channel.
+	"""
+	lastViewedContent: [CommunityPointsLastViewedContentByType!]
+
+	"""
+	Availability of limited earning actions for the user in this channel.
+	"""
+	limitedEarnings: CommunityPointsLimitedEarnings
+
+	"""
+	The custom reward user redemptions for the current live stream.
+	"""
+	userRedemptions: [CommunityPointsCustomRewardUserRedemption!]
+}
+
+"""
+A summary of information about redemptions of a given custom community points reward.
+Only returns results for logged-in, authorized users, otherwise returns a nil response.
+"""
+type CommunityPointsRewardSummary {
+	"""
+	The total number of unfulfilled redemptions of this reward on the channel.
+	"""
+	count: Int!
+
+	"""
+	If the count is at the max, the true count could be any number greater than or equal to the count.
+	Clients should indicate that there could be more redemptions than the number indicates.
+	For example, if count = 100 and isCountAtMaximum = true, clients could show "100+".
+	"""
+	isCountAtMaximum: Boolean!
+
+	"""
+	The reward being summarized.
+	"""
+	node: CommunityPointsCustomReward!
+}
+
+"""
+An error from redeeming an unlock emote Community Points reward.
+"""
+type CommunityPointsUnlockEmoteError {
+	"""
+	The error code.
+	"""
+	code: CommunityPointsUnlockEmoteErrorCode!
+}
+
+"""
+The type representing Community Points Update Custom Reward Redemption Statuses Progress.
+"""
+type CommunityPointsUpdateCustomRewardRedemptionStatusesProgress {
+	"""
+	The channel ID the redemptions are being updated for.
+	"""
+	channelID: ID!
+
+	"""
+	Unique identifier for the progress.
+	"""
+	id: ID!
+
+	"""
+	The method being used to update the custom reward redemption statuses.
+	"""
+	method: CommunityPointsUpdateCustomRewardRedemptionStatusesMethod!
+
+	"""
+	The new status the redemptions are being set to.
+	"""
+	newStatus: CommunityPointsCustomRewardRedemptionStatus!
+
+	"""
+	The number of redemptions that have been processed so far.
+	"""
+	processed: Int!
+
+	"""
+	The reward ID the redemptions being updated are for.
+	Will only be set if method is BY_REWARD.
+	"""
+	rewardID: ID
+
+	"""
+	The total number of redemptions being updated.
+	"""
+	total: Int!
+}
+
+"""
+Properties relating to a user's community points across twitch.
+"""
+type CommunityPointsUserProperties {
+	"""
+	Timestamps of when the user last viewed the different global pieces of content for community points.
+	"""
+	lastViewedContent: [CommunityPointsLastViewedContentByTypeAndID!]
+}
+
+"""
+Settings for how many community points are awarded for a watch streak of a specific duration.
+"""
+type CommunityPointsWatchStreakEarningSettings {
+	"""
+	How many points are awarded for a streak of this length.
+	"""
+	points: Int!
+
+	"""
+	How long of a streak a user has.
+	"""
+	streakLength: Int!
+}
+
+"""
+Contribute community goal error.
+"""
+type ContributeCommunityPointsCommunityGoalError {
+	"""
+	The error code.
+	"""
+	code: ContributeCommunityPointsCommunityGoalErrorCode!
+}
+
+"""
+Contribute community goal payload.
+"""
+type ContributeCommunityPointsCommunityGoalPayload {
+	"""
+	The error, if any.
+	"""
+	error: ContributeCommunityPointsCommunityGoalError
+}
+
+"""
+Create community goal error.
+"""
+type CreateCommunityPointsCommunityGoalError {
+	"""
+	The error code.
+	"""
+	code: CreateCommunityPointsCommunityGoalErrorCode!
+}
+
+"""
+Create community goal payload.
+"""
+type CreateCommunityPointsCommunityGoalPayload {
+	"""
+	The error, if any.
+	"""
+	error: CreateCommunityPointsCommunityGoalError
+
+	"""
+	The community goal that was created.
+	"""
+	goal: CommunityPointsCommunityGoal
+}
+
+"""
+An error from creating a custom Community Points reward in a channel.
+"""
+type CreateCommunityPointsCustomRewardError {
+	"""
+	An identifier for the error that occurred.
+	"""
+	code: CreateCommunityPointsCustomRewardErrorCode!
+
+	"""
+	On TOO_MANY_REWARDS, the most custom rewards a channel can have.
+	"""
+	maxRewards: Int
+}
+
+"""
+The response from creating a custom Community Points reward in a channel.
+"""
+type CreateCommunityPointsCustomRewardPayload {
+	"""
+	An error that occurred while creating a custom Community Points reward in a channel.
+	"""
+	error: CreateCommunityPointsCustomRewardError
+
+	"""
+	The newly created reward.
+	"""
+	reward: CommunityPointsCustomReward
+}
+
+"""
+An error from generating upload info for Community Points images.
+"""
+type CreateCommunityPointsImageUploadInfoError {
+	"""
+	An identifier for the error that occurred.
+	"""
+	code: CreateCommunityPointsImageUploadInfoErrorCode
+}
+
+"""
+The response from generating upload info for Community Points images.
+"""
+type CreateCommunityPointsImageUploadInfoPayload {
+	"""
+	An error that occurred retrieving upload info for Community Points.
+	"""
+	error: CreateCommunityPointsImageUploadInfoError
+
+	"""
+	The upload info (url and upload ID) for the large version of the image.
+	"""
+	uploadInfoLarge: CommunityPointsImageUploadInfo
+
+	"""
+	The upload info (url and upload ID) for the medium version of the image.
+	"""
+	uploadInfoMedium: CommunityPointsImageUploadInfo
+
+	"""
+	The upload info (url and upload ID) for the small version of the image.
+	"""
+	uploadInfoSmall: CommunityPointsImageUploadInfo
+}
+
+"""
+An error returned from the createPredictionEvent mutation.
+"""
+type CreatePredictionEventError {
+	"""
+	Code describing the error.
+	"""
+	code: CreatePredictionEventErrorCode!
+
+	"""
+	If the error code is TOO_MANY_OUTCOMES, this will be the maximum number of Outcomes.
+	"""
+	maxOutcomes: Int
+
+	"""
+	If the error code is INVALID_PREDICTION_WINDOW, this will be the maximum Prediction Window in seconds.
+	"""
+	maxPredictionWindowSeconds: Int
+}
+
+"""
+Payload for creating a prediction event.
+"""
+type CreatePredictionEventPayload {
+	"""
+	If present, there was an error with the request.
+	"""
+	error: CreatePredictionEventError
+
+	"""
+	The created Prediction Event.
+	"""
+	predictionEvent: PredictionEvent
+}
+
+"""
+Delete community goal error.
+"""
+type DeleteCommunityPointsCommunityGoalError {
+	"""
+	The error code.
+	"""
+	code: DeleteCommunityPointsCommunityGoalErrorCode!
+}
+
+"""
+Delete community goal payload.
+"""
+type DeleteCommunityPointsCommunityGoalPayload {
+	"""
+	The error, if any.
+	"""
+	error: DeleteCommunityPointsCommunityGoalError
+
+	"""
+	The community goal that was deleted.
+	"""
+	goal: CommunityPointsCommunityGoal
+}
+
+"""
+An error from deleting a custom Community Points reward in a channel.
+"""
+type DeleteCommunityPointsCustomRewardError {
+	"""
+	An identifier for the error that occurred.
+	"""
+	code: DeleteCommunityPointsCustomRewardErrorCode!
+}
+
+"""
+The response from deleting a custom Community Points reward in a channel.
+"""
+type DeleteCommunityPointsCustomRewardPayload {
+	"""
+	An error that occurred while deleting a custom Community Points reward in a channel.
+	"""
+	error: DeleteCommunityPointsCustomRewardError
+
+	"""
+	The now deleted reward.
+	"""
+	reward: CommunityPointsCustomReward
+}
+
+"""
+The name of an emote modifier and it's abbreviated code.
+"""
+type EmoteModifier {
+	"""
+	The code to use the emote modifier in chat.
+	"""
+	code: String!
+
+	"""
+	The name of the emote modifier.
+	"""
+	name: PermanentEmoteModifier!
+
+	"""
+	Subscription tier associated with modifier (if known and applicable).
+	"""
+	subscriptionTier: SubscriptionSummaryTier
+}
+
+"""
+A set of modifiers that have been set on a tier of emotes for a creator.
+"""
+type EmoteModifierGroupPayload {
+	"""
+	The modifiers that were set.
+	"""
+	modifiers: [PermanentEmoteModifier!]
+
+	"""
+	The product the modifiers were set for.
+	"""
+	product: SubscriptionProduct
+}
+
+"""
+An error returned from the lockPredictionEvent mutation.
+"""
+type LockPredictionEventError {
+	"""
+	Code describing the error.
+	"""
+	code: LockPredictionEventErrorCode!
+}
+
+"""
+Payload from closing a prediciton event to new predictions.
+"""
+type LockPredictionEventPayload {
+	"""
+	If present, there was an error with the request.
+	"""
+	error: LockPredictionEventError
+
+	"""
+	The updated Prediction Event.
+	"""
+	predictionEvent: PredictionEvent
+}
+
+"""
+An error returned from the makePrediction mutation.
+"""
+type MakePredictionError {
+	"""
+	Code describing the error.
+	"""
+	code: MakePredictionErrorCode!
+
+	"""
+	If the error code is MAX_POINTS_PER_EVENT, this will specify how many total points the user is allowed to spend.
+	"""
+	maxPointsPerEvent: Int
+
+	"""
+	If the error code is MAX_POINTS_PER_EVENT, this will specify how many points the user has already spent.
+	"""
+	userPointsSpent: Int
+}
+
+"""
+Payload for making a prediction.
+"""
+type MakePredictionPayload {
+	"""
+	If present, there was an error with the request.
+	"""
+	error: MakePredictionError
+
+	"""
+	The created or updated Prediction.
+	"""
+	prediction: Prediction
+}
+
+"""
+Top contributor to the poll and the community points they contributed.
+"""
+type PollTopCommunityPointsContributor {
+	"""
+	Community Points amount contributed.
+	"""
+	communityPointsAmount: Int!
+
+	"""
+	Top contributor to the poll.
+	"""
+	user: User
+}
+
+"""
+A single Prediction made by a user on a Prediction Event.
+"""
+type Prediction {
+	"""
+	The Event that this Prediction relates to.
+	"""
+	event: PredictionEvent
+
+	"""
+	The unique identifier of the Prediction.
+	"""
+	id: ID!
+
+	"""
+	Whether the Prediction's results have been acknowledged by the user. Null if the Prediction has not been resolved yet.
+	"""
+	isResultAcknowledged: Boolean
+
+	"""
+	The Outcome that was Predicted.
+	"""
+	outcome: PredictionOutcome
+
+	"""
+	The number of points that the user spent on this Prediction.
+	"""
+	points: Int!
+
+	"""
+	The number of points won by the user for this Prediction. Null if the Prediction has not been resolved yet.
+	"""
+	pointsWon: Int
+
+	"""
+	The timestamp of when the user initially made this Prediction.
+	"""
+	predictedAt: Time!
+
+	"""
+	The result of this Prediction. Null if the Prediction has not been resolved or refunded yet.
+	"""
+	result: PredictionResult
+
+	"""
+	The timestamp of when the user most recently updated this Prediction.
+	"""
+	updatedAt: Time!
+
+	"""
+	The user that made this Prediction.
+	"""
+	user: User
+}
+
+"""
+An Event that users can make Predictions on.
+"""
+type PredictionEvent {
+	"""
+	The channel that the Prediction Event belongs to. Null if this is Event is not tied to a channel.
+	"""
+	channel: Channel
+
+	"""
+	The timestamp of when the Event was created.
+	"""
+	createdAt: Time!
+
+	"""
+	The creator of the Event. Null if the Event was created by an automatic process or an admin.
+	"""
+	createdBy: PredictionEventActor
+
+	"""
+	The timestamp of when the Event was resolved or canceled. Null if the Event is not resolved or canceled yet.
+	"""
+	endedAt: Time
+
+	"""
+	The user or extension that resolved or canceled the Event. Null if this was triggered by an automatic process or
+	by an admin, or if the Event is not resolved or canceled yet.
+	"""
+	endedBy: PredictionEventActor
+
+	"""
+	Unique identifier of the Prediction Event.
+	"""
+	id: ID!
+
+	"""
+	The timestamp of when the Event was locked. Null if the Event is still active.
+	"""
+	lockedAt: Time
+
+	"""
+	The user or extension that locked the Event. Null if this was triggered by an automatic process or by an admin,
+	or if the Event is stillactive.
+	"""
+	lockedBy: PredictionEventActor
+
+	"""
+	The Outcomes available for predicting in this Event.
+	"""
+	outcomes: [PredictionOutcome!]!
+
+	"""
+	The length of the prediction window (the duration that the Event accepts predictions) in seconds.
+	"""
+	predictionWindowSeconds: Int!
+
+	"""
+	The relationship between this Prediction Event and the logged in user.
+	"""
+	self: PredictionEventSelfEdge
+
+	"""
+	The current status of the Event.
+	"""
+	status: PredictionEventStatus!
+
+	"""
+	The title of the Event.
+	"""
+	title: String!
+
+	"""
+	The Outcome that ended up being selected as the "correct" Outcome. Null if the Event has not been resolved yet.
+	This Outcome will also be present as one of the outcomes in the "outcomes" field.
+	"""
+	winningOutcome: PredictionOutcome
+}
+
+"""
+Paginated list of Prediction Events for a channel.
+"""
+type PredictionEventConnection {
+	"""
+	The elements in the list.
+	"""
+	edges: [PredictionEventEdge!]!
+
+	"""
+	Information about this page.
+	"""
+	pageInfo: PageInfo!
+}
+
+"""
+Element in a list of Prediction Events.
+"""
+type PredictionEventEdge {
+	"""
+	Opaque cursor describing this edge's position in the paginated list.
+	"""
+	cursor: Cursor!
+
+	"""
+	The Prediction Event.
+	"""
+	node: PredictionEvent!
+}
+
+"""
+The relationship between a Prediction Event and the logged in user.
+"""
+type PredictionEventSelfEdge {
+	"""
+	The user's Prediction on the Event. Null if the user does not have a Prediction on the Event.
+	"""
+	prediction: Prediction
+
+	"""
+	A restriction on the user participating in this Event. Null if there are no
+	restrictions. If non-null, the user can only participate in Spectator Mode.
+	"""
+	restriction: UserPredictionEventRestriction
+}
+
+"""
+A single Outcome that users can choose in a Prediction Event.
+"""
+type PredictionOutcome {
+	"""
+	The color of this Outcome.
+	"""
+	color: PredictionOutcomeColor!
+
+	"""
+	The unique identifier of the Prediction Outcome.
+	"""
+	id: ID!
+
+	"""
+	The title of the Event.
+	"""
+	title: String!
+
+	"""
+	The top predictors (sorted by most points spent) of this Outcome. Empty if no users have predicted this Outcome.
+	"""
+	topPredictors: [Prediction!]!
+
+	"""
+	The total number of points that have been spent predicting this Outcome.
+	"""
+	totalPoints: Int!
+
+	"""
+	The total number of users that have predicted this Outcome.
+	"""
+	totalUsers: Int!
+}
+
+"""
+An error from redeeming a custom Community Points reward in a channel.
+"""
+type RedeemCommunityPointsCustomRewardError {
+	"""
+	An identifier for the error that occurred.
+	"""
+	code: RedeemCommunityPointsCustomRewardErrorCode
+}
+
+"""
+The response from redeeming a custom Community Points reward in a channel.
+"""
+type RedeemCommunityPointsCustomRewardPayload {
+	"""
+	An error that occurred while redeeming a custom Community Points reward in a channel.
+	"""
+	error: RedeemCommunityPointsCustomRewardError
+
+	"""
+	The newly created redemption.
+	"""
+	redemption: CommunityPointsCustomRewardRedemption
+}
+
+"""
+An error returned from the resolvePredictionEvent mutation.
+"""
+type ResolvePredictionEventError {
+	"""
+	Code describing the error.
+	"""
+	code: ResolvePredictionEventErrorCode!
+}
+
+"""
+Payload for resolving a prediciton event.
+"""
+type ResolvePredictionEventPayload {
+	"""
+	If present, there was an error with the request.
+	"""
+	error: ResolvePredictionEventError
+
+	"""
+	The resolved Prediction Event.
+	"""
+	predictionEvent: PredictionEvent
+}
+
+"""
+Possible errors from this mutation.
+"""
+type SetEmoteModifierGroupsError {
+	"""
+	Error code from the mutation.
+	"""
+	code: SetEmoteModifierGroupsErrorCode!
+}
+
+"""
+The result of setting emote modifier groups for a user.
+"""
+type SetEmoteModifierGroupsPayload {
+	"""
+	Error from the mutation if it exists.
+	"""
+	error: SetEmoteModifierGroupsError
+
+	"""
+	The modified emote groups that were set.
+	"""
+	groups: [EmoteModifierGroupPayload!]
+}
+
+"""
+The type representing Community Points Smart Costs Acknowledgements.
+"""
+type SmartCostsAcknowledgement {
+	"""
+	The last acknowledged cost.
+	"""
+	lastAcknowledgedCost: Int!
+
+	"""
+	The type of automatic reward the smart costs acknowledgement is for.
+	"""
+	rewardType: CommunityPointsAutomaticRewardType!
+}
+
+"""
+The response from redeeming the unlock a chosen modified subscriber emote reward.
+"""
+type UnlockChosenModifiedSubscriberEmotePayload {
+	"""
+	The user's new Community Points balance.
+	"""
+	balance: Int
+
+	"""
+	The error that occurred during redemption, if any.
+	"""
+	error: CommunityPointsUnlockEmoteError
+}
+
+"""
+The response from redeeming the unlock a chosen subscriber emote reward.
+"""
+type UnlockChosenSubscriberEmotePayload {
+	"""
+	The user's new Community Points balance.
+	"""
+	balance: Int
+
+	"""
+	The error that occurred during redemption, if any.
+	"""
+	error: CommunityPointsUnlockEmoteError
+}
+
+"""
+The response from redeeming the unlock a random subscriber emote reward.
+"""
+type UnlockRandomSubscriberEmotePayload {
+	"""
+	The user's new Community Points balance.
+	"""
+	balance: Int
+
+	"""
+	The random emote that was unlocked.
+	"""
+	emote: CommunityPointsEmote
+
+	"""
+	The error that occurred during redemption, if any.
+	"""
+	error: CommunityPointsUnlockEmoteError
+}
+
+"""
+An error returned from the updateChannelPredictionSettings mutation.
+"""
+type UpdateChannelPredictionSettingsError {
+	"""
+	Code describing the error.
+	"""
+	code: UpdateChannelPredictionSettingsErrorCode!
+}
+
+"""
+Payload for updating a channel's Prediction Settings.
+"""
+type UpdateChannelPredictionSettingsPayload {
+	"""
+	If present, there was an error with the request.
+	"""
+	error: UpdateChannelPredictionSettingsError
+
+	"""
+	The updated settings.
+	"""
+	settings: ChannelPredictionSettings
+}
+
+"""
+An error from updating an automatic Community Points reward in a channel.
+"""
+type UpdateCommunityPointsAutomaticRewardError {
+	"""
+	An identifier for the error that occurred.
+	"""
+	code: UpdateCommunityPointsAutomaticRewardErrorCode
+
+	"""
+	On COST_TOO_LOW, the minimum cost that can be set.
+	"""
+	minimumCost: Int
+}
+
+"""
+The response from updating an automatic Community Points reward in a channel.
+"""
+type UpdateCommunityPointsAutomaticRewardPayload {
+	"""
+	An error that occurred while updating an automatic Community Points reward in a channel.
+	"""
+	error: UpdateCommunityPointsAutomaticRewardError
+
+	"""
+	The newly updated reward.
+	"""
+	reward: CommunityPointsAutomaticReward
+}
+
+"""
+An error from updating a channel's Community Points channel settings.
+"""
+type UpdateCommunityPointsChannelSettingsError {
+	"""
+	An identifier for the error that occurred.
+	"""
+	code: UpdateCommunityPointsChannelSettingsErrorCode
+}
+
+"""
+The response from updating a channel's Community Points channel settings.
+"""
+type UpdateCommunityPointsChannelSettingsPayload {
+	"""
+	The channel with the newly updated settings.
+	"""
+	channel: Channel
+
+	"""
+	An error that occurred while updating a channel's Community Points channel settings.
+	"""
+	error: UpdateCommunityPointsChannelSettingsError
+}
+
+"""
+Update community goal error.
+"""
+type UpdateCommunityPointsCommunityGoalError {
+	"""
+	The error code.
+	"""
+	code: UpdateCommunityPointsCommunityGoalErrorCode!
+}
+
+"""
+Update community goal payload.
+"""
+type UpdateCommunityPointsCommunityGoalPayload {
+	"""
+	The error, if any.
+	"""
+	error: UpdateCommunityPointsCommunityGoalError
+
+	"""
+	The community goal.
+	"""
+	goal: CommunityPointsCommunityGoal
+}
+
+"""
+An error from updating a custom Community Points reward in a channel.
+"""
+type UpdateCommunityPointsCustomRewardError {
+	"""
+	An identifier for the error that occurred.
+	"""
+	code: UpdateCommunityPointsCustomRewardErrorCode!
+}
+
+"""
+The response from updating a custom Community Points reward in a channel.
+"""
+type UpdateCommunityPointsCustomRewardPayload {
+	"""
+	An error that occurred while updating a custom Community Points reward in a channel.
+	"""
+	error: UpdateCommunityPointsCustomRewardError
+
+	"""
+	The newly updated reward.
+	"""
+	reward: CommunityPointsCustomReward
+}
+
+"""
+An error from acting on a Community Points redemption.
+"""
+type UpdateCommunityPointsCustomRewardRedemptionStatusError {
+	"""
+	An identifier for the error that occurred.
+	"""
+	code: UpdateCommunityPointsCustomRewardRedemptionStatusErrorCode
+}
+
+"""
+The response from acting on all Community Points redemptions for a channel.
+Most of the work is done as an async task and redemption status changes are pushed over pubsub.
+"""
+type UpdateCommunityPointsCustomRewardRedemptionStatusesByChannelPayload {
+	"""
+	An error that occurred while updating the redemption statuses.
+	"""
+	error: UpdateCommunityPointsCustomRewardRedemptionStatusesError
+}
+
+"""
+The response from acting on the Community Points redemptions from the provided list.
+Most of the work is done as an async task and redemption status changes are pushed over pubsub.
+"""
+type UpdateCommunityPointsCustomRewardRedemptionStatusesByRedemptionsPayload {
+	"""
+	An error that occurred while updating the redemption statuses.
+	"""
+	error: UpdateCommunityPointsCustomRewardRedemptionStatusesError
+}
+
+"""
+The response from acting on all Community Points redemptions for a reward.
+Most of the work is done as an async task and redemption status changes are pushed over pubsub.
+"""
+type UpdateCommunityPointsCustomRewardRedemptionStatusesByRewardPayload {
+	"""
+	An error that occurred while updating the redemption statuses.
+	"""
+	error: UpdateCommunityPointsCustomRewardRedemptionStatusesError
+}
+
+"""
+An error from acting on a Community Points redemption.
+"""
+type UpdateCommunityPointsCustomRewardRedemptionStatusesError {
+	"""
+	An identifier for the error that occurred.
+	"""
+	code: UpdateCommunityPointsCustomRewardRedemptionStatusesErrorCode
+}
+
+"""
+The response from acting on a Community Points redemption.
+"""
+type UpdateCommunityPointsCustomRewardRedemptionStatusPayload {
+	"""
+	An error that occurred while updating the redemption status.
+	"""
+	error: UpdateCommunityPointsCustomRewardRedemptionStatusError
+
+	"""
+	The updated redemption.
+	"""
+	redemption: CommunityPointsCustomRewardRedemption
+}
+
+"""
+An error returned when updating a user's enrollment in Community Points early access.
+"""
+type UpdateCommunityPointsEarlyAccessError {
+	"""
+	The error code identifying this error.
+	"""
+	code: UpdateCommunityPointsEarlyAccessErrorCode!
+}
+
+"""
+Returns updated early access status for Community Points.
+"""
+type UpdateCommunityPointsEarlyAccessSettingsPayload {
+	"""
+	The channel whose Early Access preference was updated.
+	"""
+	channel: Channel
+
+	"""
+	Optionally, an error that occurred while attempting to update the user's enrollment status.
+	"""
+	error: UpdateCommunityPointsEarlyAccessError
+}
+
+"""
+An error from updating the last viewed community points content timestamps on a channel.
+"""
+type UpdateCommunityPointsLastViewedContentError {
+	"""
+	An identifier for the error that occurred.
+	"""
+	code: UpdateCommunityPointsLastViewedContentErrorCode
+}
+
+"""
+The response from updating the last viewed community points content timestamps on a channel.
+"""
+type UpdateCommunityPointsLastViewedContentPayload {
+	"""
+	An error that occurred while updating the last viewed content timestamps.
+	"""
+	error: UpdateCommunityPointsLastViewedContentError
+
+	"""
+	The updated last viewed timestamps for a channels content.
+	"""
+	lastViewedChannelContent: [CommunityPointsLastViewedContentByType!]
+
+	"""
+	The updated last viewed timestamps for global content across all of twitch.
+	"""
+	lastViewedGlobalContent: [CommunityPointsLastViewedContentByTypeAndID!]
+}
+
+"""
+An error from updating a Community Points Smart Costs Acknowledgements in a channel.
+"""
+type UpdateCommunityPointsSmartCostsAcknowledgementsError {
+	"""
+	An identifier for the error that occurred.
+	"""
+	code: UpdateCommunityPointsSmartCostsAcknowledgementsErrorCode
+}
+
+"""
+Payload returned after updating Community Points Smart Costs Acknowledgements.
+"""
+type UpdateCommunityPointsSmartCostsAcknowledgementsPayload {
+	"""
+	List of acknowledgements for community points smart costs that were updated.
+	"""
+	acknowledgements: [SmartCostsAcknowledgement!]
+
+	"""
+	An error that occurred while updating a Community Points Smart Costs Acknowledgements in a channel.
+	"""
+	error: UpdateCommunityPointsSmartCostsAcknowledgementsError
+}
+
+"""
+An error returned from the updateUserPredictionSettings mutation.
+"""
+type UpdateUserPredictionSettingsError {
+	"""
+	Code describing the error.
+	"""
+	code: UpdateUserPredictionSettingsErrorCode!
+}
+
+"""
+Payload for updating a user's Prediction Settings.
+"""
+type UpdateUserPredictionSettingsPayload {
+	"""
+	If present, there was an error with the request.
+	"""
+	error: UpdateUserPredictionSettingsError
+
+	"""
+	The updated settings.
+	"""
+	settings: UserPredictionSettings
+}
+
+"""
+Options and preferences for how the user participates in Predictions Events.
+Users can only view their own Predictions Settings.
+"""
+type UserPredictionSettings {
+	"""
+	Whether the user has accepted the latest Predictions Terms of Service.
+	"""
+	hasAcceptedTOS: Boolean!
+
+	"""
+	Whether the user is in a region that is restricted from participation in making predictions.
+	"""
+	isInRestrictedRegion: Boolean
+
+	"""
+	Whether the user has opted to display a temporary chat badge indicating their choices during Predictions Events.
+	"""
+	isTemporaryChatBadgeEnabled: Boolean!
+}
+
+"""
+Statistics concerning how a user has performed when making Predictions in a given channel.
+"""
+type UserPredictionStatistics {
+	"""
+	The total number of events that this user has participated in on this channel.
+	"""
+	eventsTotal: Int!
+
+	"""
+	The number of events that this user has successfully predicted in this channel.
+	"""
+	eventsWon: Int!
+
+	"""
+	The most recent prediction made by this user on this channel. Null if they have not made a Prediction recently.
+	"""
+	mostRecentPrediction: Prediction
+
+	"""
+	The total number of points that this user has spent making predictions in this channel.
+	"""
+	pointsUsed: Int!
+
+	"""
+	The total number of points that this user has won from correct predictions in this channel.
+	"""
+	pointsWon: Int!
+
+	"""
+	The highest number of points that this user has won from a correct prediction in this channel.
+	"""
+	pointsWonMax: Int!
+
+	"""
+	The user's current win-streak in Events on this channel.
+	"""
+	winStreak: Int!
+
+	"""
+	The highest win-streak in Events on this channel the user has ever had.
+	"""
+	winStreakMax: Int!
+}

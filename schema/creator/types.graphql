@@ -1,0 +1,1737 @@
+"""
+ChangelogEntry is an entry that displays new items and notifications in the creator homepage changelog.
+"""
+type ChangelogEntry {
+	"""
+	content is localized text content for the changelog entry.
+	"""
+	content: String!
+
+	"""
+	iconURL is the url for the entry's icon image.
+	"""
+	iconURL: String!
+
+	"""
+	id is a unique human readable slug for the entry e.g. "squad-stream".
+	"""
+	id: ID!
+
+	"""
+	linkText is the text that the linkURL should display.
+	"""
+	linkText: String
+
+	"""
+	linkURL is an optional link for more content for this changelog entry.
+	"""
+	linkURL: String
+
+	"""
+	position is where entry should be located within changelog entries of the same date.
+	"""
+	position: Int!
+
+	"""
+	publishedAt is the timestamp that the changelog entry was published.
+	"""
+	publishedAt: Time
+
+	"""
+	title is the localized title of the changelog entry.
+	"""
+	title: String!
+}
+
+"""
+Channel Analytics in Creator Dashboard.
+"""
+type ChannelAnalytics {
+	"""
+	SubCountSeries in Channel Analytics that shows a user's sub count over time.
+	"""
+	subCountSeries: SubCountSeries
+}
+
+"""
+Analytics around what other content my viewers watch.
+"""
+type ChannelAnalyticsContentOverlap {
+	"""
+	Other channels that my viewers like to watch.
+	"""
+	channels: [ChannelOverlap!]
+
+	"""
+	Games that my viewers like to watch.
+	"""
+	games: [GameOverlap!]
+}
+
+"""
+A view for editing a channel, including panels, layouts, options, etc.
+Includes views like Stream Manager, Twitch Studio, etc.
+"""
+type ChannelDashboardView {
+	"""
+	Panel layout configurations for this view type.
+	"""
+	layouts: [ChannelDashboardLayout!]
+
+	"""
+	Information about the view pertaining to the current channel for the
+	current user, such as how many custom layouts have been used.
+	"""
+	options: ChannelDashboardViewOptions!
+}
+
+"""
+Details about the specific data of a layout type for
+a channel, such as the number of custom layouts available
+for use by the current user.
+"""
+type ChannelDashboardViewOptions {
+	"""
+	Total (maximum) number of custom layouts the user can use for the channel
+	for the specific dashboard view type.
+	"""
+	customLayoutsTotal: Int
+
+	"""
+	Amount of layouts the user has used for the channel for a specific dashboard view type.
+	"""
+	customLayoutsUsed: Int
+}
+
+"""
+A CreatorCampArticle is a represenation of an article from
+https://www.twitch.tv/creatorcamp.
+"""
+type CreatorCampArticle {
+	"""
+	The ID of the article is also a human readable "slug" e.g. "twitch-101".
+	"""
+	id: ID!
+
+	"""
+	The locale associated with this article's translations.
+	"""
+	locale: String!
+
+	"""
+	A URL pointing to an image associated with this article.
+	"""
+	previewImage: String
+
+	"""
+	A short introduction for the article.
+	"""
+	previewText: String
+
+	"""
+	The localized title of the article.
+	"""
+	title: String!
+
+	"""
+	The cannonical location of this article on the CreatorCamp site.
+	"""
+	url: String!
+
+	"""
+	The length of the article's video in seconds.
+	"""
+	videoDurationSeconds: Int
+
+	"""
+	A URL pointing to the embedded video in this article. Most
+	CreatorCamp articles have an assoicated video.
+	"""
+	videoURL: String
+}
+
+"""
+A CreatorCampCategory is a grouping of CreatorCamp articles.
+https://www.twitch.tv/creatorcamp.
+"""
+type CreatorCampCategory {
+	"""
+	A list of CreatorCamp articles in this category.
+	"""
+	articles: [CreatorCampArticle!]!
+
+	"""
+	The ID of the category is also a human-readable "slug" e.g. "learn-the-basics".
+	"""
+	id: ID!
+
+	"""
+	The localized title of the category.
+	"""
+	title: String!
+}
+
+"""
+Creator Dashboard shown in twilight.
+"""
+type CreatorDashboard {
+	"""
+	Channel Analytics query for the Channel Analytics Tab in the Creator Dashboard.
+	"""
+	channelAnalytics: ChannelAnalytics
+}
+
+"""
+Top level Creator Home object, includes data for clusters and panels.
+"""
+type CreatorHome {
+	"""
+	Id for caching.
+	"""
+	id: ID!
+
+	"""
+	Clusters for layout information.
+	"""
+	clusters: [CreatorHomeCluster!]!
+}
+
+"""
+Predefined clusters for creators.
+"""
+type CreatorHomeCluster {
+	"""
+	Unique identifier for the cluster, i.e. "FAR_FROM_AFFILIATE".
+	"""
+	id: ID!
+}
+
+"""
+Creator metrics for the given time period.
+"""
+type CreatorMetricsByInterval {
+	"""
+	Creator metrics aggregated and broken up by the interval length.
+	"""
+	items: [CreatorMetricsByIntervalItem]
+}
+
+"""
+Creator metrics for the given time period.
+"""
+type CreatorMetricsByIntervalItem {
+	"""
+	Ad breaks in seconds for the time period.
+	"""
+	adBreaksInSecondsString: String!
+
+	"""
+	Ad seconds per hour for the time period.
+	"""
+	adSecondsPerHour: Float!
+
+	"""
+	Average viewers for the time period.
+	"""
+	averageViewers: Float!
+
+	"""
+	Clips views for the time period.
+	"""
+	clipViewsString: String!
+
+	"""
+	Clips created for the time period.
+	"""
+	clipsCreatedString: String!
+
+	"""
+	Number of follows for the time period.
+	"""
+	followsString: String!
+
+	"""
+	Host raids percentage for the time period.
+	"""
+	hostRaidsPercentage: Float!
+
+	"""
+	Live views for the time period.
+	"""
+	liveViewsString: String!
+
+	"""
+	Max viewers for the time period.
+	"""
+	maxViewersString: String!
+
+	"""
+	Time streamed (in minutes) for the time period.
+	"""
+	minutesStreamedString: String!
+
+	"""
+	Minutes watched for the time period.
+	"""
+	minutesWatchedString: String!
+
+	"""
+	New subscriptions for the time period.
+	"""
+	newSubscriptionsString: String!
+
+	"""
+	Promotion clicks for the time period.
+	"""
+	promotionClickString: String!
+
+	"""
+	Promotion displays for the time period.
+	"""
+	promotionDisplayString: String!
+
+	"""
+	Starting timestamp for the time period.
+	"""
+	timestamp: Time!
+
+	"""
+	Total chat messages for the time period.
+	"""
+	totalChatMessagesString: String!
+
+	"""
+	Total chatters for the time period.
+	"""
+	totalChattersString: String!
+
+	"""
+	Unique viewers for the time period.
+	"""
+	uniqueViewersString: String!
+}
+
+"""
+Onboarding content and tips that are shown during the streamer onboarding experience.
+"""
+type CreatorOnboardingContent {
+	"""
+	The time when the onboarding content was first shown to the user.
+	"""
+	firstSeenAt: Time
+
+	"""
+	The id of the creator onboarding content.
+	"""
+	id: ID!
+}
+
+"""
+A url to be shared by a creator to gain referrals, and associated metadata.
+"""
+type CreatorReferralLink {
+	"""
+	The body text that will show on social media when the associated url is shared -- og:description.
+	"""
+	description: String!
+
+	"""
+	The ID of the referral link.
+	"""
+	id: ID!
+
+	"""
+	The image that will show on social media when the associated url is shared -- og:image.
+	"""
+	imageURL: String!
+
+	"""
+	The title text that will show on social media when the associated url is shared -- og:title.
+	"""
+	title: String!
+
+	"""
+	The url of the referral link.
+	"""
+	url: String!
+}
+
+"""
+A paginated list of creator referral links.
+"""
+type CreatorReferralLinkConnection {
+	"""
+	The list edges contain CreatorReferralLink with pagination information.
+	"""
+	edges: [CreatorReferralLinkEdge!]!
+
+	"""
+	Information about this page of creator referral links.
+	"""
+	pageInfo: PageInfo!
+}
+
+"""
+An element in a paginated list of creator referral links.
+"""
+type CreatorReferralLinkEdge {
+	"""
+	Cursor represents the position of the current edge/node.
+	"""
+	cursor: Cursor!
+
+	"""
+	Node represents the creator referral link for the current edge.
+	"""
+	node: CreatorReferralLink!
+}
+
+"""
+Contains a reference to the link object and the number of referrals from that link.
+"""
+type CreatorReferralLinkStat {
+	"""
+	The reference to the link that caused the associated number of referrals.
+	"""
+	link: CreatorReferralLink!
+
+	"""
+	The number of referred users for the given link.
+	"""
+	referralCount: Int!
+}
+
+"""
+Contains the statistics summary for creator referral link.
+"""
+type CreatorReferralSummary {
+	"""
+	Average referrals per day in the given date range.
+	"""
+	averageReferrals: Int!
+
+	"""
+	List of data points in the summary.
+	"""
+	days: [CreatorReferralSummaryDay!]!
+
+	"""
+	Total referrals in the given date range.
+	"""
+	totalReferrals: Int!
+
+	"""
+	Trend of the referrals per day in the given date range, when compared to the previous date range of the same length.
+	"""
+	trend: CreatorReferralTrend!
+}
+
+"""
+Each data point contains date and list of links with number of referred users.
+"""
+type CreatorReferralSummaryDay {
+	"""
+	The date for the enclosed data.
+	"""
+	date: Time!
+
+	"""
+	List of CreatorReferralLinkStat objects on the given date.
+	"""
+	linkStats: [CreatorReferralLinkStat!]!
+
+	"""
+	The total number of referred users on the given date.
+	"""
+	referralCountSum: Int!
+}
+
+"""
+Single item of stats for the time series.
+"""
+type CreatorTimeseriesItem {
+	"""
+	Streamed duration (in minutes).
+	"""
+	minutesStreamed: Int
+
+	"""
+	Timestamp of the broken down time series.
+	"""
+	timestamp: Time!
+
+	"""
+	Value at the timestamp.
+	"""
+	value: Float!
+}
+
+"""
+List of timestamp, value metric pairs and total for that metric.
+"""
+type CreatorTimeseriesMetric {
+	"""
+	CreatorTimeseries data (timestamp, value) associated with this metric.
+	"""
+	items: [CreatorTimeseriesItem!]
+
+	"""
+	Total (sum) of all CreatorTimeseriesMetrics values.
+	"""
+	total: Int!
+}
+
+"""
+Metrics within a time frame broken down by granularity.
+This is used for per team stats, per channel stats use "TimeseriesStats".
+"""
+type CreatorTimeseriesMetrics {
+	"""
+	Seconds of ads played per time chunk.
+	"""
+	adBreaksInSeconds: CreatorTimeseriesMetric!
+
+	"""
+	Ad time (in seconds) per hour per time chunk.
+	"""
+	adTimePerHour: CreatorTimeseriesMetric!
+
+	"""
+	Average number of viewers per time chunk.
+	"""
+	averageViewers: CreatorTimeseriesMetric!
+
+	"""
+	Number of chat messages per time chunk.
+	"""
+	chatMessages: CreatorTimeseriesMetric!
+
+	"""
+	Number of clip views per time chunk.
+	"""
+	clipViews: CreatorTimeseriesMetric!
+
+	"""
+	Number of clips created per time chunk.
+	"""
+	clipsCreated: CreatorTimeseriesMetric!
+
+	"""
+	Number of follows during this timestamp.
+	"""
+	follows: CreatorTimeseriesMetric!
+
+	"""
+	Granularity of the time series, default unit is five minutes.
+	"""
+	granularity: Granularity!
+
+	"""
+	Host/Raid viewers per time chunk.
+	"""
+	hostRaidViewers: CreatorTimeseriesMetric!
+
+	"""
+	Live number of views per time chunk.
+	"""
+	liveViews: CreatorTimeseriesMetric!
+
+	"""
+	Max viewers per time chunk.
+	"""
+	maxViewers: CreatorTimeseriesMetric!
+
+	"""
+	Minutes watched per time chunk.
+	"""
+	minutesWatched: CreatorTimeseriesMetric!
+
+	"""
+	Number of subscriptions per time chunk.
+	"""
+	newSubscriptions: CreatorTimeseriesMetric!
+
+	"""
+	Promotion clicks for the time period.
+	"""
+	promotionClick: CreatorTimeseriesMetric!
+
+	"""
+	Promotion displays for the time period.
+	"""
+	promotionDisplay: CreatorTimeseriesMetric!
+
+	"""
+	Time streamed per time chunk.
+	"""
+	timeStreamed: CreatorTimeseriesMetric!
+
+	"""
+	Number of people chatting per time chunk.
+	"""
+	uniqueChatters: CreatorTimeseriesMetric!
+
+	"""
+	Number of unique people watching per time chunk.
+	"""
+	uniqueViewers: CreatorTimeseriesMetric!
+}
+
+"""
+When a user AutoHosts a channel.
+"""
+type DashboardActivityFeedActivityAutoHosting implements DashboardActivityFeedActivity {
+	"""
+	Status of the corresponding alert.
+	"""
+	alertStatus: DashboardActivityFeedActivityAlertStatus
+
+	"""
+	User/Channel who is now AutoHosting the channel.
+	"""
+	host: User
+
+	"""
+	Unique identifier for this AutoHosting action.
+	"""
+	id: ID!
+
+	"""
+	When the host initiated the AutoHosting session.
+	"""
+	timestamp: Time!
+
+	"""
+	Number of viewers from the host channel.
+	"""
+	viewerCount: Int!
+}
+
+"""
+When a user uses Bits for or sends Bits to a channel.
+"""
+type DashboardActivityFeedActivityBitsUsage implements DashboardActivityFeedActivity {
+	"""
+	Status of the corresponding alert.
+	"""
+	alertStatus: DashboardActivityFeedActivityAlertStatus
+
+	"""
+	Bits spent.
+	"""
+	amount: Int!
+
+	"""
+	Unique identifier for this Bits usage.
+	"""
+	id: ID!
+
+	"""
+	Whether the Cheer was anonymized to other users.
+	If true, then `user` is guaranteed to be null.
+	"""
+	isAnonymous: Boolean!
+
+	"""
+	When the Bits were used.
+	"""
+	timestamp: Time!
+
+	"""
+	Bits spender.
+	"""
+	user: User
+}
+
+"""
+When a Boost completes for the given user.
+"""
+type DashboardActivityFeedActivityBoostComplete implements DashboardActivityFeedActivity {
+	"""
+	Status of the corresponding alert.
+	"""
+	alertStatus: DashboardActivityFeedActivityAlertStatus
+
+	"""
+	The progress made toward the goalTarget.
+	"""
+	goalProgress: Int!
+
+	"""
+	The target size for the boost order.
+	"""
+	goalTarget: Int!
+
+	"""
+	Unique identifier for this Boost event.
+	"""
+	id: ID!
+
+	"""
+	The user who purchased the boost order.
+	"""
+	purchaser: User
+
+	"""
+	The number of boosts in the order.
+	"""
+	quantity: Int!
+
+	"""
+	When this Boost event occurred.
+	"""
+	timestamp: Time!
+}
+
+"""
+When a Boost starts for the given user.
+"""
+type DashboardActivityFeedActivityBoostStart implements DashboardActivityFeedActivity {
+	"""
+	Status of the corresponding alert.
+	"""
+	alertStatus: DashboardActivityFeedActivityAlertStatus
+
+	"""
+	The progress made toward the goalTarget.
+	"""
+	goalProgress: Int!
+
+	"""
+	The target size for the boost order.
+	"""
+	goalTarget: Int!
+
+	"""
+	Unique identifier for this Boost event.
+	"""
+	id: ID!
+
+	"""
+	The user who purchased the boost order.
+	"""
+	purchaser: User
+
+	"""
+	The number of boosts in the order.
+	"""
+	quantity: Int!
+
+	"""
+	When this Boost event occurred.
+	"""
+	timestamp: Time!
+}
+
+"""
+When a Celebration event occurs for the given user.
+"""
+type DashboardActivityFeedActivityCelebrationPurchaseEvent implements DashboardActivityFeedActivity {
+	"""
+	Status of the corresponding alert.
+	"""
+	alertStatus: DashboardActivityFeedActivityAlertStatus
+
+	"""
+	The effect used for the celebration.
+	"""
+	effect: CelebrationEffect!
+
+	"""
+	Unique identifier for this Celebration event.
+	"""
+	id: ID!
+
+	"""
+	The intensity of the celebration.
+	"""
+	intensity: CelebrationIntensity!
+
+	"""
+	The user who purchased the celebration.
+	"""
+	purchasingUser: User
+
+	"""
+	When this Celebration event occurred.
+	"""
+	timestamp: Time!
+}
+
+"""
+When a user redeems a community points reward on a channel.
+"""
+type DashboardActivityFeedActivityCommunityPointsReward implements DashboardActivityFeedActivity {
+	"""
+	Status of the corresponding alert.
+	"""
+	alertStatus: DashboardActivityFeedActivityAlertStatus
+
+	"""
+	Unique identifier for this redemption.
+	"""
+	id: ID!
+
+	"""
+	The user that redeemed the reward.
+	"""
+	redeemingUser: User
+
+	"""
+	The redemption object itself.
+	"""
+	redemption: CommunityPointsCustomRewardRedemption
+
+	"""
+	When the reward was redeemed.
+	"""
+	timestamp: Time!
+
+	"""
+	The title of the reward.
+	"""
+	title: String!
+
+	"""
+	The user's text input, if provided.
+	"""
+	userInput: String
+}
+
+"""
+When a user gifts subscriptions to a community for a channel.
+"""
+type DashboardActivityFeedActivityCommunitySubscriptionGifting implements DashboardActivityFeedActivity {
+	"""
+	Status of the corresponding alert.
+	"""
+	alertStatus: DashboardActivityFeedActivityAlertStatus
+
+	"""
+	Total subscriptions gifted by the gifter.
+	"""
+	giftQuantity: Int!
+
+	"""
+	Total number of months the gifted subscription lasts for.
+	"""
+	giftedMonths: Int!
+
+	"""
+	Subscription purchaser & gifter.
+	"""
+	gifter: User
+
+	"""
+	Unique identifier for this gifting action.
+	"""
+	id: ID!
+
+	"""
+	Whether the subscription gifting was anonymized to other users.
+	If true, then `gifter` is guaranteed to be null.
+	"""
+	isAnonymous: Boolean!
+
+	"""
+	Users who received the gift.
+	Maximum count is currently 100.
+	"""
+	recipients: [User!] @deprecated(reason: "Use giftQuantity for total subscriptions")
+
+	"""
+	The gifted subscription's tier.
+	"""
+	tier: SubscriptionTier!
+
+	"""
+	When the subscriptions were gifted.
+	"""
+	timestamp: Time!
+}
+
+"""
+Paginated list of past activities for a channel's Dashboard Activity Feed.
+"""
+type DashboardActivityFeedActivityConnection {
+	"""
+	Activity elements of the list.
+	"""
+	edges: [DashboardActivityFeedActivityEdge!]!
+
+	"""
+	Information about this page.
+	"""
+	pageInfo: PageInfo!
+}
+
+"""
+When a Community Goal ends for the channel.
+"""
+type DashboardActivityFeedActivityCopoGoalEnd implements DashboardActivityFeedActivity {
+	"""
+	Status of the corresponding alert.
+	"""
+	alertStatus: DashboardActivityFeedActivityAlertStatus
+
+	"""
+	The target number of points for the goal that has ended.
+	"""
+	goalAmount: Int!
+
+	"""
+	The id of the goal that has ended.
+	"""
+	goalID: ID!
+
+	"""
+	The current status of the goal that has ended.
+	"""
+	goalStatus: CommunityPointsCommunityGoalStatus!
+
+	"""
+	The title of the goal that has ended.
+	"""
+	goalTitle: String!
+
+	"""
+	The type of the goal that has ended.
+	"""
+	goalType: CommunityPointsCommunityGoalType!
+
+	"""
+	Unique identifier for this goal end event.
+	"""
+	id: ID!
+
+	"""
+	The number of points contributed towards the goal.
+	"""
+	pointsContributed: Int!
+
+	"""
+	The name of the community points on the channel.
+	"""
+	pointsName: String
+
+	"""
+	When this goal end event occurred.
+	"""
+	timestamp: Time!
+}
+
+"""
+When a creator completes a drop quest and a drop can now be claimed by users/viewers.
+"""
+type DashboardActivityFeedActivityDropClaimWindowOpen implements DashboardActivityFeedActivity {
+	"""
+	Status of the corresponding alert.
+	"""
+	alertStatus: DashboardActivityFeedActivityAlertStatus
+
+	"""
+	The community claimable drop which has been activated.
+	"""
+	drop: DropObject!
+
+	"""
+	Unique identifier for this drop activity.
+	"""
+	id: ID!
+
+	"""
+	When the quest was completed.
+	"""
+	timestamp: Time!
+}
+
+"""
+Activity element in a list of past activities of a channel's Dashboard Activity Feed.
+"""
+type DashboardActivityFeedActivityEdge {
+	"""
+	Opaque cursor describing this edge's position in the paginated list.
+	"""
+	cursor: Cursor!
+
+	"""
+	Activity that occurred.
+	"""
+	node: DashboardActivityFeedActivity!
+}
+
+"""
+When a user newly follows or refollows a channel.
+"""
+type DashboardActivityFeedActivityFollowing implements DashboardActivityFeedActivity {
+	"""
+	Status of the corresponding alert.
+	"""
+	alertStatus: DashboardActivityFeedActivityAlertStatus
+
+	"""
+	User who is now following the channel.
+	"""
+	follower: User
+
+	"""
+	Unique identifier for this follow action.
+	"""
+	id: ID!
+
+	"""
+	When the user followed the channel.
+	"""
+	timestamp: Time!
+}
+
+"""
+When a user hosts a channel.
+"""
+type DashboardActivityFeedActivityHosting implements DashboardActivityFeedActivity {
+	"""
+	Status of the corresponding alert.
+	"""
+	alertStatus: DashboardActivityFeedActivityAlertStatus
+
+	"""
+	User/Channel who is now hosting the channel.
+	"""
+	host: User
+
+	"""
+	Unique identifier for this hosting action.
+	"""
+	id: ID!
+
+	"""
+	When the host initiated the hosting session.
+	"""
+	timestamp: Time!
+
+	"""
+	Number of viewers from the host channel.
+	"""
+	viewerCount: Int
+}
+
+"""
+When a HypeTrain event occurs for the given user.
+"""
+type DashboardActivityFeedActivityHypeTrainEvent implements DashboardActivityFeedActivity {
+	"""
+	Status of the corresponding alert.
+	"""
+	alertStatus: DashboardActivityFeedActivityAlertStatus
+
+	"""
+	The highest level completed on this HypeTrain.
+	"""
+	completedLevel: Int
+
+	"""
+	Unique identifier of the Hype Train.
+	"""
+	hypeTrainID: ID!
+
+	"""
+	Unique identifier for this HypeTrain event.
+	"""
+	id: ID!
+
+	"""
+	When this HypeTrain event occurred.
+	"""
+	timestamp: Time!
+
+	"""
+	The total amount of Bits contributed on this HypeTrain.
+	"""
+	totalBitsAmount: Int
+
+	"""
+	The total count of subs and sub gifts contributed on this HypeTrain.
+	"""
+	totalSubsCount: Int
+
+	"""
+	The type of this HypeTrain event.
+	"""
+	type: HypeTrainEventType!
+}
+
+"""
+When a user gifts a single subscription to another individual user for a channel.
+"""
+type DashboardActivityFeedActivityIndividualSubscriptionGifting implements DashboardActivityFeedActivity {
+	"""
+	Status of the corresponding alert.
+	"""
+	alertStatus: DashboardActivityFeedActivityAlertStatus
+
+	"""
+	Total number of months the gifted subscription lasts for.
+	"""
+	giftedMonths: Int!
+
+	"""
+	Subscription purchaser & gifter.
+	"""
+	gifter: User
+
+	"""
+	Unique identifier for this gifting action.
+	"""
+	id: ID!
+
+	"""
+	Whether the subscription gifting was anonymized to other users.
+	If true, then `gifter` is guaranteed to be null.
+	"""
+	isAnonymous: Boolean!
+
+	"""
+	User that received the gift.
+	"""
+	recipient: User
+
+	"""
+	The gifted subscription's tier.
+	"""
+	tier: SubscriptionTier!
+
+	"""
+	When the subscription was gifted.
+	"""
+	timestamp: Time!
+}
+
+"""
+When an ingest session begins.
+Deprecated type: no longer exists in activity feed.
+"""
+type DashboardActivityFeedActivityIngestSessionStarting implements DashboardActivityFeedActivity {
+	"""
+	Status of the corresponding alert.
+	"""
+	alertStatus: DashboardActivityFeedActivityAlertStatus
+		@deprecated(reason: "ingest start has been removed from activity feed")
+
+	"""
+	Unique identifier for the start of this ingest session.
+	"""
+	id: ID! @deprecated(reason: "ingest start has been removed from activity feed")
+
+	"""
+	Start time of the ingest session.
+	"""
+	timestamp: Time! @deprecated(reason: "ingest start has been removed from activity feed")
+}
+
+"""
+When a user resubscribes via Twitch Prime to a channel.
+"""
+type DashboardActivityFeedActivityPrimeResubscribing implements DashboardActivityFeedActivity {
+	"""
+	Status of the corresponding alert.
+	"""
+	alertStatus: DashboardActivityFeedActivityAlertStatus
+
+	"""
+	Duration of the subscription.
+	"""
+	durationMonths: Int!
+
+	"""
+	Unique identifier for the act of renewing the subscription.
+	"""
+	id: ID!
+
+	"""
+	Custom message submitted by the resubscribing user to share in chat.
+	"""
+	message: String @deprecated(reason: "Use messageContent's fragments for enriching the text")
+
+	"""
+	Custom message submitted by the resubscribing user to share in chat.
+	Message is filtered for moderation and emotes are extracted as message fragments.
+	"""
+	messageContent: MessageContent
+
+	"""
+	User who is renewing the subscription.
+	"""
+	resubscriber: User
+
+	"""
+	When the subscription was renewed.
+	"""
+	timestamp: Time!
+}
+
+"""
+When a user subscribes for the first time via Twitch Prime to a channel.
+"""
+type DashboardActivityFeedActivityPrimeSubscribing implements DashboardActivityFeedActivity {
+	"""
+	Status of the corresponding alert.
+	"""
+	alertStatus: DashboardActivityFeedActivityAlertStatus
+
+	"""
+	Unique identifier for the act of subscribing.
+	"""
+	id: ID!
+
+	"""
+	User who made the subscription.
+	"""
+	subscriber: User
+
+	"""
+	When the subscription was made.
+	"""
+	timestamp: Time!
+}
+
+"""
+When a user raids a channel.
+"""
+type DashboardActivityFeedActivityRaiding implements DashboardActivityFeedActivity {
+	"""
+	Status of the corresponding alert.
+	"""
+	alertStatus: DashboardActivityFeedActivityAlertStatus
+
+	"""
+	Unique identifier for this raiding action.
+	"""
+	id: ID!
+
+	"""
+	Number of users who participated in the raid.
+	"""
+	partySize: Int! @deprecated(reason: "Renamed to viewerCount")
+
+	"""
+	User/Channel who is now raiding the channel.
+	"""
+	raider: User
+
+	"""
+	When the raid was initiated.
+	"""
+	timestamp: Time!
+
+	"""
+	Number of users who participated in the raid.
+	"""
+	viewerCount: Int!
+}
+
+"""
+When a user resubscribes (NOT via Twitch Prime) to a channel.
+"""
+type DashboardActivityFeedActivityResubscribing implements DashboardActivityFeedActivity {
+	"""
+	Status of the corresponding alert.
+	"""
+	alertStatus: DashboardActivityFeedActivityAlertStatus
+
+	"""
+	Duration of the subscription.
+	"""
+	durationMonths: Int!
+
+	"""
+	Unique identifier for the act of renewing the subscription.
+	"""
+	id: ID!
+
+	"""
+	Custom message submitted by the resubscribing user to share in chat.
+	"""
+	message: String @deprecated(reason: "Use messageContent's fragments for enriching the text")
+
+	"""
+	Custom message submitted by the resubscribing user to share in chat.
+	Message is filtered for moderation and emotes are extracted as message fragments.
+	"""
+	messageContent: MessageContent
+
+	"""
+	Duration of the multi month subscription.
+	"""
+	multiMonthDuration: Int!
+
+	"""
+	Tenure of the user's current multi month subscription.
+	"""
+	multiMonthTenure: Int!
+
+	"""
+	User who is renewing the subscription.
+	"""
+	resubscriber: User
+
+	"""
+	Subscription tier.
+	"""
+	tier: SubscriptionTier!
+
+	"""
+	When the subscription was renewed.
+	"""
+	timestamp: Time!
+}
+
+"""
+When a user subscribes for the first time (NOT via Twitch Prime) to a channel.
+"""
+type DashboardActivityFeedActivitySubscribing implements DashboardActivityFeedActivity {
+	"""
+	Status of the corresponding alert.
+	"""
+	alertStatus: DashboardActivityFeedActivityAlertStatus
+
+	"""
+	Unique identifier for the act of subscribing.
+	"""
+	id: ID!
+
+	"""
+	Duration of the multi month subscription.
+	"""
+	multiMonthDuration: Int!
+
+	"""
+	Tenure of the user's current multi month subscription.
+	"""
+	multiMonthTenure: Int!
+
+	"""
+	User who made the subscription.
+	"""
+	subscriber: User
+
+	"""
+	Subscription tier.
+	"""
+	tier: SubscriptionTier!
+
+	"""
+	When the subscription was made.
+	"""
+	timestamp: Time!
+}
+
+"""
+Paginated list of past activities for a channel's Dashboard Alert Queue.
+"""
+type DashboardAlertQueueActivityConnection {
+	"""
+	Activity elements of the list.
+	"""
+	edges: [DashboardAlertQueueActivityEdge!]!
+
+	"""
+	Information about this page.
+	"""
+	pageInfo: PageInfo!
+}
+
+"""
+Activity element in a list of past activities of a channel's Dashboard Alert Queue.
+"""
+type DashboardAlertQueueActivityEdge {
+	"""
+	Opaque cursor describing this edge's position in the paginated list.
+	"""
+	cursor: Cursor!
+
+	"""
+	Activity that occurred.
+	"""
+	node: DashboardActivityFeedActivity!
+}
+
+"""
+Preferences of a user controlling the types of dashboard alerts to be published.
+"""
+type DashboardAlertQueuePreferences {
+	"""
+	If true, cannot publish alerts to the user.
+	"""
+	isDNDModeEnabled: Boolean!
+
+	"""
+	When the preferences were last modified.
+	"""
+	lastModified: Time
+
+	"""
+	If true, cannot publish bits alerts to the user.
+	"""
+	shouldHideBits: Boolean!
+
+	"""
+	If true, cannot publish follows alerts to the user.
+	"""
+	shouldHideFollows: Boolean!
+
+	"""
+	If true, cannot publish subscription gift alerts to the user.
+	"""
+	shouldHideGiftSubscriptions: Boolean!
+
+	"""
+	If true, cannot publish hosts alerts to the user.
+	"""
+	shouldHideHosts: Boolean!
+
+	"""
+	If true, cannot publish raids alerts to the user.
+	"""
+	shouldHideRaids: Boolean!
+
+	"""
+	If true, cannot publish regular subscriptions alerts to the user (gift subs are still shown).
+	"""
+	shouldHideSubscriptions: Boolean!
+}
+
+"""
+Analytics associated with go live notification timeseries.
+"""
+type GoLiveNotificationTimeseries {
+	"""
+	Grouping of notification timeseries items with timestamp and engagements.
+	"""
+	items: [GoLiveNotificationTimeseriesItem!]
+
+	"""
+	Sum of all notification engagements for a given date range.
+	"""
+	total: Int!
+}
+
+"""
+Single go live notification timeseries item. Represents day, or week/monthly aggregation.
+"""
+type GoLiveNotificationTimeseriesItem {
+	"""
+	Number of engagements for a single set of go live notifications.
+	"""
+	engagements: Int!
+
+	"""
+	First timestamp for a single set of go live notifications.
+	"""
+	timestamp: Time!
+}
+
+"""
+The result of a readAllCreatorNotifications mutation.
+"""
+type MarkAllCreatorNotificationsAsReadPayload {
+	"""
+	Whether the mutation succeeded.
+	"""
+	hasSucceeded: Boolean
+}
+
+"""
+Milestone is a construct is used within a tournament. For a given threshold, when the user
+cheers at or past this amount, they are able to claim a reward for cheering at this level.
+Rewards can be fulfilled by different platforms.
+Types of milestones:
+- **Global milestone**: for a given threshold, this milestone is reached when cheers from all
+  users on the channel is greater than or equal to the threshold.
+  This unlocks a reward for all users who have cheered.
+- **Individual milestone**: for a given threshold, this milestone is reached when an individual
+  user's total cheers in the channel is greater than or equal to the threshold.
+  This unlocks a reward for the individual user who cheered.
+- **Team milestone**: for a given threshold, this milestone is reached when an individual cheers
+  for a specific team in total is greater than or equal to the threshold.
+  This unlocks a reward for the individual user who cheered.
+
+NOTE: Should have been named CheeringTournamentMilestone.
+"""
+type Milestone {
+	"""
+	End date for when a milestone is no longer active.
+	"""
+	endDate: String! @deprecated
+
+	"""
+	GraphQL ID of the milestone.
+	"""
+	id: ID! @deprecated
+
+	"""
+	Whether the milestone is for prime users only.
+	"""
+	isPrimeOnly: Boolean! @deprecated
+
+	"""
+	The type of milestone this is for. e.g INDIVIDUAL or GLOBAL.
+	"""
+	objectiveTag: String! @deprecated
+
+	"""
+	Threshold that needs to be cheered by an individual to claim reward.
+	"""
+	participationThreshold: Int! @deprecated
+
+	"""
+	The subs that this milestone’s completion requires.
+	"""
+	requiredSubscriptions: [SubscriptionProduct!] @deprecated
+
+	"""
+	The rewards associated with milestones.
+	"""
+	rewards: [TournamentReward!]! @deprecated
+
+	"""
+	Start date for when a milestone is active.
+	"""
+	startDate: String! @deprecated
+
+	"""
+	Threshold that needs to be cheered to claim reward.
+	"""
+	threshold: Int! @deprecated
+}
+
+"""
+SetDashboardAlertQueueActivityStatusError is the error associated with SetDashboardAlertQueueActivityStatus.
+"""
+type SetDashboardAlertQueueActivityStatusError {
+	"""
+	The associated error code.
+	"""
+	code: SetDashboardAlertQueueActivityStatusErrorCode!
+}
+
+"""
+Outputs from the SetDashboardAlertQueueActivityStatus mutation.
+"""
+type SetDashboardAlertQueueActivityStatusPayload {
+	"""
+	The updated activity.
+	"""
+	activity: DashboardActivityFeedActivity
+
+	"""
+	The possible error returned from the service.
+	"""
+	error: SetDashboardAlertQueueActivityStatusError
+}
+
+"""
+SetDashboardAlertQueuePreferenceError is the error associated with SetDashboardAlertQueuePreference.
+"""
+type SetDashboardAlertQueuePreferenceError {
+	"""
+	The associated error code.
+	"""
+	code: SetDashboardAlertQueuePreferenceErrorCode!
+}
+
+"""
+Outputs from the SetDashboardAlertQueuePreference mutation.
+"""
+type SetDashboardAlertQueuePreferencePayload {
+	"""
+	The possible error returned from the service.
+	"""
+	error: SetDashboardAlertQueuePreferenceError
+
+	"""
+	The updated preferences for dashboard alert queue.
+	"""
+	preferences: DashboardAlertQueuePreferences
+}
+
+"""
+Wrapper for errors associated with submitCSATFeedback mutation.
+"""
+type SubmitCSATFeedbackError {
+	"""
+	The code associated with the error from submitCSATFeedback mutation.
+	"""
+	code: SubmitCSATFeedbackErrorCode!
+}
+
+"""
+The result of a submitCSATFeedback mutation.
+"""
+type SubmitCSATFeedbackPayload {
+	"""
+	The error from a failed submitCSATFeedback mutation.
+	"""
+	error: SubmitCSATFeedbackError
+
+	"""
+	The response of the mutation.
+	"""
+	response: SubmitCSATFeedbackResponse
+}
+
+"""
+The response of a successful submitCSATFeedback mutation.
+"""
+type SubmitCSATFeedbackResponse {
+	"""
+	Unique identifier returned in the response.
+	"""
+	guid: ID!
+}
+
+"""
+Single item of stats for the time series.
+"""
+type TimeseriesItem {
+	"""
+	Deprecated: Number of follows during this timestamp.
+	"""
+	follows: Int @deprecated(reason: "Use user.timeseriesStats.follows instead.")
+
+	"""
+	Streamed duration (in minutes).
+	"""
+	minutesStreamed: Int!
+
+	"""
+	Timestamp of the broken down time series.
+	"""
+	timestamp: Time!
+
+	"""
+	Value at the timestamp.
+	"""
+	value: Float!
+}
+
+"""
+Stats within a time frame broken down by granularity.
+This is used for per channel stats, per team stats use "CreatorTimeseriesMetrics".
+"""
+type TimeseriesStats {
+	"""
+	Seconds of ads played per time chunk.
+	"""
+	adBreaksInSeconds: [TimeseriesItem!]
+
+	"""
+	Ad time (in seconds) per hour per time chunk.
+	"""
+	adTimePerHour: [TimeseriesItem!]
+
+	"""
+	Average number of viewers per time chunk.
+	"""
+	averageViewers: [TimeseriesItem!]
+
+	"""
+	Number of chat messages per time chunk.
+	"""
+	chatMessages: [TimeseriesItem!]
+
+	"""
+	Number of clip views per time chunk.
+	"""
+	clipViews: [TimeseriesItem!]
+
+	"""
+	Number of clips created per time chunk.
+	"""
+	clipsCreated: [TimeseriesItem!]
+
+	"""
+	Number of follows during this timestamp.
+	"""
+	follows: [TimeseriesItem!]
+
+	"""
+	Granularity of the time series, default unit is five minutes.
+	"""
+	granularity: Granularity!
+
+	"""
+	Host/Raid viewers per time chunk.
+	"""
+	hostRaidViewers: [TimeseriesItem!]
+
+	"""
+	Deprecated: List of the number of follows within a time period, broken up by granularity.
+	"""
+	items: [TimeseriesItem!]
+		@deprecated(reason: "Use specific metric from user.timeseriesStats instead.")
+
+	"""
+	Live number of views per time chunk.
+	"""
+	liveViews: [TimeseriesItem!]
+
+	"""
+	Max viewers per time chunk.
+	"""
+	maxViewers: [TimeseriesItem!]
+
+	"""
+	Minutes watched per time chunk.
+	"""
+	minutesWatched: [TimeseriesItem!]
+
+	"""
+	Number of subscriptions per time chunk.
+	"""
+	newSubscriptions: [TimeseriesItem!]
+
+	"""
+	Promotion clicks for the time period.
+	"""
+	promotionClick: [TimeseriesItem!]
+
+	"""
+	Promotion displays for the time period.
+	"""
+	promotionDisplay: [TimeseriesItem!]
+
+	"""
+	Time streamed per time chunk.
+	"""
+	timeStreamed: [TimeseriesItem!]
+
+	"""
+	Number of people chatting per time chunk.
+	"""
+	uniqueChatters: [TimeseriesItem!]
+
+	"""
+	Number of unique people watching per time chunk.
+	"""
+	uniqueViewers: [TimeseriesItem!]
+}
+
+"""
+The result of a UpdateChangelogReadTimePayload mutation.
+"""
+type UpdateChangelogReadTimePayload {
+	"""
+	The user whose changelog was marked as read.
+	"""
+	user: User
+}
+
+"""
+The result of an UpdateSeenCreatorOnboardingContent mutation.
+"""
+type UpdateSeenCreatorOnboardingContentPayload {
+	"""
+	The user who viewed onboarding content.
+	"""
+	user: User
+}

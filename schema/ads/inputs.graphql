@@ -1,0 +1,760 @@
+"""
+The context of the Client when the ad request is about to be made.
+"""
+input AdRequestClientContext {
+	"""
+	If the client is in audio only mode.
+	"""
+	isAudioOnly: Boolean!
+
+	"""
+	If the client is in mini theater mode.
+	"""
+	isMiniTheater: Boolean!
+
+	"""
+	If the client is in Picture in Picture mode.
+	"""
+	isPIP: Boolean!
+
+	"""
+	If the client is broadcasting to an external device (i.e. Chromecast, Airplay).
+	"""
+	isUsingExternalPlayback: Boolean!
+
+	"""
+	App that the client is using.
+	"""
+	clientApp: String
+
+	"""
+	Version of the app.
+	"""
+	appVersion: String
+}
+
+"""
+The context of an upcoming ad request.
+"""
+input AdRequestContext {
+	"""
+	The ID generated for the ad Session.
+	"""
+	adSessionID: ID!
+
+	"""
+	The context of the client at the time the ad is requested.
+	"""
+	clientContext: AdRequestClientContext!
+
+	"""
+	The commercial break ID of a channel wide midroll.
+	"""
+	commercialID: ID
+
+	"""
+	The duration of the ad break in seconds.
+	"""
+	duration: Int!
+
+	"""
+	If the requested ad is a viewer level midroll.
+	"""
+	isVLM: Boolean
+
+	"""
+	The context of the player at the time the ad is requested.
+	"""
+	playerContext: AdRequestPlayerContext!
+
+	"""
+	The type of ad request being made.
+	"""
+	rollType: AdrollType!
+
+	"""
+	The game played on the channel.
+	"""
+	game: String
+
+	"""
+	The twitch correlator.
+	"""
+	twitchCorrelator: String
+
+	"""
+	Format of the Ad being requested.
+	"""
+	adFormat: String
+}
+
+"""
+The context of the Player when the ad request is about to be made.
+"""
+input AdRequestPlayerContext {
+	"""
+	The type of content being watched.
+	"""
+	contentType: AdRequestContentType!
+
+	"""
+	If the session was initiated by playing automatically.
+	"""
+	isAutoPlay: Boolean!
+
+	"""
+	The signature for the access token for the current video session.
+	"""
+	nauthSig: String!
+
+	"""
+	The access token for the current video session.
+	"""
+	nauthToken: String!
+
+	"""
+	The ID for the current video session.
+	"""
+	videoSessionID: ID
+
+	"""
+	PlayerSizeMode of the incoming request.
+	"""
+	playerSizeMode: String
+}
+
+"""
+Input required to allocate keys for the bounty.
+"""
+input AllocateKeysForBountyInput {
+	"""
+	Unique Identifier for the bounty.
+	"""
+	bountyID: ID!
+
+	"""
+	UserID that is allocating keys for the bounty.
+	"""
+	userID: ID!
+}
+
+"""
+The chat Call to Action (CTA) that will be created as part of this campaign.
+"""
+input BountyCampaignChatCTAInput {
+	"""
+	The country that the chat CTA is targeted for (represented by ISO 3166-1 alpha-2).
+	"""
+	countryCode: String!
+
+	"""
+	The title for the chat CTA.
+	"""
+	title: String!
+
+	"""
+	The URL for the chat CTA.
+	"""
+	url: String!
+}
+
+"""
+The video that will be created as part of this campaign.
+"""
+input BountyCampaignVideoInput {
+	"""
+	The country that the video is targeted for (represented by ISO 3166-1 alpha-2).
+	"""
+	country: String!
+
+	"""
+	The title of the video.
+	"""
+	title: String!
+
+	"""
+	The URL of the video.
+	"""
+	url: String!
+}
+
+"""
+The required input for a cancelActiveBoostOrdersInput mutation.
+"""
+input CancelActiveBoostOrdersInput {
+	"""
+	The Id of the channel for which we want to cancel boosts.
+	"""
+	channelID: ID!
+}
+
+"""
+CancelBountyInput includes the bounty a user is trying to cancel.
+"""
+input CancelBountyInput {
+	"""
+	Unique Identifier for the bounty.
+	"""
+	bountyID: ID!
+
+	"""
+	Reason that the user canceled the bounty.
+	"""
+	reason: String
+
+	"""
+	UserID of the user that will cancel the bounty.
+	"""
+	userID: ID!
+}
+
+"""
+ClaimBountyInput includes the bounty a user is trying to claim.
+"""
+input ClaimBountyInput {
+	"""
+	Unique Identifier for the bounty campaign.
+	"""
+	bountyCampaignID: ID!
+
+	"""
+	Unique Identifier for the bounty.
+	"""
+	bountyID: ID!
+
+	"""
+	Platform selected by the user to play this bounty's game on.
+	"""
+	platform: String
+
+	"""
+	Region selected by the user for the game key.
+	"""
+	region: String
+
+	"""
+	UserID of the user that will claim the bounty.
+	"""
+	userID: ID!
+}
+
+"""
+ConnectAdIdentityInput accepts a deviceID and other parameters to generate an ad identity for that user.
+"""
+input ConnectAdIdentityInput {
+	"""
+	mobile is an optional field that provides mobile device data.
+	"""
+	mobile: MobileAdIdentityInput
+
+	"""
+	targetDeviceID is the acting device ID.
+	"""
+	targetDeviceID: ID!
+}
+
+"""
+CreateBountyCampaignInput includes the campaign that is being created.
+"""
+input CreateBountyCampaignInput {
+	"""
+	The platforms that the campaign applies to.
+	"""
+	availablePlatforms: [String!]
+
+	"""
+	The list of broadcaster IDs to blacklist (if any) for the campaign.
+	"""
+	blacklistedBroadcasters: [ID!]
+
+	"""
+	Optional box art URL for the campaign.
+	"""
+	boxArtURL: String
+
+	"""
+	The message that will be shown to the broadcaster when they view the campaign.
+	"""
+	broadcasterMessage: String
+
+	"""
+	The multiplier for the broadcaster payout rate.
+	"""
+	broadcasterMultiplier: Float!
+
+	"""
+	The budget for the campaign in cents.
+	"""
+	budgetCents: Int!
+
+	"""
+	The chat Calls to Action for the campaign.
+	"""
+	chatCTAs: [BountyCampaignChatCTAInput!]
+
+	"""
+	The ID of the content that the campaign is related to.
+	"""
+	contentID: ID
+
+	"""
+	Optional cover URL for the campaign.
+	"""
+	coverURL: String
+
+	"""
+	Optional display for the campaign.
+	"""
+	displayName: String
+
+	"""
+	When the campaign will end.
+	"""
+	endAt: Time!
+
+	"""
+	If the campaing is a promotional campaign.
+	"""
+	isPromotionEligible: Boolean
+
+	"""
+	The ID of the organization that the campaign is related to.
+	"""
+	organizationID: ID!
+
+	"""
+	If the campaign should allow any game to be played.
+	"""
+	shouldAllowAllGames: Boolean
+
+	"""
+	The optional name of the sponsor of the campaign.
+	"""
+	sponsor: String
+
+	"""
+	When the campaign will start.
+	"""
+	startAt: Time!
+
+	"""
+	Deprecated. How long the broadcaster needs to stream the sponsored content to complete the bounty (in minutes).
+	"""
+	streamLengthMinutes: Int
+
+	"""
+	How long the broadcaster needs to stream the sponsored content to complete the bounty (in seconds).
+	"""
+	streamLengthSeconds: Int
+
+	"""
+	Flag to target all broadcaters for the campaign.
+	"""
+	targetAllBroadcasters: Boolean
+
+	"""
+	Flag to target all countries for the campaign.
+	"""
+	targetAllCountries: Boolean
+
+	"""
+	Flag to target all games for the campaign.
+	"""
+	targetAllGames: Boolean
+
+	"""
+	The click target of the campaign if it is a promotional campaign.
+	"""
+	targetPromotionalVideoClicks: Int
+
+	"""
+	Flag to target variety broadcaters for the campaign.
+	"""
+	targetVarietyBroadcasters: Boolean
+
+	"""
+	Targeted countries for the campaign (represented by ISO 3166-1 alpha-2).
+	"""
+	targetedCountries: [String!]
+
+	"""
+	Targeted Games (game titles) for the campaign.
+	"""
+	targetedGames: [String!]
+
+	"""
+	The title of the campaign.
+	"""
+	title: String!
+
+	"""
+	The tracking URLs for this campaign.
+	"""
+	trackingPixels: [TrackingPixelInput!]
+
+	"""
+	The type of the campaign.
+	"""
+	type: BountyCampaignType
+
+	"""
+	Deprecated, use videos instead. The URL of the video for this campaign.
+	"""
+	videoURL: String
+
+	"""
+	The video URLS for the campaign.
+	"""
+	videos: [BountyCampaignVideoInput!]
+}
+
+"""
+CreateBountyCampaignUploadConfigInput is the input for create bounty campaign upload configuration.
+"""
+input CreateBountyCampaignUploadConfigInput {
+	"""
+	The ID of the organization that the campaign is related to.
+	"""
+	organizationID: ID!
+
+	"""
+	The image type to be uploaded.
+	"""
+	uploadType: BountyCampaignUploadType!
+}
+
+"""
+Inputs to the createRewardedVideo mutation.
+"""
+input CreateRewardedVideoTokenInput {
+	"""
+	userID requesting the rewarded video token.
+	"""
+	userID: ID!
+}
+
+"""
+MobileAdIdentityInput contains mobile device information.
+"""
+input MobileAdIdentityInput {
+	"""
+	deviceInfo is a MobileAdDeviceInfo contains a certain number of attributes required by TIFA.
+	"""
+	deviceInfo: MobileDeviceInfo!
+
+	"""
+	lmt is limit ad tracking signal read from mobile device.
+	"""
+	lmt: Boolean!
+
+	"""
+	mAID is the mobile ad identifier.
+	"""
+	mAID: ID!
+
+	"""
+	platform is an enum that describes the device platform.
+	"""
+	platform: AdPlatform!
+
+	"""
+	userAgent is a string sent by mobile clients.
+	"""
+	userAgent: String!
+}
+
+"""
+MobileDeviceInfo contains attributes required by TIFA.
+"""
+input MobileDeviceInfo {
+	"""
+	Hardware brand name, ex. samsung.
+	"""
+	make: String!
+
+	"""
+	Hardware model, ex: "Galaxy S10".
+	"""
+	model: String!
+
+	"""
+	Hardware os: ex. "Android".
+	"""
+	os: String!
+
+	"""
+	Os version number.
+	"""
+	osVersion: String!
+}
+
+"""
+The input for recording an ad event.
+"""
+input RecordAdEventInput {
+	"""
+	The ad event name.
+	"""
+	eventName: String!
+
+	"""
+	Ad details JSON encoded as a string.
+	"""
+	eventPayload: String!
+
+	"""
+	The RAd service token used for validation.
+	"""
+	radToken: String!
+}
+
+input RedeemTrueXAdInput {
+	"""
+	args are parameters describing the engagement the user just completed for bits.
+	"""
+	args: String!
+
+	"""
+	signature is a digital signature protecting the integrity of `args`.
+	"""
+	signature: String!
+
+	"""
+	targetID is the `User.id` of the channel where the user is watching the ad.
+	"""
+	targetID: ID
+
+	"""
+	trueXAd is descriptive information about the engagement that was just shown.
+	This information is useful for logging errors on the server-side.
+	"""
+	trueXAd: TrueXAd
+}
+
+"""
+Inputs for running multiplayer ads.
+"""
+input RunMultiplayerAdsInput {
+	"""
+	ID of the channel the ads will run on.
+	"""
+	channelID: ID!
+
+	"""
+	How long the multiplayer ad should run for.
+	"""
+	desiredAdDurationSeconds: Int
+
+	"""
+	The ID of the ad offers to run.
+	"""
+	offerIDs: [ID!]!
+}
+
+"""
+Sets the auto ad density for the channel.
+"""
+input SetAutoAdDensityInput {
+	"""
+	Input for auto ad length seconds.
+	"""
+	autoAdLengthSeconds: Int!
+
+	"""
+	Input for auto ad period minutes.
+	"""
+	autoAdPeriodMinutes: Int!
+
+	"""
+	Input for target ID of channel.
+	"""
+	targetChannelID: ID!
+}
+
+"""
+StartAdInput ...
+"""
+input StartAdInput {
+	"""
+	channelID is the ID of the channel the ad will run on.
+	"""
+	channelID: ID!
+
+	"""
+	lengthSeconds is the requested ad break length in seconds (30s ad, 60s ad, etc).
+	"""
+	lengthSeconds: Int
+}
+
+"""
+StartBountyInput includes the bounty a user is trying to start.
+"""
+input StartBountyInput {
+	"""
+	Unique Identifier for the bounty.
+	"""
+	bountyID: ID!
+
+	"""
+	Title of the stream for the bounty. Must start with #sponsored.
+	"""
+	title: String!
+
+	"""
+	UserID of the user that will start the bounty.
+	"""
+	userID: ID!
+}
+
+"""
+StopBountyInput includes the bounty a user is trying to stop.
+"""
+input StopBountyInput {
+	"""
+	Unique Identifier for the bounty.
+	"""
+	bountyID: ID!
+
+	"""
+	UserID of the user that will stop the bounty.
+	"""
+	userID: ID!
+}
+
+"""
+The tracking pixel that will be created as part of this campaign.
+"""
+input TrackingPixelInput {
+	"""
+	How long a client needs to view the content before firing the pixel.
+	"""
+	timeOffsetSeconds: Int
+
+	"""
+	The type of tracker.
+	"""
+	type: TrackingPixelType
+
+	"""
+	The URL that is requested when the pixel is fired.
+	"""
+	url: String!
+}
+
+"""
+TrueXAd is descriptive information about an engagement that was show for bits.
+Used as input on the redeem trueXAd mutation.
+"""
+input TrueXAd {
+	"""
+	campaignID is the ID of the campaign this ad belongs to.
+	"""
+	campaignID: ID!
+
+	"""
+	creativeID is the ID of the particular ad experience displayed to the user.
+	"""
+	creativeID: ID!
+
+	"""
+	currencyAmount is the suggested amount of "currency" to provide to the user based on this ad.
+	"""
+	currencyAmount: String!
+
+	"""
+	name is the name of the ad campaign.
+	"""
+	name: String!
+}
+
+"""
+Inputs to the updateAdProperties mutation.
+"""
+input UpdateAdPropertiesInput {
+	"""
+	Toggle for disable prerolls for midrolls feature.
+	"""
+	hasDisablePrerollsAbilityEnabled: Boolean
+
+	"""
+	Toggle for disable prerolls for midrolls notifcations.
+	The "Disable Prerolls" product is a way for streamers to disable preroll ads by running midroll ads.
+	The streamer can choose to enable notifications (ie. "Preroll Ads are now disabled for X minutes") for this product.
+	"""
+	hasDisablePrerollsNotificationsEnabled: Boolean
+
+	"""
+	Toggle for enable multiplayer ads for subs.
+	"""
+	isMultiplayerAdsForSubsEnabled: Boolean
+
+	"""
+	User the update belongs to.
+	"""
+	targetUserID: ID!
+}
+
+"""
+The required input for a updateBoostSettings mutation.
+"""
+input UpdateBoostSettingsInput {
+	"""
+	The Id of the channel where we want to update the boost enable/disable settings.
+	"""
+	channelID: ID!
+
+	"""
+	Whether the channel has enabled boost challenges.
+	"""
+	isEarnedEnabled: Boolean
+
+	"""
+	Whether the channel has enabled boosts.
+	"""
+	isEnabled: Boolean
+
+	"""
+	Whether the channel has enabled boosts paid for by the community.
+	"""
+	isPaidEnabled: Boolean
+}
+
+"""
+Inputs for registering a Captcha for WATEB.
+"""
+input VerifyRewardedVideoEligibilityCaptchaInput {
+	"""
+	Whether we authenticated with V1 or V2 Arkose endpoint.
+	"""
+	arkoseEndpointVersion: ArkoseEndpointVersion!
+
+	"""
+	The token response from Arkose to verify.
+	"""
+	sessionToken: String!
+}
+
+"""
+Inputs for voting on an ad poll.
+"""
+input VoteInAdPollInput {
+	"""
+	The id of the choice the vote is casted on in the poll.
+	"""
+	choiceID: ID!
+
+	"""
+	The id of the poll that is being voted in.
+	"""
+	pollID: ID!
+
+	"""
+	The voter id of the voter.
+	"""
+	userID: ID!
+
+	"""
+	The unique id for this vote action.
+	"""
+	voteID: ID!
+}

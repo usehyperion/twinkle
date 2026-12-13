@@ -1,0 +1,299 @@
+extend type Query {
+	"""
+	Get a privacy consent status from a user, e.g. GDPR or CCPA.
+	"""
+	consent(consentSessionID: ID!): Consent
+
+	"""
+	The currently authenticated user.
+	Returns null if the user is not authenticated.
+	"""
+	currentUser: User
+
+	"""
+	Get whether a username is available for registration.
+	"""
+	isUsernameAvailable(username: String!): Boolean
+
+	"""
+	Get the logged in user's available hero assets.
+	"""
+	supportedHeroAssets: [HeroAsset!]!
+
+	"""
+	Get a user by their ID or login.
+	If no ID or login is provided, null is returned.
+	Lookup type can tell the resolver to include all users (inclusing deleted and
+	suspended accounts) on the lookup, defaults to only retrieve active users.
+	"""
+	user(id: ID, login: String, lookupType: UserLookupType = ACTIVE): User
+
+	"""
+	Fetch the user by a specific attribute.
+	"""
+	userByAttribute(input: UserByAttribute!): User
+
+	"""
+	Fetch a user by their ID, or receive a reason indicating
+	why the user could not be retrieved.
+	"""
+	userResultByID(id: ID!): UserResult
+
+	"""
+	Fetch a user by their login, or receive a reason indicating
+	why the user could not be retrieved.
+	"""
+	userResultByLogin(login: String!): UserResult
+
+	"""
+	Get a list of users, either by their logins or by their IDs.
+	"""
+	users(ids: [ID!], logins: [String!]): [User]
+
+	"""
+	Get a verification request given an opaqueID.
+	These are generally email verification requests, but could be phone-numbers in the future.
+	"""
+	verificationRequest(opaqueID: ID!): VerificationRequest
+}
+
+extend type Mutation {
+	"""
+	addBrowserPushSubscription adds a browser push subscription for receiving browser (desktop) push notifications.
+	The client must retrieve the input fields from the browser's push notification API. Client's will
+	call this when the user opts-in. A browser push subscription is tied to a user's browser (device).
+	Twitch will use these push subscriptions to send browser push notifications.
+
+	Spec: https://www.w3.org/TR/push-api/#push-subscription.
+	"""
+	addBrowserPushSubscription(
+		input: AddBrowserPushSubscriptionInput!
+	): AddBrowserPushSubscriptionPayload
+
+	"""
+	addDeviceToken associates a new push notification token to the given user.
+	"""
+	addDeviceToken(input: AddDeviceTokenInput!): AddDeviceTokenPayload
+
+	"""
+	changeUsername allows a user to update their username(login).
+	"""
+	changeUsername(input: ChangeUsernameInput!): ChangeUsernamePayload
+
+	"""
+	deleteDeviceToken deletes a previously added device token by user and device token ID.
+	"""
+	deleteDeviceToken(input: DeleteDeviceTokenInput!): DeleteDeviceTokenPayload
+
+	"""
+	deleteNotification deletes an onsite notification of the authenticated user.
+	"""
+	deleteNotification(input: DeleteNotificationInput!): DeleteNotificationPayload
+
+	"""
+	Disables Two Factor Authentication for a Twitch user. Requires sudo authentication.
+	"""
+	disableTwoFactor(input: DisableTwoFactorInput!): DisableTwoFactorPayload
+
+	"""
+	Allows the current user to disable or permanently delete their own account.
+	"""
+	disableUserAccount(input: DisableUserAccountInput!): DisableUserAccountPayload
+
+	"""
+	equipHeroAssets adds the specified assets to a user's hero.
+	"""
+	equipHeroAssets(input: EquipHeroAssetsInput!): EquipHeroAssetsPayload
+
+	"""
+	generateSecondFactorQRCode generates a new second factor QR code so it can be used to generate OTP for authentication.
+	The mutation requires sudo privilege to be successful.
+	"""
+	generateSecondFactorQRCode(
+		input: GenerateSecondFactorQRCodeInput!
+	): GenerateSecondFactorQRCodePayload
+
+	"""
+	Invalidates authenticated sessions.
+	"""
+	invalidateAuthenticatedSessions(
+		input: InvalidateAuthenticatedSessionsInput!
+	): InvalidateAuthenticatedSessionsPayload
+
+	"""
+	Invalidates an association to an email.
+	"""
+	invalidateEmailAssociation(
+		input: InvalidateEmailAssociationInput!
+	): InvalidateEmailAssociationPayload
+
+	"""
+	Link a single sign-on (SSO) app to a user's account.
+	"""
+	linkSSO(input: LinkSSOInput!): LinkSSOPayload @deprecated(reason: "Service has been shutdown")
+
+	"""
+	ReadAllViewerNotifications marks all viewer notifications as read.
+	"""
+	markAllViewerNotificationsAsRead(
+		input: MarkAllViewerNotificationsAsReadInput
+	): MarkAllViewerNotificationsAsReadPayload
+
+	"""
+	readNotifications sets the read state to true for one or more onsite notifications of the authenticated user.
+	"""
+	readNotifications(input: ReadNotificationsInput!): ReadNotificationsPayload
+
+	"""
+	regenerateVerificationCode generates a new verification code and resends the verification message with the new code.
+	"""
+	regenerateVerificationCode(
+		input: RegenerateVerificationCodeInput!
+	): RegenerateVerificationCodePayload
+
+	"""
+	Starts the registration for second factor authentication for a twitch user. Requires sudo authentication.
+	"""
+	registerTwoFactor(input: RegisterTwoFactorInput!): RegisterTwoFactorPayload
+
+	"""
+	Finishes the registration for second factor authentication for a twitch user. Requires sudo authentication.
+	"""
+	registerTwoFactorConfirmation(
+		input: RegisterTwoFactorConfirmationInput!
+	): RegisterTwoFactorConfirmationPayload
+
+	"""
+	resendVerificationEmail resends a verification email to the current user.
+	"""
+	resendVerificationEmail(input: ResendVerificationEmailInput!): ResendVerificationEmailPayload
+
+	"""
+	resetUsername allows a user to update their flagged username.
+	"""
+	resetUsername(input: ResetUsernameInput!): ResetUsernamePayload
+
+	"""
+	Sets the user's current hero to their profile picture.
+	"""
+	setHeroAsAvatar(input: SetHeroAsAvatarInput!): SetHeroAsAvatarPayload
+
+	"""
+	setNotificationSetting allows a user to set a notification setting.
+	"""
+	setNotificationSetting(input: SetNotificationSettingInput!): SetNotificationSettingPayload
+
+	"""
+	setSessionStatus sets the user's status for this session, which influences how they appear ("online", "idle",
+	"watching SnarfyBobo") to friends and related users. To maintain a session status, setSessionStatus needs to be sent
+	periodically. The amount of time your application should wait between these status heartbeats is included in the
+	response payload.
+	"""
+	setSessionStatus(input: SetSessionStatusInput!): SetSessionStatusPayload
+
+	"""
+	Set user's country of residence.
+	"""
+	setUserResidence(input: SetUserResidenceInput!): SetUserResidencePayload
+
+	"""
+	Unlink an authenticated user's amazon connection.
+	"""
+	unlinkAmazonConnection(input: UnlinkAmazonConnectionInput!): UnlinkAmazonConnectionPayload
+
+	"""
+	Unlink a user's account connection to Riot.
+	"""
+	unlinkRiotConnection(input: UnlinkRiotConnectionInput!): UnlinkRiotConnectionPayload
+
+	"""
+	Unlink an SSO app from a user's account.
+	"""
+	unlinkSSO(input: UnlinkSSOInput!): UnlinkSSOPayload
+		@deprecated(reason: "Service has been shutdown")
+
+	"""
+	unsubscribeEmail unsubscribes a given user from a given email campaign.
+	"""
+	unsubscribeEmail(input: UnsubscribeEmailInput!): UnsubscribeEmailPayload
+
+	"""
+	Update a consent status or create a new consent status.
+	"""
+	updateConsent(input: UpdateConsentInput!): UpdateConsentPayload
+
+	"""
+	Exchanges an LWA token for an Amazon OAuth token.
+	"""
+	updateLWAToken(input: UpdateLWATokenInput!): UpdateLWATokenPayload
+
+	"""
+	Starts the process for associating a phone number to a twitch account. Requires sudo authentication.
+	A one time password (valid for 10 minutes) will be sent via SMS to the phone
+	number provided. The one time password will need to be verified via
+	updatePhoneNumberConfirmation to complete the update.
+	"""
+	updatePhoneNumber(input: UpdatePhoneNumberInput!): UpdatePhoneNumberPayload
+
+	"""
+	Completes the process for associating a phone number to a twitch account. Requires sudo authentication.
+	The one time password issued using updatePhoneNumber will be verified to make sure user contols the phone number.
+	"""
+	updatePhoneNumberConfirmation(
+		input: UpdatePhoneNumberConfirmationInput!
+	): UpdatePhoneNumberConfirmationPayload
+
+	"""
+	updateUser updates a user's displayname, description, email or delete a phone number.
+	"""
+	updateUser(input: UpdateUserInput!): UpdateUserPayload
+
+	"""
+	Set a user's privacy preference for registration date.
+	"""
+	updateUserCreateDateHidden(
+		input: UpdateUserCreateDateHiddenInput!
+	): UpdateUserCreateDateHiddenPayload
+
+	"""
+	Set a user's email reuse field.
+	"""
+	updateUserEmailReusable(input: UpdateUserEmailReusableInput!): UpdateUserEmailReusablePayload
+
+	"""
+	updateUserIsEmailRevertSuccess sets/resets a user's Email revert success flag.
+	"""
+	updateUserIsEmailRevertSuccess(
+		input: UpdateUserIsEmailRevertSuccessInput!
+	): UpdateUserIsEmailRevertSuccessPayload
+
+	"""
+	Changes the user's visibility setting. This is an account-level setting that will cause the user's availability to
+	appear differently to other users, despite what sessions are reporting. See the VisibilityInput enum for details on
+	the effects of each value.
+
+	Because this is an account-level setting, it should only be used in response to the user expressing clear intention
+	to change their visibility. Setting a status for an individual session should be done using setSessionStatus.
+	"""
+	updateVisibility(input: UpdateVisibilityInput!): UpdateVisibilityPayload
+
+	"""
+	validateVerificationCode validates a given code and sets the address to verified if it matches.
+	"""
+	validateVerificationCode(input: ValidateVerificationCodeInput!): ValidateVerificationCodePayload
+
+	"""
+	verifyContactMethod verifies a user contact method from an opaque ID.
+	"""
+	verifyContactMethod(input: VerifyContactMethodInput!): VerifyContactMethodPayload
+
+	"""
+	verifyOneTimePassword verifies a one time password for a user for authentication. Requires sudo authentication.
+	"""
+	verifyOneTimePassword(input: VerifyOneTimePasswordInput!): VerifyOneTimePasswordPayload
+
+	"""
+	viewedNotifications updates when the authenticated user last saw onsite notifications.
+	"""
+	viewedNotifications: ViewedNotificationsPayload
+}

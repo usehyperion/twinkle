@@ -1,0 +1,410 @@
+"""
+CampaignDiscoveryEventType contains the different types of discovery events that campaign objectives can track.
+"""
+enum CampaignDiscoveryEventType {
+	"""
+	An event describing a user's interaction with the command center.
+	"""
+	ENGAGE_COMMAND_CENTER
+
+	"""
+	An event describing a user's interaction with a stream.
+	"""
+	ENGAGE_STREAM
+}
+
+"""
+The type of the campaign.
+"""
+enum CampaignType {
+	"""
+	The default campaign type that allows all drop types but manual_triggers.
+	"""
+	DEFAULT
+
+	"""
+	The manual trigger campaign type only allows for manual trigger type drops.
+	"""
+	MANUAL_TRIGGER_BASED
+}
+
+"""
+The enumerated types of claimables.
+"""
+enum ClaimableType {
+	"""
+	A key code that has a bits amount associated with it.
+	"""
+	BITS_KEY_CODE
+
+	"""
+	A key code that has a subscription to a product associated with it.
+	"""
+	SUBS_KEY_CODE
+
+	"""
+	A key code that has a gift card with monetary value associated with it.
+	"""
+	GIFT_CARD_KEY_CODE
+}
+
+"""
+Possible errors from CreateDropImageUploadURL.
+"""
+enum CreateDropImageUploadURLErrorCode {
+	"""
+	The user does not have permissions to create this type of image for this service.
+	"""
+	USER_UNAUTHORIZED
+
+	"""
+	There was an issue calling a dependency of this call.
+	"""
+	SERVICE_DEPENDENCY_FAILURE
+
+	"""
+	An issue not matching any other specific error code.
+	"""
+	UNKNOWN
+}
+
+"""
+A list of all supported Action types. //To be deprecated.
+"""
+enum DropActionType {
+	"""
+	Returned in case the action type cannot be identified.
+	"""
+	UNKNOWN_ACTION_TYPE @deprecated
+
+	"""
+	Returned in case the action starts a user claim flow.
+	"""
+	USER_CLAIM_FLOW @deprecated
+}
+
+"""
+Possible status of a drops campaign.
+"""
+enum DropCampaignStatus {
+	"""
+	Drop campaign is currently active.
+	"""
+	ACTIVE
+
+	"""
+	The drop campaign is past its end date.
+	"""
+	EXPIRED
+
+	"""
+	The drop campaign is currently in testing mode.
+	"""
+	TEST
+
+	"""
+	The drop campaign is live but not yet past the start date.
+	"""
+	UPCOMING
+
+	"""
+	The drop campaign has been turned off.
+	"""
+	DISABLED
+}
+
+"""
+The operator used to compare the in-game event.
+"""
+enum DropEventConditionOperator {
+	"""
+	An unknown operator, only possible before the drop condition has been set.
+	"""
+	UNKNOWN
+
+	"""
+	Less than.
+	"""
+	SMALLER
+
+	"""
+	Less than or equal.
+	"""
+	SMALLER_EQUAL
+
+	"""
+	Equal.
+	"""
+	EQUAL
+
+	"""
+	Greater than.
+	"""
+	GREATER
+
+	"""
+	Greater than or equal.
+	"""
+	GREATER_EQUAL
+}
+
+"""
+DropImageType is the list of possible uses that an image can have for drops.
+"""
+enum DropImageType {
+	"""
+	Image for telling viewers that drops are available if they link accounts.
+	"""
+	LINK_NOTIFICATION
+
+	"""
+	Image for showing a viewer what item a developer awarded as a drop.
+	"""
+	ITEM
+}
+
+"""
+Status enums for a drop instance.
+"""
+enum DropInstanceEligibilityStatus {
+	"""
+	User can claim all rewards.
+	"""
+	ELIGIBLE_FOR_ALL
+
+	"""
+	User can claim some rewards.
+	"""
+	LIMITED
+
+	"""
+	User can not claim any of the rewards in this drop instance.
+	"""
+	ENTITLEMENT_LIMIT_REACHED
+
+	"""
+	User has already claimed this drop instance.
+	"""
+	DROP_INSTANCE_ALREADY_CLAIMED
+
+	"""
+	The claim duration has expired and user can no longer claim this drop instance.
+	"""
+	EXPIRED
+
+	"""
+	Unknown is returned if a status is returned from the backend that was not expected.
+	"""
+	UNKNOWN
+}
+
+"""
+Availability enum for Drop Rewards.
+"""
+enum DropRewardAvailability {
+	"""
+	User can claim this item.
+	"""
+	AVAILABLE
+
+	"""
+	User has claimed this item already the maximum number of times.
+	"""
+	LIMIT_REACHED
+
+	"""
+	Unknown is returned when an unexpected status is received from the backend.
+	"""
+	UNKNOWN
+}
+
+"""
+The type of drop rule you're creating. Event vs Minutes Watched.
+"""
+enum DropRuleType {
+	"""
+	A drop that is triggered by an in-game event.
+	"""
+	EVENT_BASED
+
+	"""
+	A drop that is granted based on the user's minutes-watched of the drop's game.
+	"""
+	TIME_BASED
+
+	"""
+	A drop that is triggered by an manual triggered event.
+	"""
+	MANUAL_TRIGGER_BASED
+}
+
+"""
+Enum for Drops2 errors.
+"""
+enum DropsErrorCode {
+	"""
+	The error code is unknown.
+	"""
+	UNKNOWN
+
+	"""
+	The user is either not authenticated or not authorized to perform the request.
+	"""
+	UNAUTHORIZED
+
+	"""
+	A request field either was not present or did not meet validation requirements.
+	"""
+	INVALID_ARGUMENT
+
+	"""
+	The drops2 object is not in the right state to perform this operation.
+	"""
+	FAILED_PRECONDITION
+
+	"""
+	The object you wish to query / modify is not found.
+	"""
+	NOT_FOUND
+
+	"""
+	The object you're trying to create, already exists.
+	"""
+	ALREADY_EXISTS
+}
+
+"""
+An enumeration of key batch statuses.
+"""
+enum KeyBatchStatus {
+	"""
+	The key batch is active and keys generated from it can be claimed.
+	"""
+	ACTIVE
+
+	"""
+	The key batch is inactive and keys generated from it cannot be claimed.
+	"""
+	INACTIVE
+
+	"""
+	The key batch is invalid and keys generated from it are invalidated.
+	"""
+	INVALIDATED
+}
+
+"""
+An enumeration of key pool statuses.
+"""
+enum KeyPoolStatus {
+	"""
+	The key pool is active and can generate more key batches.
+	"""
+	ACTIVE
+
+	"""
+	The key pool is inactive and all batches are invalid.
+	"""
+	INACTIVE
+
+	"""
+	The key pool is invalid and new batches cannot be made.
+	"""
+	INVALIDATED
+}
+
+"""
+The possible return status of a drop trigger try on a channel.
+"""
+enum ManuallyTriggerDropResultStatus {
+	"""
+	Returned if the trigger try was successful.
+	"""
+	SUCCESS
+
+	"""
+	Returned if the streamer is not eligible to have the drop triggered on it.
+	"""
+	VERIFICATION_FAILURE
+
+	"""
+	Returned if the drop triggered returned an error for given channel.
+	"""
+	ERROR
+}
+
+"""
+Redeem claimable error status codes.
+"""
+enum RedeemClaimableErrorCode {
+	"""
+	The request has been throttled.
+	"""
+	REQUEST_THROTTLED
+
+	"""
+	The user is not allowed to redeem this key.
+	"""
+	UNAUTHORIZED
+
+	"""
+	The key has already been claimed.
+	"""
+	ALREADY_CLAIMED
+
+	"""
+	Unknown error being returned from service.
+	"""
+	UNKNOWN
+
+	"""
+	Invalid PIN/Claimable.
+	Currently only used for Gift Card PINs.
+	"""
+	INVALID_PIN
+
+	"""
+	PIN already redeemed.
+	Currently only used for Gift Card PINs.
+	"""
+	ALREADY_REDEEMED
+
+	"""
+	User can't redeem due to wallet balance limit
+	Currently only used for Gift Card PINs.
+	"""
+	EXCEEDED_WALLET_BALANCE
+
+	"""
+	Two Factor Auth is required past a certain balance
+	for fraud mitigation. Currently only used for Gift Card PINs.
+	"""
+	TWO_FACTOR_REQUIRED
+
+	"""
+	Unsupported Country of Residence
+	Currently only used for Gift Card PINs.
+	"""
+	INVALID_COUNTRY_OF_RESIDENCE
+
+	"""
+	User excedded redemption velocity limit.
+	Currently only used for Gift Card PINs.
+	"""
+	EXCEEDED_VELOCITY_LIMIT
+}
+
+"""
+Whether the image should be set on a benefit or campaign.
+"""
+enum Scope {
+	"""
+	Image is for a benefit.
+	"""
+	BENEFIT
+
+	"""
+	Image is for a campaign.
+	"""
+	CAMPAIGN
+}
