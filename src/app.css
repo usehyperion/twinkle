@@ -20,6 +20,14 @@
 	--color-accent-wash: rgb(90 63 192 / 0.1);
 	--color-warn: #844b14;
 	--color-warn-wash: rgb(132 75 20 / 0.1);
+	--color-blue: #1b5794;
+	--color-blue-wash: rgb(27 87 148 / 0.1);
+	--color-green: #29602e;
+	--color-green-wash: rgb(41 96 46 / 0.1);
+	--color-red: #a12a32;
+	--color-red-wash: rgb(161 42 50 / 0.1);
+	--color-teal: #0b5e60;
+	--color-teal-wash: rgb(11 94 96 / 0.1);
 	--color-scrim: rgb(18 16 24 / 0.28);
 
 	--font-*: initial;
@@ -110,6 +118,14 @@
 		--color-accent-wash: rgb(167 151 255 / 0.12);
 		--color-warn: #d79a55;
 		--color-warn-wash: rgb(215 154 85 / 0.12);
+		--color-blue: #78a8e6;
+		--color-blue-wash: rgb(120 168 230 / 0.12);
+		--color-green: #7cb980;
+		--color-green-wash: rgb(124 185 128 / 0.12);
+		--color-red: #ec8c8c;
+		--color-red-wash: rgb(236 140 140 / 0.12);
+		--color-teal: #5ab8b8;
+		--color-teal-wash: rgb(90 184 184 / 0.12);
 		--color-scrim: rgb(4 3 8 / 0.6);
 		--shadow-popup: 0 24px 60px -16px rgb(0 0 0 / 0.7);
 		color-scheme: dark;
@@ -388,15 +404,21 @@
 	}
 
 	.twinkleplop .tok {
-		&.keyword,
-		&.type {
+		&.keyword {
 			color: var(--color-accent);
 		}
 
-		&.string,
+		&.type {
+			color: var(--color-blue);
+		}
+
+		&.string {
+			color: var(--color-green);
+		}
+
 		&.number,
 		&.boolean {
-			color: var(--color-ink-muted);
+			color: var(--color-red);
 		}
 
 		&.comment {
@@ -409,9 +431,12 @@
 			color: var(--color-ink-faint);
 		}
 
-		&.variable,
-		&.parameter {
+		&.variable {
 			color: var(--color-warn);
+		}
+
+		&.parameter {
+			color: var(--color-teal);
 		}
 	}
 }

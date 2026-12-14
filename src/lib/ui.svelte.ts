@@ -53,6 +53,7 @@ export class Ui {
 		}
 
 		this.#navRequested = true;
+
 		void fetch("/nav.json")
 			.then((r) => r.json())
 			.then((domains: NavDomain[]) => (this.domains = domains));

@@ -27,6 +27,7 @@ export function starLuminance(x: number, y: number, { spike, reach }: StarShape)
 		0.35 *
 		(Math.exp(-Math.abs(u) / (spike * 0.8)) * Math.exp(-Math.abs(v) / (reach * 0.35)) +
 			Math.exp(-Math.abs(v) / (spike * 0.8)) * Math.exp(-Math.abs(u) / (reach * 0.35)));
+
 	return Math.min(1, core + glow + cross + diag);
 }
 

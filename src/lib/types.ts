@@ -18,6 +18,15 @@ export const KIND_GLYPH: Record<TypeKind, string> = {
 	scalar: "S",
 };
 
+export const KIND_TONE: Record<TypeKind, string> = {
+	object: "bg-blue-wash text-blue",
+	input: "bg-teal-wash text-teal",
+	enum: "bg-warn-wash text-warn",
+	interface: "bg-red-wash text-red",
+	union: "bg-green-wash text-green",
+	scalar: "bg-sunk text-ink-faint",
+};
+
 export interface ArgInfo {
 	name: string;
 	type: string;

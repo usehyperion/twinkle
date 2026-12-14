@@ -24,11 +24,9 @@
 		<span class="min-w-0 wrap-anywhere">
 			<a class="font-medium hover:underline" href="#{id}">{field.name}</a
 			>{#if field.args.length}
-				<span class="text-ink-faint">(</span>
-				<span class="text-detail text-ink-faint">
+				<span class="text-ink-faint">(</span><span class="text-detail text-ink-faint">
 					{field.args.length === 1 ? field.args[0]!.name : `${field.args.length} args`}
-				</span>
-				<span class="text-ink-faint">)</span>
+				</span><span class="text-ink-faint">)</span>
 			{/if}<span class="text-ink-faint">:</span>
 
 			<TypeRef type={field.type} named={field.named} />

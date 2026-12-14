@@ -10,7 +10,7 @@
 	import type { NavDomain } from "#lib/types.ts";
 	import { DOMAINS } from "#lib/domains.ts";
 	import { copyText, REPO, SITE, toggleSidebar } from "#lib/site.ts";
-	import { KIND_GLYPH, KIND_LABEL } from "#lib/types.ts";
+	import { KIND_GLYPH, KIND_LABEL, KIND_TONE } from "#lib/types.ts";
 	import { getUi } from "#lib/ui.svelte.ts";
 
 	import DitherMark from "./DitherMark.svelte";
@@ -182,7 +182,10 @@
 								aria-current={ariaCurrent(`/reference/${type.name}`)}
 							>
 								<span
-									class="w-3.5 shrink-0 text-center font-mono text-[0.6875rem] text-ink-faint"
+									class={[
+										"inline-grid size-4 shrink-0 place-items-center rounded-tag font-mono text-[0.625rem] leading-none font-medium",
+										KIND_TONE[type.kind],
+									]}
 									title={KIND_LABEL[type.kind]}>{KIND_GLYPH[type.kind]}</span
 								>
 								<span class="truncate font-mono text-detail">{type.name}</span>

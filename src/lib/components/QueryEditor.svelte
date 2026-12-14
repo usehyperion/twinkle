@@ -45,10 +45,12 @@
 
 	const highlight = HighlightStyle.define([
 		{ tag: [t.keyword, t.definitionKeyword, t.operatorKeyword], color: "var(--color-accent)" },
-		{ tag: [t.propertyName, t.attributeName], color: "var(--color-ink)" },
+		{ tag: t.propertyName, color: "var(--color-ink)" },
+		{ tag: t.attributeName, color: "var(--color-teal)" },
 		{ tag: [t.variableName, t.special(t.variableName)], color: "var(--color-warn)" },
-		{ tag: [t.typeName, t.className], color: "var(--color-accent)" },
-		{ tag: [t.string, t.number, t.bool, t.null, t.atom], color: "var(--color-ink-muted)" },
+		{ tag: [t.typeName, t.className, t.atom], color: "var(--color-blue)" },
+		{ tag: t.string, color: "var(--color-green)" },
+		{ tag: [t.number, t.bool, t.null, t.special(t.name)], color: "var(--color-red)" },
 		{ tag: t.comment, color: "var(--color-ink-faint)", fontStyle: "italic" },
 		{ tag: [t.punctuation, t.bracket, t.separator], color: "var(--color-ink-faint)" },
 	]);
