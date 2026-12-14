@@ -1,0 +1,5 @@
+"""
+Data containing a layout definition for the
+Mosaic algorithm. Should only be parsed or modified by Mosaic.
+"""
+scalar MosaicData

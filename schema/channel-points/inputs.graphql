@@ -1,0 +1,954 @@
+"""
+Acknowledge the results of a Prediction.
+"""
+input AcknowledgePredictionResultInput {
+	"""
+	The Prediction ID.
+	"""
+	id: ID!
+}
+
+"""
+Archive community goal input.
+"""
+input ArchiveCommunityPointsCommunityGoalInput {
+	"""
+	The channel.
+	"""
+	channelID: ID!
+
+	"""
+	The community goal.
+	"""
+	goalID: ID!
+}
+
+"""
+Input for canceling a Prediction Event (and refunding all users who have contributed).
+"""
+input CancelPredictionEventInput {
+	"""
+	The unique identifier of the Prediction Event to cancel.
+	"""
+	id: ID!
+}
+
+"""
+Input for claiming community points.
+"""
+input ClaimCommunityPointsInput {
+	"""
+	The channel ID the claim is in.
+	"""
+	channelID: ID!
+
+	"""
+	The claim ID.
+	"""
+	claimID: ID!
+}
+
+"""
+Input for creating and updating a Community Points custom reward's max per stream settings.
+"""
+input CommunityPointsCustomRewardGlobalCooldownSettingInput {
+	"""
+	The most rewards of this type that can be redeemed per global cooldown.
+	"""
+	globalCooldownSeconds: Int!
+
+	"""
+	Whether the cooldown is being enforced.
+	"""
+	isEnabled: Boolean!
+}
+
+"""
+Input for creating and updating a Community Points custom reward's max per stream settings.
+"""
+input CommunityPointsCustomRewardMaxPerStreamSettingInput {
+	"""
+	Whether the maximum is being enforced.
+	"""
+	isEnabled: Boolean!
+
+	"""
+	The most rewards of this type that can be redeemed per stream.
+	"""
+	maxPerStream: Int!
+}
+
+"""
+Input for creating and updating a Community Points custom reward's max per stream settings.
+"""
+input CommunityPointsCustomRewardMaxPerUserPerStreamSettingInput {
+	"""
+	Whether the maximum is being enforced.
+	"""
+	isEnabled: Boolean!
+
+	"""
+	The most rewards of this type that can be redeemed per user per stream.
+	"""
+	maxPerUserPerStream: Int!
+}
+
+"""
+Optional filters that can be applied to a redemption queue query.
+"""
+input CommunityPointsRedemptionQueueOptions {
+	"""
+	The order of the results, either oldest first or newest first.
+	"""
+	order: CommunityPointsCustomRewardRedemptionQueueSortOrder = OLDEST
+
+	"""
+	Filter results to only redemptions of this reward.
+	"""
+	rewardID: ID
+
+	"""
+	Filter results to only redemptions of this status.
+	"""
+	status: CommunityPointsCustomRewardRedemptionStatus
+}
+
+"""
+Contribute community goal input.
+"""
+input ContributeCommunityPointsCommunityGoalInput {
+	"""
+	The redemption amount.
+	"""
+	amount: Int!
+
+	"""
+	The channel.
+	"""
+	channelID: ID!
+
+	"""
+	The id of the community goal.
+	"""
+	goalID: ID!
+
+	"""
+	The id of this transaction.
+	"""
+	transactionID: ID!
+}
+
+"""
+Create community goal input.
+"""
+input CreateCommunityPointsCommunityGoalInput {
+	"""
+	The amount of community points that this goal needs to succeed.
+	"""
+	amountNeeded: Int!
+
+	"""
+	The background color of this goal.
+	"""
+	backgroundColor: String!
+
+	"""
+	The channel.
+	"""
+	channelID: ID!
+
+	"""
+	The description of this goal.
+	"""
+	description: String
+
+	"""
+	The *initial* duration the streamer set for the goal.
+	Only really used during the UNSTARTED state; once the goal is started
+	the endedAt timestamp is populated (and updated for extended deadlines).
+	"""
+	durationDays: Int!
+
+	"""
+	The title of this goal.
+	"""
+	title: String!
+}
+
+"""
+Input for creating a custom Community Points reward in a channel.
+"""
+input CreateCommunityPointsCustomRewardInput {
+	"""
+	The optional custom background color for this reward.
+	Should be a hex color string, for example "FF0000".
+	"""
+	backgroundColor: String
+
+	"""
+	The channel ID that the reward is being created in.
+	"""
+	channelID: ID!
+
+	"""
+	The point cost of this reward.
+	"""
+	cost: Int!
+
+	"""
+	The length of the global cooldown applied to rewards redeemed of this type.
+	"""
+	globalCooldownSetting: CommunityPointsCustomRewardGlobalCooldownSettingInput
+
+	"""
+	Whether only subscribers are allowed to redeem this reward in this channel.
+	"""
+	isSubOnly: Boolean!
+
+	"""
+	Whether this reward requires users to enter text input.
+	"""
+	isUserInputRequired: Boolean!
+
+	"""
+	The most rewards of this type that can be redeemed per stream.
+	"""
+	maxPerStreamSetting: CommunityPointsCustomRewardMaxPerStreamSettingInput
+
+	"""
+	The most rewards of this type that can be redeemed per user per stream.
+	"""
+	maxPerUserPerStreamSetting: CommunityPointsCustomRewardMaxPerUserPerStreamSettingInput
+
+	"""
+	The optional user-facing prompt for this reward.
+	"""
+	prompt: String
+
+	"""
+	Optional boolean for whether redemptions for this reward should skip the broadcaster's
+	request queue and get automatically fulfilled. Defaults to false.
+	"""
+	shouldRedemptionsSkipRequestQueue: Boolean = false
+
+	"""
+	The id for the CustomRewardTemplate this reward is being created from. Null if a template wasn't used.
+	"""
+	templateID: ID
+
+	"""
+	The short title displayed for this reward.
+	"""
+	title: String!
+}
+
+"""
+Input for generating upload info (urls and upload IDs) for uploading Community Points images.
+Channel ID is required. Only one of the other three fields should be set, to indicate what the image is being uploaded for.
+"""
+input CreateCommunityPointsImageUploadInfoInput {
+	"""
+	If set, this request is for uploading new images for the given automatic reward.
+	"""
+	automaticRewardType: CommunityPointsAutomaticRewardType
+
+	"""
+	The channel ID to upload images for.
+	"""
+	channelID: ID!
+
+	"""
+	If set, this request is for uploading new images for the given custom reward.
+	"""
+	customRewardID: ID
+
+	"""
+	If set, this request is for uploading new images for the given community goal.
+	"""
+	goalID: ID
+
+	"""
+	If set, this request is for uploading new images for the channel Community Points icon.
+	"""
+	icon: Boolean
+}
+
+"""
+Input for creating a Prediction Event.
+"""
+input CreatePredictionEventInput {
+	"""
+	The channel to create the Prediction Event on.
+	"""
+	channelID: ID!
+
+	"""
+	Outcomes that can be chosen in the Prediction Event.
+	"""
+	outcomes: [CreatePredictionOutcomeInput!]!
+
+	"""
+	The duration of the Prediction Window, in seconds.
+	"""
+	predictionWindowSeconds: Int!
+
+	"""
+	The intended title of the Prediction Event.
+	"""
+	title: String!
+}
+
+"""
+Input for creating a Prediction Outcome.
+"""
+input CreatePredictionOutcomeInput {
+	"""
+	Color of the Outcome.
+	"""
+	color: PredictionOutcomeColor!
+
+	"""
+	Title of the Outcome.
+	"""
+	title: String!
+}
+
+"""
+Delete community goal input.
+"""
+input DeleteCommunityPointsCommunityGoalInput {
+	"""
+	The channel.
+	"""
+	channelID: ID!
+
+	"""
+	The community goal.
+	"""
+	goalID: ID!
+}
+
+"""
+Input for deleting a custom Community Points reward in a channel.
+"""
+input DeleteCommunityPointsCustomRewardInput {
+	"""
+	The channel ID that the reward is being deleted in.
+	"""
+	channelID: ID!
+
+	"""
+	The ID of the reward being deleted.
+	"""
+	rewardID: ID!
+
+	"""
+	Rewards cannot be deleted while they have unfulfilled redemptions.
+	All unfulfilled redemptions will be set to this new state asynchronously after the reward is deleted.
+	"""
+	unfulfilledRedemptionsNewStatus: CommunityPointsCustomRewardRedemptionStatus = FULFILLED
+}
+
+"""
+A set of modifications to apply to a tier of emotes for a creator.
+"""
+input EmoteModifierGroupInput {
+	"""
+	The modifiers to set.
+	"""
+	modifiers: [PermanentEmoteModifier!]!
+
+	"""
+	The ID of the product to set the modifiers for.
+	"""
+	productID: ID!
+}
+
+"""
+Input for moving a Prediction Event from ACTIVE to LOCKED, so that users can no longer make predictions on it.
+"""
+input LockPredictionEventInput {
+	"""
+	The unique identifier of the Prediction Event to move from ACTIVE to LOCKED.
+	"""
+	id: ID!
+}
+
+"""
+Input for making a Prediction.
+"""
+input MakePredictionInput {
+	"""
+	The unique identifier of the Prediction Event to make the prediction on.
+	"""
+	eventID: ID!
+
+	"""
+	The unique identifier of the Prediction Outcome to make the prediction on.
+	"""
+	outcomeID: ID!
+
+	"""
+	The number of points to spend on this Prediction.
+	"""
+	points: Int!
+
+	"""
+	Client-set identifier for the transaction. This ID should be universally unique.
+	"""
+	transactionID: ID!
+}
+
+"""
+Input for redeeming a custom Community Points reward in a channel.
+"""
+input RedeemCommunityPointsCustomRewardInput {
+	"""
+	The channel ID that the reward is being redeemed in.
+	"""
+	channelID: ID!
+
+	"""
+	The cost that the client expects this reward to cost.
+	If this cost is different from the reward's true cost, the request will fail.
+	"""
+	cost: Int!
+
+	"""
+	The prompt that the client expects this reward to have.
+	If this prompt is different from the reward's true prompt, the request will fail.
+	Should be null if the reward does not have a prompt.
+	"""
+	prompt: String
+
+	"""
+	The unique reward ID.
+	"""
+	rewardID: ID!
+
+	"""
+	For rewards that require text input, this is the user-supplied text.
+	Discarded if the reward does not require text input.
+	"""
+	textInput: String
+
+	"""
+	The title that the client expects this reward to have.
+	If this title is different from the reward's true title, the request will fail.
+	"""
+	title: String!
+
+	"""
+	Client-set identifier for the transaction. This ID should be universally unique.
+	"""
+	transactionID: ID!
+}
+
+"""
+Input for resolving a Prediction Event (and paying out all of the users who predicted correctly).
+"""
+input ResolvePredictionEventInput {
+	"""
+	The unique identifier of the Prediction Event to resolve.
+	"""
+	eventID: ID!
+
+	"""
+	The unique identifier of the Prediction Outcome to select as the winner.
+	"""
+	outcomeID: ID!
+}
+
+"""
+SetEmoteModifierGroupsInput is the input required when a creator sets their emote modifiers.
+"""
+input SetEmoteModifierGroupsInput {
+	"""
+	Emote modifier groups to set.
+	"""
+	groups: [EmoteModifierGroupInput!]!
+}
+
+"""
+The input representing Community Points Smart Costs Acknowledgements.
+"""
+input SmartCostsAcknowledgementInput {
+	"""
+	The last acknowledged cost.
+	"""
+	lastAcknowledgedCost: Int!
+
+	"""
+	The type of automatic reward the smart costs acknowledgement is for.
+	"""
+	rewardType: CommunityPointsAutomaticRewardType!
+}
+
+"""
+Input for unlocking a chosen modified subscriber emote with Community Points.
+"""
+input UnlockChosenModifiedSubscriberEmoteInput {
+	"""
+	The channel the emote is being redeemed on.
+	"""
+	channelID: ID!
+
+	"""
+	The client's perception of the reward's cost.
+	"""
+	cost: Int!
+
+	"""
+	The modified emote to unlock.
+	"""
+	emoteID: ID!
+
+	"""
+	Client-set identifier for the transaction. This ID should be universally unique.
+	"""
+	transactionID: ID!
+}
+
+"""
+Input for unlocking a chosen subscriber emote with Community Points.
+"""
+input UnlockChosenSubscriberEmoteInput {
+	"""
+	The channel the emote is being redeemed on.
+	"""
+	channelID: ID!
+
+	"""
+	The client's perception of the reward's cost.
+	"""
+	cost: Int!
+
+	"""
+	The emote to unlock.
+	"""
+	emoteID: ID!
+
+	"""
+	Client-set identifier for the transaction. This ID should be universally unique.
+	"""
+	transactionID: ID!
+}
+
+"""
+Input for unlocking a random subscriber emote with Community Points.
+"""
+input UnlockRandomSubscriberEmoteInput {
+	"""
+	The channel the emote is being redeemed on.
+	"""
+	channelID: ID!
+
+	"""
+	The client's perception of the reward's cost.
+	"""
+	cost: Int!
+
+	"""
+	Client-set identifier for the transaction. This ID should be universally unique.
+	"""
+	transactionID: ID!
+}
+
+"""
+Update a channel's Prediction Settings.
+All fields other than channelID are nullable; only specify fields that you wish to update.
+"""
+input UpdateChannelPredictionSettingsInput {
+	"""
+	Whether channel moderators are allowed to create and resolve Prediction Events.
+	"""
+	canModeratorsManagePredictions: Boolean
+
+	"""
+	The ID of the channel to update the settings of.
+	"""
+	channelID: ID!
+}
+
+"""
+Input for updating an automatic Community Points reward in a channel.
+Only the channelID and rewardType are required. All other fields are optional.
+Only set fields that are intended to be updated.
+"""
+input UpdateCommunityPointsAutomaticRewardInput {
+	"""
+	The optional custom background color for this reward.
+	Should be a hex color string, for example "FF0000".
+	"""
+	backgroundColor: String
+
+	"""
+	The channel ID that the reward is being updated in.
+	"""
+	channelID: ID!
+
+	"""
+	The point cost of this reward.
+	"""
+	cost: Int
+
+	"""
+	Whether the reward is enabled.
+	"""
+	isEnabled: Boolean
+
+	"""
+	The ID of the reward being updated.
+	"""
+	rewardType: CommunityPointsAutomaticRewardType!
+
+	"""
+	A flag to reset this automatic reward's background color to default.
+	"""
+	shouldResetBackgroundColor: Boolean
+
+	"""
+	A flag to reset this automatic reward's cost to default.
+	"""
+	shouldResetCost: Boolean
+
+	"""
+	A flag to reset this automatic reward's image to default.
+	"""
+	shouldResetImage: Boolean
+}
+
+"""
+Input for updating Community Points channel settings..
+Only the channelID is required. All other fields are optional.
+Only set fields that are intended to be updated.
+"""
+input UpdateCommunityPointsChannelSettingsInput {
+	"""
+	The channel ID to update the settings of.
+	"""
+	channelID: ID!
+
+	"""
+	Whether the channel has community points turned on.
+	"""
+	isEnabled: Boolean
+
+	"""
+	The channel's custom community points name.
+	"""
+	name: String
+
+	"""
+	A flag to reset this channel's community points image to default.
+	"""
+	shouldResetImage: Boolean
+
+	"""
+	A flag to reset this channel's community points name to default.
+	"""
+	shouldResetName: Boolean
+}
+
+"""
+Update community goal input.
+"""
+input UpdateCommunityPointsCommunityGoalInput {
+	"""
+	The amount of community points that this goal needs to succeed.
+	"""
+	amountNeeded: Int
+
+	"""
+	The background color of this goal.
+	"""
+	backgroundColor: String
+
+	"""
+	The channel.
+	"""
+	channelID: ID!
+
+	"""
+	The description of this goal.
+	"""
+	description: String
+
+	"""
+	The *initial* duration the streamer set for the goal.
+	Only really used during the UNSTARTED state; once the goal is started
+	the endedAt timestamp is populated (and updated for extended deadlines).
+	"""
+	durationDays: Int
+
+	"""
+	The time the goal is scheduled to end. Used to extend a goal.
+	"""
+	endsAt: Time
+
+	"""
+	The id of the goal.
+	"""
+	goalID: ID!
+
+	"""
+	Reset background color to default if true.
+	"""
+	resetBackgroundColor: Boolean
+
+	"""
+	Reset image to default if true.
+	"""
+	resetImage: Boolean
+
+	"""
+	Reset max contribution per stream to default if true.
+	"""
+	resetMaxContributionPerStream: Boolean
+
+	"""
+	The current status of this goal.
+	"""
+	status: CommunityPointsCommunityGoalStatus
+
+	"""
+	The title of this goal.
+	"""
+	title: String
+}
+
+"""
+Input for updating a custom Community Points reward in a channel.
+Only the channelID and rewardID are required. All other fields are optional.
+Only set fields that are intended to be updated.
+"""
+input UpdateCommunityPointsCustomRewardInput {
+	"""
+	The optional custom background color for this reward.
+	Should be a hex color string, for example "FF0000".
+	"""
+	backgroundColor: String
+
+	"""
+	The channel ID that the reward is being updated in.
+	"""
+	channelID: ID!
+
+	"""
+	The point cost of this reward.
+	"""
+	cost: Int
+
+	"""
+	The length of the global cooldown applied to rewards redeemed of this type.
+	"""
+	globalCooldownSetting: CommunityPointsCustomRewardGlobalCooldownSettingInput
+
+	"""
+	Whether this reward has real world value.
+	"""
+	hasRealWorldValue: Boolean
+
+	"""
+	Whether the reward is enabled.
+	"""
+	isEnabled: Boolean
+
+	"""
+	Whether the reward is temporarily paused.
+	"""
+	isPaused: Boolean
+
+	"""
+	Whether only subscribers are allowed to redeem this reward in this channel.
+	"""
+	isSubOnly: Boolean
+
+	"""
+	Whether this reward requires users to enter text input.
+	"""
+	isUserInputRequired: Boolean
+
+	"""
+	The most rewards of this type that can be redeemed per stream.
+	"""
+	maxPerStreamSetting: CommunityPointsCustomRewardMaxPerStreamSettingInput
+
+	"""
+	The most rewards of this type that can be redeemed per user per stream.
+	"""
+	maxPerUserPerStreamSetting: CommunityPointsCustomRewardMaxPerUserPerStreamSettingInput
+
+	"""
+	The optional user-facing prompt for this reward.
+	"""
+	prompt: String
+
+	"""
+	The ID of the reward being updated.
+	"""
+	rewardID: ID!
+
+	"""
+	Whether redemptions for this reward should skip the broadcaster's request queue and get
+	automatically fulfilled.
+	"""
+	shouldRedemptionsSkipRequestQueue: Boolean
+
+	"""
+	A flag to reset this custom reward's image to the default.
+	"""
+	shouldResetImage: Boolean
+
+	"""
+	The short title displayed for this reward.
+	"""
+	title: String
+}
+
+"""
+Input for acting on all Community Points redemptions for a channel.
+"""
+input UpdateCommunityPointsCustomRewardRedemptionStatusesByChannelInput {
+	"""
+	The channel ID the redemptions were made in.
+	"""
+	channelID: ID!
+
+	"""
+	The new status to set the redemptions to.
+	"""
+	newStatus: CommunityPointsCustomRewardRedemptionStatus!
+
+	"""
+	The old status redemptions are currently set to.
+	"""
+	oldStatus: CommunityPointsCustomRewardRedemptionStatus!
+}
+
+"""
+Input for acting on the Community Points redemptions from the provided list.
+"""
+input UpdateCommunityPointsCustomRewardRedemptionStatusesByRedemptionsInput {
+	"""
+	The channel ID the redemptions were made in.
+	"""
+	channelID: ID!
+
+	"""
+	The new status to set the redemptions to.
+	"""
+	newStatus: CommunityPointsCustomRewardRedemptionStatus!
+
+	"""
+	The old status redemptions are currently set to.
+	"""
+	oldStatus: CommunityPointsCustomRewardRedemptionStatus!
+
+	"""
+	The redemption IDs to update.
+	"""
+	redemptionIDs: [ID!]!
+}
+
+"""
+Input for acting on all Community Points redemptions for a reward.
+"""
+input UpdateCommunityPointsCustomRewardRedemptionStatusesByRewardInput {
+	"""
+	The channel ID the redemptions were made in.
+	"""
+	channelID: ID!
+
+	"""
+	The new status to set the redemptions to.
+	"""
+	newStatus: CommunityPointsCustomRewardRedemptionStatus!
+
+	"""
+	The old status redemptions are currently set to.
+	"""
+	oldStatus: CommunityPointsCustomRewardRedemptionStatus!
+
+	"""
+	The reward ID to update all redemptions with oldStatus for.
+	"""
+	rewardID: ID!
+}
+
+"""
+Input for acting on a Community Points redemption.
+"""
+input UpdateCommunityPointsCustomRewardRedemptionStatusInput {
+	"""
+	The channel ID the redemption was made in.
+	"""
+	channelID: ID!
+
+	"""
+	The new status to set the redemption to.
+	"""
+	newStatus: CommunityPointsCustomRewardRedemptionStatus!
+
+	"""
+	The redemption ID.
+	"""
+	redemptionID: ID!
+}
+
+"""
+Requests to change a user's enrollment status in the Community Points early access program.
+"""
+input UpdateCommunityPointsEarlyAccessSettingsInput {
+	"""
+	Sets whether the user is signing up for or removing themself from the early access program.
+	"""
+	isSignedUp: Boolean!
+}
+
+"""
+Input for updating the last viewed community points content timestamps on a channel.
+The global content that was viewed on the channel will also have the timestamps updated.
+"""
+input UpdateCommunityPointsLastViewedContentInput {
+	"""
+	The channelID where the content was viewed.
+	"""
+	channelID: ID!
+
+	"""
+	The content types that were viewed.
+	"""
+	viewedContent: [CommunityPointsContentType!]!
+}
+
+"""
+Input required for updating community points smart costs acknowledgements.
+"""
+input UpdateCommunityPointsSmartCostsAcknowledgementsInput {
+	"""
+	List of acknowledgements to update.
+	"""
+	acknowledgements: [SmartCostsAcknowledgementInput!]!
+
+	"""
+	The channel ID that the reward is being updated in.
+	"""
+	channelID: ID!
+}
+
+"""
+Update the current authorized user's Prediction Settings.
+All fields are nullable; only specify fields that you wish to update.
+"""
+input UpdateUserPredictionSettingsInput {
+	"""
+	Whether the user has accepted the latest Predictions Terms of Service.
+	"""
+	hasAcceptedTOS: Boolean
+
+	"""
+	Whether the user has opted to display a temporary chat badge indicating their choices during Predictions Events.
+	"""
+	isTemporaryChatBadgeEnabled: Boolean
+}

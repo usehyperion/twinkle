@@ -1,0 +1,623 @@
+"""
+AddDropToCampaignInput has fields required to create a drop within a campaign.
+"""
+input AddDropToCampaignInput {
+	"""
+	The campaign this drop belongs to.
+	"""
+	campaignID: ID!
+
+	"""
+	The type of rule defining what needs to happen to trigger this drop.
+	"""
+	dropRuleType: DropRuleType!
+
+	"""
+	The date at which this drop can no longer occur. Default to campaign endDate if not provided.
+	"""
+	endAt: Time
+
+	"""
+	The friendly name of this drop.
+	"""
+	name: String!
+
+	"""
+	The date at which this drop can start to occur. Default to campaign startDate if not provided.
+	"""
+	startAt: Time
+}
+
+"""
+ClaimDropRewardsInput has fields required to claim a drop.
+"""
+input ClaimDropRewardsInput {
+	"""
+	dropInstanceID is the unique drop instance to claim.
+	"""
+	dropInstanceID: ID!
+}
+
+"""
+CreateDropBenefitInput has fields required to create a drop benefit.
+"""
+input CreateDropBenefitInput {
+	"""
+	The redirect URL where a user can link their account.
+	"""
+	accountLinkURL: String!
+
+	"""
+	The ID of this benefit object.
+	"""
+	benefitID: ID!
+
+	"""
+	The display name of this benefit object.
+	"""
+	benefitName: String!
+
+	"""
+	The global limit of how often this benefit can be entitled to a user.
+	"""
+	entitlementLimit: Int!
+
+	"""
+	The game that awarded the Drop.
+	"""
+	gameID: ID!
+
+	"""
+	Specifies if this reward is considered for a game that is available on iOS.
+	"""
+	isIosAvailable: Boolean
+
+	"""
+	The RBAC organization ID of the owner.
+	"""
+	ownerID: ID!
+}
+
+"""
+CreateDropCampaignInput has the fields necessary to create a campaign for an RBAC organization.
+"""
+input CreateDropCampaignInput {
+	"""
+	The redirect URL where a user can link their account.
+	"""
+	accountLinkURL: String!
+
+	"""
+	The type of a campaign defines what type of drops are allowed to be added to the campaign.
+	"""
+	campaignType: CampaignType
+
+	"""
+	The description of this campaign.
+	"""
+	description: String!
+
+	"""
+	The URL that links to the details / marketing page for this drop.
+	"""
+	detailsURL: String!
+
+	"""
+	The date at which this campaign ends and all contained drops end at the latest.
+	"""
+	endAt: Time!
+
+	"""
+	The game associated with this campaign.
+	"""
+	gameID: ID!
+
+	"""
+	The name of the campaign.
+	"""
+	name: String!
+
+	"""
+	This is the Organization ID (RBAC) to determine access / ownership of the campaign and attached drops.
+	"""
+	ownerID: ID!
+
+	"""
+	The date at which this campaign starts and all contained drops start the earliest.
+	"""
+	startAt: Time!
+}
+
+"""
+Information needed to generate a URL to upload a drop image to.
+"""
+input CreateDropImageUploadURLInput {
+	"""
+	The campaign this image is for if it's of type LINK_NOTIFICATION.
+	"""
+	campaignID: ID
+
+	"""
+	The type of image this is.
+	"""
+	imageType: DropImageType!
+
+	"""
+	The item ID this image is for if it's of type ITEM.
+	"""
+	itemID: ID
+
+	"""
+	The drop service this image will be created for.
+	"""
+	serviceID: ID!
+
+	"""
+	The JWT used to verify the request.
+	"""
+	token: String!
+}
+
+"""
+DeleteDropCampaignInput has fields required to delete a campaign.
+"""
+input DeleteDropCampaignInput {
+	"""
+	The id of the Drop campaign to be deleted.
+	"""
+	campaignID: ID!
+}
+
+"""
+DeleteDropInput has fields required to delete a drop.
+"""
+input DeleteDropInput {
+	"""
+	The id of the Drop to be deleted.
+	"""
+	dropID: ID!
+}
+
+"""
+A measurement against an in-game event to determine whether the drop should trigger.
+"""
+input DropEventConditionInput {
+	"""
+	The key of the in-game event that can trigger the drop.
+	"""
+	key: String!
+
+	"""
+	The operator to apply to the event.
+	"""
+	operator: DropEventConditionOperator!
+
+	"""
+	The value of the in-game event that the operator is compared to.
+	"""
+	value: String!
+}
+
+"""
+DropImageUploadInput has the fields required to upload a drop's image asset.
+"""
+input DropImageUploadInput {
+	"""
+	The ownerID of the content owner.
+	"""
+	ownerID: ID!
+
+	"""
+	The ID for the referenced scope item.
+	"""
+	referenceID: ID!
+
+	"""
+	The scope of what the image gets uploaded for.
+	"""
+	scope: Scope!
+}
+
+"""
+DropPrecondition is the tuple of DropID and the DropPreconditionID, which is the drop that must be attained first.
+"""
+input DropPrecondition {
+	"""
+	The drop that can be claimed once the preconditions are met.
+	"""
+	dropID: ID!
+
+	"""
+	The drop that must have been claimed before you can make progress on this drop.
+	"""
+	dropPreconditionID: ID!
+}
+
+"""
+EmitCampaignDiscoveryEventInput contains the campaign objective type of the event being emitted
+and the channelID from which this event is born.
+"""
+input EmitCampaignDiscoveryEventInput {
+	"""
+	The channelID from the channel this event is taking place on.
+	"""
+	channelID: ID!
+
+	"""
+	The campaign objective type of the event.
+	"""
+	discoveryType: CampaignDiscoveryEventType!
+}
+
+"""
+Input for creating a batch download URL for key codes.
+"""
+input MakeKeyBatchDownloadURLInput {
+	"""
+	The ID of the batch to download.
+	"""
+	batchID: String!
+}
+
+"""
+ManuallyTriggerDrop has fields required to update a campaign summary.
+"""
+input ManuallyTriggerDropInput {
+	"""
+	The id of the campaign that includes the drop to trigger.
+	"""
+	campaignID: ID!
+
+	"""
+	The id of the drop to trigger.
+	"""
+	dropID: ID!
+
+	"""
+	This is the Organization ID (RBAC) to determine access / ownership of the campaign and attached drops.
+	"""
+	ownerID: ID!
+}
+
+"""
+The input for claiming a key code.
+"""
+input RedeemClaimableInput {
+	"""
+	Optional param for user's self-declared country of residence.
+	Currently only used for Gift Card Redemptions.
+	"""
+	countryOfResidence: String
+
+	"""
+	The key code that needs to be claimed.
+	"""
+	keyCode: String!
+}
+
+"""
+SetDropBenefitsOnDropInput has fields required to update a drop's list of benefits.
+"""
+input SetDropBenefitsOnDropInput {
+	"""
+	The benefits that should be awarded when this drop is claimed.
+	"""
+	benefitIDs: [ID!]!
+
+	"""
+	The drop to update.
+	"""
+	dropID: ID!
+}
+
+"""
+SetDropCampaignAccessInput has fields required to update a campaign's access.
+"""
+input SetDropCampaignAccessInput {
+	"""
+	A list of channels that are allowed for this campaign.
+	"""
+	allowedChannels: [ID!]
+
+	"""
+	A list of channels that are blocked from this campaign.
+	"""
+	blockedChannels: [ID!]
+
+	"""
+	The campaign ID.
+	"""
+	campaignID: ID!
+
+	"""
+	Is the allowedChannels list in effect. Just having allowedChannels present
+	does not mean the access list should be enabled.
+	"""
+	isAllowedChannelsEnabled: Boolean!
+
+	"""
+	Is the blockedChannels list in effect. Just having blockedChannels present does not mean the block list should be enabled.
+	"""
+	isBlockedChannelsEnabled: Boolean!
+
+	"""
+	A list of users that are able to view this campaign and functionalities while the campaign is in the testing state.
+	"""
+	testViewers: [ID!]
+}
+
+"""
+SetDropCampaignStatusInput has fields required to update a campaign's status.
+"""
+input SetDropCampaignStatusInput {
+	"""
+	The campaign ID.
+	"""
+	campaignID: ID!
+
+	"""
+	The status the campaign should receive.
+	"""
+	status: DropCampaignStatus!
+}
+
+"""
+SetDropCampaignSummaryInput has fields required to update a campaign summary.
+"""
+input SetDropCampaignSummaryInput {
+	"""
+	The redirect URL where a user can link their account.
+	"""
+	accountLinkURL: String!
+
+	"""
+	The campaign ID.
+	"""
+	campaignID: ID!
+
+	"""
+	The type of a campaign defines what type of drops are allowed to be added to the campaign.
+	"""
+	campaignType: CampaignType
+
+	"""
+	The description of this campaign.
+	"""
+	description: String!
+
+	"""
+	The URL that links to the details / marketing page for this drop.
+	"""
+	detailsURL: String!
+
+	"""
+	The date at which this campaign ends and all contained drops end at the latest.
+	"""
+	endAt: Time!
+
+	"""
+	The game associated with this campaign.
+	"""
+	gameID: ID!
+
+	"""
+	The name of the campaign.
+	"""
+	name: String!
+
+	"""
+	This is the Organization ID (RBAC) to determine access / ownership of the campaign and attached drops.
+	"""
+	ownerID: ID!
+
+	"""
+	The date at which this campaign starts and all contained drops start the earliest.
+	"""
+	startAt: Time!
+}
+
+"""
+SetDropEventRuleInput has the fields required to set an event based rule on a drop.
+"""
+input SetDropEventRuleInput {
+	"""
+	How long the viewer has to claim their reward.
+	"""
+	claimDurationSeconds: Int!
+
+	"""
+	The associated drop for the rule to update.
+	"""
+	dropID: ID!
+
+	"""
+	The in-game conditions that must be met for the drop to trigger.
+	"""
+	eventRules: [DropEventConditionInput!]!
+
+	"""
+	A textual description of what has to occur for the drop to trigger.
+	"""
+	questDescription: String!
+
+	"""
+	Name of the drop.
+	"""
+	questName: String!
+}
+
+"""
+SetDropManualTriggerRuleInput has the fields required to set a manual trigger based rule on a drop.
+"""
+input SetDropManualTriggerRuleInput {
+	"""
+	How long the viewer has to claim their reward.
+	"""
+	claimDurationSeconds: Int!
+
+	"""
+	The associated drop for the rule to update.
+	"""
+	dropID: ID!
+}
+
+"""
+SetDropSummaryInput has fields required to update a drop's summary.
+"""
+input SetDropSummaryInput {
+	"""
+	The associated drop for the summary to update.
+	"""
+	dropID: ID!
+
+	"""
+	The date at which this drop can no longer occur.
+	"""
+	endAt: Time
+
+	"""
+	The friendly name of this drop.
+	"""
+	name: String!
+
+	"""
+	The date at which this drop can start to occur.
+	"""
+	startAt: Time
+}
+
+"""
+SetDropTimeBasedRuleInput has fields required to update a drop's rule to a minutes watched based rule.
+"""
+input SetDropTimeBasedRuleInput {
+	"""
+	The associated drop for the rule to update.
+	"""
+	dropID: ID!
+
+	"""
+	The ID of the drop that must be claimed before you can make progress on this drop.
+	"""
+	preconditionDropID: ID!
+
+	"""
+	The amount of minutes a viewer must have watched before they can claim this drop.
+	"""
+	requiredMinutesWatched: Int!
+}
+
+"""
+SetGameDropAccountLinkClientInput has fields necessary to update a game's account link
+client ID used to verify a user has connected their in-game account.
+"""
+input SetGameDropAccountLinkClientInput {
+	"""
+	The client ID used to verify that users have linked their accounts properly.
+	"""
+	clientID: ID!
+
+	"""
+	The ID of the game to link the client ID to.
+	"""
+	gameID: ID!
+}
+
+"""
+SyncGameOnDropCampaignPayload contains the campaign ID that needs to be synced.
+"""
+input SyncGameOnDropCampaignInput {
+	"""
+	The ID of the campaign to sync.
+	"""
+	campaignID: ID!
+}
+
+"""
+UpdateDropBenefitInput has fields required to update a drop benefit.
+"""
+input UpdateDropBenefitInput {
+	"""
+	The redirect URL where a user can link their account.
+	"""
+	accountLinkURL: String!
+
+	"""
+	The ID of this benefit object.
+	"""
+	benefitID: ID!
+
+	"""
+	The global limit of how often this benefit can be entitled to a user.
+	"""
+	entitlementLimit: Int!
+
+	"""
+	The game that awarded the Drop.
+	"""
+	gameID: ID!
+
+	"""
+	Specifies if this reward is considered for a game that is available on iOS.
+	"""
+	isIosAvailable: Boolean
+
+	"""
+	The display name of this benefit object.
+	"""
+	name: String!
+
+	"""
+	The RBAC organization ID of the owner.
+	"""
+	ownerID: ID!
+}
+
+"""
+UpdateDropBenefitOnDropInput has fields required to update a drop's benefit.
+"""
+input UpdateDropBenefitOnDropInput {
+	"""
+	The benefit to add to the drop.
+	"""
+	benefitID: ID!
+
+	"""
+	How many times the drop can award the benefit.
+	"""
+	dropEntitlementLimit: Int!
+
+	"""
+	The drop to add the benefit to.
+	"""
+	dropID: ID!
+}
+
+"""
+UpdateDropPreconditionsInput has fields required to update multiple drops and their precondition drop.
+"""
+input UpdateDropPreconditionsInput {
+	"""
+	The campaign we want to update drops for.
+	"""
+	campaignID: ID!
+
+	"""
+	A list of drops and their drop precondition.
+	"""
+	dropPreconditions: [DropPrecondition]!
+}
+
+"""
+The required input for a updateDropsOptOutStatus mutation.
+"""
+input UpdateDropsOptOutStatusInput {
+	"""
+	Channel's drop opt-out Status.
+	"""
+	isOptedOut: Boolean!
+
+	"""
+	The Id of the user whose broadcast setting is being updated.
+	"""
+	userID: ID!
+}

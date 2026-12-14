@@ -1,0 +1,3441 @@
+"""
+The information about all of a user's connected accounts.
+"""
+type AccountConnectionSet {
+	"""
+	Connection information about a user's Blizzard account.
+	"""
+	blizzard: UserBlizzardConnectionLink
+
+	"""
+	Connection infromation about a user's Facebook account.
+	"""
+	facebook: UserFacebookConnectionLink
+
+	"""
+	Whether or not the user has a linked amazon account.
+	"""
+	hasConnectedAmazon: Boolean
+
+	"""
+	Connection information about a user's Riot account.
+	"""
+	riot: UserRiotConnectionLink
+
+	"""
+	Connection information about a user's Steam account.
+	"""
+	steam: UserSteamConnectionLink
+
+	"""
+	Connection information about a user's Twitter account.
+	"""
+	twitter: UserTwitterConnectionLink
+
+	"""
+	Connection information about a user's Youtube account.
+	"""
+	youtube: UserYoutubeConnectionLink
+}
+
+type AddBrowserPushSubscriptionPayload {
+	"""
+	The opaque ID of the push subscription. The entire push subscription is not returned because
+	there is no product use for it. Also, there is no existing query or mutation that can use this ID,
+	but it could be used for future functionality.
+	"""
+	browserPushSubscriptionID: ID
+}
+
+"""
+The response from adding a push notification token to a user.
+"""
+type AddDeviceTokenPayload {
+	"""
+	The ID of the new token.
+	"""
+	deviceToken: ID!
+}
+
+"""
+Authenticated Twitch session.
+"""
+type AuthenticatedSession {
+	"""
+	ID of the client the user authenticated from.
+	"""
+	clientID: ID!
+
+	"""
+	Creation date of the session.
+	"""
+	createdAt: Time
+
+	"""
+	Date of invalidation of the session.
+	Can be null if the session hasn't been deleted.
+	"""
+	deletedAt: Time
+
+	"""
+	Geolocation during authentication, determined by IP.
+	"""
+	location: String
+
+	"""
+	User agent used during authentication.
+	"""
+	userAgent: String
+
+	"""
+	Twitch User ID.
+	"""
+	userID: ID!
+}
+
+"""
+CCPA cookie vendor for a user.
+"""
+type CCPACookieVendor {
+	"""
+	User content status for each vendor.
+	"""
+	consentStatus: ConsentStatus!
+
+	"""
+	A flag that shows if the consent is given by the user or by consent service as default value.
+	"""
+	hasUserSetConsent: Boolean!
+
+	"""
+	A flag that shows if the vendor should be visible to management page.
+	"""
+	isVisible: Boolean!
+
+	"""
+	Vendor name.
+	"""
+	name: VendorName!
+}
+
+"""
+List of CCPA cookie vendors.
+"""
+type CCPAVendorConsent {
+	"""
+	status for vendors.
+	"""
+	status: [CCPACookieVendor!]!
+}
+
+"""
+Error returned during an invalid change username request.
+"""
+type ChangeUsernameCodeError {
+	"""
+	Error code returned by the backend.
+	"""
+	code: ChangeUsernameErrorCode!
+}
+
+"""
+The result of a change username.
+"""
+type ChangeUsernamePayload {
+	"""
+	Error code for error returned from change username.
+	"""
+	error: ChangeUsernameCodeError
+
+	"""
+	The modified user.
+	"""
+	user: User
+}
+
+"""
+The consent status returned for the current user.
+"""
+type Consent {
+	"""
+	The unique identifier of a consent status.
+	"""
+	id: ID!
+
+	"""
+	Identifier to determine whether consent is denied due to user underage.
+	"""
+	isDeniedUnderage: Boolean!
+
+	"""
+	Privacy law, e.g. CCPA or GDPR.
+	"""
+	privacyLawName: PrivacyLawName!
+
+	"""
+	Identifier to determine whether should notification to the user.
+	"""
+	shouldShowNotification: Boolean!
+
+	"""
+	Identifier to determine whether should show the consent settings page to the user.
+	"""
+	shouldShowSettingsPage: Boolean!
+
+	"""
+	A list of vendor consent status of a user.
+	"""
+	vendorConsentStatus: VendorConsent!
+
+	"""
+	A list of vendor consent status of a user.
+	"""
+	vendorStatus: [VendorConsentStatus!]! @deprecated(reason: "Use vendorConsentStatus instead")
+}
+
+"""
+The response from deleting a push notification token from a user.
+"""
+type DeleteDeviceTokenPayload {
+	"""
+	The ID of the token that was deleted.
+	"""
+	deviceToken: ID!
+}
+
+type DeleteNotificationPayload {
+	"""
+	The notification that was deleted. Only the ID is accessible.
+	"""
+	notification: OnsiteNotification!
+}
+
+"""
+Error returned during a invalid user request.
+"""
+type DisableTwoFactorError {
+	"""
+	Error code returned by the backend.
+	"""
+	code: DisableTwoFactorErrorCode!
+
+	"""
+	The localized external error message.
+	"""
+	message: String!
+}
+
+"""
+The result of a disableTwoFactorPayload mutation.
+"""
+type DisableTwoFactorPayload {
+	"""
+	error code and localized error.
+	"""
+	error: DisableTwoFactorError
+}
+
+"""
+Error type that DisableUserAccountPayload returns.
+"""
+type DisableUserAccountError {
+	"""
+	Error Code, see DisableUserAccountErrorCode.
+	"""
+	code: DisableUserAccountErrorCode!
+}
+
+"""
+Output from the disableUserAccount mutation.
+"""
+type DisableUserAccountPayload {
+	"""
+	Error if operation failed from user error.
+	"""
+	error: DisableUserAccountError
+
+	"""
+	User that has been deleted or disabled.
+	"""
+	user: User
+}
+
+"""
+EquipHeroAssetsError contains details about an error that occured when equipping assets.
+"""
+type EquipHeroAssetsError {
+	"""
+	The type of error that occured when equipping hero assets.
+	"""
+	code: EquipHeroAssetsErrorCode!
+}
+
+"""
+EquipHeroAssetsPayload is the response after equipping the assets on the hero.
+"""
+type EquipHeroAssetsPayload {
+	"""
+	The error that occured.
+	Null if the operation was successful.
+	"""
+	error: EquipHeroAssetsError
+
+	"""
+	The hero after equipping - null if error.
+	"""
+	hero: Hero
+}
+
+"""
+Settings for a given event.
+"""
+type EventNotificationSetting {
+	"""
+	The setting category.
+	"""
+	category: String!
+
+	"""
+	Settings for individual platforms.
+	"""
+	platforms: [PlatformEventSetting!]!
+}
+
+"""
+List of GDPR cookie vendors.
+"""
+type GDPRVendorConsent {
+	"""
+	status for vendors.
+	"""
+	status: [GDPRCookieVendor!]!
+}
+
+"""
+Error returned during a invalid user request.
+"""
+type GenerateSecondFactorQRCodeError {
+	"""
+	Error code returned by the backend.
+	"""
+	code: GenerateSecondFactorQRCodeErrorCode!
+
+	"""
+	The localized external error message.
+	"""
+	message: String!
+}
+
+"""
+The result of a generateSecondFactorQRCode mutation.
+"""
+type GenerateSecondFactorQRCodePayload {
+	"""
+	error code and localized error.
+	"""
+	error: GenerateSecondFactorQRCodeError
+
+	"""
+	qrCode will be a base64 encoded png file.
+	"""
+	qrCode: String
+}
+
+"""
+Analytics associated with a given notification.
+"""
+type GoLiveNotification {
+	"""
+	Custom notification text, e.g., "Summit1g playing Hearthstone today".
+	"""
+	customText: String!
+
+	"""
+	Number of followers that engaged with the notification.
+	"""
+	engagements: Int!
+
+	"""
+	Number of followers at the time the notification was sent.
+	"""
+	followerCount: Int!
+
+	"""
+	Number of followers that were sent the notification.
+	"""
+	followersNotified: Int!
+
+	"""
+	Time that the associated stream went live.
+	"""
+	streamStartTime: Time!
+}
+
+"""
+GoLiveNotificationConnection represents GoLiveNotification edges and page metadata.
+"""
+type GoLiveNotificationConnection {
+	"""
+	Each GoLiveNotificationEdge contains the GoLiveNotification node and cursor data.
+	"""
+	edges: [GoLiveNotificationEdge!]!
+
+	"""
+	Page metadata includes hasNextPage/hasPreviousPage.
+	"""
+	pageInfo: PageInfo!
+}
+
+"""
+GoLiveNotificationEdges are returned by a given GoLiveNotificationConnection.
+"""
+type GoLiveNotificationEdge {
+	"""
+	A GoLiveNotification cursor is represented by an exclusive stream start time.
+	"""
+	cursor: Cursor!
+
+	"""
+	The actual GoLiveNotification payload associated with a given edge.
+	"""
+	node: GoLiveNotification
+}
+
+"""
+The hero that either the broadcaster or opponent played.
+"""
+type HearthstoneMomentHero {
+	"""
+	The hero's (capitalized) class.
+	"""
+	class: String!
+
+	"""
+	The hero's id.
+	"""
+	id: ID!
+
+	"""
+	The hero's (capitalized) name.
+	"""
+	name: String!
+}
+
+"""
+Represents the user's Hero.
+"""
+type Hero {
+	"""
+	A unique ID for this hero.
+	"""
+	id: ID!
+
+	"""
+	The URI to the pre-composited, full-resolution hero image.
+	"""
+	imageURI: String!
+
+	"""
+	The configuration of that hero, to be used by the editor.
+	"""
+	self: HeroConfiguration
+}
+
+"""
+Representation of a Hero asset.
+"""
+type HeroAsset {
+	"""
+	User colorization of the asset, if any.
+	"""
+	color: String
+
+	"""
+	URI to the asset's color mask image.
+	"""
+	colorMaskURI: String
+
+	"""
+	When does this asset expire.
+	"""
+	expiresAt: Time
+
+	"""
+	Is this asset new to the requesting user.
+	"""
+	isNew: Boolean
+
+	"""
+	URI to the asset's line art image.
+	"""
+	lineArtURI: String
+
+	"""
+	What skeletons does this asset function properly on.  A NULL entry here
+	indicates that the asset will function on all skeletons.
+	"""
+	supportedSkeletons: [HeroSkeleton!]
+
+	"""
+	The type of the asset.
+	"""
+	type: HeroAssetType!
+}
+
+"""
+Represents the position of an asset relative to a skeleton.
+"""
+type HeroAssetPosition {
+	"""
+	Which type of asset this position refers to.
+	"""
+	assetType: HeroAssetType!
+
+	"""
+	x coordinate of the position.
+	"""
+	x: Int!
+
+	"""
+	y coordinate of the position.
+	"""
+	y: Int!
+}
+
+"""
+Represents the user's Hero configuration.
+"""
+type HeroConfiguration {
+	"""
+	What assets the user has equipped.
+	"""
+	assets: [HeroAsset!]
+
+	"""
+	Which skeleton the user employed.
+	"""
+	skeleton: HeroSkeleton
+
+	"""
+	What color was applied to that skeleton.
+	"""
+	skeletonColor: String
+}
+
+"""
+Represents a Hero skeleton.
+"""
+type HeroSkeleton {
+	"""
+	List of x,y offsets for the assets to be properly composited on this skeleton.
+	"""
+	assetPositions: [HeroAssetPosition!]!
+
+	"""
+	URI to the color mask for the skeleton.
+	"""
+	colorMaskURI: String!
+
+	"""
+	The UUID for this skeleton.
+	"""
+	id: ID!
+
+	"""
+	URI to the line art for the skeleton.
+	"""
+	lineArtURI: String!
+}
+
+"""
+Payload after invalidating sessions.
+"""
+type InvalidateAuthenticatedSessionsPayload {
+	"""
+	Twitch User.
+	"""
+	user: User
+}
+
+"""
+InvalidateEmailAssociationPayload is the response payload.
+"""
+type InvalidateEmailAssociationPayload {
+	"""
+	HasSucceeded indicates whether or not the request has succeeded.
+	"""
+	hasSucceeded: Boolean!
+}
+
+"""
+LinkSSOError is an error that occurs when account linking fails.
+"""
+type LinkSSOError {
+	"""
+	The error code that describes why account linking failed.
+	"""
+	code: LinkSSOErrorCode!
+}
+
+"""
+LinkSSOPayload returns the newly created link or an error if account linking failed.
+"""
+type LinkSSOPayload {
+	"""
+	The error when an app cannot be linked to the user's account.
+	"""
+	error: LinkSSOError
+
+	"""
+	The new SSO link.
+	"""
+	link: SSOLink
+}
+
+"""
+Caller should store all of these fields.
+"""
+type LWAToken {
+	"""
+	Access token to pass in on subsequent requests.
+	"""
+	accessToken: String!
+
+	"""
+	TTL in seconds, default is 3600.
+	"""
+	expiresIn: Int!
+
+	"""
+	Should be stored, though generally shouldn't change.
+	"""
+	refreshToken: String!
+}
+
+"""
+The result of a readAllViewerNotifications mutation.
+"""
+type MarkAllViewerNotificationsAsReadPayload {
+	"""
+	Whether the mutation succeeded.
+	"""
+	hasSucceeded: Boolean
+}
+
+"""
+GDPR cookie vendors for vendors that dont support TCF strings, for a user.
+"""
+type NonTCFCookieVendor {
+	"""
+	User content status for each vendor.
+	"""
+	consentStatus: ConsentStatus!
+
+	"""
+	If it’s an advertising, analytics, or essential cookie.
+	"""
+	cookieVendorType: CookieVendorType!
+
+	"""
+	A flag that shows if the consent is given by the user or by consent service as default value.
+	"""
+	hasUserSetConsent: Boolean!
+
+	"""
+	A flag that shows if the vendor should be visible to management page.
+	"""
+	isVisible: Boolean!
+
+	"""
+	Vendor name.
+	"""
+	name: VendorName!
+
+	"""
+	Url to the Vendor's privacy policy.
+	"""
+	policyURL: String!
+}
+
+"""
+Current state of the user in the onboarding process.
+"""
+type Onboarding {
+	"""
+	Retrieves a list of streams that have been selected for onboarding based on a user's followed games.
+	`first` is the number of streams PER FOLLOWED GAME to fetch.
+	`locale` is a language code that will filter streams by if there are viewers
+	with that language code (ex. "en-US", "es-ES", or "de-AT").
+	`languages` is list of language codes that will be used to filter streams by the broadcaster language. (ex. [EN, KO]).
+	`games` are a list of game ids that would replace the user's followed games for fetching the streams.
+	"""
+	onboardingStreams(
+		first: Int = 3
+		locale: String
+		languages: [Language!]
+		games: [String!]
+	): [Stream] @deprecated(reason: "This feature has been sunset.")
+
+	"""
+	List of channel IDs skipped by a user during onboarding.
+	"""
+	skippedChannelIDs: [ID!] @deprecated(reason: "This feature is retired")
+}
+
+type OnsiteNotification {
+	"""
+	Actions of the notification.
+	"""
+	actions: [OnsiteNotificationAction!]!
+
+	"""
+	Body of the notification in Markdown format.
+	"""
+	body: String!
+
+	"""
+	Category of the notification (only for dart ones).
+	"""
+	category: String
+
+	"""
+	When this notification was created.
+	"""
+	createdAt: Time!
+
+	"""
+	List of users that created this notification.
+	"""
+	creators: [User]!
+
+	"""
+	Destination type to route users to when they interact with the notification on non-web clients.
+	Values include Homepage, ChannelPage, NotificationSettingsPage, and BroadcasterDashboard.
+	"""
+	destinationType: String
+
+	"""
+	Determines where the notification will be displayed at front end.
+	"""
+	displayType: OnsiteNotificationDisplayType!
+
+	"""
+	Optional extra notification content.
+	When type is "vodupload", extra is Video.
+	When type is "hotclipfollower", extra is Clip.
+	When type is "hotclip", extra is Clip.
+	When type is "subgiftreceived", extra is User.
+	When type is "vodcomment", extra is VideoComment.
+	When type is "vodcommentmod", extra is VideoComment.
+	When type is "vodcommentreply", extra is VideoComment.
+	When destination is "ChannelPage", extra is User.
+	When destination is "BrowseGame", extra is Game.
+	When destination is "ExternalLink", extra is OnsiteNotificationExternalLink.
+	"""
+	extra: OnsiteNotificationContent
+
+	"""
+	ID of the notification.
+	"""
+	id: ID!
+
+	"""
+	Whether this notification is read.
+	"""
+	isRead: Boolean!
+
+	"""
+	Type of onsite render style.
+	"""
+	renderStyle: OnsiteNotificationRenderStyle!
+
+	"""
+	A URL to a thumbnail image.
+	"""
+	thumbnailURL: String!
+
+	"""
+	Type of notification.
+	"""
+	type: String!
+
+	"""
+	When notification was last updated.
+	"""
+	updatedAt: Time!
+}
+
+type OnsiteNotificationAction {
+	"""
+	Body of the notification action in plain text.
+	"""
+	body: String!
+
+	"""
+	ID of the action.
+	"""
+	id: ID!
+
+	"""
+	Label of the action.
+	"""
+	label: String!
+
+	"""
+	ID of the modal that will open on click, if it is a modal CTA.
+	"""
+	modalID: ID!
+
+	"""
+	Type of the notification action.
+	"""
+	type: String!
+
+	"""
+	URL of the notification action.
+	"""
+	url: String!
+}
+
+type OnsiteNotificationConnection {
+	"""
+	List of notifications.
+	"""
+	edges: [OnsiteNotificationEdge!]
+
+	"""
+	Information about pagination in this connection.
+	"""
+	pageInfo: PageInfo
+
+	"""
+	Notifications summary.
+	"""
+	summary: OnsiteNotificationsSummary
+}
+
+type OnsiteNotificationEdge {
+	"""
+	Opaque cursor describing this edge's position in the paginated list.
+	"""
+	cursor: Cursor
+
+	"""
+	The notification.
+	"""
+	node: OnsiteNotification!
+}
+
+"""
+Extra onsite notification content returned when the notification links to an external site.
+"""
+type OnsiteNotificationExternalLink {
+	"""
+	The link that the notification opens when clicked.
+	"""
+	url: String!
+}
+
+type OnsiteNotificationsSummary {
+	"""
+	Unread summary for creator display type.
+	"""
+	creatorUnreadSummary: OnsiteNotificationsUnreadSummary
+
+	"""
+	Last time notifications were seen.
+	"""
+	lastSeenAt: Time
+
+	"""
+	Number of unseen notifications.
+	"""
+	unseenCount: Int!
+
+	"""
+	Unread summary for viewer display type.
+	"""
+	viewerUnreadSummary: OnsiteNotificationsUnreadSummary
+}
+
+"""
+Contains summary for unread infomation.
+"""
+type OnsiteNotificationsUnreadSummary {
+	"""
+	Last time user marked all as read.
+	"""
+	lastReadAllAt: Time
+
+	"""
+	Number of unread notifications.
+	"""
+	unreadCount: Int!
+}
+
+type PayWithAmazonConfigs {
+	"""
+	Used to configure PWA gateway and identify requests to Amazon.
+	"""
+	clientID: ID!
+
+	"""
+	Frontend only has access to production PWA environment so this helps QA.
+	"""
+	isProduction: Boolean!
+
+	"""
+	Also known as merchant ID, which identifies the account accepting payments.
+	"""
+	sellerID: ID!
+}
+
+type PlatformEventSetting {
+	"""
+	Whether the setting is enabled for the given platform.
+	"""
+	isEnabled: Boolean!
+
+	"""
+	The name of the platform. ("email", "push", etc..).
+	"""
+	platformName: String!
+
+	"""
+	The exact state of the setting. ("on", "off", "friends_only", etc).
+	"""
+	settingState: String!
+}
+
+type ReadNotificationsPayload {
+	"""
+	The amount of notifications that were set to read.
+	"""
+	count: Int!
+
+	"""
+	The notifications that were set to read. Only ID and isRead are accessible.
+	"""
+	notifications: [OnsiteNotification]!
+}
+
+"""
+RegenerateVerificationCodePayload is the VerificationRequest document returned from EVS on success.
+"""
+type RegenerateVerificationCodePayload {
+	"""
+	The updated verification request.
+	"""
+	request: VerificationRequest
+}
+
+"""
+Error returned during a invalid user request.
+"""
+type RegisterTwoFactorConfirmationError {
+	"""
+	Error code returned by the backend.
+	"""
+	code: RegisterTwoFactorConfirmationErrorCode!
+
+	"""
+	The localized external error message.
+	"""
+	message: String!
+}
+
+"""
+The result of a registerTwoFactorConfirmationPayload mutation.
+"""
+type RegisterTwoFactorConfirmationPayload {
+	"""
+	New access token returned for clients to use after turning on 2FA.
+	"""
+	accessToken: String
+
+	"""
+	error code and localized error.
+	"""
+	error: RegisterTwoFactorConfirmationError
+}
+
+"""
+Error returned during a invalid user request.
+"""
+type RegisterTwoFactorError {
+	"""
+	Error code returned by the backend.
+	"""
+	code: RegisterTwoFactorErrorCode!
+
+	"""
+	The localized external error message.
+	"""
+	message: String!
+}
+
+"""
+The result of a registerTwoFactorPayload mutation.
+"""
+type RegisterTwoFactorPayload {
+	"""
+	error code and localized error.
+	"""
+	error: RegisterTwoFactorError
+}
+
+"""
+ResendVerificationEmailPayload is the output after resending a verification email.
+"""
+type ResendVerificationEmailPayload {
+	"""
+	The modified user.
+	"""
+	user: User
+}
+
+"""
+Error returned during an invalid username reset request.
+"""
+type ResetUsernameCodeError {
+	"""
+	Error code returned by the backend.
+	"""
+	code: ResetUsernameErrorCode!
+}
+
+"""
+The result of a username reset.
+"""
+type ResetUsernamePayload {
+	"""
+	Error code for error from returned the username reset.
+	"""
+	error: ResetUsernameCodeError
+
+	"""
+	The modified username for the user.
+	"""
+	login: String
+}
+
+"""
+ROW cookie vendor for a user.
+"""
+type ROWCookieVendor {
+	"""
+	User content status for each vendor.
+	"""
+	consentStatus: ConsentStatus!
+
+	"""
+	A flag that shows if the consent is given by the user or by consent service as default value.
+	"""
+	hasUserSetConsent: Boolean!
+
+	"""
+	A flag that shows if the vendor should be visible to management page.
+	"""
+	isVisible: Boolean!
+
+	"""
+	Vendor name.
+	"""
+	name: VendorName!
+}
+
+"""
+List of ROW cookie vendor.
+"""
+type ROWVendorConsent {
+	"""
+	status for vendors.
+	"""
+	status: [ROWCookieVendor!]!
+}
+
+"""
+Sony Computer Entertainment (SCE) user properties.
+Used as part of stream metadata for PlayStation.
+"""
+type SCEUser {
+	country: String
+	npID: ID
+	onlineID: ID
+}
+
+"""
+SetHeroAsAvatarError contains details about an error that occured when copying the hero to an avatar.
+"""
+type SetHeroAsAvatarError {
+	"""
+	The type of error that occured when copying the hero to the avatar.
+	"""
+	code: SetHeroAsAvatarErrorCode!
+}
+
+"""
+SetHeroAsAvatarPayload is the response after setting the avatar.
+"""
+type SetHeroAsAvatarPayload {
+	"""
+	The error that occured.
+	Null if the operation was successful.
+	"""
+	error: SetHeroAsAvatarError
+
+	"""
+	The user object post mutation - null if error.
+	"""
+	user: User
+}
+
+type SetNotificationSettingPayload {
+	settingState: String!
+}
+
+type SetSessionStatusPayload {
+	"""
+	The number of seconds your application should wait before sending another setSessionStatus. If your application does
+	not call setSessionStatus again within roughly this duration, it will be assumed to have terminated unexpectedly and
+	its session status for this user will expire.
+	"""
+	setAgainInSeconds: Int!
+
+	"""
+	The modified user.
+	"""
+	user: User
+}
+
+"""
+SetUserResidencePayload is the response from the SetUserResidence mutation.
+"""
+type SetUserResidencePayload {
+	"""
+	User whose residence was set for.
+	"""
+	user: User
+}
+
+"""
+A link between a single sign-on (SSO) app and a Twitch account.
+SSO apps are the Twitch apps on console and smart TV.
+"""
+type SSOLink {
+	"""
+	The name of the SSO app that is linked to the authenticated user's Twitch account.
+	"""
+	app: String
+
+	"""
+	The identifier of the device or user account on XboxLive, PSN, etc.
+	that is linked to the authenticated user's Twitch account.
+	"""
+	ssoID: String
+}
+
+"""
+GDPR cookie vendors for vendors that support TCF strings, for a user.
+"""
+type TCFCookieVendor {
+	"""
+	User content status for each vendor.
+	"""
+	consentStatus: ConsentStatus!
+
+	"""
+	If it’s an advertising, analytics, or essential cookie.
+	"""
+	cookieVendorType: CookieVendorType!
+
+	"""
+	List of features this vendor uses.
+	"""
+	features: [ConsentFeature!]
+
+	"""
+	A flag that shows if the consent is given by the user or by consent service as default value.
+	"""
+	hasUserSetConsent: Boolean!
+
+	"""
+	A flag that shows if the vendor should be visible to management page.
+	"""
+	isVisible: Boolean!
+
+	"""
+	Vendor name.
+	"""
+	name: VendorName!
+
+	"""
+	Url to the Vendor's privacy policy.
+	"""
+	policyURL: String!
+
+	"""
+	List of purposes this vendor uses.
+	"""
+	purposes: [ConsentPurpose!]
+
+	"""
+	List of special features this vendor uses.
+	"""
+	specialFeatures: [ConsentSpecialFeature!]
+
+	"""
+	List of special purposes this vendor uses.
+	"""
+	specialPurposes: [ConsentSpecialPurpose!]
+}
+
+"""
+UnlinkAmazonConnectionPayload indicates whether the unlinking was successful or not.
+"""
+type UnlinkAmazonConnectionPayload {
+	"""
+	Whether or not the unlink operation was successful. Only reports if the
+	underlying call was successful, as such will return true even if no unlinking
+	occured (such as when as user doesn't have a linked amazon account, for instance).
+	"""
+	isSuccess: Boolean
+}
+
+"""
+Contains a struct of all current accounts connections.
+"""
+type UnlinkRiotConnectionPayload {
+	"""
+	The complete account connections list where Riot will be null.
+	"""
+	connections: AccountConnectionSet
+}
+
+type UnlinkSSOPayload {
+	"""
+	The deleted SSO links.
+	"""
+	links: [SSOLink!]
+}
+
+"""
+Output from the unsubscribe mutation.
+"""
+type UnsubscribeEmailPayload {
+	"""
+	Specifies whether the action was successful.
+	"""
+	isSuccess: Boolean!
+}
+
+"""
+Error associated with mutation UpdateConsent.
+"""
+type UpdateConsentError {
+	"""
+	Error code.
+	"""
+	code: UpdateConsentErrorCode
+}
+
+"""
+UpdateConsentPayload returns the created or updated consent status.
+"""
+type UpdateConsentPayload {
+	"""
+	The full consent status given by the user after the create request.
+	"""
+	consent: Consent
+
+	"""
+	The possible error returned from service.
+	"""
+	error: UpdateConsentError
+}
+
+"""
+Returns updated tokens, or an error if a new LWA flow is required.
+"""
+type UpdateLWATokenPayload {
+	"""
+	An error in this flow means the client should redo the LWA flow.
+	"""
+	error: WatchPartyError
+
+	"""
+	Contains all token information.
+	"""
+	token: LWAToken
+}
+
+"""
+Error returned during a invalid user request.
+"""
+type UpdatePhoneNumberConfirmationError {
+	"""
+	Error code returned by the backend.
+	"""
+	code: UpdatePhoneNumberConfirmationErrorCode!
+
+	"""
+	The localized external error message.
+	"""
+	message: String!
+}
+
+"""
+The result of a updatePhoneNumberConfirmationPayload mutation.
+"""
+type UpdatePhoneNumberConfirmationPayload {
+	"""
+	error code and localized error.
+	"""
+	error: UpdatePhoneNumberConfirmationError
+}
+
+"""
+Error returned during a invalid user request.
+"""
+type UpdatePhoneNumberError {
+	"""
+	Error code returned by the backend.
+	"""
+	code: UpdatePhoneNumberErrorCode!
+
+	"""
+	The localized external error message.
+	"""
+	message: String!
+}
+
+"""
+The result of a updatePhoneNumberPayload mutation.
+"""
+type UpdatePhoneNumberPayload {
+	"""
+	error code and localized error.
+	"""
+	error: UpdatePhoneNumberError
+}
+
+"""
+The result of a updateUserCreateDateHidden mutation.
+"""
+type UpdateUserCreateDateHiddenPayload {
+	"""
+	The modified user.
+	"""
+	user: User
+}
+
+"""
+The result of a updateUserEmailReuseable mutation.
+"""
+type UpdateUserEmailReusablePayload {
+	"""
+	The modified user.
+	"""
+	user: User
+}
+
+"""
+The possible error returned.
+"""
+type UpdateUserError {
+	"""
+	The error code.
+	"""
+	code: UpdateUserErrorCode!
+}
+
+"""
+The result of a updateUserIsEmailRevertSuccess mutation.
+"""
+type UpdateUserIsEmailRevertSuccessPayload {
+	"""
+	The modified user.
+	"""
+	user: User
+}
+
+"""
+The result of an updateUser mutation.
+"""
+type UpdateUserPayload {
+	"""
+	The possible error returned.
+	"""
+	error: UpdateUserError
+
+	"""
+	The modified user.
+	"""
+	user: User
+}
+
+type UpdateVisibilityPayload {
+	"""
+	The modified user.
+	"""
+	user: User
+}
+
+"""
+Twitch user.
+"""
+type User {
+	"""
+	Information about a user's connected accounts.
+	"""
+	accountConnections: AccountConnectionSet!
+
+	"""
+	Information about a user's account health status.
+	"""
+	accountHealth: UserAccountHealth
+
+	"""
+	Fetch active challenges for the user based on a variety of sorting options.
+	By default returns 10 challenges, sorted by start time.
+	"""
+	activeChallenges(
+		first: Int = 10
+		after: Cursor
+		sort: ChannelChallengeSort = START_TIME
+		direction: SortOrder = DESC
+	): ChannelChallengeConnection
+
+	"""
+	An action that a user or session is performing. This field is null if the user is not friends with
+	the authenticated user.
+	"""
+	activity: Activity
+
+	"""
+	Ad Properties for the given user.
+	"""
+	adProperties: AdProperties
+
+	"""
+	The user's relationship with Amazon.
+	"""
+	amazon: UserAmazonConnection @deprecated(reason: "Retail sales discontinued")
+
+	"""
+	List of authenticated Twitch sessions.
+	"""
+	authenticatedSessionList: [AuthenticatedSession!]
+
+	"""
+	AutoModProperties is a mapping of automod categories to levels, i.e. a user has indicated they want level 4, or
+	the highest level of moderation for profanity, but level 1 for everything
+	else. (These are based on Sift levels, and will be deprecated).
+	"""
+	autoModProperties: AutoModProperties
+
+	"""
+	A user's configured auto refill information, contains all auto refill profiles.
+	Will have an optional filter argument in the future.
+	"""
+	autoRefill: AutoRefill
+
+	"""
+	The list of channels that this user has configured to automatically host
+	when their channel is not streaming live. Users can only view their own
+	autohost channels.
+	"""
+	autohostChannels: AutohostChannelConnection
+
+	"""
+	Options and preferences for autohost behavior, including whether
+	autohosting is enabled at all and how to choose which channel to host.
+	Users can only view their own autohost settings.
+	"""
+	autohostSettings: AutohostSettings
+
+	"""
+	The list of channels that have added this user as a channel to automatically host when their channel is not
+	streaming live. Users can only view their own autohosted by channels.
+	"""
+	autohostedByChannels: AutohostedByChannelConnection
+
+	"""
+	An action that a user or session is performing. This field is null if the user is not friends with
+	the authenticated user.
+	"""
+	availability: Availability
+
+	"""
+	The badges which are available for the authenticated user to select for use on
+	another user's streams and videos if no channel-specific preference is set.
+	If no domain is not specified, all emote sets will be returned.
+	This is only returned if the request is authenticated by the same user whose email is requested.
+	"""
+	availableBadges(domains: [BadgeDomain!]): [Badge]
+
+	"""
+	A list of this user's balances in FIAT currencies
+	If this isn't the `currentUser` this will return null.
+	"""
+	balances(walletType: WalletType): [Balance] @deprecated(reason: "Use walletBalances")
+
+	"""
+	A list of this user's banned users.
+	A maximum of 100 users by most recent are returned
+	Only resolves for the authenticated user.
+	"""
+	bannedUsers: [ChannelBannedUser!]
+
+	"""
+	A URL to the user's banner image.
+	"""
+	bannerImageURL: String
+
+	"""
+	bitsBalance is the number of bits this user currently has available to spend.
+	If this isn't the `currentUser` or the user has been banned from using bits this will return null.
+	This field can only be requested if an OAuth token is supplied with the request.
+	"""
+	bitsBalance: Int
+
+	"""
+	bitsEvents returns a paginated list of this user's bits usage transactions
+	If this isn't the `currentUser` this will return null.
+	This field can only be requested if an OAuth token is supplied with the request.
+	"""
+	bitsEvents(
+		first: Int = 50
+		after: Cursor
+		criteria: BitsEventConnectionCriteriaInput!
+	): BitsEventConnection
+
+	"""
+	bitsOffers is a list of the ways this user can obtain more bits.
+	If this isn't the `currentUser` or the user has been banned from using bits this will return null.
+	This field can only be requested if an OAuth token is supplied with the request.
+	"""
+	bitsOffers: [BitsOffer]
+
+	"""
+	BitsPaymentMethods has a list of eligible payment methods for a user to transact with.
+	"""
+	bitsPaymentMethods: BitsPaymentMethods
+
+	"""
+	BitsProductEligibility checks for a given user if they are eligible to purchase a given product from the associated
+	provider, quantity, and locale.
+	bitsProduct(id: ID!, provider: BitsProductProvider!, quantity: Int!, locale: String!): BitsProductEligibility!
+	bitsProducts is a list of bits products that a user is able to purchase.
+	Unlike bitsOffers, this does not return any pricing information, only information
+	about the purchasable. A provider must be supplied, which is the payment platform
+	being currently used. An optional list of SKUs can be provided if we are looking up
+	a specific set of products for a user.
+	"""
+	bitsProducts(
+		provider: BitsProductProvider!
+		skus: [String!]
+		paymentProvider: PaymentProvider
+	): [BitsProduct!]
+
+	"""
+	Settings tied to a bits user.
+	"""
+	bitsUserSettings: BitsUserSettings
+
+	"""
+	bitsUserState dictates the state of the Bits user (new to Bits, existing Bits user, etc.)
+	If this isn't the `currentUser` or the user has been banned from using bits this will return null.
+	This field can only be requested if an OAuth token is supplied with the request.
+	"""
+	bitsUserState: BitsUserState
+
+	"""
+	Resolves account information that Twitch has stored for a user's blizzard account information.
+	"""
+	blizzardAccount: BlizzardUser
+
+	"""
+	Get the blocked terms of a user.
+	"""
+	blockedTerms: [ChannelBlockedTerm!]!
+
+	"""
+	blockedUsers returns a list users that are restrained from directly communicating with this user.
+	"""
+	blockedUsers: [User]!
+
+	"""
+	bounties is a list of bounty board bounties for this user.
+	"""
+	bounties(status: String!): [Bounty!] @deprecated(reason: "Use user.bountiesPage instead")
+
+	"""
+	bountiesPage is a paginated list of bounty board bounties for this user.
+	"""
+	bountiesPage(first: Int = 10, after: Cursor, status: String!): BountyConnection
+
+	"""
+	bountyBoardSettings are settings and rules around the behavior of bounty boards for this user.
+	"""
+	bountyBoardSettings: BountyBoardSettings
+
+	"""
+	Badges that are displayed in chat during this user's broacasts or videos.
+	"""
+	broadcastBadges: [Badge]
+
+	"""
+	A User's broadcast settings that persists between streams.
+	"""
+	broadcastSettings: BroadcastSettings
+
+	"""
+	A User's campaign for their channel.
+	"""
+	campaign(campaignID: ID!): Campaign @deprecated(reason: "campaign events have been deprecated")
+
+	"""
+	A User's campaign properties for their channel.
+	"""
+	campaignProperties: CampaignProperties
+		@deprecated(reason: "campaign events have been deprecated")
+
+	"""
+	A container for celebration settings for the logged in user.
+	"""
+	celebrationSettings: CelebrationUserSettings
+
+	"""
+	The channel which belongs to the user. This is still deprecated for previous uses.
+	This should only be used for the multi-view experience.
+	"""
+	channel: Channel
+
+	"""
+	What other similar content are my viewers watching.
+	"""
+	channelAnalyticsContentOverlap: ChannelAnalyticsContentOverlap
+
+	"""
+	A user's channel feed.
+	No authorization required.  Returns even if channel feed is disabled in the UI.
+	"""
+	channelFeed: Feed
+
+	"""
+	Returns the list of chatrooms in the channel visible by the current user.
+	"""
+	channelRooms: [Room]! @deprecated(reason: "The Rooms product has been sunset")
+
+	"""
+	Hex color of the user's name in chat, e.g. "#ccaa44".
+	"""
+	chatColor: String
+
+	"""
+	chatSettings are settings and rules for chatting in this user's channel.
+	"""
+	chatSettings: ChatSettings
+
+	"""
+	chatUISettings are settings for the user's chat UI.
+	"""
+	chatUISettings: ChatUISettings
+
+	"""
+	cheer is the channel-specific cheer settings and current state.
+	Returns null if cheering isn't enabled for this channel.
+	"""
+	cheer: CheerInfo
+
+	"""
+	The list of OAuth clients authorized by the current user.
+	"""
+	clientAuthorizations: [ClientAuthorization!]
+
+	"""
+	A paginated list of clips featuring this user.
+	When criteria is not specified, the default values are used.
+	"""
+	clips(first: Int = 10, after: Cursor, criteria: UserClipsInput): ClipConnection
+
+	"""
+	A paginated list of collections (playlists) created by the user.
+	"""
+	collections(first: Int = 10, after: Cursor, options: CollectionsOptions): CollectionsConnection
+
+	"""
+	Properties relating to the authenticated user's community points on twitch.
+	"""
+	communityPoints: CommunityPointsUserProperties
+
+	"""
+	The company that the user belongs to.
+	Returns null if the user doesn't belong to a company.
+	"""
+	company: Company @deprecated(reason: "Use organizations instead.")
+
+	"""
+	The competitions that a user is involved in.
+	Returns null if the user doesn't have any competitions.
+	user and competition state can be null.
+	"""
+	competitions(
+		first: Int = 10
+		after: Cursor
+		userState: CompetitionPlayerState
+		competitionState: CompetitionState
+		userCompetitionRelationship: UserCompetitionRelationship!
+	): CompetitionConnection
+
+	"""
+	When the user created their account.
+	"""
+	createdAt: Time!
+
+	"""
+	The container for creator gifts the creator has. This will be null if the creator
+	does not have this feature enabled.
+	"""
+	creatorGifting: CreatorGifting
+
+	"""
+	Creator metrics for the given time period.
+	"""
+	creatorMetricsByInterval(
+		startAt: Time!
+		endAt: Time!
+		timeZone: String
+		numberOfIntervals: Int = 1
+	): CreatorMetricsByInterval
+
+	"""
+	Get the user's referral links sorted by most recently created first. Will be a
+	null CreatorReferralLinkConnection if the user is not eligible.
+	"""
+	creatorReferralLinks(first: Int = 1, after: Cursor): CreatorReferralLinkConnection
+
+	"""
+	Get the user's creator referral link statistics summary.
+	"""
+	creatorReferralSummary(startAt: Time!, endAt: Time!): CreatorReferralSummary!
+
+	"""
+	Paginated past activities for the Dashboard Activity Feed.
+	Always ordered by descending timestamp.
+	"""
+	dashboardActivityFeedActivities(
+		first: Int = 10
+		after: Cursor
+	): DashboardActivityFeedActivityConnection
+
+	"""
+	Paginated past activities for the Dashboard Alert Queue.
+	Always ordered by descending timestamp.
+	"""
+	dashboardAlertQueueActivities(
+		first: Int = 10
+		after: Cursor
+	): DashboardAlertQueueActivityConnection
+
+	"""
+	Preferences that control what alerts are sent to the user for the Dashboard Alert Queue.
+	"""
+	dashboardAlertQueuePreferences: DashboardAlertQueuePreferences
+
+	"""
+	Timestamp when a user's account was deleted/disabled.
+	"""
+	deletedAt: Time
+
+	"""
+	A user-provided blurb describing themselves.
+	Returns null when a description has not been set.
+	"""
+	description: String
+
+	"""
+	The directories the user is currently set to broadcast in.
+	"""
+	directories: UserDirectoryConnection
+
+	"""
+	Lists the chat badges that should be displayed by the user's display name in
+	features like chat and whispers. If a channelID is passed in, fetches the
+	display badges that user will have in that channel's context.
+	Includes the following badges:
+	- global authority (staff/admin/global mod)
+	- channel authority (broadcaster/mod, if channelID is set)
+	- subscriber (if channelID is set)
+	- channel selected (bits) or global selected (prime, turbo, ...).
+	"""
+	displayBadges(channelID: ID, channelLogin: String): [Badge]!
+
+	"""
+	A user-styled version of their login.
+	For international users, this could be the user's login with localized characters.
+	"""
+	displayName: String!
+
+	"""
+	Number of DMCA violations user has received.
+	"""
+	dmcaViolationCount: Int
+
+	"""
+	A drop 2.0 campaign including personal settings (e.g. account connection status). (Viewer dashboard individual item).
+	"""
+	dropCampaign(id: ID!): DropCampaign
+
+	"""
+	A list of all available Drops 2.0 Campaigns that a user is eligible to participate in. (Viewer dashboard list).
+	"""
+	dropCampaigns: [DropCampaign!]
+
+	"""
+	Fetch User's current session, which describes the minutes-watched progress towards a drop.
+	"""
+	dropCurrentSession: DropCurrentSession
+
+	"""
+	A list of channels where the user is an editor.
+	"""
+	editableChannels: EditableChannelConnection
+
+	"""
+	A list of channel editors.
+	"""
+	editors: EditorConnection
+
+	"""
+	The user's email address.
+	This is only returned if the request is authenticated by the same user who's email is requested.
+	"""
+	email: String
+
+	"""
+	The emote sets this user is entitled to use.
+	If no domains are specified, all emote sets will be returned.
+	If multiple domains are specified, emotes that belong to either domain are returned (OR).
+	If this user is not the current user, it returns nil and a "forbidden" error.
+	"""
+	emoteSets(domains: [EmoteSetDomain!]): [EmoteSet!]
+
+	"""
+	The channel's emoticon prefix settings.
+	"""
+	emoticonPrefix: EmoticonPrefix
+
+	"""
+	The list channels that have been endorsed by the user.
+	"""
+	endorsedChannels(
+		first: Int = 10
+		recommendationsContext: RecommendationsContext!
+	): EndorsedChannelConnection
+
+	"""
+	A paginated list of user's all expired subscriptions.
+	Only resolves for the current user. Returns a forbidden error if requested for another user.
+	"""
+	expiredSubscriptions(first: Int = 10, after: Cursor): ExpiredSubscriptionConnection
+
+	"""
+	Feature flags specific to this user.
+	Always returns nil.
+	"""
+	featureFlags: FeatureFlags @deprecated(reason: "this functionality has been removed")
+
+	"""
+	A follow relationship between this user and the one which has the target ID or login.
+	Null if no relationship exists.
+	"""
+	follow(targetID: ID, targetLogin: String): Follow
+		@deprecated(reason: "Use user.self.follower instead.")
+
+	"""
+	Retrieves a list of games which the user is following.
+	"""
+	followedGames(first: Int = 10, type: FollowedGamesType = ALL): FollowedGameConnection
+
+	"""
+	A list of broadcasters this user follows, who are hosting other broadcasters.
+	Only resolves for the authenticated user.
+	"""
+	followedHosts(first: Int = 10): FollowedHostConnection
+		@deprecated(
+			reason: "This field is intended to be replaced as soon as an alternative is available."
+		)
+
+	"""
+	A list of live-streaming broadcasters this user is following.
+	Only resolves for the authenticated user.
+	NOTE: the sort input parameter is not supported and should not be used.
+	"""
+	followedLiveUsers(
+		first: Int = 10
+		after: Cursor
+		includeRestricted: [StreamRestrictionType!]
+		sort: StreamSort = VIEWER_COUNT
+	): FollowedLiveUserConnection
+		@deprecated(
+			reason: "This field is intended to be replaced as soon as an alternative is available."
+		)
+
+	"""
+	Retrieves recent/popular VODs from the streamers you follow.
+	If this isn't the `currentUser` this will return null.
+	"""
+	followedVideos(
+		first: Int = 10
+		after: Cursor
+		languages: [String!]
+		types: [BroadcastType!]
+		sort: VideoSort = TIME
+	): VideoConnection
+
+	"""
+	A paginated list of users which follow this user.
+	"""
+	followers(first: Int = 10, after: Cursor, order: SortOrder = ASC): FollowerConnection
+
+	"""
+	A paginated list of users this user is following.
+	"""
+	follows(
+		first: Int = 10
+		after: Cursor
+		filter: FollowsFilter = ALL
+		order: SortOrder = ASC
+	): FollowConnection
+
+	"""
+	A list of this user's Twitch friends.
+	A maximum of 500 friends are returned, although most users have less than the maximum.
+	Only accessible if the user is authenticated with the `user_presence_friends_read` scope.
+	"""
+	friends: FriendConnection
+
+	"""
+	Notification connection information for a time range.
+	"""
+	goLiveNotificationConnection(
+		startAt: Time!
+		endAt: Time!
+		first: Int = 100
+		after: Cursor
+		sort: SortOrder = DESC
+	): GoLiveNotificationConnection
+
+	"""
+	Notification information for a time range.
+	"""
+	goLiveNotifications(
+		startAt: Time!
+		endAt: Time!
+		first: Int = 100
+		sort: SortOrder = DESC
+	): [GoLiveNotification!]
+
+	"""
+	Notifications timeseries analytics for a time range.
+	"""
+	goLiveNotificationsTimeseries(
+		startAt: Time!
+		endAt: Time!
+		granularity: Granularity!
+		numberOfIntervals: Int = 1
+		timeZone: String!
+	): [GoLiveNotificationTimeseries!]
+
+	"""
+	Always returns false, will be deleted soon.
+	"""
+	hasBadgesTimedOut: Boolean! @deprecated(reason: "this functionality has been removed")
+
+	"""
+	Whether this user has Twitch Presto.
+	"""
+	hasPresto: Boolean
+
+	"""
+	Whether this user has Twitch Prime.
+	"""
+	hasPrime: Boolean!
+
+	"""
+	Whether this user has streamed before.
+	"""
+	hasStreamed: Boolean
+
+	"""
+	Whether this user has Twitch Turbo.
+	"""
+	hasTurbo: Boolean!
+
+	"""
+	Whether this user has unread creator changelog items.
+	"""
+	hasUnreadChangelogItems: Boolean
+
+	"""
+	This user's Hero configuration.
+	"""
+	hero: Hero
+
+	"""
+	A curated list of suggested channels to host.
+	"""
+	hostRecommendations: [User]
+
+	"""
+	The users hosting this user.
+	This field only resolves for the authenticated user, otherwise resolves to null.
+	"""
+	hostedBy(first: Int = 10, after: Cursor): HostConnection
+
+	"""
+	The user who this user is hosting.
+	"""
+	hosting: User
+
+	"""
+	The user's unique identifier.
+	"""
+	id: ID!
+
+	"""
+	Returns a SHA-1 hash of the id field.
+	"""
+	idSHA1: ID!
+
+	"""
+	A list of open friend requests sent to this user. Friend requests from non-strangers are always placed in front of
+	friend requests from strangers; `sort` affects how the two components are ordered within themselves. Only accessible
+	if the user is authenticated with the `user_presence_friends_read` scope.
+	"""
+	incomingFriendRequests(
+		first: Int = 10
+		after: Cursor
+		sort: FriendSort = DESC
+	): IncomingFriendRequestConnection
+
+	"""
+	A list of the squad stream invitations that the user has received.
+	Each invitation has a network type of either in-network or out-of-network. The invitations are sorted by creation
+	time, with the latest invitation first.
+	This field only resolves for the authenticated user.
+	"""
+	incomingSquadStreamInvitations: SquadStreamInvitationConnection
+
+	"""
+	The list of extensions the user has installed.
+	installedExtensions gives a set of Extension installations, but does not include some of the information required
+	to render extensions.  For this, use extensionsForChannel instead, where you will get more accurate response, and
+	which includes fetched extension configuration and extension permissions.
+	"""
+	installedExtensions: [ExtensionInstallation!]
+
+	"""
+	Items (crates, drops, etc.) the user owns.
+	"""
+	inventory: Inventory
+
+	"""
+	A list of teams that the user has been invited to.
+	Only resolves for the current user.
+	"""
+	invitedTeams: [Team]
+
+	"""
+	Whether or not the broadcaster is eligible for payout through twitch game commerce revenue share.
+	"""
+	isCommerceRevShareEnabled: Boolean! @deprecated(reason: "Game sales discontinued")
+
+	"""
+	Whether the user's Twitch account is connected to a Twitter account.
+	Returns nil if there was an error. This field is only accessible on the current user.
+	"""
+	isConnectedToTwitter: Boolean
+
+	"""
+	Whether or not the user has enabled their email to be reused to create another twitch account.
+	"""
+	isEmailReusable: Boolean!
+
+	"""
+	Whether or not the user can update their email.
+	"""
+	isEmailUpdateable: Boolean!
+
+	"""
+	Whether or not the user has verified their email address by clicking a link sent to their email.
+	"""
+	isEmailVerified: Boolean!
+
+	"""
+	Indicates that the owner of the email on the account did not signup for this account
+	This mainly implies that the account is being deleted and not eligible for self service reactivation.
+	"""
+	isFlaggedToDelete: Boolean!
+
+	"""
+	Whether or not the user can moderate any broadcast chat.
+	"""
+	isGlobalMod: Boolean! @deprecated(reason: "Use user.roles.isGlobalMod instead.")
+
+	"""
+	Whether or not the user is in good standing, granting automatic emote approval.
+	Passes both the authed twitch user who is requesting and the user they are requesting.
+	Applies to both affiliates and partners.
+	"""
+	isInEmoteGoodStanding: Boolean
+
+	"""
+	Whether or not the user is in good standing generally.
+	Authenticated to current user. Will error if not a partner.
+	"""
+	isInGoodStanding: Boolean!
+
+	"""
+	Whether the user meets the GDPR compliance as per his/her country's minimum compliance age.
+	"""
+	isMinimumGDPRConsentAge: Boolean!
+
+	"""
+	Whether or not the user is moderator of a another user's channel.
+	"""
+	isModerator(channelID: String!): Boolean!
+
+	"""
+	Whether or not the user is a partnered broadcaster with Twitch.
+	"""
+	isPartner: Boolean @deprecated(reason: "Use user.roles.isPartner instead.")
+
+	"""
+	Whether or not the user has verified their phone number.
+	This is currently always true if the user has a phone number.
+	We do not not allow a user to set a phone number without verifying.
+	"""
+	isPhoneNumberVerified: Boolean!
+
+	"""
+	Whether or not the user is a site admininistrator.
+	"""
+	isSiteAdmin: Boolean! @deprecated(reason: "Use user.roles.isSiteAdmin instead.")
+
+	"""
+	Whether or not the user is a Twitch staff member.
+	"""
+	isStaff: Boolean! @deprecated(reason: "Use user.roles.isStaff instead.")
+
+	"""
+	The key pools associated with a user.
+	"""
+	keyPools(after: String): KeyPoolConnection
+
+	"""
+	The user's language preference.
+	"""
+	language: Language @deprecated(reason: "Use user.settings.preferredLanguageTag instead.")
+
+	"""
+	The user's last broadcast.
+	"""
+	lastBroadcast: Broadcast
+
+	"""
+	When the user last updated their login name.
+	This special field only resolves for the authenticated user.
+	"""
+	lastLoginChangeAt: Time
+
+	"""
+	The last time the user's availability or activity changed.
+	This special field only resolves for the authenticated user; use friends.edges.lastStatusChangeAt to retrieve this
+	information about friends..
+	Requires the `user_presence_friends_read` scope.
+	"""
+	lastStatusChangeAt: Time
+
+	"""
+	Fetches the latest created Poll for the user.
+	"""
+	latestPoll: Poll
+
+	"""
+	The extensions this user has shared their identity with.
+	"""
+	linkedExtensions: [Extension!]
+
+	"""
+	The user's standard alphanumeric Twitch name.
+	"""
+	login: String!
+
+	"""
+	The user's profile image.
+	Valid widths are 28, 50, 70, 150, 300, and 600.
+	The image height will be the same as the given width.
+	"""
+	logoURL(width: Int!): String @deprecated(reason: "Replaced by profileImageURL")
+
+	"""
+	Lists a User's Uploaded Loyalty Badge.
+	"""
+	loyaltyBadges: [LoyaltyBadge!]
+
+	"""
+	Returns the max number of channel rooms that the current user is allowed to
+	create for their channel.
+	"""
+	maxAllowedChannelRooms: Int! @deprecated(reason: "The Rooms product has been sunset")
+
+	"""
+	Returns a resolver to query different subsets of the moderation logs.
+	"""
+	modLogs: ModLogs
+
+	"""
+	Returns all channel roles' access permissions to moderator logs.
+	"""
+	modLogsAccess: [ModLogsAccess!]
+
+	"""
+	Returns a channel role's access permission to moderator logs.
+	"""
+	modLogsRoleAccess(role: ChannelUserRole!): ModLogsAccess
+
+	"""
+	A user's settings related to the moderation view page.
+	"""
+	modViewSettings: ModViewSettings
+
+	"""
+	Returns a paginated list of channel moderators.
+	"""
+	mods(first: Int = 10, after: Cursor): ModConnection
+
+	"""
+	A user's event notification settings.
+	"""
+	notificationSettings: [EventNotificationSetting!]
+
+	"""
+	A user's notifications.
+	This is only returned if the request is authenticated by the same user whose onsite notifications are requested.
+	`language` is a letter code for the language the requesting user speaks (ex. "en").
+	"""
+	notifications(
+		first: Int = 10
+		after: Cursor
+		language: String
+		displayType: OnsiteNotificationDisplayType
+		capabilities: [OnsiteNotificationsCapability!]
+	): OnsiteNotificationConnection
+
+	"""
+	OAuth applications developed by the current user.
+	"""
+	oauthApps(after: Cursor): OAuthAppConnection
+
+	"""
+	A URL to the image that is displayed when the user is not broadcasting nor hosting another user's broadcast.
+	"""
+	offlineImageURL: String
+
+	"""
+	Information about the current user's onboarding state.
+	"""
+	onboarding: Onboarding @deprecated(reason: "This feature has been sunset.")
+
+	"""
+	List of invites to join an organization.
+	"""
+	organizationInvites(first: Int = 10, after: Cursor): OrganizationInviteUserConnection
+
+	"""
+	Returns a list of developer organizations.
+	Returns null if the user doesn't belong to any organizations.
+	"""
+	organizations: [Organization!]
+
+	"""
+	A list of open friend requests sent by this user. Friend requests to non-strangers are always placed in front of
+	friend requests to strangers; `sort` affects how the two components are ordered within themselves. Only accessible
+	if the user is authenticated with the `user_presence_friends_read` scope.
+	"""
+	outgoingFriendRequests(
+		first: Int = 10
+		after: Cursor
+		sort: FriendSort = DESC
+	): OutgoingFriendRequestConnection
+
+	"""
+	A list of teams owned by the user.
+	Only resolves for the current user.
+	"""
+	ownedTeams: [Team]
+
+	"""
+	panels is a list of `Panel` objects with information related to this channel.
+	"""
+	panels(hideExtensions: Boolean = false): [Panel]!
+
+	"""
+	Fetch participating challenges for the user based on a variety of sorting options.
+	By default returns 10 challenges, sorted by end time.
+	"""
+	participatingChallenges(
+		first: Int = 10
+		after: Cursor
+		sort: ChannelChallengeSort = END_TIME
+		direction: SortOrder = ASC
+		status: [ChannelChallengeStatus!]
+	): ChannelChallengeConnection
+
+	"""
+	Non-partnered users can submit a partnership application via createPartnershipApplication mutation.
+	PartnershipApplication includes the status of the most recently submitted application.
+	"""
+	partnershipApplication: PartnershipApplication
+
+	"""
+	Whether or not the user is able to be paid.
+	"""
+	payableStatus: PayableStatus
+
+	"""
+	Metrics that are relevant to incentive-based contracts for some partnered
+	streamers. This API returns a year-to-date, rolling list of the past 12
+	months and includes the current (in-progress) month.
+	"""
+	paymentIncentiveMetrics: [PaymentIncentiveMetricsRollup!]
+
+	"""
+	Holds configuration necessary to start payment method management. Only the
+	authenticated user can access their own configs.
+	This is the second step of the payment method management flow.
+	(User.paymentMethods -> User.paymentMethodConfigs -> Mutation.setDefaultPaymentMethod).
+	"""
+	paymentMethodConfigs: PaymentProviderConfigs
+
+	"""
+	List of payment methods that will be used to pay for Twitch subscriptions that renew in the future
+	This is the first step of the payment method management flow.
+	(User.paymentMethods -> User.paymentMethodConfigs -> Mutation.setDefaultPaymentMethod).
+	"""
+	paymentMethods: [PaymentMethod!]
+
+	"""
+	Get user's list of payment transactions. This currently aggregates subscriptions related transactions but plans
+	to also aggregate other product types such as Bits. The ultimate goal is to record, aggregate, and provide the
+	payment history of Twitch users in a convenient way.
+	"""
+	paymentTransactions(
+		first: Int = 50
+		after: Cursor
+		criteria: PaymentTransactionConnectionCriteriaInput!
+	): PaymentTransactionConnection
+
+	"""
+	Payout Information.
+	"""
+	payout: Payout
+
+	"""
+	Accrued balance since last payout.
+	"""
+	payoutBalance: PayoutBalance
+
+	"""
+	A user's invite into a payout program.
+	"""
+	payoutInvite: PayoutInvite
+
+	"""
+	List of payout plans a user has when enrolled in any payout programs.
+	"""
+	payoutPlans: [PayoutPlan!]
+
+	"""
+	Get the permitted terms of a user.
+	"""
+	permittedTerms: [ChannelPermittedTerm!]!
+
+	"""
+	The user's phone number. Format is always in E.164 format.
+	This is only returned if the request is authenticated by the same user whose phone is requested.
+	"""
+	phoneNumber: String
+
+	"""
+	Fetch polls for the user based on a variety of sorting options.
+	By default returns 15 polls, sorted by start time.
+	"""
+	polls(
+		first: Int = 15
+		after: Cursor
+		sort: PollSort = START_TIME
+		direction: SortOrder = DESC
+		status: [PollStatus!]
+	): PollConnection
+
+	"""
+	Options and preferences for how the user participates in Predictions Events.
+	Users can only view their own Predictions Settings.
+	"""
+	predictionsSettings: UserPredictionSettings
+
+	"""
+	The amount of preroll free time in seconds that a user has earned on their channel.
+	"""
+	prerollFreeTimeSeconds: Int
+
+	"""
+	The hex string for the user's primary creator color.
+	Example: "FFFFFF".
+	"""
+	primaryColorHex: String
+
+	"""
+	The primary team this user belongs to. A user may belong to more than one team at the same time but must select a single
+	team as the primary. If the user doesn't have a primary team this will be null.
+	"""
+	primaryTeam: Team
+
+	"""
+	Always returns null, will be removed soon.
+	"""
+	primePayoutDetails: PrimePayoutDetails
+		@deprecated(reason: "Use primePayoutHistory, this will be removed soon")
+
+	"""
+	The prime payout details over a period of time for the user.
+	"""
+	primePayoutHistory: [PrimePayoutDetail!]
+
+	"""
+	The Twitch Prime settings data for the user.
+	"""
+	primeSettings: PrimeSettings
+
+	"""
+	A URL to the user's profile image.
+	Valid widths are 28, 50, 70, 96, 150, 300, and 600.
+	The image height will be the same as the given width.
+	"""
+	profileImageURL(width: Int!): String
+
+	"""
+	The URL to viewing this user's profile.
+	This is typically https://twitch.tv/<login> .
+	"""
+	profileURL: String!
+
+	"""
+	The number of views this user's profile has received since creation.
+	"""
+	profileViewCount: Int
+
+	"""
+	The program agreement for a user enrolled in a payout program.
+	"""
+	programAgreement: ProgramAgreement
+
+	"""
+	A user's pulse feed.
+	This is only returned if the request is authenticated by the same user whose email is requested.
+	"""
+	pulseFeed: Feed
+
+	"""
+	PurchaseOrder returns a user's purchase order.
+	"""
+	purchaseOrder(id: ID!): PurchaseOrder
+
+	"""
+	Quests associated with a user.
+	"""
+	quests: Quests
+
+	"""
+	Twitch Radio for the user.
+	"""
+	radio: Radio
+
+	"""
+	Twitch Radio account information.
+	"""
+	radioAccount: RadioAccount @deprecated(reason: "Use user.radio.account instead.")
+
+	"""
+	Always returns null.
+	"""
+	raid: Raid @deprecated(reason: "this feature has been moved")
+
+	"""
+	Preferences for raid behavior, including whether
+	raids are enabled and from whom can raids orignate.
+	Users can only view their own raid settings.
+	"""
+	raidSettings: RaidSettings
+
+	"""
+	An array of recent raids by the broadcaster.
+	"""
+	recentRaids: [Raid!]
+
+	"""
+	The feedback a user has given about recommended content.
+	"""
+	recommendationFeedback(
+		limit: Int = 5
+		after: Cursor
+		type: String!
+	): RecommendationFeedbackConnection
+
+	"""
+	Recommendations for the user. Recommendations can be retrieved only if the request
+	is authenticated and only for the authenticated user.
+	"""
+	recommendations: Recommendations
+
+	"""
+	The recommended prefix which is generated based on user name.
+	"""
+	recommendedEmoticonPrefix: String!
+
+	"""
+	This user's relationship with another user.
+	"""
+	relationship(targetUserID: ID): UserRelationship
+
+	"""
+	User's declared country of residence.
+	"""
+	residence: UserResidence
+
+	"""
+	Info on rewarded video for a user (eligibility).
+	"""
+	rewardedVideo: RewardedVideo
+
+	"""
+	The roles this user fulfills on Twitch.
+	"""
+	roles: UserRoles
+
+	"""
+	Search through a paginated list of public and private videos for this user.
+	"""
+	searchVideos(
+		first: Int = 10
+		after: Cursor
+		search: VideoConnectionSearchParams
+	): VideoConnection
+
+	"""
+	A list of streamer onboarding content IDs that that the user has been shown, and when it was first shown.
+	"""
+	seenCreatorOnboardingContent: [CreatorOnboardingContent!]
+
+	"""
+	The badge this user has selected for global use on Twitch.
+	"""
+	selectedBadge: Badge
+
+	"""
+	The authenticated user's relationship with this user.
+	"""
+	self: UserSelfConnection
+
+	"""
+	Loads the extension installation data for the queried userID's channel that is relevant to the calling user.
+	This includes the extension configuration data & auth tokens for the extension-channel-user combination.
+	"""
+	selfInstalledExtensions(isMobile: Boolean = false): [ExtensionInstallationSelfEdge!]
+
+	"""
+	The settings this user has on Twitch.
+	"""
+	settings: UserSettings
+
+	"""
+	The squad stream that this user is currently a member of, or null if the user is not a member of
+	any squad stream.
+	"""
+	squadStream: SquadStream
+
+	"""
+	squadStreamSettings are the user's rules and settings for the squad stream feature.
+	Some fields only resolve for the authenticated user. See schema definition for more detail.
+	"""
+	squadStreamSettings: SquadStreamSettings
+
+	"""
+	The relationship between the authenticated user and the single sign-on (SSO)
+	apps they have linked to their Twitch account.
+	"""
+	ssoLinks(app: String): [SSOLink!] @deprecated(reason: "Service has been shut down")
+
+	"""
+	The user's live stream.
+	Null if the user is not currently broadcasting.
+	"""
+	stream: Stream
+
+	"""
+	A list of the start and end times of stream sessions.
+	"""
+	streamSessions(first: Int, lastStartedAt: Time): [StreamSession!]
+
+	"""
+	A list stream sessions that started and ended during the specified interval.
+	"""
+	streamSessionsByInterval(startAt: Time!, endAt: Time!): [StreamSession!]
+
+	"""
+	A list of stream summaries. Stream summaries provide analytics information
+	for a streaming session. Last started time is for querying sessions from a previous time stamp.
+	"""
+	streamSummaries(first: Int, lastStartedAt: Time): [StreamSummary!]
+
+	"""
+	Stucco packs displayed in the user's dashboard stucco settings.
+	"""
+	stuccoPacksBroadcaster: [StuccoPack]
+
+	"""
+	stuccos available in the library in the user's dashboard stucco settings.
+	"""
+	stuccos: [Stucco]
+
+	"""
+	A list of channels to which the user is subscribed.
+	Only resolves for the authenticated user.
+	"""
+	subscribedChannels(first: Int = 10, after: Cursor, live: Boolean): SubscribedChannelConnection
+
+	"""
+	The subscription score of the user. Returns both a breakdown of subscriptions and points by tier.
+	Authenticated to the current user. Will be nil if the user is not a partner or affiliate.
+	"""
+	subscriberScore: SubscriberScore
+
+	"""
+	A paginated list of user's all active subscriptions.
+	Only resolves for the current user. Returns a forbidden error if requested for another user.
+	"""
+	subscriptionBenefits(
+		first: Int = 10
+		after: Cursor
+		criteria: SubscriptionBenefitCriteriaInput!
+	): SubscriptionBenefitConnection
+
+	"""
+	A list of subscription products available for purchase on the user's page.
+	"""
+	subscriptionProducts: [SubscriptionProduct]
+
+	"""
+	A list of subscription products available for purchase on the user's page, including handleable errors.
+	"""
+	subscriptionProductsResult: SubscriptionProductsResult!
+
+	"""
+	Subscription preferences for the current user.
+	Only resolves for the current user. Returns an error if request for another user.
+	"""
+	subscriptionSettings: UserSubscriptionSettings
+
+	"""
+	Subtoken information associated with the user.
+	Includes balance of tokens which can be used to redeem Subscriptions.
+	"""
+	subscriptionToken: SubscriptionToken
+
+	"""
+	Analytics of the frequency of tags used in discovery.
+	"""
+	tagAnalytics: [TagAnalytic!]
+
+	"""
+	Tags are used as a discovery and search mechanism for channels.
+	The tag data is from Graffiti directly. Graffiti is not designed to handle huge traffic.
+	Please use Stream.tags instead if know the stream is live and you can accept a 5 min delay in the data.
+	For example, you should use Stream.tags for the channel page and the browse page, but use User.tags for the dashboard.
+	"""
+	tags: [Tag!]
+
+	"""
+	A list of UserTeamMemberships which includes all the teams the user is a member of.
+	This includes the primary team.
+	Only resolves for the current user.
+	"""
+	teamMemberships: [UserTeamMembership]
+
+	"""
+	Retrieves all the statistics within the start and end time broken down by granularity.
+	Default endAt time will be the current time (now).
+	Granularity defaults to 5 minutes.
+	"""
+	timeseriesStats(
+		startAt: Time!
+		endAt: Time
+		timeZone: String!
+		granularity: Granularity = FIVE_MINUTE
+	): TimeseriesStats
+
+	"""
+	Tournament associated with the user. This is used with the Bits custom cheering experience.
+	"""
+	tournament: Tournament @deprecated
+
+	"""
+	The user's relationship with Twitch.
+	"""
+	twitch: UserTwitchConnection
+
+	"""
+	Get unacknowledged subscription events.
+	"""
+	unacknowledgedSubscriptionEvents(platform: String!): [UnacknowledgedSubscriptionEvent!]
+
+	"""
+	When the user last updated their account.
+	Returns null when the user's account has never been updated.
+	"""
+	updatedAt: Time
+
+	"""
+	Verification request object for the user and an associated contact address.
+	If no address is provided, the current email address associated with the user account will be used.
+	"""
+	verificationRequest(address: String): VerificationRequest
+
+	"""
+	Aggregated analytics for several video referral sources, for use in channel analytics.
+	"""
+	videoPlayReferrals(
+		start: Time!
+		end: Time!
+		filter: ReferralsFilter = ALL
+		dimension: ReferralsDimension!
+		first: Int = 15
+	): VideoPlayReferrals
+
+	"""
+	A paginated list of video shelves to display on the user's channel.
+	"""
+	videoShelves(first: Int = 10, after: Cursor, options: ShelvesOptions): VideoShelfConnection
+
+	"""
+	A paginated list of video shelves that are available to be displayed on the
+	user's channel. Only accessible for authorized users (user & editors).
+	"""
+	videoShelvesAvailable(
+		first: Int = 10
+		after: Cursor
+		options: ShelvesAvailableOptions
+	): VideoShelfConnection
+
+	"""
+	A paginated list of videos for this user.
+	"""
+	videos(
+		first: Int = 10
+		after: Cursor
+		type: BroadcastType
+		types: [BroadcastType!]
+		sort: VideoSort = TIME
+		options: VideoConnectionOptionsInput
+	): VideoConnection
+
+	"""
+	The viewable poll for a channel.
+	Null if no viewable poll is present.
+	"""
+	viewablePoll: Poll
+
+	"""
+	A paginated list of viewed videos and their histories for this user.
+	Only resolves for current user.
+	"""
+	viewedVideos(first: Int = 10): ViewedVideosConnection
+
+	"""
+	A paginated list of channel VIPs.
+	"""
+	vips(first: Int = 10, after: Cursor): VIPConnection
+
+	"""
+	A user's balances in their Twitch Wallet in different FIAT currencies
+	If this isn't the `currentUser` this will return null.
+	"""
+	walletBalances(walletType: WalletType, bestGuessCountryCode: String): WalletBalances
+
+	"""
+	A list of restrictions that prevent a user from hosting Watch Parties. A
+	user can only host Watch Parties if there are no restrictions.
+	"""
+	watchPartiesRestrictions: [WatchPartiesRestriction!]
+
+	"""
+	A Watch Party if the User is currently broadcasting one.
+	"""
+	watchParty(accessToken: String, decorated: Boolean = false): WatchPartyResult
+
+	"""
+	Settings related to the Whispers (private user-to-user messaging) feature.
+	Only resolves for the authenticated user.
+	"""
+	whisperSettings: WhisperSettings
+
+	"""
+	A paginated list of whisper threads for the current user, sorted by recent first.
+	"""
+	whisperThreads(first: Int = 10, after: Cursor): WhisperThreadConnection
+
+	"""
+	Withholding Tax Detail is the withholding tax rates for the creator.
+	"""
+	withholdingTaxDetail: WithholdingTaxDetail
+}
+
+"""
+Groups users account health information around security of their account.
+"""
+type UserAccountHealth {
+	"""
+	Is the user required to reset their password.
+	"""
+	isPasswordResetRequired: Boolean!
+
+	"""
+	Is the users email address verified.
+	"""
+	isVerifiedEmail: Boolean!
+
+	"""
+	Current status of the users password.
+	"""
+	passwordStatus: PasswordStatus!
+
+	"""
+	The list of Two factor Methods the user has registered with.
+	Empty list means the user does not have two factor.
+	"""
+	twoFactorMethods: [TwoFactorMethod!]!
+}
+
+"""
+The relationship between the user and Amazon.
+"""
+type UserAmazonConnection {
+	"""
+	The Amazon associates store linked to this user.
+	"""
+	associatesStore: AssociatesStore
+}
+
+"""
+The edge between a User and a Blizzard connection.
+"""
+type UserBlizzardConnectionLink {
+	"""
+	Returns battletag if available. Can be string or nil.
+	"""
+	battleTag: String
+}
+
+"""
+Paginated list of Users, where the relationship between the source type and the User is
+generic enough that no information needs to be encoded on the edge.
+"""
+type UserConnection {
+	edges: [UserEdge!]
+	pageInfo: PageInfo!
+
+	"""
+	The total number of users.
+	"""
+	totalCount: Int
+}
+
+"""
+When resolving a User, the underlying service may claim that
+no user actually exists for the inputs (i.e. banned, deleted, or
+there's no record of an account with that login/ID).
+"""
+type UserDoesNotExist {
+	"""
+	Key that was used to resolve the user, could be an ID or login.
+	"""
+	key: String!
+}
+
+"""
+Generic edge between some type and a User, where there is no information that needs to
+to be encoded on the edge.
+"""
+type UserEdge {
+	cursor: Cursor
+	node: User
+}
+
+"""
+An attempt to resolve a user has failed due to an error.
+"""
+type UserError {
+	"""
+	Key that was used to resolve the user, could be an ID or login.
+	"""
+	key: String!
+}
+
+"""
+The edge between a User and a Facebook connection.
+"""
+type UserFacebookConnectionLink {
+	"""
+	The user's full name on Facebook. eg. "John Doe".
+	"""
+	fullName: String!
+}
+
+"""
+Subjective data on a User (user/channel) for the target user.
+"""
+type UserRelationship {
+	"""
+	The time when a follower relationship between the user and the target user was established.
+	"""
+	followedAt: Time
+
+	"""
+	Statistics concerning how well the target user has performed in Prediction Events on the user's channel.
+	"""
+	predictionStatistics: UserPredictionStatistics
+
+	"""
+	The subscription benefit relationship between the user and the target user.
+	Null if the user is not subscribed to the other user.
+	"""
+	subscriptionBenefit: SubscriptionBenefit
+
+	"""
+	Subscription tenure data for the user to the target user.
+	"""
+	subscriptionTenure(tenureMethod: SubscriptionTenureMethod!): SubscriptionTenure
+}
+
+"""
+User's residence.
+"""
+type UserResidence {
+	"""
+	Country in ISO alpha-2.
+	"""
+	countryCode: String!
+
+	"""
+	Postal code.
+	"""
+	postalCode: String
+}
+
+"""
+The edge between a User and a Youtube Connection.
+"""
+type UserRiotConnectionLink {
+	"""
+	The PUUID for the user's Riot account.
+	"""
+	id: ID!
+}
+
+"""
+Groups site-wide user roles together.
+"""
+type UserRoles {
+	"""
+	Whether or not the user is enrolled in the affiliate program.
+	See https://affiliate.twitch.tv for more information.
+	"""
+	isAffiliate: Boolean
+
+	"""
+	Whether or not the user is allowed to approve extensions on Twitch.
+	"""
+	isExtensionsApprover: Boolean
+		@deprecated(reason: "This role is no longer surfaced through the API")
+
+	"""
+	Whether or not the user is enrolled in the extensions developer program.
+	See https://dev.twitch.tv/docs/extensions/onboarding for more information.
+	"""
+	isExtensionsDeveloper: Boolean
+
+	"""
+	Whether or not the user can moderate any broadcast chat.
+	"""
+	isGlobalMod: Boolean
+
+	"""
+	Whether or not the user is a partnered broadcaster with Twitch.
+	"""
+	isPartner: Boolean
+
+	"""
+	Whether or not the user is a site admininistrator.
+	"""
+	isSiteAdmin: Boolean
+
+	"""
+	Whether or not the user is a Twitch staff member.
+	"""
+	isStaff: Boolean
+}
+
+"""
+Subjective data on another User (user/channel) for the current user.
+"""
+type UserSelfConnection {
+	"""
+	The badges which are available for the authenticated user to select for use on another user's streams and videos.
+	"""
+	availableBadges: [Badge]
+
+	"""
+	Ban status of the authenticated user with respect to this user's channel.
+	"""
+	banStatus: ChatRoomBanStatus
+
+	"""
+	bitsBadge contains information about bits badge progression in a channel.
+	This field can only be requested if an OAuth token is supplied with the request.
+	"""
+	bitsBadge: UserSelfBitsBadge
+
+	"""
+	The bits leaderboard entry shows the current user's entry in the
+	channel's leaderboard. It does not show context entries around it.
+	"""
+	bitsLeaderboardEntry: BitsLeaderboardEntry
+		@deprecated(reason: "use user.self.bitsLeaderboardItem instead.")
+
+	"""
+	The bits leaderboard item shows the current user's entry in the
+	channel's leaderboard. It does not show context entries around it.
+	"""
+	bitsLeaderboardItem: BitsLeaderboardItem
+
+	"""
+	The bits leaderboard position shows the curreent users rank
+	and the surrounding users in the current channel.
+	"""
+	bitsLeaderboardPosition: BitsLeaderboard
+
+	"""
+	Whether or not the authenticated user can follow this user.
+	"""
+	canFollow: Boolean!
+
+	"""
+	CanGift relationship between the authenticated user, another user, and a product.
+	True is the authenticated user can gift the product to the other user.
+	"""
+	canGift(product: String!): Boolean!
+		@deprecated(reason: "Transitioning to SubscriptionProductSelfConnection instead")
+
+	"""
+	CanGiftInChannel relationship between the authenticated user and a product.
+	True is the authenticated user is allowed to send gifts in this channel.
+	"""
+	canGiftInChannel(product: String!): Boolean!
+		@deprecated(reason: "Transitioning to SubscriptionProductSelfConnection instead")
+
+	"""
+	Checks if the authenticated user can subscribe to this channel via Prime.
+	"""
+	canPrimeSubscribe: Boolean!
+
+	"""
+	Whether the authenticated user has permission to redeem a subscription to this Channel.
+	Return Values are.
+	1) Null - The Channel to which the User is subscribed to is not supporting any subscription redemption.
+	2) False - The User has already utilized their redemption to the channel offering subscription redemption.
+	2) True - The User can use the subscription redemption offered by the channel.
+	"""
+	canRedeemSubscription: Boolean
+
+	"""
+	The list of celebration products available for the authenticated user to purchase in this channel.
+	"""
+	celebrationProducts: [CelebrationProduct]
+
+	"""
+	If the authenticated user cannot chat in this channel, a list of reasons.
+	Null if the user can chat.
+	"""
+	chatRestrictedReasons: [ChatRestrictedReason!]
+
+	"""
+	Lists the chat badges that should be displayed by the user's display name in
+	features on a particular user's channel (i.e. chat, feeds).
+	Includes the following badges:
+	- global authority (staff/admin/global mod)
+	- channel authority (broadcaster/mod)
+	- subscriber
+	- channel selected (bits) or global selected (prime, turbo, ...).
+	"""
+	displayBadges: [Badge]!
+
+	"""
+	A follower relationship between the authenticated user and another user.
+	Null if the relationship does not exist.
+	"""
+	follower: FollowerEdge
+
+	"""
+	The friendship-type relationship (friendship, incoming friend request, outgoing friend request) between the
+	authenticated user and another user. Null if no friendship-type relationship exists.
+	"""
+	friendship: FriendRelationship
+
+	"""
+	True if the authenticated user has joined this channel.
+	"""
+	isChannelMember: Boolean
+
+	"""
+	Whether or not the authenticated user is editor of another user's channel.
+	"""
+	isEditor: Boolean
+
+	"""
+	Whether or not the authenticated user is a founder badge owner of another user's channel.
+	"""
+	isFounder: Boolean
+
+	"""
+	Whether or not the authenticated user is a moderator of another user's channel.
+	"""
+	isModerator: Boolean
+
+	"""
+	Whether or not the authenticated user is a VIP of another user's channel.
+	"""
+	isVIP: Boolean
+
+	"""
+	The timestamp of the last time the authenticated user sent a chat message in
+	another user's channel within the last 30 minutes.
+	Null if the authenticated user has not chatted in the channel in the last 30 minutes.
+	"""
+	lastRecentChatMessageAt: Time
+
+	"""
+	Information about the authenticated user's Prime subscription credit benefit.
+	"""
+	primeSubCreditBenefit: PrimeSubCreditBenefit
+
+	"""
+	The most recent resub token to use for sending a special message.
+	If no notification is pending this will be null.
+	"""
+	resubNotification: ResubNotification
+
+	"""
+	Lists ritual tokens that can be requested or displayed to the user in another user's channel.
+	"""
+	ritualTokens: [RitualToken!]
+
+	"""
+	The badge the authenticated user selected for use on another user's streams and videos.
+	"""
+	selectedBadge: Badge
+
+	"""
+	Stucco packs that are available to viewers of a broadcaster.
+	"""
+	stuccoPacksViewer: [StuccoPack]
+
+	"""
+	The current subscriber badge that a user would have if subscribed & remaining locked subscriber badges with progress.
+	"""
+	subscriberBadgeProgress(limit: Int = 5): [SubscriberBadgeProgress!]
+
+	"""
+	The subscription benefit relationship between the authenticated user and another user.
+	Null if the authenticated user is not subscribed to the other user.
+	"""
+	subscriptionBenefit: SubscriptionBenefit
+
+	"""
+	The number of gift subscriptions that the authenticated user has given to other users in this channel.
+	"""
+	subscriptionGiftCount: Int
+
+	"""
+	Subscription tenure data for the user to this channel.
+	"""
+	subscriptionTenure(tenureMethod: SubscriptionTenureMethod!): SubscriptionTenure
+
+	"""
+	Whether the authenticated user can send or receive Whispers to/from another user.
+	"""
+	whisperPermissions: WhisperPermissions
+}
+
+"""
+Groups site-wide user settings together.
+"""
+type UserSettings {
+	"""
+	Whether the user is whitelisted to host Prime Video watch parties. This
+	takes precedence over user.watchPartiesRestrictions.
+	"""
+	canHostWatchParties: Boolean!
+
+	"""
+	The user's channel feed on/off switch.
+	The channel feed is displayed if set to true and is
+	hidden if set to false.
+	"""
+	channelFeedEnabled: Boolean! @deprecated
+
+	"""
+	The cheer settings for a user, configured in their partner dashboard.
+	"""
+	cheer: CheerPartnerSettings
+
+	"""
+	Whether or not the user has a second authentication method configured.
+	"""
+	hasTwoFactorEnabled: Boolean
+
+	"""
+	Whether or not the broadcaster is eligible for payout through Amazon retail revenue share.
+	"""
+	isAmazonRetailRevShareEnabled: Boolean @deprecated(reason: "Game sales discontinued")
+
+	"""
+	Whether or not the broadcaster is eligible for payout through twitch game commerce revenue share.
+	"""
+	isCommerceRevShareEnabled: Boolean @deprecated(reason: "Game sales discontinued")
+
+	"""
+	Whether or not the user has requested that their registration date be hidden in the viewer card.
+	"""
+	isCreateDateHidden: Boolean
+
+	"""
+	Whether or not the user has elected to be hidden from search results.
+	"""
+	isDirectoryHidden: Boolean
+
+	"""
+	Whether or not the email was successfully reverted.
+	"""
+	isEmailRevertSuccess: Boolean
+
+	"""
+	Whether the user's channel has rituals enabled.
+	"""
+	isRitualsEnabled: Boolean!
+
+	"""
+	Whether the user's channel is whitelisted into the rituals experiment.
+	"""
+	isRitualsWhitelisted: Boolean! @deprecated(reason: "Rituals is whitelisted only for launch.")
+
+	"""
+	The user's activity sharing setting.
+	Activity is the part of a user's status that shows what they're currently playing, watching, or streaming.
+	Requires the `user_presence_friends_read` scope.
+	"""
+	isSharingActivity: Boolean!
+
+	"""
+	Partner settings related to leaderboards.
+	"""
+	leaderboard: LeaderboardSettings
+
+	"""
+	The user's preferred language tag for displaying text content.
+	"""
+	preferredLanguageTag: LanguageTag
+
+	"""
+	The user's shared availability while online.
+	A value of ONLINE (typically called "invisibility") additionally means that the user's activity will not be shared
+	regardless of the isSharingActivity setting.
+	Requires the `user_presence_friends_read` scope.
+	"""
+	visibility: Visibility!
+}
+
+"""
+The edge between a User and a Steam connection.
+"""
+type UserSteamConnectionLink {
+	"""
+	A Steam user ID.
+	"""
+	id: ID!
+}
+
+"""
+The relationship between the user and Twitch.
+"""
+type UserTwitchConnection {
+	"""
+	Returns the User's preferred team in Overwatch League.
+	"""
+	overwatchLeagueTeamPreference: OverwatchLeagueTeamPreference
+}
+
+"""
+The edge between a User and a Twitter connection.
+"""
+type UserTwitterConnectionLink {
+	"""
+	A Twitter username, without the "@" (eg. "Twitch").
+	"""
+	username: String!
+}
+
+"""
+The edge between a User and a Youtube Connection.
+"""
+type UserYoutubeConnectionLink {
+	"""
+	The URL for the user's Youtube channel.
+	"""
+	channelURL: String!
+}
+
+"""
+Error that occurred while validating with code.
+"""
+type ValidateVerificationCodeError {
+	"""
+	Error code for error that occurred while validating with code.
+	"""
+	code: ValidateVerificationCodeErrorCode
+}
+
+"""
+ValidateVerificationCodePayload is the VerificationRequest document returned from EVS on success.
+"""
+type ValidateVerificationCodePayload {
+	"""
+	Mutation error based on user input.
+	"""
+	error: ValidateVerificationCodeError
+
+	"""
+	The updated verification request.
+	"""
+	request: VerificationRequest
+}
+
+"""
+VendorConsentStatus is the consent status of each vendor.
+"""
+type VendorConsentStatus {
+	"""
+	User consentStatus for this vendor.
+	"""
+	consentStatus: ConsentStatus!
+
+	"""
+	A flag that shows if the consent is given by the user or by consent service as default value.
+	"""
+	hasUserSetConsent: Boolean!
+
+	"""
+	A flag that shows if the vendor should be visible to the consent settings page.
+	"""
+	isVisible: Boolean!
+
+	"""
+	Vendor name.
+	"""
+	name: VendorName!
+}
+
+"""
+Represents a user's request to verify a given contact method, such as email address or phone number.
+"""
+type VerificationRequest {
+	"""
+	Address that the user is verifying. This will most likely be an email address or phone number.
+	"""
+	address: String!
+
+	"""
+	Key for the entity associated with the address. This is generally the Twitch ID of the user.
+	"""
+	key: String!
+
+	"""
+	Time at which the verification request was last modified.
+	"""
+	modified: Time!
+
+	"""
+	Status of the verification request: pending, verified, or rejected.
+	"""
+	status: VerificationStatus!
+}
+
+"""
+VerifyContactMethodPayload is the VerificationRequest document returned from EVS on success.
+"""
+type VerifyContactMethodPayload {
+	"""
+	The success/failure of the verification attempt.
+	"""
+	isSuccess: Boolean!
+
+	"""
+	The updated verification request.
+	"""
+	request: VerificationRequest
+}
+
+"""
+Error returned during a invalid user request.
+"""
+type VerifyOneTimePasswordError {
+	"""
+	Error code returned by the backend.
+	"""
+	code: VerifyOneTimePasswordErrorCode!
+
+	"""
+	The localized external error message.
+	"""
+	message: String!
+}
+
+"""
+The result of a verifyOneTimePassword mutation.
+"""
+type VerifyOneTimePasswordPayload {
+	"""
+	error code and localized error.
+	"""
+	error: VerifyOneTimePasswordError
+}
+
+type ViewedNotificationsPayload {
+	"""
+	The modified user which contains an updated OnsiteNotificationsSummary.
+	"""
+	user: User
+}

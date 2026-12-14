@@ -1,0 +1,554 @@
+"""
+Inputs for archiving a poll.
+"""
+input ArchivePollInChannelInput {
+	"""
+	The id of the channel that contains the poll to archive.
+	"""
+	channelID: ID!
+}
+
+"""
+Inputs for archiving a poll.
+"""
+input ArchivePollInput {
+	"""
+	The id of the poll to archive.
+	"""
+	pollID: ID!
+}
+
+"""
+Configuration settings to change for a celebration product.
+"""
+input CelebrationProductConfigInput {
+	"""
+	The intensity of the celebration product.
+	"""
+	intensity: CelebrationIntensity!
+
+	"""
+	If the celebration product is enabled for purchase in the channel.
+	"""
+	isEnabled: Boolean
+
+	"""
+	ID of the offer (i.e. price) through which the celebration can be purchased in the channel.
+	"""
+	offerID: ID
+}
+
+"""
+Inputs for contributing to a challenge.
+"""
+input ContributeToChallengeInput {
+	"""
+	The amount of bits being contributed for this challenge.
+	"""
+	bits: Int!
+
+	"""
+	The id of the challenge that is being contributed to.
+	"""
+	challengeID: ID!
+
+	"""
+	The user id of the contributer.
+	"""
+	userID: ID!
+}
+
+"""
+Inputs for creating a new celebration.
+"""
+input CreateCelebrationInput {
+	"""
+	Where on the channel page the celebration will show.
+	"""
+	area: CelebrationArea!
+
+	"""
+	Channel id to create the celebration on.
+	"""
+	channelID: ID!
+
+	"""
+	Length the celebration will play.
+	"""
+	durationMilliseconds: Int!
+
+	"""
+	Effect which will show when the celebration triggers (ex Fireworks).
+	"""
+	effect: CelebrationEffect!
+
+	"""
+	Threshold which will trigger the celebration (ex: Cheering 100 Bits).
+	"""
+	eventThreshold: Int!
+
+	"""
+	Event type which will trigger the celebration (ex: Cheering Bits).
+	"""
+	eventType: CelebrationEventType!
+
+	"""
+	Intensity of the celebration.
+	Should be bounded (TBA) value which will determine the spectacle of the celebration.
+	"""
+	intensity: Int!
+
+	"""
+	If true, the celebration is enabled.
+	"""
+	isEnabled: Boolean!
+}
+
+"""
+Inputs for creating a choice.
+"""
+input CreatePollChoiceInput {
+	"""
+	Title of the choice.
+	"""
+	title: String!
+}
+
+"""
+Inputs for creating a new poll.
+"""
+input CreatePollInput {
+	"""
+	The cost in bits for casting a vote.
+	"""
+	bitsCost: Int = 0
+
+	"""
+	Denotes if votes can be cast with bits.
+	"""
+	bitsVoting: Boolean = false
+
+	"""
+	Choices that can be voted for in the poll.
+	"""
+	choices: [CreatePollChoiceInput!]!
+
+	"""
+	The cost in Community Points for casting a vote.
+	"""
+	communityPointsCost: Int = 0
+
+	"""
+	Duration of the poll in seconds.
+	"""
+	durationSeconds: Int!
+
+	"""
+	Denotes if votes can be cast with Community Points.
+	"""
+	isCommunityPointsVotingEnabled: Boolean = false
+
+	"""
+	Denotes if the poll allows voting for multiple options.
+	"""
+	multichoiceEnabled: Boolean = true
+
+	"""
+	Id of the channel this poll is owned by.
+	"""
+	ownedBy: ID!
+
+	"""
+	Denotes if subscribers receives bonus votes.
+	Deprecated: Subscriber multipliers are no longer supported.
+	"""
+	subscriberMultiplier: Boolean = false
+
+	"""
+	Denotes if the poll is only open to subscribers.
+	Deprecated: Subscriber-only polls are no longer supported.
+	"""
+	subscriberOnly: Boolean = false
+
+	"""
+	Title of the poll.
+	"""
+	title: String!
+}
+
+"""
+Inputs for deleting a celebration.
+"""
+input DeleteCelebrationInput {
+	"""
+	ID of celebration to delete.
+	"""
+	celebrationID: ID!
+
+	"""
+	ID of channel where the celebration to delete exists.
+	"""
+	channelID: ID!
+}
+
+"""
+DismissRitualTokenInput is the input when dismissing a ritual token.
+"""
+input DismissRitualTokenInput {
+	"""
+	The channel to dismiss the ritual token in.
+	"""
+	channelID: ID!
+
+	"""
+	The type of ritual token to dismiss.
+	"""
+	type: RitualTokenType!
+}
+
+"""
+HypeTrainKickoffInput specifies settings for kicking off hype trains.
+"""
+input HypeTrainKickoffInput {
+	"""
+	The number of qualifying events needed to kickoff a hype train.
+	"""
+	eventsThreshold: Int
+}
+
+"""
+The tokens that are used on a vote.
+"""
+input PollVoteTokensInput {
+	"""
+	The amount of bits used for this vote.
+	"""
+	bits: Int!
+
+	"""
+	The amount of channel points used for this vote.
+	"""
+	channelPoints: Int!
+}
+
+"""
+RedeemRitualTokenInput is the input when redeeming a ritual token.
+"""
+input RedeemRitualTokenInput {
+	"""
+	The channel to redeem the token in.
+	"""
+	channelID: ID!
+
+	"""
+	User-specified text to send with the token redemption.
+	"""
+	messageText: String
+
+	"""
+	The type of ritual to be redeemed.
+	"""
+	type: RitualTokenType!
+}
+
+"""
+RequestRitualTokenInput is the input when requesting a ritual token.
+"""
+input RequestRitualTokenInput {
+	"""
+	The channel to request a ritual token in.
+	"""
+	channelID: ID!
+
+	"""
+	The type of ritual token to request.
+	"""
+	type: RitualTokenType!
+}
+
+"""
+Inputs for terminating a poll.
+"""
+input TerminatePollInChannelInput {
+	"""
+	The id of the channel with the poll to terminate.
+	"""
+	channelID: ID!
+}
+
+"""
+Inputs for terminating a poll.
+"""
+input TerminatePollInput {
+	"""
+	The id of the poll to terminate.
+	"""
+	pollID: ID!
+}
+
+input ToggleRitualsEnabledInput {
+	channelID: ID!
+	isEnabled: Boolean!
+}
+
+"""
+UnsetHypeTrainConfigInput takes series of optional config settings and unsets the custom value for the default..
+"""
+input UnsetHypeTrainConfigInput {
+	"""
+	Custom emote to be rendered in Hype Train messaging.
+	"""
+	calloutEmote: Boolean
+
+	"""
+	Length of the cooldown period after a hype train ends.
+	"""
+	cooldownPeriodMinutes: Boolean
+
+	"""
+	The difficulty of hype train levels.
+	"""
+	difficulty: Boolean
+
+	"""
+	Hype Train kickoff settings.
+	"""
+	eventsThreshold: Boolean
+
+	"""
+	Whether hype train should be enabled.
+	"""
+	isEnabled: Boolean
+
+	"""
+	A boolean flag that indicates if the hype train settings should be personalized by Twitch.
+	"""
+	shouldUsePersonalizedSettings: Boolean
+
+	"""
+	Use creator color as base color of the Hype Train progress bar.
+	"""
+	willUseCreatorColor: Boolean
+}
+
+"""
+Inputs for updating the user's celebration config.
+"""
+input UpdateCelebrationConfigInput {
+	"""
+	ID of channel to update the celebration config.
+	"""
+	channelID: ID!
+
+	"""
+	If turn, celebrations are enabled on the channel.
+	"""
+	isEnabled: Boolean!
+}
+
+"""
+Inputs for creating a new celebration.
+"""
+input UpdateCelebrationInput {
+	"""
+	Where on the channel page the celebration will show.
+	"""
+	area: CelebrationArea
+
+	"""
+	ID of celebration to update.
+	"""
+	celebrationID: ID!
+
+	"""
+	ID of channel where the celebration to update exists.
+	"""
+	channelID: ID!
+
+	"""
+	Length the celebration will play.
+	"""
+	durationMilliseconds: Int
+
+	"""
+	Effect which will show when the celebration triggers (ex Fireworks).
+	"""
+	effect: CelebrationEffect
+
+	"""
+	Threshold which will trigger the celebration (ex: Cheering 100 Bits).
+	"""
+	eventThreshold: Int
+
+	"""
+	Event type which will trigger the celebration (ex: Cheering Bits).
+	"""
+	eventType: CelebrationEventType
+
+	"""
+	Intensity of the celebration.
+	Should be bounded (TBA) value which will determine the spectacle of the celebration.
+	"""
+	intensity: Int
+
+	"""
+	If true, the celebration is enabled.
+	"""
+	isEnabled: Boolean
+}
+
+"""
+Inputs for updating the user's celebration product config.
+"""
+input UpdateCelebrationProductConfigInput {
+	"""
+	List of celebrations products for purchase in the channel.
+	"""
+	celebrationProducts: [CelebrationProductConfigInput!]!
+
+	"""
+	ID of channel to update the celebration product config.
+	"""
+	channelID: ID!
+}
+
+"""
+Inputs for updating the user's celebration user settings.
+"""
+input UpdateCelebrationUserSettingsInput {
+	"""
+	If true, celebrations are disabled for the user to see.
+	"""
+	isOptedOut: Boolean
+}
+
+"""
+UpdateHypeTrainConfigInput takes series of optional config settings.
+"""
+input UpdateHypeTrainConfigInput {
+	"""
+	Custom emote to be rendered in Hype Train messaging.
+	"""
+	calloutEmoteID: ID
+
+	"""
+	Length of the cooldown period after a hype train ends.
+	"""
+	cooldownPeriodMinutes: Int
+
+	"""
+	The difficulty of hype train levels.
+	"""
+	difficulty: HypeTrainDifficulty
+
+	"""
+	Whether hype train should be enabled.
+	"""
+	isEnabled: Boolean
+
+	"""
+	Hype Train kickoff settings.
+	"""
+	kickoff: HypeTrainKickoffInput
+
+	"""
+	A boolean flag that indicates if the hype train settings should be personalized by Twitch.
+	"""
+	shouldUsePersonalizedSettings: Boolean
+
+	"""
+	Use creator color as base color of the Hype Train progress bar.
+	"""
+	willUseCreatorColor: Boolean
+}
+
+"""
+Mutation input for updating partner leaderboard settings.
+"""
+input UpdateLeaderboardSettingsInput {
+	"""
+	The default leaderboard the user wants to show.
+	"""
+	defaultLeaderboard: LeaderboardType
+
+	"""
+	Setting for enabling bits cheering leaderboards.
+	"""
+	isCheerEnabled: Boolean
+
+	"""
+	Setting for enabling sub gifting leaderboards.
+	"""
+	isSubGiftEnabled: Boolean
+
+	"""
+	The time period the user wants the leaderboard to be displayed as.
+	"""
+	timePeriod: LeaderboardTimePeriodType
+
+	"""
+	The user ID to update leaderboard settings.
+	"""
+	userID: ID!
+}
+
+"""
+Inputs for voting on a poll by choice index.
+Poll id and choice id are retrieved from the backend, before sending the vote.
+"""
+input VoteInPollByChoiceIndexInput {
+	"""
+	The id of the channel the vote is being cast in.
+	"""
+	channelID: ID!
+
+	"""
+	Important: The ***ONE INDEXED*** (NOT ZERO INDEXED) position of the choice that is chosen in the poll.
+	"""
+	choiceIndex: Int!
+
+	"""
+	The tokens used for this vote.
+	"""
+	tokens: PollVoteTokensInput
+
+	"""
+	The user id of the voter.
+	"""
+	userID: ID!
+
+	"""
+	The unique id for this vote action.
+	"""
+	voteID: ID!
+}
+
+"""
+Inputs for voting on a poll.
+"""
+input VoteInPollInput {
+	"""
+	The id of the choice the vote is casted on in the poll.
+	"""
+	choiceID: ID!
+
+	"""
+	The id of the poll that is being voted in.
+	"""
+	pollID: ID!
+
+	"""
+	The tokens used for this vote.
+	"""
+	tokens: PollVoteTokensInput
+
+	"""
+	The user id of the voter.
+	"""
+	userID: ID!
+
+	"""
+	The unique id for this vote action.
+	"""
+	voteID: ID!
+}

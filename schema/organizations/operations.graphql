@@ -1,0 +1,78 @@
+extend type Query {
+	"""
+	Get the logged-in user's authorizations for a client ID.
+	"""
+	clientAuthorization(id: ID!): ClientAuthorization
+
+	"""
+	Returns a developer organization by ID.
+	User must be apart of the organization.
+	"""
+	organization(id: ID!): Organization
+
+	"""
+	Gets a pending Twitch Developer Organization application of the currently authenticated user.
+	This is deprecated due to multi-org and ability to have multiple applications.
+	"""
+	pendingOrganizationApplication: OrganizationApplication
+		@deprecated(reason: "Use pendingOrganizationApplications instead.")
+
+	"""
+	Gets a pending Twitch Developer Organization applications of the currently authenticated user.
+	"""
+	pendingOrganizationApplications: [OrganizationApplication!]
+}
+
+extend type Mutation {
+	"""
+	AcceptOrganizationInvite accepts an invite to an organization and the user is added as member to that organization.
+	"""
+	acceptOrganizationInvite(input: AcceptOrganizationInviteInput!): AcceptOrganizationInvitePayload
+
+	"""
+	createGameApplication creates an application request to add game to a certain organization.
+	"""
+	createGameApplication(input: CreateGameApplicationInput!): CreateGameApplicationPayload
+
+	"""
+	CreateOrganizationApplicaton creates a new Twitch Developer Organization
+	application with the authenticated user as the submitter.
+	"""
+	createOrganizationApplication(
+		input: CreateOrganizationApplicationInput!
+	): CreateOrganizationApplicationPayload
+
+	"""
+	CreateOrganizationInvite creates a new invitation to join an existing Twitch Developer Organization.
+	"""
+	createOrganizationInvite(input: CreateOrganizationInviteInput!): CreateOrganizationInvitePayload
+
+	"""
+	Creates JWT to be used in subsequent drops calls.
+	"""
+	createOrganizationJWT(input: CreateOrganizationJWTInput!): CreateOrganizationJWTPayload
+
+	"""
+	Adds a user to a developer organization.
+	"""
+	createOrganizationMember(input: CreateOrganizationMemberInput!): CreateOrganizationMemberPayload
+
+	"""
+	DeclineOrganizationInvite declines an invite to an organization and the invitation is deleted.
+	"""
+	declineOrganizationInvite(
+		input: DeclineOrganizationInviteInput!
+	): DeclineOrganizationInvitePayload
+
+	"""
+	Removes a rbac user from a developer organization.
+	"""
+	removeOrganizationMember(input: RemoveOrganizationMemberInput!): RemoveOrganizationMemberPayload
+
+	"""
+	updateOrganizationMemberRole updates the role of an organization member (Twitch Developers).
+	"""
+	updateOrganizationMemberRole(
+		input: UpdateOrganizationMemberRoleInput!
+	): UpdateOrganizationMemberRolePayload
+}

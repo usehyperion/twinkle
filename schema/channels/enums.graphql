@@ -1,0 +1,936 @@
+"""
+AddEditorErrorCode defines a client error that occurred while adding an editor.
+"""
+enum AddEditorErrorCode {
+	"""
+	The channel does not exist.
+	"""
+	CHANNEL_NOT_FOUND
+
+	"""
+	The user who is to become an editor is already an editor.
+	"""
+	TARGET_USER_ALREADY_EDITOR
+
+	"""
+	The user who is to become an editor does not exist.
+	"""
+	TARGET_USER_NOT_FOUND
+}
+
+"""
+DEPRECATED: to be replaced by IncomingRaidsPolicy.
+Determines what other channels can raid this channel.
+"""
+enum AutohostSettingsIncomingRaidsPolicy {
+	"""
+	This user cannot be radied by anyone.
+	"""
+	NONE
+
+	"""
+	This user can be raided by other people in their network.
+	"""
+	NETWORK
+
+	"""
+	This user can be raded by anyone.
+	"""
+	ALL
+}
+
+"""
+The strategy to use when choosing channels to autohost.
+"""
+enum AutohostSettingsStrategy {
+	"""
+	Picks channels in the order defined by the user.
+	"""
+	ORDERED
+
+	"""
+	Picks channels at random.
+	"""
+	RANDOM
+}
+
+"""
+CancelRaidErrorCode are the possible errors that this mutation returns.
+"""
+enum CancelRaidErrorCode {
+	"""
+	The a raid does not exist.
+	"""
+	RAID_DOES_NOT_EXIST
+
+	"""
+	The request is missing valid channel parameters.
+	"""
+	INVALID_CHANNEL
+
+	"""
+	The user tries to unraid without an active raid.
+	"""
+	NO_ACTIVE_RAID
+}
+
+"""
+An enumeration of permissions a user can have on a channel.
+"""
+enum ChannelPermission {
+	"""
+	Permission to manage Chanlets, which represent sub-streams in a multiview mode.
+	"""
+	MULTIVIEW_ADMIN
+
+	"""
+	Permission to create restrictions on the channel.
+	"""
+	SET_CHANNEL_RESTRICTION
+}
+
+"""
+An enumeration of the different restriction types.
+"""
+enum ChannelRestrictionType {
+	"""
+	The resource is restricted for an unknown reason.
+	"""
+	UNKNOWN
+
+	"""
+	The channel is restricted by a subscription.
+	"""
+	SUB_ONLY_LIVE
+
+	"""
+	The channel is restricted by the All-Access Pass.
+	"""
+	ALL_ACCESS_PASS
+}
+
+"""
+The possible user roles within a channel.
+"""
+enum ChannelUserRole {
+	"""
+	The channel owner.
+	"""
+	BROADCASTER
+
+	"""
+	An editor for the channel.
+	"""
+	EDITOR
+
+	"""
+	A moderator for the channel.
+	"""
+	MODERATOR
+
+	"""
+	A subscriber of the channel.
+	"""
+	SUBSCRIBER
+
+	"""
+	A user with no roles.
+	"""
+	REGULAR
+}
+
+"""
+CreateRaidErrorCode are the possible errors that this mutation returns.
+"""
+enum CreateRaidErrorCode {
+	"""
+	The user is already raiding another channel.
+	"""
+	ALREADY_RAIDING
+
+	"""
+	The user tries to raid themselves.
+	"""
+	CANNOT_RAID_YOURSELF
+
+	"""
+	The user tries to raid an unraidable channel.
+	"""
+	CANNOT_RAID_THIS_CHANNEL
+
+	"""
+	The request is missing valid channel parameters.
+	"""
+	INVALID_CHANNEL
+
+	"""
+	The user tries to raid with too many viewers.
+	"""
+	TOO_MANY_VIEWERS_TO_RAID
+}
+
+"""
+The possible errors.
+"""
+enum CreateScheduleError {
+	"""
+	Channel already has a schedule.
+	"""
+	ALREADY_EXISTS
+
+	"""
+	Cannot create a schedule for this channel.
+	"""
+	PERMISSION_DENIED
+}
+
+"""
+The possible errors when creating a schedule segment.
+"""
+enum CreateScheduleSegmentErrorCode {
+	"""
+	Not authorized to edit this user schedule.
+	"""
+	PERMISSION_DENIED
+
+	"""
+	The schedule to create a segment for was not found.
+	"""
+	NOT_FOUND
+
+	"""
+	The number of categories is invalid. Refer to the error for min and max acceptable values.
+	"""
+	INVALID_CATEGORY_COUNT
+
+	"""
+	The segment time overlaps with another segment time.
+	"""
+	OVERLAPPING_SEGMENTS
+
+	"""
+	The title length is invalid. Refer to the error for min and max acceptable values.
+	"""
+	INVALID_TITLE
+
+	"""
+	The title failed the moderation check.
+	"""
+	TITLE_FAILED_MODERATION
+
+	"""
+	The timezone is not valid.
+	"""
+	INVALID_TIMEZONE
+
+	"""
+	The category is not valid.
+	"""
+	INVALID_CATEGORIES
+
+	"""
+	The the start day is not valid.
+	"""
+	INVALID_START_DAY
+
+	"""
+	The start hour is not valid.
+	"""
+	INVALID_START_HOUR
+
+	"""
+	The start minute is not valid.
+	"""
+	INVALID_START_MINUTE
+
+	"""
+	The duration is invalid. Refer to the error for min and max acceptable values.
+	"""
+	INVALID_DURATION
+
+	"""
+	The segment is invalid.
+	"""
+	INVALID_SEGMENT
+
+	"""
+	The input is not valid.
+	"""
+	INVALID_ARGUMENT
+
+	"""
+	The number of segments is invalid. Refer to the error for min and max acceptable values.
+	"""
+	INVALID_SEGMENT_COUNT
+
+	"""
+	The count for the number of times segment should repeat is invalid. The value must be 0 or greater.
+	"""
+	REPEAT_ENDS_AFTER_COUNT_INVALID
+
+	"""
+	The segment first occurrence date is set in the past.
+	"""
+	FIRST_OCCURRENCE_DATE_IN_PAST
+}
+
+"""
+CreateSocialMediaError is a user error while creating a social media.
+"""
+enum CreateSocialMediaError {
+	"""
+	The title failed moderation.
+	"""
+	FAILED_TITLE_MODERATION
+
+	"""
+	The provided title was too long.
+	"""
+	TITLE_TOO_LONG
+
+	"""
+	The provided url is invalid.
+	"""
+	INVALID_URL
+
+	"""
+	Maximun number of social medias reached.
+	"""
+	TOO_MANY
+}
+
+"""
+The possible errors when deleting a schedule.
+"""
+enum DeleteScheduleError {
+	"""
+	Not authorized to delete this user schedule.
+	"""
+	PERMISSION_DENIED
+}
+
+"""
+The possible errors when deleting a schedule segment.
+"""
+enum DeleteScheduleSegmentError {
+	"""
+	Not authorized to delete this segment.
+	"""
+	PERMISSION_DENIED
+}
+
+"""
+GoRaidErrorCode are the possible errors that this mutation returns.
+"""
+enum GoRaidErrorCode {
+	"""
+	The request is missing valid channel parameters.
+	"""
+	INVALID_CHANNEL
+
+	"""
+	The user tries to unraid without an active raid.
+	"""
+	NO_ACTIVE_RAID
+}
+
+"""
+GrantVIPErrorCode defines a client error that occurred while granting the VIP status.
+"""
+enum GrantVIPErrorCode {
+	"""
+	The channel does not exist.
+	"""
+	CHANNEL_NOT_FOUND
+
+	"""
+	The granter does not have permission to grant VIP status in this channel.
+	"""
+	FORBIDDEN
+
+	"""
+	The user who is to be granted the VIP status actually already has the VIP status.
+	"""
+	GRANTEE_ALREADY_VIP
+
+	"""
+	The user who is to be granted the VIP status is banned or timed out in this channel.
+	"""
+	GRANTEE_CHAT_BANNED
+
+	"""
+	The user who is to be granted the VIP status does not exist.
+	"""
+	GRANTEE_NOT_FOUND
+
+	"""
+	The channel has reached the maximum number of users with the VIP status and cannot grant the status to any more users.
+	"""
+	MAX_VIPS_REACHED
+
+	"""
+	The channel has not completed the VIP Achievement to unlock the VIP feature.
+	"""
+	VIP_ACHIEVEMENT_INCOMPLETE
+}
+
+"""
+HostTargetChannelErrorCode are the list of thrown errors.
+"""
+enum HostTargetChannelErrorCode {
+	"""
+	The target channel is already being hosted.
+	"""
+	TARGET_CHANNEL_ALREADY_HOSTED
+
+	"""
+	The target channel is unhostable because the target channel has ignored/banned
+	the channel attempting to host, the target channel is blocked from hosting, etc.
+	"""
+	UNHOSTABLE_CHANNEL
+
+	"""
+	The target channel is a TOS/DMCA/suspended channel and cannot be hosted.
+	"""
+	TARGET_CHANNEL_IN_BAD_STANDING
+
+	"""
+	A channel cannot host itself.
+	"""
+	CANNOT_HOST_SELF
+}
+
+"""
+Determines what other channels can raid this channel.
+"""
+enum IncomingRaidsPolicy {
+	"""
+	This user cannot be radied by anyone.
+	"""
+	NONE
+
+	"""
+	This user can be raided by other people in their network.
+	"""
+	NETWORK
+
+	"""
+	This user can be raided by anyone.
+	"""
+	ALL
+}
+
+"""
+The possible errors.
+"""
+enum InterruptScheduleErrorCode {
+	"""
+	Not authorized to disable the schedule.
+	"""
+	FORBIDDEN
+
+	"""
+	The schedule was not found.
+	"""
+	NOT_FOUND
+
+	"""
+	EndAt is too far in the future.
+	"""
+	END_TOO_FAR_IN_FUTURE
+
+	"""
+	The argument is invalid and does not map to a known error.
+	"""
+	INVALID_ARGUMENT
+}
+
+"""
+Revealed Metric types that the client can filter on.
+"""
+enum MemberMetricsRevealedParams {
+	"""
+	Return all members.
+	"""
+	NONE
+
+	"""
+	Return all `StatsRevealed` members.
+	"""
+	STATS
+
+	"""
+	Return all `RevenueRevealed` members.
+	"""
+	REVENUE
+
+	"""
+	Return users with both `StatsRevealed` and `RevenueRevealed`.
+	"""
+	STATS_AND_REVENUE
+}
+
+"""
+PanelType is the kind of panel.
+"""
+enum PanelType {
+	"""
+	DEFAULT panels contain one or more of the content values in `Panel` to display.
+	"""
+	DEFAULT
+
+	"""
+	EXTENSION panels are placeholders for extension content.
+	"""
+	EXTENSION
+}
+
+"""
+How to group the referral sources.
+"""
+enum ReferralsDimension {
+	"""
+	Return referrals grouped by platforms.
+	"""
+	PLATFORM
+
+	"""
+	Return referrals grouped by country.
+	"""
+	COUNTRY
+
+	"""
+	Return referrals grouped by channel.
+	"""
+	CHANNEL
+
+	"""
+	Return referrals grouped by internal source.
+	"""
+	INTERNAL
+
+	"""
+	Return referrals grouped by external source.
+	"""
+	EXTERNAL
+}
+
+"""
+Which subset of referrals to return.
+"""
+enum ReferralsFilter {
+	"""
+	Return all referral sources.
+	"""
+	ALL
+
+	"""
+	Return live video play referrals from external sources, filtered by the web platform.
+	"""
+	EXTERNAL_LIVE_WEB
+
+	"""
+	Return live video play referrals from internal channels, filtered by the web platform.
+	"""
+	INTERNAL_CHANNEL_LIVE_WEB
+
+	"""
+	Return live video play referrals from internal sources, filtered by the web platform.
+	"""
+	INTERNAL_LIVE_WEB
+}
+
+"""
+RemoveEditorErrorCode defines a client error that occurred while removing an editor.
+"""
+enum RemoveEditorErrorCode {
+	"""
+	The channel does not exist.
+	"""
+	CHANNEL_NOT_FOUND
+
+	"""
+	The target user does not exist.
+	"""
+	TARGET_USER_NOT_FOUND
+}
+
+"""
+An enumeration of the different exemption types.
+"""
+enum ResourceRestrictionExemptionType {
+	"""
+	The restriction is exempt for an unknown reason.
+	"""
+	UNKNOWN
+
+	"""
+	The restriction is exempt for all users.
+	"""
+	ALL
+
+	"""
+	The restriction is exempt for staff accounts.
+	"""
+	STAFF
+
+	"""
+	The restriction is exempt for site admins.
+	"""
+	SITE_ADMIN
+
+	"""
+	The restriction is exempt for owning a product.
+	"""
+	PRODUCT
+
+	"""
+	The restriction is exempt for viewers that are in the same org as the channel owner.
+	"""
+	ORGANIZATION_MEMBER
+
+	"""
+	The restriction is exempt for the preview duration.
+	"""
+	PREVIEW
+
+	"""
+	The restriction is exempt for channel moderators.
+	"""
+	CHANNEL_MODERATOR
+
+	"""
+	The restriction is exempt for channel VIPs.
+	"""
+	CHANNEL_VIP
+}
+
+"""
+An enumeration of the different restriction options.
+"""
+enum ResourceRestrictionOption {
+	"""
+	Allows users holding the channel VIP role to access the resource.
+	"""
+	ALLOW_CHANNEL_VIP
+
+	"""
+	Allows users holding the channel moderator role to access the resource.
+	"""
+	ALLOW_CHANNEL_MODERATOR
+
+	"""
+	Allows only users with tier 3 subscriptions to access the resource.
+	"""
+	ALLOW_TIER_3_ONLY
+
+	"""
+	Allows only users with tier 2 and 3 subscriptions to access the resource.
+	"""
+	ALLOW_TIER_2_AND_3_ONLY
+
+	"""
+	Allows users with any tier subscriptions to access the resource.
+	"""
+	ALLOW_ALL_TIERS
+}
+
+"""
+An enumeration of the different restriction types.
+"""
+enum ResourceRestrictionType {
+	"""
+	The resource is restricted for an unknown reason.
+	"""
+	UNKNOWN
+
+	"""
+	The resource is restricted by a subscription.
+	"""
+	SUB_ONLY_LIVE
+
+	"""
+	The resource is restricted by the All-Access Pass.
+	"""
+	ALL_ACCESS_PASS
+
+	"""
+	The resource is restricted by the organization membership logic in RBAC.
+	"""
+	ORGANIZATION_ACCESS_ONLY
+}
+
+"""
+An enumeration of the different restriction types.
+"""
+enum RestrictionResource {
+	"""
+	For non-live video content, e.g. VODs.
+	"""
+	VIDEO
+
+	"""
+	For live video content.
+	"""
+	LIVE
+}
+
+"""
+The possible erors when resuming a schedule.
+"""
+enum ResumeScheduleError {
+	"""
+	Not authorized to resume this schedule.
+	"""
+	PERMISSION_DENIED
+
+	"""
+	The schedule was not found.
+	"""
+	NOT_FOUND
+}
+
+"""
+RevokeVIPErrorCode defines a client error that occurred while revoking a VIP status.
+"""
+enum RevokeVIPErrorCode {
+	"""
+	The channel does not exist.
+	"""
+	CHANNEL_NOT_FOUND
+
+	"""
+	The revoker does not have permission to revoke the VIP status in this channel.
+	"""
+	FORBIDDEN
+
+	"""
+	The user whose VIP status is to be revoked does not exist.
+	"""
+	REVOKEE_NOT_FOUND
+
+	"""
+	The user whose VIP statu is to be revoked does not actually have the VIP status to be revoked.
+	"""
+	REVOKEE_NOT_VIP
+}
+
+"""
+The reason of an interruption of a schedule.
+"""
+enum ScheduleInterruptionReason {
+	"""
+	The user is on vacation.
+	"""
+	VACATION
+
+	"""
+	Fallback value for reason unknown to the GQL schema.
+	"""
+	OTHER
+}
+
+"""
+The days.
+"""
+enum ScheduleSegmentDay {
+	"""
+	SUNDAY.
+	"""
+	SUNDAY
+
+	"""
+	MONDAY.
+	"""
+	MONDAY
+
+	"""
+	TUESDAY.
+	"""
+	TUESDAY
+
+	"""
+	WEDNESDAY.
+	"""
+	WEDNESDAY
+
+	"""
+	THURSDAY.
+	"""
+	THURSDAY
+
+	"""
+	FRIDAY.
+	"""
+	FRIDAY
+
+	"""
+	SATURDAY.
+	"""
+	SATURDAY
+}
+
+"""
+Enum for set schedule reminders errors.
+"""
+enum SetScheduleReminderErrorCode {
+	"""
+	The error code is unknown.
+	"""
+	UNKNOWN
+
+	"""
+	The request for setting a reminder was invalid.
+	"""
+	INVALID_ARGUMENT
+
+	"""
+	The schedule segment you're attempting to set a reminder for was not found.
+	"""
+	NOT_FOUND
+
+	"""
+	The schedule segment you're attempting to set a reminder for was cancelled.
+	"""
+	FAILED_PRECONDITION
+}
+
+"""
+The possible error returned.
+"""
+enum UpdateChannelCategoryShelfError {
+	"""
+	The user making the update is not authorized to do so.
+	"""
+	FORBIDDEN
+
+	"""
+	One or more of the category IDs in the input are invalid.
+	"""
+	INVALID_CATEGORY
+
+	"""
+	The same category ID cannot be both shown and hidden.
+	"""
+	CANNOT_SHOW_AND_HIDE_CATEGORY
+}
+
+"""
+The possible error returned.
+"""
+enum UpdateScheduleSegmentErrorCode {
+	"""
+	Not authorized to update this segment.
+	"""
+	PERMISSION_DENIED
+
+	"""
+	The number of categories is invalid. Refer to the error for min and max acceptable values.
+	"""
+	INVALID_CATEGORY_COUNT
+
+	"""
+	The specified segment could not be found.
+	"""
+	NOT_FOUND
+
+	"""
+	No update was made because no updated attributes were provided.
+	"""
+	NO_UPDATED_ATTRIBUTES_PROVIDED
+
+	"""
+	No update was made because the update would cause a segment overlap.
+	"""
+	OVERLAPPING_SEGMENTS
+
+	"""
+	The title length is invalid. Refer to the error for min and max acceptable values.
+	"""
+	INVALID_TITLE
+
+	"""
+	The title failed the moderation check.
+	"""
+	TITLE_FAILED_MODERATION
+
+	"""
+	The timezone is not valid.
+	"""
+	INVALID_TIMEZONE
+
+	"""
+	The categories are not valid.
+	"""
+	INVALID_CATEGORIES
+
+	"""
+	The segment start day is invalid.
+	"""
+	INVALID_START_DAY
+
+	"""
+	The segment start hour is invalid.
+	"""
+	INVALID_START_HOUR
+
+	"""
+	The segment start minute is invalid.
+	"""
+	INVALID_START_MINUTE
+
+	"""
+	The duration is invalid. Refer to the error for min and max acceptable values.
+	"""
+	INVALID_DURATION
+
+	"""
+	The segment is invalid.
+	"""
+	INVALID_SEGMENT
+
+	"""
+	The input is not valid.
+	"""
+	INVALID_ARGUMENT
+
+	"""
+	The segment first occurrence date is set in the past.
+	"""
+	FIRST_OCCURRENCE_DATE_IN_PAST
+
+	"""
+	Cannot set the first occurrence date on an infinitely recurring segment.
+	"""
+	FIRST_OCCURRENCE_DATE_ON_RECURRING_SEGMENT
+
+	"""
+	The segment has already started and can't be edited.
+	"""
+	ALREADY_STARTED
+}
+
+"""
+UpdateSocialMediaError is a user error while creating a social media.
+"""
+enum UpdateSocialMediaError {
+	"""
+	The title failed moderation.
+	"""
+	FAILED_TITLE_MODERATION
+
+	"""
+	The provided title was too long.
+	"""
+	TITLE_TOO_LONG
+
+	"""
+	The provided url is invalid.
+	"""
+	INVALID_URL
+
+	"""
+	The social medias does not exist.
+	"""
+	NOT_FOUND
+}

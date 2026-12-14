@@ -1,0 +1,125 @@
+extend type Query {
+	"""
+	Returns a challenge by its ID.
+	"""
+	challenge(id: ID!): ChannelChallenge
+
+	"""
+	Returns a poll by its ID.
+	"""
+	poll(id: ID!): Poll
+}
+
+extend type Mutation {
+	"""
+	Archive a poll with the given poll id.
+	"""
+	archivePoll(input: ArchivePollInput!): ArchivePollPayload
+
+	"""
+	Archive the current poll in a channel.
+	"""
+	archivePollInChannel(input: ArchivePollInChannelInput!): ArchivePollInChannelPayload
+
+	"""
+	contributeToChallenge allows the user to contribute Bits towards a Challenge.
+	"""
+	contributeToChallenge(input: ContributeToChallengeInput!): ContributeToChallengePayload
+
+	"""
+	createCelebration creates a new celebration for a channel.
+	"""
+	createCelebration(input: CreateCelebrationInput!): CreateCelebrationPayload
+
+	"""
+	createPoll creates a poll.
+	"""
+	createPoll(input: CreatePollInput!): CreatePollPayload
+
+	"""
+	Deletes a celebration from the channel.
+	"""
+	deleteCelebration(input: DeleteCelebrationInput!): DeleteCelebrationPayload
+
+	"""
+	Permanently dismiss a ritual token without redeeming it.
+	"""
+	dismissRitualToken(input: DismissRitualTokenInput!): DismissRitualTokenPayload
+
+	"""
+	Redeem an available ritual token. Currently, tokens are redeemed by sending
+	a special message to a channel's chat.
+	"""
+	redeemRitualToken(input: RedeemRitualTokenInput!): RedeemRitualTokenPayload
+
+	"""
+	Request a ritual token to be issued to the user.
+	"""
+	requestRitualToken(input: RequestRitualTokenInput!): RequestRitualTokenPayload
+
+	"""
+	Terminates the poll with the given poll id.
+	"""
+	terminatePoll(input: TerminatePollInput!): TerminatePollPayload
+
+	"""
+	Terminates the current poll in a channel.
+	"""
+	terminatePollInChannel(input: TerminatePollInChannelInput!): TerminatePollInChannelPayload
+
+	"""
+	toggleRitualsEnabled allows a user to toggle the rituals feature for their channel.
+	"""
+	toggleRitualsEnabled(input: ToggleRitualsEnabledInput!): ToggleRitualsEnabledPayload
+
+	"""
+	unsetHypeTrainConfig allows a user to unset the channel's custom hype train configurations.
+	"""
+	unsetHypeTrainConfig(input: UnsetHypeTrainConfigInput!): UnsetHypeTrainConfigPayload
+
+	"""
+	Update a channels celebration.
+	"""
+	updateCelebration(input: UpdateCelebrationInput!): UpdateCelebrationPayload
+
+	"""
+	Update a channels celebration config.
+	"""
+	updateCelebrationConfig(input: UpdateCelebrationConfigInput!): UpdateCelebrationConfigPayload
+
+	"""
+	Update a channel's celebration product config.
+	"""
+	updateCelebrationProductConfig(
+		input: UpdateCelebrationProductConfigInput!
+	): UpdateCelebrationProductConfigPayload
+
+	"""
+	Update a user's celebration user settings.
+	"""
+	updateCelebrationUserSettings(
+		input: UpdateCelebrationUserSettingsInput!
+	): UpdateCelebrationUserSettingsPayload
+
+	"""
+	updateHypeTrainConfig allows a user to update the channel's hype train configurations.
+	"""
+	updateHypeTrainConfig(input: UpdateHypeTrainConfigInput!): UpdateHypeTrainConfigPayload
+
+	"""
+	Update the user's partner settings regarding leaderboards.
+	"""
+	updateLeaderboardSettings(
+		input: UpdateLeaderboardSettingsInput!
+	): UpdateLeaderboardSettingsPayload
+
+	"""
+	Casts a vote for a specific choice in a poll.
+	"""
+	voteInPoll(input: VoteInPollInput!): VoteInPollPayload
+
+	"""
+	Casts a vote for a specific choice in a poll, by index and channelID.
+	"""
+	voteInPollByChoiceIndex(input: VoteInPollByChoiceIndexInput!): VoteInPollByChoiceIndexPayload
+}

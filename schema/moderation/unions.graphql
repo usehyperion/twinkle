@@ -1,0 +1,12 @@
+"""
+ModLogsMessageResult defines the types of entries that appear as mod log
+messages: Mod Logs (Chat) Messages and Targeted Mod Actions.
+"""
+union ModLogsMessageResult = AutoModCaughtMessage | ModLogsMessage | ModLogsTargetedModActionsEntry
+
+"""
+The set of results that can occur when resolving viewer card mod logs messages.
+"""
+union ViewerCardModLogsMessagesResult =
+	| ViewerCardModLogsMessagesConnection
+	| ViewerCardModLogsMessagesError

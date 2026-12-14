@@ -1,0 +1,853 @@
+type AcceptFriendRequestPayload {
+	"""
+	The user whose friend request was just accepted.
+	"""
+	user: User
+}
+
+type BlockUserPayload {
+	"""
+	User that was blocked.
+	"""
+	targetUser: User!
+}
+
+type CancelFriendRequestPayload {
+	"""
+	The user whose friend request was just cancelled.
+	"""
+	user: User
+}
+
+"""
+ClearUnreadFriendRequestsPaylod is the payload returned by ClearUnreadFriendRequests.
+"""
+type ClearUnreadFriendRequestsPayload {
+	"""
+	The modified user.
+	"""
+	user: User
+}
+
+type CreateFriendRequestPayload {
+	"""
+	The user who is the target of the friend request.
+	"""
+	user: User
+}
+
+type CreatePostPayload {
+	post: Post
+	tweet: String
+	tweetStatus: Int!
+}
+
+type DeletePostPayload {
+	post: Post
+}
+
+"""
+Feed is twitch's pulse product of content a user may enjoy.
+"""
+type Feed {
+	id: ID!
+	items(first: Int = 5, after: Cursor): FeedItemConnection
+}
+
+"""
+FeedItem is the units of a feed.
+They do not have an identifier because you cannot look them up by identifier.
+"""
+type FeedItem {
+	content: FeedItemContent
+	reasons: [FeedItemReason]
+	tracking: FeedItemTracking
+}
+
+type FeedItemConnection {
+	edges: [FeedItemEdge]
+	pageInfo: PageInfo
+}
+
+type FeedItemEdge {
+	cursor: Cursor
+	node: FeedItem
+}
+
+"""
+FeedItemReason explains why an item is in your feed.
+"""
+type FeedItemReason {
+	reason: String
+}
+
+"""
+FeedItemTracking contains the tracking info of a feeditem.
+"""
+type FeedItemTracking {
+	batchID: String
+	cardImpressionID: String
+	recGenerationID: String
+	recGenerationIndex: Int
+}
+
+"""
+Data about the relationship between one User and a User they are following.
+"""
+type Follow {
+	"""
+	Whether to disable notifications for this relationship.
+	"""
+	disableNotifications: Boolean
+
+	"""
+	Represents when this relationship was established.
+	"""
+	followedAt: Time
+
+	"""
+	The user who is followed.
+	"""
+	user: User
+}
+
+"""
+A paginated list of follows relationships.
+"""
+type FollowConnection {
+	"""
+	The elements of the paginated list.
+	"""
+	edges: [FollowEdge]
+
+	"""
+	Information about this page.
+	"""
+	pageInfo: PageInfo
+
+	"""
+	The total number of followers.
+	"""
+	totalCount: Int
+}
+
+"""
+A list of followed games.
+"""
+type FollowedGameConnection {
+	"""
+	The elements of the paginated list.
+	"""
+	nodes: [Game!]
+}
+
+"""
+An element in a paginated list of follows relationships.
+Contains metadata about the follow relationship between two users.
+"""
+type FollowEdge {
+	"""
+	An opaque cursor identifying the edge's position in the paginted list.
+	"""
+	cursor: Cursor!
+
+	"""
+	Whether to disable notifications for this relationship.
+	"""
+	disableNotifications: Boolean @deprecated(reason: "use notificationSettings.isEnabled instead.")
+
+	"""
+	Represents when this relationship was established.
+	"""
+	followedAt: Time
+
+	"""
+	The user who is followed.
+	"""
+	node: User
+
+	"""
+	Notification settings for this relationship.
+	"""
+	notificationSettings: ChannelNotificationSettings
+}
+
+"""
+A list of broadcasters followed by a user and hosting live broadcasters.
+"""
+type FollowedHostConnection {
+	"""
+	The broadcasters.
+	"""
+	nodes: [User]
+}
+
+"""
+A list of live-streaming broadcasters followed by a user.
+"""
+type FollowedLiveUserConnection {
+	"""
+	The live broadcasters.
+	"""
+	edges: [FollowedLiveUserEdge]!
+
+	"""
+	The live broadcasters.
+	"""
+	nodes: [User]
+		@deprecated(reason: "Use FollowedLiveUserConnection.edges instead for pagination support")
+
+	"""
+	Pagination.
+	"""
+	pageInfo: PageInfo!
+}
+
+"""
+A live streaming broadcaster with cursor.
+"""
+type FollowedLiveUserEdge {
+	cursor: Cursor!
+	node: User
+}
+
+"""
+A paginated list of followers relationships.
+"""
+type FollowerConnection {
+	"""
+	The elements of the paginated list.
+	"""
+	edges: [FollowerEdge]
+
+	"""
+	Metadata about this page.
+	"""
+	pageInfo: PageInfo
+
+	"""
+	The total number of followers.
+	"""
+	totalCount: Int
+}
+
+"""
+An element in a paginated list of followers.
+Contains metadata about the follower relationship between two users.
+"""
+type FollowerEdge {
+	"""
+	An opaque cursor identifying the edge's position in the paginted list.
+	"""
+	cursor: Cursor!
+
+	"""
+	Whether to disable notifications for this relationship.
+	"""
+	disableNotifications: Boolean
+
+	"""
+	Represents when this relationship was established.
+	"""
+	followedAt: Time
+
+	"""
+	The user who is a follower.
+	"""
+	node: User
+
+	"""
+	Notification settings for this relationship.
+	"""
+	notificationSettings: ChannelNotificationSettings
+}
+
+type FollowGamePayload {
+	"""
+	The game that was followed if the operation was successful.
+	"""
+	game: Game
+}
+
+"""
+Information to communicate to the user about an error state.
+"""
+type FollowUserError {
+	"""
+	Error code.
+	"""
+	code: FollowUserErrorCode!
+}
+
+type FollowUserPayload {
+	"""
+	Used for user blocked errors.
+	"""
+	error: FollowUserError
+
+	"""
+	The new follow relationship.
+	"""
+	follow: Follow
+}
+
+"""
+A list of a user's friend relationships.
+"""
+type FriendConnection {
+	"""
+	The friend elements of this list.
+	"""
+	edges: [FriendEdge]
+
+	"""
+	The total number of friends this user has.
+	"""
+	totalCount: Int!
+}
+
+"""
+The friendship between the authenticated user and another user.
+"""
+type FriendEdge {
+	"""
+	An action that a user or session is performing.
+	"""
+	activity: Activity
+
+	"""
+	The computed state of a user or session.
+	"""
+	availability: Availability!
+
+	"""
+	The last time the friend's availability or activity changed.
+	"""
+	lastStatusChangeAt: Time
+
+	"""
+	The friend user.
+	"""
+	node: User
+}
+
+"""
+Game followed by a User.
+"""
+type GameFollow {
+	"""
+	Represents when this relationship was established.
+	"""
+	followedAt: Time!
+
+	"""
+	The game that is followed.
+	"""
+	game: Game
+
+	"""
+	The user who is following.
+	"""
+	user: User
+}
+
+"""
+Friend requests sent from other users to this user.
+"""
+type IncomingFriendRequestConnection {
+	"""
+	The friend request elements of this list.
+	"""
+	edges: [IncomingFriendRequestEdge!]!
+
+	"""
+	The most recent incoming friend request received by this user, if any exist. This field is provided as a
+	convenience, as edges is not strictly time-ordered. The incoming friend request's presence in this field does not
+	prevent it from also occurring in edges.
+	"""
+	newestEdge: IncomingFriendRequestEdge
+
+	"""
+	Information about this page.
+	"""
+	pageInfo: PageInfo!
+
+	"""
+	The total number of incoming friend requests.
+	"""
+	totalCount: Int!
+
+	"""
+	The total number of unseen incoming friend requests. Use the ClearUnreadFriendRequests mutation to set this to 0.
+	"""
+	totalUnreadCount: Int!
+}
+
+"""
+A friend request sent from another user to this user.
+"""
+type IncomingFriendRequestEdge {
+	"""
+	The time at which the friend request was sent.
+	"""
+	createdAt: Time!
+
+	"""
+	An opaque cursor identifying the edge's position in the paginated list.
+	"""
+	cursor: Cursor!
+
+	"""
+	The user who sent the friend request.
+	"""
+	node: User
+}
+
+"""
+LinkOEmbed is a link oEmbed.  This looks strange being empty, but mirrors the oEmbed official spec most exactly.
+"""
+type LinkOEmbed implements OEmbed {
+	authorName: String
+	authorURL: String
+	cacheAge: Int
+	inputURL: String!
+	providerName: String
+	providerURL: String
+	thumbnail: ThumbnailOEmbed
+	title: String
+	type: String!
+	version: String!
+}
+
+"""
+Friend requests sent from this user to other users.
+"""
+type OutgoingFriendRequestConnection {
+	"""
+	The friend request elements of this list.
+	"""
+	edges: [OutgoingFriendRequestEdge!]
+
+	"""
+	Information about this page.
+	"""
+	pageInfo: PageInfo!
+
+	"""
+	The total number of outgoing friend requests.
+	"""
+	totalCount: Int!
+}
+
+"""
+A friend request sent from this user to another user.
+"""
+type OutgoingFriendRequestEdge {
+	"""
+	The time at which the friend request was sent.
+	"""
+	createdAt: Time!
+
+	"""
+	An opaque cursor identifying the edge's position in the paginated list.
+	"""
+	cursor: Cursor!
+
+	"""
+	The user to whom the friend request was sent.
+	"""
+	node: User
+}
+
+type PhotoOEmbed implements OEmbed {
+	authorName: String
+	authorURL: String
+	cacheAge: Int
+	height: Int!
+	inputURL: String!
+	providerName: String
+	providerURL: String
+	thumbnail: ThumbnailOEmbed
+	title: String
+	type: String!
+	url: String!
+	version: String!
+	width: Int!
+}
+
+type Playing implements Activity {
+	"""
+	The game being played.
+	"""
+	game: Game
+
+	"""
+	This activity's type, i.e. "PLAYING".
+	"""
+	type: ActivityType
+}
+
+type Post {
+	"""
+	The user that created this post.
+	"""
+	author: User
+
+	"""
+	The content of the post as entered by the user and annotated with links and emotes.
+	"""
+	body: MessageBody
+
+	"""
+	Time the post was created by the user.
+	"""
+	createdAt: Time
+
+	"""
+	Collection of embedable content attached to this post.
+	"""
+	embeds: [PostEmbed]
+
+	"""
+	This Post's unique feeds ID.
+	"""
+	id: ID!
+
+	"""
+	Is this post deleted.
+	"""
+	isDeleted: Boolean
+
+	"""
+	The reactions associated with this post.
+	"""
+	reactions: [Reaction]
+
+	"""
+	Data related to the current user.
+	"""
+	self: PostSelfConnection
+}
+
+type PostPermissionSet {
+	"""
+	True if the current user is allowed to delete this post.
+	"""
+	canDelete: Boolean!
+}
+
+type PostSelfConnection {
+	"""
+	Permissions that the current user has on this post.
+	"""
+	permissions: PostPermissionSet
+}
+
+type RejectFriendRequestPayload {
+	"""
+	The user whose friend request was just rejected.
+	"""
+	user: User
+}
+
+type RichOEmbed implements OEmbed {
+	authorName: String
+	authorURL: String
+	cacheAge: Int
+	height: Int!
+	html: String!
+	inputURL: String!
+	providerName: String
+	providerURL: String
+	thumbnail: ThumbnailOEmbed
+	title: String
+	type: String!
+	version: String!
+	width: Int!
+}
+
+"""
+Error code for when a mutation fails.
+"""
+type SendWhisperError {
+	"""
+	Error code for the failed whisper send.
+	"""
+	code: SendWhisperErrorCode!
+}
+
+type SendWhisperPayload {
+	"""
+	If an error occurred, the error code. Otherwise null.
+	"""
+	error: SendWhisperError
+
+	"""
+	The message that was sent, or null if there was an error.
+	"""
+	message: WhisperMessage
+}
+
+type SetChannelFeedEnabledPayload {
+	"""
+	The user whose channel feed setting was toggled.
+	"""
+	user: User!
+}
+
+type Share {
+	"""
+	The user that created this share.
+	"""
+	author: User
+
+	"""
+	Time the share was created by the user.
+	"""
+	createdAt: Time
+
+	"""
+	Share ID.
+	"""
+	id: ID!
+
+	"""
+	The item that was shared.
+	"""
+	target: ShareTarget
+}
+
+type Streaming implements Activity {
+	"""
+	The stream being broadcasted.
+	"""
+	stream: Stream
+
+	"""
+	This activity's type, i.e. "STREAMING".
+	"""
+	type: ActivityType
+}
+
+type UnblockUserPayload {
+	"""
+	User that was unblocked.
+	"""
+	targetUser: User!
+}
+
+"""
+UnfollowGamePayload is the response from unfollowing a game.
+"""
+type UnfollowGamePayload {
+	"""
+	The deleted follow relationship, if one existed beforehand.
+	"""
+	follow: GameFollow
+
+	"""
+	The game that was unfollowed
+	game.self.follow should now be null.
+	"""
+	game: Game
+}
+
+type UnfollowUserPayload {
+	"""
+	The deleted follow relationship.
+	"""
+	follow: Follow
+}
+
+type UnfriendUserPayload {
+	"""
+	The user whose friend relationship was just destroyed by the authenticated user.
+	"""
+	user: User
+}
+
+type UpdateAllWhisperThreadsPayload {
+	count: Int!
+}
+
+type UpdateIsSharingActivityPayload {
+	"""
+	The modified user.
+	"""
+	user: User
+}
+
+"""
+The response from the UpdateWhisperSettings mutation.
+"""
+type UpdateWhisperSettingsPayload {
+	"""
+	The user whose whisper settings were updated.
+	"""
+	user: User
+}
+
+type UpdateWhisperThreadPayload {
+	"""
+	Thread that was updated.
+	"""
+	thread: WhisperThread!
+}
+
+type Watching implements Activity {
+	"""
+	This activity's type, i.e. "WATCHING".
+	"""
+	type: ActivityType
+
+	"""
+	The user whose stream is being watched.
+	"""
+	user: User
+}
+
+"""
+The ability for a Twitch user to send or receive Whispers to/from another Twitch user.
+"""
+type WhisperPermissions {
+	"""
+	If send is NOT_PERMITTED, true if the reason is that the other Twitch user is considered a stranger.
+	"""
+	isStrangerBlocked: Boolean!
+
+	"""
+	Capability of the user to receive Whispers from the other Twitch user.
+	"""
+	receive: WhisperPermissionType
+
+	"""
+	Capability of the user to send Whispers to the other Twitch user.
+	"""
+	send: WhisperPermissionType
+}
+
+"""
+Settings related to the Whispers (private user-to-user messaging) feature.
+"""
+type WhisperSettings {
+	"""
+	If true, disallows strangers from initiating a whisper thread to this user.
+	"""
+	isBlockingWhispersFromStrangers: Boolean!
+
+	"""
+	If true, this user is disallowed from sending or receiving whisper messages.
+	"""
+	isWhisperBanned: Boolean!
+}
+
+"""
+Spam classification data for a message.
+"""
+type WhisperSpamInfo {
+	"""
+	Time user last marked the thread as not spam.
+	"""
+	lastMarkedNotSpamAt: Time
+
+	"""
+	Spam classification score.
+	"""
+	likelihood: WhisperSpamLikelihood
+}
+
+"""
+A conversation between two users.
+"""
+type WhisperThread {
+	"""
+	ID of the whisper thread.
+	"""
+	id: ID!
+
+	"""
+	Whether the thread has been archived.
+	"""
+	isArchived: Boolean!
+
+	"""
+	Whether the user has muted the thread.
+	"""
+	isMuted: Boolean!
+
+	"""
+	The last message sent in this thread. Null if no messages in this thread.
+	"""
+	lastMessage: WhisperMessage
+
+	"""
+	List of messages in the thread.
+	"""
+	messages(first: Int = 10, after: Cursor): WhisperMessageConnection
+
+	"""
+	List of users in the thread.
+	"""
+	participants: [User]!
+
+	"""
+	Spam data about the thread.
+	"""
+	spamInfo: WhisperSpamInfo
+
+	"""
+	Number of whispers that have not been read by the user in the thread.
+	"""
+	unreadMessagesCount: Int!
+
+	"""
+	Last message read by the user in the thread.
+	"""
+	userLastMessageRead: WhisperMessage
+		@deprecated(reason: "Not used. Use lastMessage to get the last message. ")
+
+	"""
+	Timestamp of when the other participant may message the user in the thread.
+	"""
+	whitelistedUntil: Time
+}
+
+"""
+Paginated list of whisper threads.
+"""
+type WhisperThreadConnection {
+	"""
+	The elements of the list.
+	"""
+	edges: [WhisperThreadEdge!]!
+
+	"""
+	Information about this page.
+	"""
+	pageInfo: PageInfo!
+
+	"""
+	Total number of whisper threads.
+	"""
+	totalCount: Int!
+
+	"""
+	Total number of whisper threads containing unread messages for the current user.
+	"""
+	totalUnreadCount: Int
+}
+
+"""
+Element in a list of whisper threads.
+"""
+type WhisperThreadEdge {
+	"""
+	Opaque cursor describing this edge's position in the paginated list.
+	"""
+	cursor: Cursor!
+
+	"""
+	The whisper thread.
+	"""
+	node: WhisperThread!
+}

@@ -1,0 +1,35 @@
+"""
+An action (and metadata about the action) which a user or session is performing.
+"""
+interface Activity {
+	"""
+	The type of activity.
+	"""
+	type: ActivityType
+}
+
+"""
+OEmbed is a universal spec converted to GraphQL from http://oembed.com/.
+"""
+interface OEmbed {
+	authorName: String
+	authorURL: String
+	cacheAge: Int
+
+	"""
+	The inputURL is the URL that we are trying to resolve via oEmbed.  It is not part
+	of the official spec, but GQL implementations practically need to use it.
+	"""
+	inputURL: String!
+	providerName: String
+	providerURL: String
+
+	"""
+	The description of thumbnail from the oembed spec fits with an optional thumbnail
+	type with required parameters.
+	"""
+	thumbnail: ThumbnailOEmbed
+	title: String
+	type: String!
+	version: String!
+}

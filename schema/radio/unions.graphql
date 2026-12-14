@@ -1,0 +1,4 @@
+"""
+The types of radio content that can be requested (e.g., playlists, stations, tracks, etc).
+"""
+union RadioContentItem = RadioPlaylist | RadioRecentlyPlayed

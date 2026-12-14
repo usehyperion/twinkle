@@ -1,0 +1,1313 @@
+"""
+Possible error codes from the acknowledgePredictionResult mutation.
+"""
+enum AcknowledgePredictionResultErrorCode {
+	"""
+	The authorized user is forbidden from acknowledging this Prediction result.
+	"""
+	FORBIDDEN
+
+	"""
+	The specified Prediction ID was not found.
+	"""
+	NOT_FOUND
+
+	"""
+	The specified Prediction ID has not been resolved yet.
+	"""
+	NOT_RESOLVED
+
+	"""
+	An unknown error occurred.
+	"""
+	UNKNOWN
+}
+
+"""
+Archive community goal error code.
+"""
+enum ArchiveCommunityPointsCommunityGoalErrorCode {
+	"""
+	The goal was not found.
+	"""
+	NOT_FOUND
+
+	"""
+	The current user is not allowed to archive community goals for this channel.
+	"""
+	FORBIDDEN
+
+	"""
+	An unknown error occurred.
+	"""
+	UNKNOWN
+}
+
+"""
+Possible error codes from the cancelPredictionEvent mutation.
+"""
+enum CancelPredictionEventErrorCode {
+	"""
+	The current user is forbidden from cancelling this Prediction Event.
+	"""
+	FORBIDDEN
+
+	"""
+	This Prediction Event has already either been resolved or canceled, and as such this action cannot be taken.
+	"""
+	EVENT_ENDED
+
+	"""
+	An unknown error occurred.
+	"""
+	UNKNOWN
+}
+
+"""
+The possible reasons a claim could fail.
+"""
+enum ClaimCommunityPointsErrorCode {
+	"""
+	The point claim was not found.
+	"""
+	NOT_FOUND
+
+	"""
+	The current user is not allowed to claim these points.
+	"""
+	FORBIDDEN
+}
+
+"""
+Types of CommunityPointsAutomaticRewards.
+"""
+enum CommunityPointsAutomaticRewardType {
+	"""
+	Send a single message through sub-only mode.
+	"""
+	SINGLE_MESSAGE_BYPASS_SUB_MODE
+
+	"""
+	Unlock a random subscriber emote.
+	"""
+	RANDOM_SUB_EMOTE_UNLOCK
+
+	"""
+	Unlock a chosen subscriber emote.
+	"""
+	CHOSEN_SUB_EMOTE_UNLOCK
+
+	"""
+	Send a highlighted chat message.
+	"""
+	SEND_HIGHLIGHTED_MESSAGE
+
+	"""
+	Unlock a chosen modification for a subscriber emote.
+	"""
+	CHOSEN_MODIFIED_SUB_EMOTE_UNLOCK
+}
+
+"""
+Community goal status.
+"""
+enum CommunityPointsCommunityGoalStatus {
+	"""
+	Goal was just created.
+	"""
+	UNSTARTED
+
+	"""
+	Goal was started.
+	"""
+	STARTED
+
+	"""
+	Goal ended.
+	"""
+	ENDED
+
+	"""
+	Goal marked fulfilled by streamer.
+	"""
+	FULFILLED
+
+	"""
+	Goal archived.
+	"""
+	ARCHIVED
+
+	"""
+	Goal status unknown.
+	"""
+	UNKNOWN
+}
+
+"""
+Community goal type.
+"""
+enum CommunityPointsCommunityGoalType {
+	"""
+	Goal owned by creator.
+	"""
+	CREATOR
+
+	"""
+	Community Boost Goal.
+	"""
+	BOOST
+
+	"""
+	Goal type unknown.
+	"""
+	UNKNOWN
+}
+
+"""
+The different types of content for community points.
+"""
+enum CommunityPointsContentType {
+	"""
+	The content type is not understood by GQL.
+	"""
+	UNKNOWN
+
+	"""
+	The content type for automatic rewards.
+	"""
+	AUTOMATIC_REWARD
+
+	"""
+	The content type for custom rewards.
+	"""
+	CUSTOM_REWARD
+}
+
+"""
+Ways to sort Community Points redemptions.
+"""
+enum CommunityPointsCustomRewardRedemptionQueueSortOrder {
+	"""
+	The oldest redemption first.
+	"""
+	OLDEST
+
+	"""
+	The newest redemption first.
+	"""
+	NEWEST
+}
+
+"""
+Possible states for a CommunityPointsCustomRewardRedemption.
+"""
+enum CommunityPointsCustomRewardRedemptionStatus {
+	"""
+	A redemption that has not been acted on by the broadcaster.
+	"""
+	UNFULFILLED
+
+	"""
+	A redemption that has been fulfilled by the broadcaster.
+	"""
+	FULFILLED
+
+	"""
+	A redemption that has been canceled by the broadcaster.
+	"""
+	CANCELED
+
+	"""
+	A redemption that has been reported by the broadcaster.
+	"""
+	REPORTED
+}
+
+"""
+The possible categories for a collection of custom reward templates.
+"""
+enum CommunityPointsCustomRewardTemplateCollectionCategory {
+	"""
+	Unknown category.
+	"""
+	UNKNOWN
+
+	"""
+	The templates are for custom rewards that are related to actions in a game.
+	"""
+	GAME
+
+	"""
+	The templates are for custom rewards that are related to actions irl.
+	"""
+	IRL
+
+	"""
+	The templates are for custom rewards that are related to actions on twitch.
+	"""
+	TWITCH
+}
+
+"""
+Reasons that community point earning could be multiplied for a user in a channel.
+"""
+enum CommunityPointsMultiplierReason {
+	"""
+	Tier-1 Subscriber.
+	"""
+	SUB_T1
+
+	"""
+	Tier-2 Subscriber.
+	"""
+	SUB_T2
+
+	"""
+	Tier-3 Subscriber.
+	"""
+	SUB_T3
+}
+
+"""
+Possible errors from redeeming an unlock emote Community Points reward.
+"""
+enum CommunityPointsUnlockEmoteErrorCode {
+	"""
+	The emote ID provided is for the wrong channel or the wrong type of emote.
+	"""
+	INVALID_EMOTE
+
+	"""
+	The user is already entitled to the emote provided.
+	"""
+	EMOTE_ALREADY_ENTITLED
+
+	"""
+	The user is entitled to all emotes that would be randomly selected from.
+	"""
+	NO_EMOTES_AVAILABLE
+
+	"""
+	The user does not have sufficient points to redeem the reward.
+	"""
+	INSUFFICIENT_POINTS
+
+	"""
+	The client is retrying a redemption with a transaction id that has already been redeemed.
+	"""
+	TRANSACTION_ALREADY_COMMITTED
+
+	"""
+	The client is retrying a redemption with a transaction id that is currently being redeemed in another request.
+	"""
+	TRANSACTION_IN_PROGRESS
+
+	"""
+	The reward cost has changed since the user has tried to redeem it.
+	"""
+	REWARD_COST_MISMATCH
+
+	"""
+	The reward is currently disabled.
+	"""
+	REWARD_DISABLED
+
+	"""
+	The user is not allowed to redeem this reward on this channel.
+	"""
+	REWARD_FORBIDDEN
+
+	"""
+	An unknown error occurred.
+	"""
+	UNKNOWN
+}
+
+"""
+Methods for updating community points CustomReward redemption statuses.
+"""
+enum CommunityPointsUpdateCustomRewardRedemptionStatusesMethod {
+	"""
+	Unknown method.
+	"""
+	UNKNOWN
+
+	"""
+	Statuses for all redemptions for the channel are being updated.
+	"""
+	BY_CHANNEL
+
+	"""
+	Statuses for all redemptions for a reward are being updated.
+	"""
+	BY_REWARD
+
+	"""
+	Statuses for the provided redemptions are being updated.
+	"""
+	BY_REDEMPTIONS
+}
+
+"""
+Contribute community goal error codes.
+"""
+enum ContributeCommunityPointsCommunityGoalErrorCode {
+	"""
+	The goal is not currently redeemable, possibly because stream is not live.
+	"""
+	NOT_CURRENTLY_REDEEMABLE
+
+	"""
+	The current user does not have enough points to contribute this amount.
+	"""
+	NOT_ENOUGH_POINTS
+
+	"""
+	The community goal was not found.
+	"""
+	NOT_FOUND
+
+	"""
+	The current user is not allowed to contribute community points towards community goals for this channel.
+	"""
+	FORBIDDEN
+
+	"""
+	The current user has already reached the maximum points contributable per stream.
+	"""
+	MAX_PER_STREAM
+
+	"""
+	The current user has a contribution already in progress.
+	"""
+	TRANSACTION_IN_PROGRESS
+
+	"""
+	The current user has already completed this transaction.
+	"""
+	DUPLICATE_TRANSACTION
+
+	"""
+	The current user is banned.
+	"""
+	USER_BANNED
+
+	"""
+	An unknown error occurred.
+	"""
+	UNKNOWN
+}
+
+"""
+Create community goal error code.
+"""
+enum CreateCommunityPointsCommunityGoalErrorCode {
+	"""
+	Goal already exists.
+	"""
+	DUPLICATE_GOAL
+
+	"""
+	Goal title failed automod.
+	"""
+	TITLE_AUTOMOD_FAILED
+
+	"""
+	Goal title is invalid.
+	"""
+	TITLE_INVALID
+
+	"""
+	Goal description failed automod.
+	"""
+	DESCRIPTION_AUTOMOD_FAILED
+
+	"""
+	Goal description is invalid.
+	"""
+	DESCRIPTION_INVALID
+
+	"""
+	Goal amount is invalid.
+	"""
+	GOAL_AMOUNT_INVALID
+
+	"""
+	Goal duration is invalid.
+	"""
+	DURATION_INVALID
+
+	"""
+	Goal background color is invalid.
+	"""
+	BACKGROUND_COLOR_INVALID
+
+	"""
+	Too many goals already exists.
+	"""
+	TOO_MANY_GOALS
+
+	"""
+	The current user is not allowed to create goals for this channel.
+	"""
+	FORBIDDEN
+
+	"""
+	An unknown error occurred.
+	"""
+	UNKNOWN
+}
+
+"""
+The possible reasons creating a custom Community Points reward in a channel could fail.
+"""
+enum CreateCommunityPointsCustomRewardErrorCode {
+	"""
+	An unexpected error occurred.
+	"""
+	UNKNOWN
+
+	"""
+	The current user is not allowed to create a reward in this channel.
+	"""
+	FORBIDDEN
+
+	"""
+	The title failed AutoMod.
+	"""
+	TITLE_AUTOMOD_FAILED
+
+	"""
+	The prompt failed AutoMod.
+	"""
+	PROMPT_AUTOMOD_FAILED
+
+	"""
+	The cost is invalid. Costs must be greater than 0.
+	"""
+	COST_INVALID
+
+	"""
+	The maxPerStream is invalid. maxPerStream must be greater than 0.
+	"""
+	MAX_PER_STREAM_INVALID
+
+	"""
+	The channel has too many rewards. An existing reward must be deleted before you can create a new reward.
+	"""
+	TOO_MANY_REWARDS
+
+	"""
+	The title is invalid. Titles must not be empty and must be at most 45 characters long.
+	"""
+	TITLE_INVALID
+
+	"""
+	A reward with the provided title already exists. Custom reward titles must be unique.
+	"""
+	DUPLICATE_REWARD
+
+	"""
+	The background color is invalid. Backgrounds must be a valid hex color, for example "FF0000".
+	"""
+	BACKGROUND_COLOR_INVALID
+
+	"""
+	The template id provided is invalid. Template id must be the id for a valid template or null.
+	"""
+	TEMPLATE_INVALID
+
+	"""
+	The maxPerUserPerStream is invalid. maxPerUserPerStream must be greater than 0.
+	"""
+	MAX_PER_USER_PER_STREAM_INVALID
+
+	"""
+	The globalCooldown is invalid. globalCooldown must be greater tham 0.
+	"""
+	GLOBAL_COOLDOWN_INVALID
+}
+
+"""
+The possible reasons generating upload info for Community Points images could fail.
+"""
+enum CreateCommunityPointsImageUploadInfoErrorCode {
+	"""
+	The current user is not allowed to upload images for this channel.
+	"""
+	FORBIDDEN
+
+	"""
+	More than one image type was specified in the request.
+	"""
+	MORE_THAN_ONE_TYPE
+
+	"""
+	Your provided custom reward ID was not found.
+	"""
+	CUSTOM_REWARD_NOT_FOUND
+}
+
+"""
+Possible error codes from the createPredictionEvent mutation.
+"""
+enum CreatePredictionEventErrorCode {
+	"""
+	The current user is forbidden from creating Prediction Events on the specified channel.
+	"""
+	FORBIDDEN
+
+	"""
+	User attempted to create a Prediction Event with restricted content.
+	"""
+	AUTOMOD_FAILED
+
+	"""
+	There is already an active or pending Prediction Event on the channel. The Event must be resolved before a new
+	Prediction Event can be created.
+	"""
+	EVENT_ALREADY_ACTIVE
+
+	"""
+	Channel Points are not enabled on this channel.
+	"""
+	CHANNEL_POINTS_NOT_ENABLED
+
+	"""
+	The colors chosen for each Option must be unique.
+	"""
+	COLORS_NOT_UNIQUE
+
+	"""
+	Events must have at least 2 Outcomes.
+	"""
+	NOT_ENOUGH_OUTCOMES
+
+	"""
+	Events have a maximum number of Outcomes.
+	"""
+	TOO_MANY_OUTCOMES
+
+	"""
+	The specified Prediction Window is invalid. Prediction window must be positive. Prediction window has a maximum.
+	"""
+	INVALID_PREDICTION_WINDOW
+
+	"""
+	An unknown error occurred.
+	"""
+	UNKNOWN
+}
+
+"""
+Delete community goal error code.
+"""
+enum DeleteCommunityPointsCommunityGoalErrorCode {
+	"""
+	The goal was not found.
+	"""
+	NOT_FOUND
+
+	"""
+	The current user is not allowed to delete community goals for this channel.
+	"""
+	FORBIDDEN
+
+	"""
+	An unknown error occurred.
+	"""
+	UNKNOWN
+}
+
+"""
+The possible reasons deleting a custom Community Points reward in a channel could fail.
+"""
+enum DeleteCommunityPointsCustomRewardErrorCode {
+	"""
+	An unexpected error occurred.
+	"""
+	UNKNOWN
+
+	"""
+	The current user is not allowed to delete a reward in this channel.
+	"""
+	FORBIDDEN
+
+	"""
+	The reward was not found.
+	"""
+	NOT_FOUND
+}
+
+"""
+Possible error codes from the lockPredictionEvent mutation.
+"""
+enum LockPredictionEventErrorCode {
+	"""
+	The current user is forbidden from updating this Prediction Event.
+	"""
+	FORBIDDEN
+
+	"""
+	This Prediction Event is not currently in the ACTIVE state.
+	"""
+	EVENT_NOT_ACTIVE
+
+	"""
+	An unknown error occurred.
+	"""
+	UNKNOWN
+}
+
+"""
+Possible error codes from the makePrediction mutation.
+"""
+enum MakePredictionErrorCode {
+	"""
+	The current user is forbidden from making a Prediction on this Prediction Event.
+	"""
+	FORBIDDEN
+
+	"""
+	The provided event ID or outcome ID does not exist.
+	"""
+	NOT_FOUND
+
+	"""
+	This Prediction Event is no longer actively accepting predictions.
+	"""
+	EVENT_NOT_ACTIVE
+
+	"""
+	The client is retrying with a transaction id that has already been used.
+	"""
+	DUPLICATE_TRANSACTION
+
+	"""
+	The client is retrying with a transaction id that is currently being processed in another request.
+	"""
+	TRANSACTION_IN_PROGRESS
+
+	"""
+	The user does not have enough points to make this prediction.
+	"""
+	NOT_ENOUGH_POINTS
+
+	"""
+	Making this prediction would bring the user's total amount spent on this prediction above the maximum.
+	"""
+	MAX_POINTS_PER_EVENT
+
+	"""
+	The user has already made a prediction on a different Outcome, so this prediction cannot be made.
+	"""
+	MULTIPLE_OUTCOMES
+
+	"""
+	The user is restricted from full participation because their geographic
+	location has a blanket ban on Prediction participation.
+	"""
+	REGION_LOCKED
+
+	"""
+	The user must accept the Predictions Terms of Service.
+	"""
+	MUST_ACCEPT_TOS
+
+	"""
+	The user's request was rate limited. They can try again after a few seconds.
+	"""
+	RATE_LIMITED
+
+	"""
+	The user is restricted from full participation because their geographic
+	location has a ban on Predictions for the specific game/category being played.
+	"""
+	CATEGORY_REGION_LOCKED
+
+	"""
+	The user is restricted from full participation because they have the ability to manage Predictions on this channel.
+	"""
+	EVENT_MANAGER
+
+	"""
+	The user attempted to make a Prediction in Spectator Mode but is ineligible for that mode.
+	"""
+	SPECTATOR_MODE_INELIGIBLE
+
+	"""
+	The user attempted to make a Prediction in Spectator Mode but has already made one on this Event.
+	"""
+	SPECTATOR_MODE_DUPLICATE
+
+	"""
+	An unknown error occurred.
+	"""
+	UNKNOWN
+}
+
+"""
+The permanent emote modifiers available to set.
+"""
+enum PermanentEmoteModifier {
+	"""
+	Unknown emote modifier.
+	"""
+	UNKNOWN
+
+	"""
+	BlackWhite emote modifier.
+	"""
+	BLACK_WHITE
+
+	"""
+	HorizontalFlip emote modifier.
+	"""
+	HORIZONTAL_FLIP
+
+	"""
+	Sunglasses emote modifier.
+	"""
+	SUNGLASSES
+
+	"""
+	Thinking emote modifier.
+	"""
+	THINKING
+
+	"""
+	Squished emote modifier.
+	"""
+	SQUISHED
+}
+
+"""
+Possible statuses for a Prediction Event.
+"""
+enum PredictionEventStatus {
+	"""
+	Event is actively accepting new predictions.
+	"""
+	ACTIVE
+
+	"""
+	Event is no longer accepting new predictions, and is awaiting resolution.
+	"""
+	LOCKED
+
+	"""
+	Event has been resolved, and is in the process of paying out winners.
+	"""
+	RESOLVE_PENDING
+
+	"""
+	Event has been resolved, the winning Option has been determined, and winners have received their Channel Points.
+	"""
+	RESOLVED
+
+	"""
+	Event has been canceled, and is in the process of refunding participants.
+	"""
+	CANCEL_PENDING
+
+	"""
+	Event has been canceled and all users have been refunded.
+	"""
+	CANCELED
+}
+
+"""
+The possible colors for a Prediction Outcome.
+"""
+enum PredictionOutcomeColor {
+	"""
+	Blue.
+	"""
+	BLUE
+
+	"""
+	Pink.
+	"""
+	PINK
+
+	"""
+	Green.
+	"""
+	GREEN
+
+	"""
+	Orange.
+	"""
+	ORANGE
+
+	"""
+	Grey.
+	"""
+	GREY
+
+	"""
+	Purple.
+	"""
+	PURPLE
+}
+
+"""
+Possible result types for a Prediction.
+"""
+enum PredictionResult {
+	"""
+	The Prediction was incorrect.
+	"""
+	LOSE
+
+	"""
+	The Prediction was canceled and refunded.
+	"""
+	REFUND
+
+	"""
+	The Prediction was correct.
+	"""
+	WIN
+}
+
+"""
+The possible reasons redeeming a custom Community Points reward in a channel could fail.
+"""
+enum RedeemCommunityPointsCustomRewardErrorCode {
+	"""
+	The reward was not found.
+	"""
+	NOT_FOUND
+
+	"""
+	The current user is not allowed to redeem this reward in this channel.
+	"""
+	FORBIDDEN
+
+	"""
+	The user does not have sufficient points to redeem the reward.
+	"""
+	NOT_ENOUGH_POINTS
+
+	"""
+	The client-provided properties (title, cost, or prompt) did not match the reward's true properties.
+	"""
+	PROPERTIES_MISMATCH
+
+	"""
+	The client is retrying a redemption with a transaction id that has already been redeemed.
+	"""
+	DUPLICATE_TRANSACTION
+
+	"""
+	The client is retrying a redemption with a transaction id that is currently being redeemed in another request.
+	"""
+	TRANSACTION_IN_PROGRESS
+
+	"""
+	The reward is disabled.
+	"""
+	DISABLED
+
+	"""
+	The stream is not live.
+	"""
+	STREAM_NOT_LIVE
+
+	"""
+	The reward has hit its maximum number of redemptions per stream.
+	"""
+	MAX_PER_STREAM
+
+	"""
+	The user is banned and cannot redeem rewards.
+	"""
+	USER_BANNED
+
+	"""
+	The redemption message contained a blocked phrase.
+	"""
+	CHANNEL_SETTINGS
+
+	"""
+	The redemption message starts with a '/' like a chat command.
+	"""
+	MESSAGE_IS_COMMAND
+
+	"""
+	An unknown error occurred.
+	"""
+	UNKNOWN
+
+	"""
+	The reward has hit its maximum number of redempetions per user per stream.
+	"""
+	MAX_PER_USER_PER_STREAM
+
+	"""
+	The reward is currently under a cooldown.
+	"""
+	GLOBAL_COOLDOWN
+}
+
+"""
+Possible error codes from the resolvePredictionEvent mutation.
+"""
+enum ResolvePredictionEventErrorCode {
+	"""
+	The current user is forbidden from resolving this Prediction Event.
+	"""
+	FORBIDDEN
+
+	"""
+	This Prediction Event has already either been resolved or canceled, and as such this action cannot be taken.
+	"""
+	EVENT_ENDED
+
+	"""
+	An unknown error occurred.
+	"""
+	UNKNOWN
+}
+
+"""
+Possible error codes from this mutation.
+"""
+enum SetEmoteModifierGroupsErrorCode {
+	"""
+	An unexpected internal server error occurred.
+	"""
+	INTERNAL_SERVER_ERROR
+
+	"""
+	The provided input is invalid.
+	"""
+	INVALID_ARGUMENT
+
+	"""
+	The user is not authorized to set emote modifiers.
+	"""
+	USER_UNAUTHORIZED
+
+	"""
+	Unknown error returned from service.
+	"""
+	UNKNOWN
+}
+
+"""
+Possible error codes from the updateChannelPredictionSettings mutation.
+"""
+enum UpdateChannelPredictionSettingsErrorCode {
+	"""
+	The authorized user is not allowed to update prediction settings for this channel.
+	"""
+	FORBIDDEN
+
+	"""
+	An unknown error occurred.
+	"""
+	UNKNOWN
+}
+
+"""
+The possible reasons updating an automatic Community Points reward in a channel could fail.
+"""
+enum UpdateCommunityPointsAutomaticRewardErrorCode {
+	"""
+	An unexpected error occurred.
+	"""
+	UNKNOWN
+
+	"""
+	The current user is not allowed to update a reward in this channel.
+	"""
+	FORBIDDEN
+
+	"""
+	The cost is below the minimum.
+	"""
+	COST_TOO_LOW
+
+	"""
+	The cost is invalid. Must be a positive integer.
+	"""
+	COST_INVALID
+
+	"""
+	The background color is invalid. Backgrounds must be a valid hex color, for example "FF0000".
+	"""
+	BACKGROUND_COLOR_INVALID
+}
+
+"""
+The possible reasons updating a channel's Community Points channel settings could fail.
+"""
+enum UpdateCommunityPointsChannelSettingsErrorCode {
+	"""
+	An unexpected error occurred.
+	"""
+	UNKNOWN
+
+	"""
+	The current user is not allowed to update this channel's settings.
+	"""
+	FORBIDDEN
+
+	"""
+	The custom name failed AutoMod.
+	"""
+	NAME_AUTOMOD_FAILED
+}
+
+"""
+Update community goal error code.
+"""
+enum UpdateCommunityPointsCommunityGoalErrorCode {
+	"""
+	Goal already exists.
+	"""
+	DUPLICATE_GOAL
+
+	"""
+	Goal title failed automod.
+	"""
+	TITLE_AUTOMOD_FAILED
+
+	"""
+	Goal title is invalid.
+	"""
+	TITLE_INVALID
+
+	"""
+	Goal description failed automod.
+	"""
+	DESCRIPTION_AUTOMOD_FAILED
+
+	"""
+	Goal description is invalid.
+	"""
+	DESCRIPTION_INVALID
+
+	"""
+	Goal amount is invalid.
+	"""
+	GOAL_AMOUNT_INVALID
+
+	"""
+	Goal duration is invalid.
+	"""
+	DURATION_INVALID
+
+	"""
+	Goal background color is invalid.
+	"""
+	BACKGROUND_COLOR_INVALID
+
+	"""
+	Goal cannot be updated since it has already been started.
+	"""
+	GOAL_STARTED
+
+	"""
+	Goal status change invalid.
+	"""
+	INVALID_STATUS_CHANGE
+
+	"""
+	Goal was not found.
+	"""
+	NOT_FOUND
+
+	"""
+	The current user is not allowed to update goals for this channel.
+	"""
+	FORBIDDEN
+
+	"""
+	An unknown error occurred.
+	"""
+	UNKNOWN
+}
+
+"""
+The possible reasons updating a custom Community Points reward in a channel could fail.
+"""
+enum UpdateCommunityPointsCustomRewardErrorCode {
+	"""
+	An unexpected error occurred.
+	"""
+	UNKNOWN
+
+	"""
+	The current user is not allowed to update a reward in this channel.
+	"""
+	FORBIDDEN
+
+	"""
+	The reward was not found.
+	"""
+	NOT_FOUND
+
+	"""
+	The title failed AutoMod.
+	"""
+	TITLE_AUTOMOD_FAILED
+
+	"""
+	The prompt failed AutoMod.
+	"""
+	PROMPT_AUTOMOD_FAILED
+
+	"""
+	The cost is invalid. Costs must be greater than 0.
+	"""
+	COST_INVALID
+
+	"""
+	The maxPerStream is invalid. maxPerStream must be greater than 0.
+	"""
+	MAX_PER_STREAM_INVALID
+
+	"""
+	The title is invalid. Titles must not be empty and must be at most 45 characters long.
+	"""
+	TITLE_INVALID
+
+	"""
+	The background color is invalid. Backgrounds must be a valid hex color, for example "FF0000".
+	"""
+	BACKGROUND_COLOR_INVALID
+
+	"""
+	A reward with the provided title already exists. Custom reward titles must be unique.
+	"""
+	DUPLICATE_REWARD
+
+	"""
+	The maxPerUserPerStream is invalid. maxPerUserPerStream must be greater than 0.
+	"""
+	MAX_PER_USER_PER_STREAM_INVALID
+
+	"""
+	The globalCooldown is invalid. globalCooldown must be greater tham 0.
+	"""
+	GLOBAL_COOLDOWN_INVALID
+}
+
+"""
+The possible reasons acting on a Community Points redemption could fail.
+"""
+enum UpdateCommunityPointsCustomRewardRedemptionStatusErrorCode {
+	"""
+	The redemption was not found.
+	"""
+	NOT_FOUND
+
+	"""
+	The current user is not allowed to update the status of this redemption.
+	"""
+	FORBIDDEN
+}
+
+"""
+The possible reasons acting on a Community Points redemption could fail.
+"""
+enum UpdateCommunityPointsCustomRewardRedemptionStatusesErrorCode {
+	"""
+	An unexpected error occured.
+	"""
+	UNKNOWN
+
+	"""
+	The current user is not allowed to update the statuses of these redemptions.
+	"""
+	FORBIDDEN
+
+	"""
+	There is already a bulk update in progress for this reward / all rewards. Only one can be	processed at a time.
+	"""
+	IN_PROGRESS
+}
+
+"""
+An error returned when updating a user's enrollment in Community Points early access.
+"""
+enum UpdateCommunityPointsEarlyAccessErrorCode {
+	"""
+	The user is not allowed to opt in to the Community Points early access program.
+	"""
+	FORBIDDEN
+
+	"""
+	There was some other error updating the user's enrollment.
+	"""
+	UNKNOWN
+}
+
+"""
+The possible reasons updating the last viewed community points content timestamps on a channel could fail.
+"""
+enum UpdateCommunityPointsLastViewedContentErrorCode {
+	"""
+	An unexpected error occurred.
+	"""
+	UNKNOWN
+
+	"""
+	The current user is not allowed to update last viewed timestamps for this channel.
+	"""
+	FORBIDDEN
+}
+
+"""
+The possible reasons updating a Community Points Smart Costs Acknowledgement in a channel could fail.
+"""
+enum UpdateCommunityPointsSmartCostsAcknowledgementsErrorCode {
+	"""
+	An unexpected error occurred.
+	"""
+	UNKNOWN
+
+	"""
+	The current user is not allowed to update a smart costs acknowledgement in this channel.
+	"""
+	FORBIDDEN
+
+	"""
+	The cost is invalid. Must be a positive integer.
+	"""
+	LAST_ACKNOWLEDGED_COST_INVALID
+}
+
+"""
+Possible error codes from the updateUserPredictionSettings mutation.
+"""
+enum UpdateUserPredictionSettingsErrorCode {
+	"""
+	An unknown error occurred.
+	"""
+	UNKNOWN
+}
+
+"""
+Restrictions on a user participating in a given Prediction Event.
+"""
+enum UserPredictionEventRestriction {
+	"""
+	The user is restricted from participating because they have the ability to manage Predictions on this channel.
+	"""
+	CAN_MANAGE_PREDICTIONS
+
+	"""
+	The user is restricted from participating because their geographic location has a blanket ban on Prediction participation.
+	"""
+	REGION_LOCKED
+
+	"""
+	The user is restricted from participating because their geographic location
+	has a ban on Predictions for the specific game/category being played.
+	"""
+	CATEGORY_REGION_LOCKED
+}

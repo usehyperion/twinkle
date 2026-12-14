@@ -1,0 +1,11 @@
+input ImageOptions {
+	"""
+	The height of the image in pixels.
+	"""
+	height: Int
+
+	"""
+	The width of the image in pixels.
+	"""
+	width: Int
+}

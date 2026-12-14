@@ -1,0 +1,1910 @@
+"""
+Returns the created feedback item back to the client.
+"""
+type AddRecommendationFeedbackPayload {
+	"""
+	Feedback item.
+	"""
+	recommendationFeedback: RecommendationFeedback
+}
+
+"""
+Result of mutation is the updated tags.
+"""
+type CreateContentTagsPayload {
+	"""
+	Content which tags have been added to.
+	"""
+	content: TaggedContent
+}
+
+"""
+URL info that can be used to upload the image.
+"""
+type CreateGameBoxArtUploadURLPayload {
+	"""
+	response with non-nullable data.
+	"""
+	response: CreateGameBoxArtUploadURLResponse
+}
+
+"""
+URL info that can be used to upload the image.
+"""
+type CreateGameBoxArtUploadURLResponse {
+	"""
+	Upload id to be used on the upload request.
+	"""
+	uploadID: ID!
+
+	"""
+	URL to be used by the client, to upload the image.
+	NOTE: The image that is uploaded later must be a 600x800px, no larger than 1 MB, JPEG.
+	"""
+	url: String!
+}
+
+"""
+A shelf title token type that contains a date with various formatters.
+"""
+type DateToken {
+	"""
+	The date to display for this token.
+	"""
+	time: Time!
+}
+
+"""
+Result of mutation is the contentID.
+"""
+type DeleteContentTagsPayload {
+	"""
+	Content which tags have been deleted from.
+	"""
+	content: TaggedContent
+}
+
+"""
+Returns the created feedback item back to the client.
+"""
+type DeleteRecommendationFeedbackPayload {
+	"""
+	The id of the feedback you just deleted.
+	"""
+	feedbackID: ID!
+}
+
+"""
+Paginated list of Directories.
+Implements the Relay cursor connections specification.
+See: https://facebook.github.io/relay/graphql/connections.htm.
+"""
+type DirectoryConnection {
+	edges: [DirectoryEdge]!
+	pageInfo: PageInfo!
+}
+
+"""
+Contains information about a Directory's relationship to a given page (connection),
+and the Directory itself.
+"""
+type DirectoryEdge {
+	cursor: Cursor
+	node: Directory
+}
+
+type DismissFriendRecommendationPayload {
+	"""
+	The user who was previously a friend recommendation to the target user.
+	"""
+	user: User
+}
+
+"""
+Extension recommendation.
+"""
+type ExtensionRecommendation {
+	"""
+	The recommended extension.
+	"""
+	extension: Extension
+}
+
+"""
+FeaturedContentSections contain the a set of FeaturedItems that should be shown
+together in a particular section of Twitch apps.
+"""
+type FeaturedContentSection {
+	"""
+	A combination of the type and style for a given section, i.e. spotlight-previews.
+	"""
+	id: ID!
+	items: [FeaturedItem!]
+}
+
+type FeaturedItem {
+	"""
+	The featured item's content.
+	"""
+	content: FeaturedItemContent
+
+	"""
+	An markdown description of the item, available when a item is featured.
+	"""
+	description: String!
+
+	"""
+	ID used for tracking interactions.
+	"""
+	id: ID!
+
+	"""
+	A URL for a special thumbnail image, when this item is featured.
+	"""
+	imageURL: String!
+
+	"""
+	Is this item featured because it is scheduled?
+	"""
+	isScheduled: Boolean!
+
+	"""
+	Is this item featured because it is sponsored?
+	"""
+	isSponsored: Boolean!
+
+	"""
+	A lower priority level means the item is higher priority.
+	"""
+	priorityLevel: Int!
+
+	"""
+	When featured, the title of the item.
+	"""
+	title: String!
+}
+
+"""
+FeaturedStream contains extra metadata for presenting a featured Stream.
+"""
+type FeaturedStream {
+	"""
+	The featured stream's broadcaster.
+	"""
+	broadcaster: User
+
+	"""
+	The featured channel.
+	"""
+	channel: Channel @deprecated(reason: "Use featuredStream.broadcaster instead.")
+
+	"""
+	A markdown description of the stream, available when a stream is featured.
+	"""
+	description: String
+
+	"""
+	An HTML description of the stream, available when a stream is featured.
+	"""
+	descriptionHTML: String @deprecated(reason: "Use featuredStream.description instead")
+
+	"""
+	A URL for a special thumbnail image, when this stream is featured.
+	"""
+	imageURL: String
+
+	"""
+	Is this stream featured because it is scheduled?
+	"""
+	isScheduled: Boolean
+
+	"""
+	Is this stream featured because it is sponsored?
+	"""
+	isSponsored: Boolean
+
+	"""
+	A lower priority level means the stream is higher priority.
+	"""
+	priorityLevel: Int
+
+	"""
+	The featured live steam.
+	"""
+	stream: Stream
+
+	"""
+	When featured, the title of the stream.
+	"""
+	title: String
+}
+
+"""
+DEPRECATED: do not use, it is subject to change.
+FeaturedVideo contains extra metadata for presenting a featured video.
+"""
+type FeaturedVideo {
+	"""
+	An markdown description of the video, available when a video is featured.
+	"""
+	description: String!
+
+	"""
+	A URL for a special thumbnail image, when this video is featured.
+	"""
+	imageURL: String!
+
+	"""
+	Is this video featured because it is scheduled?
+	"""
+	isScheduled: Boolean!
+
+	"""
+	Is this video featured because it is sponsored?
+	"""
+	isSponsored: Boolean!
+
+	"""
+	A lower priority level means the stream is higher priority.
+	"""
+	priorityLevel: Int!
+
+	"""
+	When featured, the title of the video.
+	"""
+	title: String!
+
+	"""
+	The featured video.
+	"""
+	video: Video
+}
+
+type FreeformTag {
+	id: String
+	name: String
+}
+
+"""
+A Game is often the subject of a Stream on Twitch.
+"""
+type Game implements Directory {
+	"""
+	What campaigns are active for this game.
+	"""
+	activeDropCampaigns: [DropCampaign!]
+		@deprecated(reason: "Functionality not supported in Drops 2.0")
+
+	"""
+	URL to an avatar image.
+	The image dimensions are specifiable via the `height` and `width` parameters.
+
+	If `height` or `width` are not specified, the URL will contain
+	the template strings `{height}` and/or `{width}` in their respective places.
+	"""
+	avatarURL(width: Int, height: Int): String
+
+	"""
+	URL to a box art image.
+	The image dimensions are specifiable via the `height` and `width` parameters.
+
+	If `height` or `width` are not specified, the URL will contain
+	the template strings `{height}` and/or `{width}` in their respective places.
+	"""
+	boxArtURL(width: Int, height: Int): String
+
+	"""
+	Number of broadcasters streaming this game.
+	"""
+	broadcastersCount: Int
+
+	"""
+	Number of channels currently streaming this game.
+	"""
+	channelsCount: Int @deprecated(reason: "Use broadcastersCount instead.")
+
+	"""
+	A paginated list of clips featuring this game, ordered by view count descending.
+	When criteria is not specified, the default values are used.
+	"""
+	clips(first: Int = 10, after: Cursor, criteria: GameClipsInput): ClipConnection
+
+	"""
+	URL to a cover image.
+	The image dimensions are specifiable via the `height` and `width` parameters.
+
+	If `height` or `width` are not specified, the URL will contain
+	the template strings `{height}` and/or `{width}` in their respective places.
+	"""
+	coverURL(width: Int, height: Int): String
+
+	"""
+	The game's description.
+	"""
+	description: String
+
+	"""
+	The game's developers.
+	"""
+	developers: [String!]
+
+	"""
+	The type of directory – in this case, always GAME.
+	"""
+	directoryType: DirectoryType
+
+	"""
+	The translated game name used for display purposes.
+	Use name for tracking props or URLs.
+	"""
+	displayName: String!
+
+	"""
+	The associated clientID for a game used to determine if users have an account link
+	created between tuid and in-game userID as well as the timestamp of when this link was created.
+	"""
+	dropAccountLink: DropAccountLink
+
+	"""
+	A list of clients that use the Enhanced Experiences (E2) API for
+	Twitch integrations with this game.
+	"""
+	enhancedExperiencesClients(organizationID: ID!): [EnhancedExperiencesClient!]
+
+	"""
+	The game's ESRB rating.
+	"""
+	esrbRating: ESRBRating!
+
+	"""
+	The game's ESRB descriptions.
+	"""
+	esrbDescriptions: [String!]
+
+	"""
+	A list of extension recommendations, according to the game.
+	"""
+	extensionRecommendations: [ExtensionRecommendation!]
+
+	"""
+	Number of users that follow this game.
+	"""
+	followersCount: Int
+
+	"""
+	The franchises the game belongs to.
+	"""
+	franchises: [String!]
+
+	"""
+	The game's unique GiantBomb identifier.
+	"""
+	giantBombID: ID @deprecated
+
+	"""
+	The game's unique Twitch identifier.
+	It is used to associate games with product offers.
+	"""
+	id: ID!
+
+	"""
+	URL to a game logo image.
+	The image dimensions are specifiable via the `height` and `width` parameters.
+
+	If `height` or `width` are not specified, the URL will contain
+	the template strings `{height}` and/or `{width}` in their respective places.
+	"""
+	logoURL(width: Int, height: Int): String
+
+	"""
+	The name of the game. This string is untranslated.
+	This field should only be used in limited occassions, like tracking and URLs.
+	You should use displayName for all all game names shown to the users.
+	"""
+	name: String!
+
+	"""
+	The original release date of the game. Date string is formatted as yyyy-mm-ddThh:mm:ssZ.
+	"""
+	originalReleaseDate: String
+
+	"""
+	The platforms the game is on.
+	"""
+	platforms: [String!]
+
+	"""
+	A measure of the games popularity.
+	"""
+	popularityScore: Int
+
+	"""
+	The game's unique Presto identifier.
+	"""
+	prestoID: ID
+
+	"""
+	The game's publishers.
+	"""
+	publishers: [String!]
+
+	"""
+	The authenticated user's relationship with this Game.
+	"""
+	self: GameSelfConnection
+
+	slug: String!
+
+	"""
+	Get a page of live streams broadcasting this game.
+	The languages param can be used to filter the streams. Otherwise all languages will be returned.
+	The filters param contains additional metadata filters, for example {hearthstoneGameMode: "arena"}.
+	The sort param can be used to change the default sorting, which sometimes is specific to specific games.
+	The tags param are an array of tag ID as optional filters for streams.
+	DEPRECATED field arguments: languages, requestID, sort, tags
+	Use GameStreamOptions instead.
+	"""
+	streams(
+		first: Int = 10
+		after: Cursor
+		options: GameStreamOptions
+		languages: [String!]
+		filters: StreamMetadataFilterInput
+		sort: StreamSort = VIEWER_COUNT
+		requestID: ID
+		tags: [String!]
+	): StreamConnection
+
+	"""
+	List of recommeded tags in the corresponding category.
+	"""
+	tags(limit: Int = 5, tagType: TagType!): [Tag!]
+
+	"""
+	A paginated list of top videos for this game.
+	"""
+	videos(
+		first: Int = 10
+		after: Cursor
+		languages: [String!]
+		types: [BroadcastType!]
+		sort: VideoSort = TIME
+	): VideoConnection
+
+	"""
+	Number of viewers currently watching a stream which features this game.
+	"""
+	viewersCount: Int
+}
+
+"""
+Moment Details specific to a game change.
+"""
+type GameChangeMomentDetails {
+	"""
+	The game that the user changed to.
+	"""
+	game: Game
+}
+
+"""
+Paginated list of Games.
+Implements the Relay cursor connections specification.
+See: https://facebook.github.io/relay/graphql/connections.htm.
+"""
+type GameConnection {
+	"""
+	The list of games to display.
+	"""
+	edges: [GameEdge!]
+	pageInfo: PageInfo!
+}
+
+"""
+Contains information about a Game's relationship to a given page (connection),
+and the Game itself.
+"""
+type GameEdge {
+	cursor: Cursor
+	node: Game
+
+	"""
+	Unique id per game response item, used by clients to attribute displays/clicks to items.
+	"""
+	trackingID: ID
+}
+
+"""
+Game that my viewers also like to watch.
+"""
+type GameOverlap {
+	"""
+	How much my viewers like to watch this game.
+	"""
+	score: Float!
+
+	"""
+	Game that my viewers also like to watch.
+	"""
+	viewersAlsoWatch: Game
+}
+
+"""
+The relationship between the authenticated user and a game.
+"""
+type GameSelfConnection {
+	"""
+	The current user's follow relationship with this game.
+	"""
+	follow: GameFollow
+
+	"""
+	Whether or not the current user has a link to this game that can be used
+	for Drops.
+	"""
+	isDropsLinked: Boolean
+}
+
+"""
+A shelf title token type that contains a number with various formatters.
+"""
+type IntegerToken {
+	"""
+	The numerical value to display for this token.
+	"""
+	value: Int!
+}
+
+type LiveRecommendationConnection {
+	"""
+	The list of recommended streams with metadata to display.
+	"""
+	edges: [StreamRecommendationEdge!]
+
+	"""
+	Per-generation tracking id for identifying a recommendation model.
+	"""
+	generationID: String!
+
+	"""
+	The list of recommended streams to display.
+	"""
+	nodes: [Stream]!
+		@deprecated(reason: "To be replaced by edges which also includes a required trackingID.")
+
+	"""
+	Unique tracking id per response.
+	"""
+	responseID: String!
+}
+
+"""
+Describes the section(follows, recommendation ...) for a current user in the navigation bar.
+"""
+type PersonalSection {
+	"""
+	Returns the list of contents in this section, nil if there is an error.
+	"""
+	items: [PersonalSectionItem!]
+
+	"""
+	The localized title for the personal section.
+	"""
+	title: PersonalSectionTitle!
+
+	"""
+	Describes the section (FOLLOWED, RECOMMENDED, POPULAR ...).
+	"""
+	type: PersonalSectionType!
+}
+
+"""
+Describes the personal channel for the current user.
+"""
+type PersonalSectionChannel {
+	"""
+	Either live stream or vod depending on whether the stream in live.
+	"""
+	content: PersonalSectionChannelContent
+
+	"""
+	Describes how to label channels, if a label is necessary.
+	"""
+	label: PersonalSectionChannelLabel!
+
+	"""
+	Unique id per channel used in client tracking.
+	"""
+	trackingID: ID!
+
+	"""
+	The channel (user object of channel).
+	"""
+	user: User
+}
+
+"""
+A personal section token type that contains text.
+"""
+type PersonalSectionTextToken {
+	"""
+	The text to display for this token.
+	"""
+	value: String!
+}
+
+"""
+The title for the personal section.
+"""
+type PersonalSectionTitle {
+	"""
+	The localizedFallback title, only to be used if localizedTokens is nil.
+	"""
+	localizedFallback: String!
+
+	"""
+	The localized section title in the form of a list of tokens. [Maximum of 2 tokens].
+	"""
+	localizedTokens: [PersonalSectionTitleToken!]
+}
+
+"""
+Feedback from a user about a piece of content.
+"""
+type RecommendationFeedback {
+	"""
+	Reason for feedback.
+	"""
+	category: RecommendationFeedbackCategory!
+
+	"""
+	Feedback target.
+	"""
+	content: RecommendationFeedbackContent
+
+	"""
+	Recommendation Feedback ID. Generated from the type, category, content id, and user id.
+	"""
+	id: ID!
+
+	"""
+	Last time this feedback was given.
+	"""
+	lastUpdated: Time!
+
+	"""
+	Feedback target type.
+	"""
+	type: RecommendationFeedbackType!
+
+	"""
+	Feedback giver.
+	"""
+	user: User
+}
+
+"""
+Connection between a user and recommendation feedback.
+"""
+type RecommendationFeedbackConnection {
+	"""
+	Contains the edges for the recommendation feedback.
+	"""
+	edges: [RecommendationFeedbackEdge!]
+
+	"""
+	Contains pagination metadata.
+	"""
+	pageInfo: PageInfo!
+}
+
+"""
+Edge containing the node and cursor for recommendation feedback items.
+"""
+type RecommendationFeedbackEdge {
+	"""
+	Cursor for the feedback edge.
+	"""
+	cursor: Cursor!
+
+	"""
+	Node for the feedback edge.
+	"""
+	node: RecommendationFeedback
+}
+
+type Recommendations {
+	"""
+	The recommended community gifting quantities to display to the user when they intend to gift subscriptions.
+	The trackingID is not a unique ID for the recommendations, but a passthrough
+	value for backend logging to link to purchases made by the user after being
+	shown these recommendations.
+	"""
+	communityGiftQuantities(trackingID: ID!): [Int!]
+
+	"""
+	A list of recommended friends.
+	"""
+	friends: [RecommendedFriend]
+
+	"""
+	Live recommendations.
+	recRequestID is a tracking id created by the caller. Should be unique per request.
+	"""
+	liveRecommendations(
+		first: Int = 10
+		recRequestID: String!
+		language: String!
+		location: String
+		context: RecommendationsContext
+	): LiveRecommendationConnection
+
+	"""
+	Stream recommendations.
+	"""
+	streams(first: Int = 10): RecommendedStreamConnection
+		@deprecated(reason: "use a specific recommendation instead")
+
+	"""
+	A list of recommended VODs.
+	"""
+	videos(first: Int = 10, after: Cursor): RecommendedVideoConnection
+		@deprecated(reason: "this feature has been sunset")
+}
+
+type RecommendedFriend {
+	"""
+	Reason why this recommendation was made.
+	"""
+	reason: String
+
+	"""
+	The user recommended to be a friend of the source user.
+	"""
+	user: User
+}
+
+"""
+The response of a recommended games request which contains a list of recommended games.
+"""
+type RecommendedGamesConnection {
+	"""
+	A list of recommended games.
+	"""
+	edges: [RecommendedGamesEdge!]
+
+	"""
+	Per-generation tracking id for identifying a recommendation model.
+	"""
+	generationID: ID!
+
+	"""
+	As pagination is currently not supported by the backend, this will always be the zero value.
+	"""
+	pageInfo: PageInfo!
+
+	"""
+	Unique tracking id per response.
+	"""
+	responseID: ID!
+}
+
+"""
+The content to render from a recommended game.
+"""
+type RecommendedGamesEdge {
+	"""
+	As pagination is currently not supported by the backend, this will always be the zero value.
+	"""
+	cursor: Cursor!
+
+	"""
+	The underlying game content to render.
+	"""
+	node: Game
+
+	"""
+	Globally unique id per category used in client tracking.
+	"""
+	trackingID: ID!
+}
+
+"""
+NOTE: this type will soon be removed.
+"""
+type RecommendedStreamConnection {
+	"""
+	This field is deprecated.
+	"""
+	nodes: [RecommendedStream] @deprecated(reason: "This field has been sunset")
+}
+
+"""
+The response of a recommended streams request which contains a list of recommended streams.
+"""
+type RecommendedStreamsConnection {
+	"""
+	A list of recommended streams.
+	"""
+	edges: [RecommendedStreamsEdge!]
+
+	"""
+	Per-generation tracking id for identifying a recommendation model.
+	"""
+	generationID: ID!
+
+	"""
+	As pagination is currently not supported by the backend, this will always be the zero value.
+	"""
+	pageInfo: PageInfo!
+
+	"""
+	Unique tracking id per response.
+	"""
+	responseID: ID!
+}
+
+"""
+The content to render from a recommended stream.
+"""
+type RecommendedStreamsEdge {
+	"""
+	As pagination is currently not supported by the backend, this will always be the zero value.
+	"""
+	cursor: Cursor!
+
+	"""
+	The underlying stream content to render.
+	"""
+	node: Stream
+
+	"""
+	Globally unique id per stream used in client tracking.
+	"""
+	trackingID: ID!
+}
+
+type RecommendedVideoConnection {
+	edges: [RecommendedVideoEdge]
+	pageInfo: PageInfo
+
+	"""
+	A unique ID for this generated list of recommendations.
+	"""
+	setID: String
+}
+
+type RecommendedVideoEdge {
+	cursor: Cursor
+	node: Video
+}
+
+"""
+Contains categories search results.
+"""
+type SearchCategoriesConnection {
+	"""
+	List of matching game results.
+	"""
+	edges: [SearchCategoriesEdge!]
+
+	"""
+	Information about this page of categories.
+	"""
+	pageInfo: PageInfo!
+
+	"""
+	Total number of results.
+	"""
+	totalCount: Int!
+}
+
+"""
+An element in the categories result, and its metadata.
+"""
+type SearchCategoriesEdge {
+	"""
+	Cursor represents the position of the current edge/node.
+	"""
+	cursor: Cursor!
+
+	"""
+	Node represents the extension for the current edge.
+	"""
+	node: Game!
+}
+
+"""
+Contains results for a searchFor query.
+"""
+type SearchFor {
+	"""
+	Contains results for channels.
+	"""
+	channels: SearchForResultUsers
+
+	"""
+	Contains results for games.
+	"""
+	games: SearchForResultGames
+
+	"""
+	Contains results for live channels.
+	"""
+	liveChannels: SearchForResultUsers
+
+	"""
+	Contains results for related live channels.
+	"""
+	relatedLiveChannels: SearchForResultRelatedLiveChannels
+
+	"""
+	Contains results for users.
+	"""
+	users: SearchForResultUsers
+
+	"""
+	Contains results for videos.
+	"""
+	videos: SearchForResultVideos
+}
+
+"""
+Contains a single result item and a tracking ID.
+"""
+type SearchForEdge {
+	"""
+	List of matching items.
+	"""
+	item: SearchForItem!
+
+	"""
+	An id used for search metrics.
+	"""
+	trackingID: ID!
+}
+
+"""
+Contains a single result item and a tracking ID.
+"""
+type SearchForEdgeRelatedLiveChannels {
+	"""
+	List of matching items.
+	"""
+	item: User!
+
+	"""
+	An id used for search metrics.
+	"""
+	trackingID: ID!
+}
+
+"""
+Contains game search results.
+"""
+type SearchForResultGames {
+	"""
+	Cursor for fetching the next page of results.
+	"""
+	cursor: String
+
+	"""
+	List of edges containing game results and trackingIDs.
+	"""
+	edges: [SearchForEdge!]!
+
+	"""
+	List of matching game results.
+	"""
+	items: [Game!]
+
+	"""
+	Information about this page.
+	"""
+	pageInfo: PageInfo!
+
+	"""
+	Order in which the result should be displayed.
+	"""
+	score: Int!
+
+	"""
+	Total number of results.
+	"""
+	totalMatches: Int!
+}
+
+"""
+Contains results for related live channels.
+"""
+type SearchForResultRelatedLiveChannels {
+	"""
+	List of edges containing user results and trackingIDs.
+	"""
+	edges: [SearchForEdgeRelatedLiveChannels!]!
+
+	"""
+	List of matching user results.
+	"""
+	items: [User!]
+
+	"""
+	Optional score associated with the related live section.
+	"""
+	score: Int
+}
+
+"""
+Contains user search results.
+"""
+type SearchForResultUsers {
+	"""
+	Cursor for fetching the next page of results.
+	"""
+	cursor: String
+
+	"""
+	List of edges containing user results and trackingIDs.
+	"""
+	edges: [SearchForEdge!]!
+
+	"""
+	List of matching user results.
+	"""
+	items: [User!]
+
+	"""
+	Information about this page.
+	"""
+	pageInfo: PageInfo!
+
+	"""
+	Order in which the result should be displayed.
+	"""
+	score: Int!
+
+	"""
+	Total number of results.
+	"""
+	totalMatches: Int!
+}
+
+"""
+Contains video search results.
+"""
+type SearchForResultVideos {
+	"""
+	Cursor for fetching the next page of results.
+	"""
+	cursor: String
+
+	"""
+	List of edges containing video results and trackingIDs.
+	"""
+	edges: [SearchForEdge!]!
+
+	"""
+	List of matching video results.
+	"""
+	items: [Video!]
+
+	"""
+	Information about this page.
+	"""
+	pageInfo: PageInfo!
+
+	"""
+	Order in which the result should be displayed.
+	"""
+	score: Int!
+
+	"""
+	Total number of results.
+	"""
+	totalMatches: Int!
+}
+
+"""
+Contains the result returned by the search engine for a particular query.
+"""
+type SearchResult {
+	"""
+	JSON encoded as a string.
+	"""
+	result: String!
+}
+
+"""
+List of users.
+"""
+type SearchStreamConnection {
+	"""
+	List of matching channels results.
+	"""
+	edges: [SearchStreamEdge!]
+
+	"""
+	Information about this page of videos.
+	"""
+	pageInfo: PageInfo!
+
+	"""
+	The total number of items in the collection.
+	"""
+	totalCount: Int!
+}
+
+"""
+An element in a paginated list of videos, and its metadata.
+"""
+type SearchStreamEdge {
+	"""
+	The cursor of the channel record list. This is same for one page.
+	"""
+	cursor: Cursor!
+
+	"""
+	The channel result returned.
+	"""
+	node: Stream!
+}
+
+"""
+A search suggestion.
+"""
+type SearchSuggestion {
+	"""
+	Extra data for category or channel type of search suggestion.
+	"""
+	content: SearchSuggestionContent
+
+	"""
+	The part of the suggestion that matches the search query.
+	"""
+	highlight: SearchSuggestionHighlight! @deprecated(reason: "Use 'matchingCharacters' instead.")
+
+	"""
+	The search suggestion's unique identifier.
+	"""
+	id: ID!
+
+	"""
+	The part of the suggestion that matches the search query.
+	"""
+	matchingCharacters: SearchSuggestionHighlight
+
+	"""
+	The search suggestion string.
+	"""
+	text: String!
+}
+
+"""
+A category search suggestion.
+"""
+type SearchSuggestionCategory {
+	"""
+	The boxart URL for the category, provided by the endpoint.
+	Use this field for lower latency.
+
+	The image dimensions are specifiable via the `height` and `width` parameters.
+	If `height` or `width` are not specified, the URL will contain
+	the template strings `{height}` and/or `{width}` in their respective places.
+	"""
+	boxArtURL(width: Int, height: Int): String!
+
+	"""
+	The category.
+	"""
+	game: Game
+
+	"""
+	The category's unique identifier.
+	"""
+	id: ID!
+}
+
+"""
+A channel search suggestion.
+"""
+type SearchSuggestionChannel {
+	"""
+	The channel's unique identifier.
+	"""
+	id: ID!
+
+	"""
+	Whether or not the channel is live, provided by the endpoint.
+	Use this field for lower latency.
+	"""
+	isLive: Boolean!
+
+	"""
+	Whether or not the channel is verified, provided by the endpoint.
+	Use this field for lower latency.
+	"""
+	isVerified: Boolean!
+
+	"""
+	The login of the channel, provided by the endpoint.
+	Use this field for lower latency.
+	"""
+	login: String!
+
+	"""
+	The profile image URL for the channel, provided by the endpoint.
+	Use this field for lower latency.
+
+	Valid widths are 28, 50, 70, 150, 300, and 600.
+	The image height will be the same as the given width.
+	"""
+	profileImageURL(width: Int!): String
+
+	"""
+	The user of the channel.
+	"""
+	user: User
+}
+
+"""
+A list of search suggestions and related tracking data.
+"""
+type SearchSuggestionConnection {
+	"""
+	The list of search suggestions.
+	"""
+	edges: [SearchSuggestionEdge!]
+
+	"""
+	As pagination is currently not supported by the backend, this will always be the zero value.
+	"""
+	pageInfo: PageInfo!
+
+	"""
+	Tracking data for the search suggestions.
+	"""
+	tracking: SearchSuggestionTracking
+}
+
+"""
+Edge containing the search suggestion.
+"""
+type SearchSuggestionEdge {
+	"""
+	As pagination is currently not supported by the backend, this will always be the zero value.
+	"""
+	cursor: Cursor!
+
+	"""
+	The search suggestion.
+	"""
+	node: SearchSuggestion!
+}
+
+"""
+A range that matches the search query.
+"""
+type SearchSuggestionHighlight {
+	"""
+	The end of the match.
+	"""
+	end: Int!
+
+	"""
+	The start of the match.
+	"""
+	start: Int!
+}
+
+"""
+An object containing tracking data for a search suggestion.
+"""
+type SearchSuggestionTracking {
+	"""
+	The unique identifier of the model instance.
+	"""
+	modelTrackingID: ID!
+
+	"""
+	The unique identifier generated for every response.
+	"""
+	responseID: ID!
+}
+
+"""
+A list of user returned from forage by user query.
+"""
+type SearchUserConnection {
+	"""
+	List of matching user results.
+	"""
+	edges: [SearchUserEdge!]
+
+	"""
+	Information about this page.
+	"""
+	pageInfo: PageInfo!
+
+	"""
+	Total number of results.
+	"""
+	totalCount: Int!
+}
+
+"""
+Element in a list of users returned from forage.
+"""
+type SearchUserEdge {
+	"""
+	Cursor for fetching the next page of results(only on last edge of current connection).
+	"""
+	cursor: Cursor!
+
+	"""
+	The information about user.
+	"""
+	node: User!
+}
+
+"""
+The SEO metatag of a twitch webpage.
+"""
+type SEOMetatag {
+	"""
+	The attributes of the tag.
+	"""
+	attributes: [SEOMetatagAttribute!]!
+
+	"""
+	The name of the tag.
+	"""
+	name: String!
+}
+
+"""
+An attribute of a metatag.
+"""
+type SEOMetatagAttribute {
+	"""
+	The key of the attribute.
+	"""
+	key: String!
+
+	"""
+	The value of the attribute.
+	"""
+	value: String!
+}
+
+"""
+Result of mutation is the contentID.
+"""
+type SetContentTagsPayload {
+	"""
+	Content which tags have been updated.
+	"""
+	content: TaggedContent
+}
+
+"""
+The result of a setPreferredLanguageTag mutation.
+"""
+type SetPreferredLanguageTagPayload {
+	"""
+	The user whose preferred language tag was changed.
+	"""
+	user: User
+}
+
+"""
+An ordered list of content to render with metadata on the content.
+"""
+type Shelf {
+	"""
+	The ordered content for the shelf.
+	"""
+	content: ShelfContentConnection!
+
+	"""
+	How to present the content in the shelf.
+	"""
+	displayType: String!
+
+	"""
+	A unique identifier for the shelf for use in tracking and pagination.
+	"""
+	id: ID!
+
+	"""
+	The title for the shelf.
+	"""
+	title: ShelfTitle!
+
+	"""
+	Information used for recommendation tracking.
+	"""
+	trackingInfo: TrackingInfo!
+}
+
+"""
+Paginated list of Shelves. (pagination not yet implemented)
+Implements the Relay cursor connections specification.
+See: https://facebook.github.io/relay/graphql/connections.htm.
+"""
+type ShelfConnection {
+	"""
+	The list of shelves to display.
+	"""
+	edges: [ShelfEdge!]
+
+	"""
+	As pagination is currently not supported by the backend, this will always be the zero value.
+	"""
+	pageInfo: PageInfo!
+}
+
+"""
+The list of content to render in a shelf.
+"""
+type ShelfContentConnection {
+	"""
+	The list of content to display.
+	"""
+	edges: [ShelfContentEdge!]
+
+	"""
+	As pagination is currently not supported by the backend, this will always be the zero value.
+	"""
+	pageInfo: PageInfo!
+}
+
+"""
+The content to render in a shelf.
+"""
+type ShelfContentEdge {
+	"""
+	As pagination is currently not supported by the backend, this will always be the zero value.
+	"""
+	cursor: Cursor!
+
+	"""
+	The metadata to show for each content edge.
+	"""
+	metadata: ShelfContentMetadata
+
+	"""
+	The underlying content to render.
+	"""
+	node: ShelfContent
+
+	"""
+	Used to associate promotions for tracking.
+	"""
+	promotionsCampaignID: ID!
+
+	"""
+	Used to determine what the source of the shelf content is from.
+	"""
+	sourceType: SourceType!
+
+	"""
+	Used in client tracking.
+	"""
+	trackingID: ID!
+}
+
+"""
+The metadata for content to render in a shelf.
+"""
+type ShelfContentMetadata {
+	"""
+	Whether the content has a live event.
+	"""
+	hasLive: Boolean!
+
+	"""
+	The localized subtitle for a content item in a shelf.
+	"""
+	subtitle: ShelfTitle
+
+	"""
+	The localized title for a content item in a shelf.
+	"""
+	title: ShelfTitle!
+}
+
+"""
+Contains information about a Shelf's relationship to a given page (connection),
+and the Shelf itself.
+"""
+type ShelfEdge {
+	"""
+	As pagination is currently not supported by the backend, this will always be the zero value.
+	"""
+	cursor: Cursor!
+
+	"""
+	The shelf.
+	"""
+	node: Shelf!
+}
+
+"""
+The title for the shelf.
+"""
+type ShelfTitle {
+	"""
+	A resource to interpolate into the title string.
+	"""
+	context: ShelfTitleContext
+
+	"""
+	The fallback localized title, only to be used if client fails to parse the localizedTitleTokens.
+	"""
+	fallbackLocalizedTitle: String!
+
+	"""
+	The name of the shelf being presented, used for backwards compatibility. Allows for localization and interpolation.
+	"""
+	key: String!
+
+	"""
+	The localized shelf title in the form of a list of tokens.
+	"""
+	localizedTitleTokens: [TitleTokenEdge]!
+}
+
+"""
+The content to render in a live recommendation item.
+"""
+type StreamRecommendationEdge {
+	"""
+	As pagination is currently not supported by the backend, this will always be the zero value.
+	"""
+	cursor: Cursor!
+
+	"""
+	The underlying stream content to render.
+	"""
+	node: Stream
+
+	"""
+	Unique id per stream used in client tracking.
+	"""
+	trackingID: ID!
+}
+
+"""
+Tag(s) are used as a discovery and search mechanism for tagged content, including Streams, Clips, and VODs.
+"""
+type Tag {
+	"""
+	Timestamp of the creation of this tag.
+	"""
+	createdAt: Time
+
+	"""
+	This tag's unique identifier.
+	"""
+	id: ID!
+
+	"""
+	Whether this tag is auto generated.
+	"""
+	isAutomated: Boolean!
+
+	"""
+	Whether this tag is a language tag.
+	"""
+	isLanguageTag: Boolean!
+
+	"""
+	Localized description of this tag.
+	"""
+	localizedDescription: String!
+
+	"""
+	Localized Name of this tag.
+	"""
+	localizedName: String!
+
+	"""
+	Scope of the Tag.
+	"""
+	scope: TagScope!
+
+	"""
+	Official Name of this tag in English.
+	"""
+	tagName: String!
+}
+
+"""
+The frequency of a tag used as filter for a channel.
+"""
+type TagAnalytic {
+	"""
+	A decimal that shows how often a Tag is used.
+	"""
+	percentage: Float!
+
+	"""
+	The tag for the analytic.
+	"""
+	tag: Tag!
+}
+
+"""
+A paginated list of tags, and its metadata.
+"""
+type TagConnection {
+	"""
+	The list of tags in this page.
+	"""
+	edges: [TagEdge!]
+
+	"""
+	Information about this page of tags.
+	"""
+	pageInfo: PageInfo!
+}
+
+"""
+An element in a paginated tags, and its metadata.
+"""
+type TagEdge {
+	"""
+	Cursor represents the position of the current edge/node.
+	"""
+	cursor: Cursor!
+
+	"""
+	Node represents the extension for the current edge.
+	"""
+	node: Tag
+}
+
+"""
+A shelf title token type that contains text with various formatters.
+"""
+type TextToken {
+	"""
+	If this title token should be emphasized or not.
+	"""
+	hasEmphasis: Boolean!
+
+	"""
+	The location that this shelf title token should link to.
+	"""
+	location: LinkType!
+
+	"""
+	The text to display for this token.
+	"""
+	text: String!
+}
+
+"""
+A piece of the shelf title in the form of a token.
+"""
+type TitleTokenEdge {
+	"""
+	The token.
+	"""
+	node: TitleTokenNode
+}
+
+"""
+Information used to track recommendation events.
+"""
+type TrackingInfo {
+	"""
+	The target object for the shelf, if it exists.
+	"""
+	reasonTarget: String
+
+	"""
+	The type of the target object, if it exists.
+	"""
+	reasonTargetType: String
+
+	"""
+	The reason why this shelf has been recommended.
+	"""
+	reasonType: String!
+
+	"""
+	The name of the shelf.
+	"""
+	rowName: String!
+}
+
+"""
+Returns the created feedback item back to the client.
+"""
+type UndoRecommendationFeedbackPayload {
+	"""
+	The id of the feedback you just undid.
+	"""
+	feedbackID: ID!
+}
+
+"""
+Result of mutation is the contentID.
+"""
+type UpdateContentTagsPayload {
+	"""
+	Content which tags have been updated.
+	"""
+	content: TaggedContent
+}
+
+"""
+The result of a updateUserDirectoryHidden mutation.
+"""
+type UpdateUserDirectoryHiddenPayload {
+	"""
+	The modified user.
+	"""
+	user: User
+}
+
+"""
+The connection between a user and the directories they have selected to broadcast in.
+"""
+type UserDirectoryConnection {
+	"""
+	The directories selected by this user.
+	"""
+	nodes: [Directory]!
+}
+
+"""
+A container of content for a vertical grouped by shelves.
+"""
+type VerticalDirectory {
+	"""
+	The vertical's unique Twitch identifier.
+	"""
+	id: ID!
+
+	"""
+	The vertical's backend name.
+	"""
+	name: String
+
+	"""
+	List of shelf groups containing content for this vertical.
+	"""
+	shelfGroups: [VerticalShelfGroup!]
+
+	"""
+	The human readable slug for the vertical directory, used in the URL.
+	"""
+	slug: String
+
+	"""
+	The subtitle for the shelf group.
+	"""
+	subtitle: ShelfTitle!
+
+	"""
+	The title for the shelf.
+	"""
+	title: ShelfTitle!
+
+	"""
+	Used in client tracking.
+	"""
+	trackingID: ID!
+}
+
+"""
+An ordered list of content to render with metadata on the content.
+"""
+type VerticalShelf {
+	"""
+	The ordered content for the shelf.
+	"""
+	content: ShelfContentConnection!
+
+	"""
+	The one or more contexts for which this shelf contains content for.
+	"""
+	contentContext: [VerticalContentContext!]
+
+	"""
+	A unique identifier for the shelf.
+	"""
+	id: ID!
+
+	"""
+	The subtitle for the shelf group.
+	"""
+	subtitle: ShelfTitle
+
+	"""
+	The title for the shelf.
+	"""
+	title: ShelfTitle
+
+	"""
+	Used in client tracking.
+	"""
+	trackingID: ID!
+
+	"""
+	The type of this shelf.
+	"""
+	type: VerticalShelfType!
+}
+
+"""
+A grouping of one or more shelves.
+"""
+type VerticalShelfGroup {
+	"""
+	The one or more contexts for which this shelf group contains content for.
+	"""
+	contentContext: [VerticalContentContext!]
+
+	"""
+	A unique identifer for this shelf group.
+	"""
+	id: ID!
+
+	"""
+	The ordered shelves for this shelf group.
+	"""
+	shelves: [VerticalShelf!]
+
+	"""
+	The subtitle for the shelf group.
+	"""
+	subtitle: ShelfTitle
+
+	"""
+	The title for the shelf group.
+	"""
+	title: ShelfTitle
+
+	"""
+	Used in client tracking.
+	"""
+	trackingID: ID!
+}
+
+"""
+A container of content for a vertical by category, grouped by shelves.
+"""
+type VerticalSubDirectory {
+	"""
+	The one or more contexts for which this directory contains content for.
+	"""
+	contentContext: [VerticalContentContext!]
+
+	"""
+	The vertical's unique Twitch identifier.
+	"""
+	id: ID!
+
+	"""
+	List of shelf groups containing content for this vertical category.
+	"""
+	shelfGroups: [VerticalShelfGroup!]
+
+	"""
+	The subtitle for the shelf group.
+	"""
+	subtitle: ShelfTitle!
+
+	"""
+	The title for the shelf.
+	"""
+	title: ShelfTitle!
+
+	"""
+	Used in client tracking.
+	"""
+	trackingID: ID!
+}

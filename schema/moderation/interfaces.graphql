@@ -1,0 +1,24 @@
+"""
+An entry of a moderation action performed on a channel.
+"""
+interface ChannelModerationActionEntry {
+	"""
+	The action that was taken.
+	"""
+	action: ModerationAction!
+
+	"""
+	Timestamp when action was taken.
+	"""
+	createdAt: Time!
+
+	"""
+	UUID of the moderation action.
+	"""
+	id: ID!
+
+	"""
+	The moderator who took the action.
+	"""
+	moderator: User
+}

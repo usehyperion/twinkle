@@ -1,0 +1,62 @@
+extend type Query {
+	"""
+	Gets a list of Bits offers for a logged out user, for use on the Bits landing page.
+	"""
+	bitsOffers: [BitsOffer!]
+
+	"""
+	GlobalCheerConfig contains information about (1) How to display Cheers and (2) What Cheermotes are globally available.
+	"""
+	cheerConfig: GlobalCheerConfig!
+}
+
+extend type Mutation {
+	"""
+	Deletes a bits badge tier emoticon.
+	"""
+	deleteBitsBadgeTierEmoticon(
+		input: DeleteBitsBadgeTierEmoticonInput!
+	): DeleteBitsBadgeTierEmoticonPayload
+
+	"""
+	Deletes a custom cheermote tier from a channel.
+	"""
+	deleteCheermoteTier(input: DeleteCheermoteTierInput!): DeleteCheermoteTierPayload
+
+	"""
+	sendCheer sends a chat message that contains cheermotes. The message will
+	be processed, bits deducted from the authenticated user's balance, and then the
+	message will be passed on to the chat service (client shouldn't send the message itself).
+	This action can only be taken if an OAuth token is supplied with the request.
+	"""
+	sendCheer(input: SendCheerInput!): SendCheerPayload
+
+	"""
+	setBitsUserSettings sets a Bits users settings such as skipping the tutorial.
+	"""
+	setBitsUserSettings(input: SetBitsUserSettingsInput!): SetBitsUserSettingsPayload
+
+	"""
+	Updates bits badge tier notification.
+	"""
+	updateBitsBadgeTierNotification(
+		input: UpdateBitsBadgeTierNotificationInput!
+	): UpdateBitsBadgeTierNotificationPayload
+
+	"""
+	Updates bits badge tiers.
+	"""
+	updateBitsBadgeTiers(input: UpdateBitsBadgeTiersInput!): UpdateBitsBadgeTiersPayload
+
+	"""
+	Update the user's partner settings regarding bits.
+	"""
+	updateCheerPartnerSettings(
+		input: UpdateCheerPartnerSettingsInput!
+	): UpdateCheerPartnerSettingsPayload
+
+	"""
+	Updates the image assets for a broadcaster's particular cheermote tier.
+	"""
+	updateCheermoteTier(input: UpdateCheermoteTierInput!): UpdateCheermoteTierPayload
+}

@@ -1,0 +1,1472 @@
+"""
+AddDropToCampaignPayload returns the result of the creation.
+"""
+type AddDropToCampaignPayload {
+	"""
+	Returns the newly created drop.
+	"""
+	drop: DropType
+
+	"""
+	A mapped error returned by the drops management service.
+	"""
+	error: DropsError
+}
+
+"""
+The Bits Key Code that can be claimed to add bits to a user's account.
+"""
+type BitsKeyCode implements Claimable {
+	"""
+	A description of what is claimable for the bits key code.
+	"""
+	description: String!
+
+	"""
+	The ID of the bits key code.
+	"""
+	id: ID!
+
+	"""
+	The field that gives us claim information for the logged in user.
+	"""
+	self: SelfClaimEdge
+
+	"""
+	The type is `ClaimableType.BITS_KEY_CODE`.
+	"""
+	type: ClaimableType!
+}
+
+"""
+User edge relating the key's status to the user.
+"""
+type BitsKeyCodeSelfClaimEdge implements SelfClaimEdge {
+	"""
+	If the user is eligible to claim the key code.
+	"""
+	canClaim: Boolean!
+
+	"""
+	Nullable field for the country where the user redeemed the claimable.
+	"""
+	countryOfResidence: String
+
+	"""
+	The user ID that is claiming the code.
+	"""
+	id: ID!
+
+	"""
+	Nullable status code for if the user cannot claim the key code.
+	"""
+	statusCode: String
+}
+
+"""
+ClaimDropRewardsPayload returns the state of the claim.
+"""
+type ClaimDropRewardsPayload {
+	"""
+	Summary information for the drop the reward is claimed of.
+	"""
+	drop: DropObject @deprecated(reason: "No longer supported. Use dropType instead.")
+
+	"""
+	dropInstanceID is the same as the provided input.
+	"""
+	dropInstanceID: ID
+
+	"""
+	A single Drop. This could be either an event or time based drop.
+	"""
+	dropType: DropType
+
+	"""
+	UserAccountConnected is a boolean specifying if the user has a connected account link to the game the Reward is for.
+	"""
+	isUserAccountConnected: Boolean
+
+	"""
+	rewards lists the rewards that were claimed and their statuses.
+	"""
+	rewards: [DropReward!]!
+
+	"""
+	status is an enum specifying the status of the claim request.
+	"""
+	status: DropInstanceEligibilityStatus
+}
+
+"""
+CreateDropBenefitPayload returns the result of the creation.
+"""
+type CreateDropBenefitPayload {
+	"""
+	Returns the created Benefit.
+	"""
+	dropBenefit: DropBenefit
+
+	"""
+	A mapped error returned by the drops management service.
+	"""
+	error: DropsError
+}
+
+"""
+CreateDropCampaignyPayload returns the newly created campaign.
+"""
+type CreateDropCampaignPayload {
+	"""
+	Returns the created Campaign.
+	"""
+	dropCampaign: DropCampaign
+
+	"""
+	error, if there was one.
+	A mapped error returned by the drops management service.
+	"""
+	error: DropsError
+}
+
+"""
+Returned information about image upload including URL to upload the image to.
+"""
+type CreateDropImageUploadURLPayload {
+	"""
+	Error (if any) from trying to create the upload URL.
+	"""
+	error: CreateDropImageUploadURLErrorCode
+
+	"""
+	Unique identifier for the generated URL.
+	"""
+	uploadID: ID
+
+	"""
+	The actual URL to be used by the client to upload the image.
+	"""
+	url: String
+}
+
+"""
+DeleteDropCampaignPayload returns the result of the deletion.
+"""
+type DeleteDropCampaignPayload {
+	"""
+	A potential error being thrown.
+	A mapped error returned by the drops management service.
+	"""
+	error: DropsError
+}
+
+"""
+DeleteDropPayload returns the result of the deletion.
+"""
+type DeleteDropPayload {
+	"""
+	A potential error being thrown.
+	A mapped error returned by the drops management service.
+	"""
+	error: DropsError
+}
+
+"""
+Contains all of the information about a Drop awarded to a user.
+"""
+type Drop {
+	"""
+	The game that awarded the Drop.
+	"""
+	game: Game @deprecated
+
+	"""
+	The assigned ID of this drop.
+	"""
+	id: ID! @deprecated
+
+	"""
+	The image URL of the Drop. Images are 80x80 pixels.
+	"""
+	imageURL: String! @deprecated
+
+	"""
+	The developer-provided name of the Drop.
+	"""
+	name: String! @deprecated
+}
+
+"""
+A mapping of the client ID set to determine whether a user has set up account linking for the game.
+"""
+type DropAccountLink {
+	"""
+	The associated clientID for a game used to determine if users have an account link
+	created between tuid and in-game userID.
+	"""
+	clientID: ID!
+
+	"""
+	The date when this clientID was first added.
+	"""
+	updatedAt: Time!
+}
+
+"""
+Contains all of the information about a Drop's action stating what happens when a drop is triggered. //To be deprecated.
+"""
+type DropAction {
+	"""
+	The time in seconds a user has to claim a drop after occurence.
+	"""
+	claimDurationSeconds: Int! @deprecated
+
+	"""
+	The description of this drop's action.
+	"""
+	description: String! @deprecated
+
+	"""
+	The Action ID.
+	"""
+	id: ID! @deprecated
+
+	"""
+	The type of action happening when a drop is triggered.
+	"""
+	type: DropActionType! @deprecated
+}
+
+"""
+Data about the award of a drop to a user. // deprecated.
+"""
+type DropAward {
+	"""
+	The timestamp when the Drop was awarded to the user.
+	"""
+	awardedAt: Time @deprecated
+
+	"""
+	The drop that was awarded to the user.
+	"""
+	node: Drop @deprecated
+
+	"""
+	The reason the Drop was awarded.
+	"""
+	reason: String @deprecated
+}
+
+"""
+Contains all of the information about a Drop awarded to a user.
+"""
+type DropBenefit {
+	"""
+	The redirect URL where a user can link their account.
+	"""
+	accountLinkURL: String!
+
+	"""
+	The time the benefit was created.
+	"""
+	createdAt: Time!
+
+	"""
+	The display description of this award object. //To be deprecated.
+	"""
+	description: String! @deprecated
+
+	"""
+	The limit of how often this benefit can globally be awarded to a user. Set to
+	-1 if the drop can be entitled unlimited amounts.
+	The per drop entitlementLimit of a reward is on DropObject.Drop2BenefitObject.
+	"""
+	entitlementLimit: Int!
+
+	"""
+	The game that awarded the Drop.
+	"""
+	game: Game
+
+	"""
+	The ID of this reward object.
+	"""
+	id: ID!
+
+	"""
+	An image asset for this reward object.
+	"""
+	imageAssetURL: String!
+
+	"""
+	Specifies if this benefit is considered for a game that is available on iOS.
+	"""
+	isIosAvailable: Boolean!
+
+	"""
+	The display name of this award object.
+	"""
+	name: String!
+
+	"""
+	The ID of the owner of the item for this reward.
+	"""
+	owner: User! @deprecated(reason: "Use DropBenefit.ownerOrganization instead")
+
+	"""
+	The (RBAC) Organization that owns the drop benefit.
+	"""
+	ownerOrganization: Organization
+}
+
+"""
+The DropBenefitEdge links a drop with a benefit and describes how many times that benefit
+can be granted by this drop. A benefit can be granted multiple times by event based drops.
+For example, a benefit could be granted every time the broadcaster gets a kill streak, up to
+3 times.
+"""
+type DropBenefitEdge {
+	"""
+	The benefit description.
+	"""
+	benefit: DropBenefit!
+
+	"""
+	The number of times a benefit has been claimed.
+	"""
+	claimCount: Int
+
+	"""
+	A restriction of the benefit on how often it can be claimed within a drop.
+	"""
+	entitlementLimit: Int!
+}
+
+"""
+A campaign a developer is running to give drops away to viewers of their game
+To be considered live, a campaign must be enabled with the current time
+being after the start but before the end times
+To apply to a particular channel a campaign must be live and additionally
+the channel must be playing an applicable game and either must be one of the
+applicable channels or the campaign must have an empty applicable channel list
+(where an empty list specifically means all channels are eligible).
+"""
+type DropCampaign {
+	"""
+	The URL users who aren't linked should click on to create a link that will
+	allow them create an account link for the developer of the game(s)
+	this campaign is for.
+	"""
+	accountLinkURL: String!
+
+	"""
+	The only channels allowed to be eligible for the drop campaign.
+	"""
+	allow: DropCampaignACL
+
+	"""
+	If isAvailableToAllChannels is false, applicableChannels is the list of
+	what channels this campaign is targeted to.  If the flag is true but the
+	list is empty, that means that all whitelisted users cannot be loaded.
+	An applicable channel must also be playing an applicable game for the
+	campaign to apply to the channel.
+	"""
+	applicableChannels: [User!] @deprecated
+
+	"""
+	The games that this campaign is enabled on
+	A channel playing one of these games must be in the applicable channels
+	list or list must be empty for the campaign to apply to the channel.
+	"""
+	applicableGames: [Game!] @deprecated
+
+	"""
+	The drops this campaign can award.
+	"""
+	awardableDrops: [Drop!] @deprecated
+
+	"""
+	The channels blocked from being eligible for the drop campaign.
+	"""
+	block: DropCampaignACL
+
+	"""
+	The URL users who aren't linked should click on to create a link that will
+	allow them create an account link for the developer of the game(s)
+	this campaign is for.
+	"""
+	connectionURL: String! @deprecated(reason: "Use accountLinkURL instead")
+
+	"""
+	The description contains the full details about the campaign.
+	"""
+	description: String!
+
+	"""
+	The URL that links to the details / marketing page for this campaign.
+	"""
+	detailsURL: String!
+
+	"""
+	The time this campaign ends
+	To be considered live, a campaign must be enabled with the current time
+	being after the start but before the end times.
+	"""
+	endAt: Time!
+
+	"""
+	Drops triggered by in-game events.
+	"""
+	eventBasedDrops: [EventBasedDrop!]
+
+	"""
+	The Game associated with this campaign.
+	"""
+	game: Game
+
+	"""
+	GUID identifying this campaign.
+	"""
+	id: ID!
+
+	"""
+	An image asset for this campaign no larger than 160 x 160 pixels.
+	"""
+	imageURL: String!
+
+	"""
+	Indicates if this campaign is available to all channels or if only some.
+	If false, applicableChannels should contain the channels where the campaign
+	is available.
+	"""
+	isAvailableToAllChannels: Boolean! @deprecated
+
+	"""
+	If this campaign is enabled
+	To be considered live, a campaign must be enabled with the current time
+	being after the start but before the end times.
+	"""
+	isEnabled: Boolean! @deprecated
+
+	"""
+	Drops that can be triggered by manual events.
+	"""
+	manualTriggerBasedDrops: [ManualTriggerBasedDrop!]
+
+	"""
+	The name of the campaign.
+	"""
+	name: String!
+
+	"""
+	This is the Organization (RBAC) that has ownership of the campaign and attached drops.
+	"""
+	owner: Organization
+
+	"""
+	User specific data for the campaign.
+	"""
+	self: DropCampaignSelfEdge!
+
+	"""
+	The time this campaign starts
+	To be considered live, a campaign must be enabled with the current time
+	being after the start but before the end times.
+	"""
+	startAt: Time!
+
+	"""
+	The current status of the campaign.
+	"""
+	status: DropCampaignStatus!
+
+	"""
+	Test viewers can participate in campaigns while the campaign is in the test status.
+	"""
+	testViewers: [User!]
+
+	"""
+	Drops triggered by accumulating minutes watched on a game.
+	"""
+	timeBasedDrops: [TimeBasedDrop!]
+
+	"""
+	The type of a campaign defines what type of drops are allowed to be added to the campaign.
+	"""
+	type: CampaignType!
+}
+
+"""
+A toggleable access control list of channels given certain access to drop campaigns.
+"""
+type DropCampaignACL {
+	"""
+	The channels that are either granted or denied access.
+	"""
+	channels: [Channel!]
+
+	"""
+	Whether the access list is currently in use.
+	"""
+	isEnabled: Boolean!
+}
+
+"""
+DropCampaignSelfEdge returns user specific information about the drops campaign.
+"""
+type DropCampaignSelfEdge {
+	"""
+	Has the user linked their game account with the campaign.
+	"""
+	isAccountConnected: Boolean!
+}
+
+"""
+Contains all of the information about the channel seetings for a Drop.
+"""
+type DropChannelSetting {
+	"""
+	UserAccountConnected is a boolean specifying if a streamer has a connected
+	account link to the game required for the game developers to send drop related
+	game data for this user.
+	"""
+	isUserAccountConnected: Boolean!
+}
+
+"""
+The drop that is closest to completing for the current user that is actively earning progress.
+"""
+type DropCurrentSession {
+	"""
+	The channelID where Progresso is currently tracking progress.
+	"""
+	channel: Channel
+
+	"""
+	The number of minutes that the user has accrued toward completing the drop.
+	"""
+	currentMinutesWatched: Int!
+
+	"""
+	The ID for the Drop that we're currently tracking (not surfaced; used for fulfillment).
+	"""
+	dropID: ID!
+
+	"""
+	The Game name that we're tracking for the currently-tracked drop.
+	"""
+	game: Game
+
+	"""
+	The total number of minutes required in order to complete the drop.
+	"""
+	requiredMinutesWatched: Int!
+}
+
+"""
+Contains all of the information about a Drop awarded to a user.
+"""
+type DropEligibility {
+	"""
+	The remaining time in which this reward can be claimed.
+	"""
+	claimSecondsRemaining: Int!
+
+	"""
+	Summary information for the drop the reward is claimed of.
+	"""
+	drop: DropObject! @deprecated(reason: "No longer supported. Use dropType instead.")
+
+	"""
+	The unique ID of this drop instance.
+	"""
+	dropInstanceID: ID!
+
+	"""
+	A single Drop. This could be either an event or time based drop.
+	"""
+	dropType: DropType!
+
+	"""
+	Rewards available to the user for this drop and their statuses.
+	"""
+	rewards: [DropReward!]!
+
+	"""
+	User eligibility for this drop instance.
+	"""
+	status: DropInstanceEligibilityStatus!
+}
+
+"""
+Defines a condition that must be met for an in game event to trigger a drop.
+"""
+type DropEventCondition {
+	"""
+	Specifies the event to look for in the event payload.
+	"""
+	key: String!
+
+	"""
+	The comparator of the value to the event payload.
+	"""
+	operator: DropEventConditionOperator!
+
+	"""
+	Specifies the value to compare the event payload to.
+	"""
+	value: String!
+}
+
+"""
+SetDropCampaignStatusPayload returns the result of the creation/update.
+"""
+type DropImageUploadPayload {
+	"""
+	The ID of the image once uploaded.
+	"""
+	uploadID: ID
+
+	"""
+	The URL to upload the image to.
+	"""
+	uploadURL: String
+}
+
+"""
+Contains all of the information about a Drop awardable to a user. // deprecated
+in favor of EventBasedDrop and TimeBasedDrop.
+"""
+type DropObject {
+	"""
+	The redirect URL where a user can link their account.
+	"""
+	accountLinkURL: String! @deprecated
+
+	"""
+	The actions defining what happens after a drop is triggered.
+	"""
+	actions: [DropAction!]! @deprecated
+
+	"""
+	The description of this drop.
+	"""
+	description: String! @deprecated
+
+	"""
+	The URL that links to the details / marketing page for this drop.
+	"""
+	detailsURL: String! @deprecated
+
+	"""
+	The date at which this drop can no longer occur.
+	"""
+	endDate: Time! @deprecated
+
+	"""
+	The game associated with this drop.
+	"""
+	game: Game! @deprecated
+
+	"""
+	The Drops ID.
+	"""
+	id: ID! @deprecated
+
+	"""
+	An image asset for this drop.
+	"""
+	imageURL: String! @deprecated
+
+	"""
+	The friendly name of this drop.
+	"""
+	name: String! @deprecated
+
+	"""
+	The OrganizationID of the owner of this drop.
+	"""
+	ownerID: ID! @deprecated
+
+	"""
+	The friendly name of the owner of this drop.
+	"""
+	ownerName: String! @deprecated
+
+	"""
+	The Quest name for this specific Drop.
+	"""
+	questName: String! @deprecated
+
+	"""
+	The rules defining what needs to happen to trigger this drop.
+	"""
+	rules: [DropRule!]! @deprecated
+
+	"""
+	The date at which this drop can start to occur.
+	"""
+	startDate: Time! @deprecated
+}
+
+"""
+Contains all of the information about a Drop awarded to a user.
+"""
+type DropReward {
+	"""
+	The URL where a user can link their account for this reward.
+	"""
+	accountLinkURL: String! @deprecated(reason: "use benefit.accountLinkURL")
+
+	"""
+	An availability enum for this reward.
+	"""
+	availability: DropRewardAvailability!
+
+	"""
+	The DropBenefit that a user is claiming or get verified to.
+	"""
+	benefit: DropBenefit!
+
+	"""
+	The display description of this award object.
+	"""
+	description: String! @deprecated(reason: "no longer used")
+
+	"""
+	The ID of this reward object.
+	"""
+	id: ID! @deprecated(reason: "use benefit.id")
+
+	"""
+	An image asset for this reward object.
+	"""
+	imageAssetURL: String! @deprecated(reason: "use benefit.imageAssetURL")
+
+	"""
+	Specifies if this reward is considered for a game that is available on iOS.
+	"""
+	isIosAvailable: Boolean! @deprecated(reason: "use benefit.isIosAvailable")
+
+	"""
+	The display name of this award object.
+	"""
+	name: String! @deprecated(reason: "use benefit.name")
+
+	"""
+	The ID of the owner of the item for this reward.
+	"""
+	ownerID: ID! @deprecated(reason: "use benefit.ownerOrganization.id")
+
+	"""
+	The display name of item owner for this drop.
+	"""
+	ownerName: String! @deprecated(reason: "use benefit.ownerOrganization.name")
+}
+
+"""
+Contains all of the information about a Drop's rule stating what a broadcaster
+has to do to trigger a drop. //To be deprecated.
+"""
+type DropRule {
+	"""
+	The description of this drop's rule.
+	"""
+	description: String! @deprecated
+
+	"""
+	The Rule ID.
+	"""
+	id: ID! @deprecated
+}
+
+"""
+An error that has been mapped from a DropsManagementService twirp error. Can sometimes include messages.
+"""
+type DropsError {
+	"""
+	The error code.
+	"""
+	code: DropsErrorCode!
+
+	"""
+	The error message string.
+	"""
+	message: String
+}
+
+"""
+EmitCampaignDiscoveryEventPayload is the success response for emitting a campaign discovery event.
+"""
+type EmitCampaignDiscoveryEventPayload {
+	"""
+	Whether the call succeeded or not.
+	"""
+	isSuccess: Boolean!
+}
+
+"""
+Drop triggered by an in-game event.
+"""
+type EventBasedDrop implements DropType {
+	"""
+	The rewards for this drop and how often those rewards can be awarded.
+	"""
+	benefitEdges: [DropBenefitEdge!]
+
+	"""
+	The campaign this drop belongs to.
+	"""
+	campaign: DropCampaign!
+
+	"""
+	Amount of time the viewer has to claim the drop after the rule is completed.
+	"""
+	claimDurationSeconds: Int!
+
+	"""
+	The event conditions which must be met for this drop to be earned.
+	"""
+	conditions: [DropEventCondition!]!
+
+	"""
+	The time this drop becomes unavailable.
+	"""
+	endAt: Time!
+
+	"""
+	A unique identifier.
+	"""
+	id: ID!
+
+	"""
+	Describes how the event will be accomplished.
+	"""
+	missionDescription: String!
+
+	"""
+	Name of the mission a streamer has to achieve.
+	"""
+	missionName: String!
+
+	"""
+	The name of this drop.
+	"""
+	name: String!
+
+	"""
+	The time this drop becomes available.
+	"""
+	startAt: Time!
+}
+
+"""
+The connection of key batches for a given key pool.
+"""
+type KeyBatchConnection {
+	"""
+	The list of key batch edges in the connection.
+	"""
+	edges: [KeyBatchEdge!]!
+
+	"""
+	The metadata about having more key batches to fetch, or if there is a previous page of key batches.
+	"""
+	pageInfo: PageInfo!
+
+	"""
+	The total number of key batches for the key pool.
+	"""
+	totalCount: Int!
+}
+
+"""
+The key batch edge which contains our cursor and node.
+"""
+type KeyBatchEdge {
+	"""
+	The cursor of the edge, which is the key batch ID.
+	"""
+	cursor: Cursor!
+
+	"""
+	The node of the edge, which contains all information about the key batch.
+	"""
+	node: KeyBatchNode
+}
+
+"""
+The information associated with a given key batch.
+"""
+type KeyBatchNode {
+	"""
+	The key batch ID, which is unique for a given key pool.
+	"""
+	id: ID!
+
+	"""
+	The number of keys in the batch.
+	"""
+	numKeys: Int!
+
+	"""
+	The status of the batch.
+	"""
+	status: KeyBatchStatus!
+}
+
+"""
+The connection of key pools to a user.
+"""
+type KeyPoolConnection {
+	"""
+	The list of key pool edges associated with the user.
+	"""
+	edges: [KeyPoolEdge!]!
+
+	"""
+	The metadata about having more key pools to fetch, or if there is a previous page of key pools.
+	"""
+	pageInfo: PageInfo!
+
+	"""
+	The total number of key pools for the given user.
+	"""
+	totalCount: Int!
+}
+
+"""
+The key pool edge which contains our cursor and node.
+"""
+type KeyPoolEdge {
+	"""
+	The cursor of the edge, which is also the key pool ID.
+	"""
+	cursor: Cursor!
+
+	"""
+	The node of the edge, which contains all information about the key pool.
+	"""
+	node: KeyPoolNode
+}
+
+"""
+The information associated with a given key pool.
+"""
+type KeyPoolNode {
+	"""
+	The key batches that have been generated in the key pool.
+	"""
+	batches(after: String): KeyBatchConnection
+
+	"""
+	The description of the key pool.
+	"""
+	description: String!
+
+	"""
+	The key pool ID, which is unique.
+	"""
+	id: ID!
+
+	"""
+	The product type associated with the key pool, which determines what kind of keys are generated.
+	"""
+	productType: String!
+
+	"""
+	The SKU associated with the key pool, which is used to redeem content.
+	"""
+	sku: String!
+
+	"""
+	Status of the key pool, which can be active, inactive, or invalidated.
+	"""
+	status: KeyPoolStatus!
+}
+
+"""
+The results of creating a key batch download.
+"""
+type MakeKeyBatchDownloadURLPayload {
+	"""
+	The decryption key to decrypt the batch of keys.
+	"""
+	decryptionKey: String!
+
+	"""
+	The URL created for downloading the batch of keys.
+	"""
+	url: String!
+}
+
+"""
+ManuallyTriggerDropPayload returns the result of the creation/update.
+"""
+type ManuallyTriggerDropPayload {
+	"""
+	A mapped error returned by the drops management service.
+	"""
+	error: DropsError
+
+	"""
+	Returns a list of channels the drop was tried to be triggered on and the trigger restult.
+	"""
+	triggerResults: [TriggerResult!]
+}
+
+"""
+Drop manually triggered.
+"""
+type ManualTriggerBasedDrop implements DropType {
+	"""
+	The rewards for this drop and how often those rewards can be awarded.
+	"""
+	benefitEdges: [DropBenefitEdge!]
+
+	"""
+	The campaign this drop belongs to.
+	"""
+	campaign: DropCampaign!
+
+	"""
+	Amount of time the viewer has to claim the drop after the rule is completed.
+	"""
+	claimDurationSeconds: Int!
+
+	"""
+	The time this drop becomes unavailable.
+	"""
+	endAt: Time!
+
+	"""
+	A unique identifier.
+	"""
+	id: ID!
+
+	"""
+	The name of this drop.
+	"""
+	name: String!
+
+	"""
+	The time this drop becomes available.
+	"""
+	startAt: Time!
+}
+
+"""
+OrganizationDrop links organizations to the campaigns it has configured
+and the benefits that it has created.
+"""
+type OrganizationDrops {
+	"""
+	The benefits created for this organization that can be added to the organization's drops.
+	"""
+	benefits: [DropBenefit!]
+
+	"""
+	The campaigns configued for this organizaiton.
+	"""
+	campaigns: [DropCampaign!]
+}
+
+"""
+Redeem claimable error.
+"""
+type RedeemClaimableError {
+	"""
+	Error code while redeeming.
+	"""
+	code: RedeemClaimableErrorCode!
+}
+
+"""
+The payload returned after claiming a key code.
+"""
+type RedeemClaimablePayload {
+	"""
+	Possible errors returned from the service for this mutation.
+	"""
+	error: RedeemClaimableError
+
+	"""
+	The updated key information.
+	"""
+	key: Claimable
+}
+
+"""
+SetDropBenefitsOnDropPayload returns the result of the creation/update.
+"""
+type SetDropBenefitsOnDropPayload {
+	"""
+	Returns the updated Campaign.
+	"""
+	dropCampaign: DropCampaign
+
+	"""
+	A mapped error returned by the drops management service.
+	"""
+	error: DropsError
+}
+
+"""
+SetDropCampaignAccessPayload returns the result of the update.
+"""
+type SetDropCampaignAccessPayload {
+	"""
+	Returns the updated Campaign.
+	"""
+	dropCampaign: DropCampaign
+
+	"""
+	A mapped error returned by the drops management service.
+	"""
+	error: DropsError
+}
+
+"""
+SetDropCampaignStatusPayload returns the result of the creation/update.
+"""
+type SetDropCampaignStatusPayload {
+	"""
+	Returns the updated Campaign.
+	"""
+	dropCampaign: DropCampaign
+
+	"""
+	A mapped error returned by the drops management service.
+	"""
+	error: DropsError
+}
+
+"""
+SetDropCampaignSummaryPayload returns the result of the creation/update.
+"""
+type SetDropCampaignSummaryPayload {
+	"""
+	Returns the created/updated Campaign.
+	"""
+	dropCampaign: DropCampaign
+
+	"""
+	A mapped error returned by the drops management service.
+	"""
+	error: DropsError
+}
+
+"""
+SetDropRulePayload returns the result of the rule creation.
+"""
+type SetDropEventRulePayload {
+	"""
+	Returns the updated Campaign.
+	"""
+	dropCampaign: DropCampaign
+
+	"""
+	A mapped error returned by the drops management service.
+	"""
+	error: DropsError
+}
+
+"""
+SetDropManualTriggerRulePayload returns the result of the rule creation.
+"""
+type SetDropManualTriggerRulePayload {
+	"""
+	Returns the updated Campaign.
+	"""
+	dropCampaign: DropCampaign
+
+	"""
+	A mapped error returned by the drops management service.
+	"""
+	error: DropsError
+}
+
+"""
+SetDrop2BenefitPayload returns the result of the creation/update.
+"""
+type SetDropSummaryPayload {
+	"""
+	Returns the created/updated Campaign.
+	"""
+	dropCampaign: DropCampaign
+
+	"""
+	A mapped error returned by the drops management service.
+	"""
+	error: DropsError
+}
+
+"""
+SetDropTimeBasedRulePayload returns the result of the rule update.
+"""
+type SetDropTimeBasedRulePayload {
+	"""
+	Returns the updated Campaign.
+	"""
+	dropCampaign: DropCampaign
+
+	"""
+	A mapped error returned by the drops management service.
+	"""
+	error: DropsError
+}
+
+"""
+SetGameDropAccountLinkClientPayload returns the result of the update.
+"""
+type SetGameDropAccountLinkClientPayload {
+	"""
+	A mapped error returned by the drops management service.
+	"""
+	error: DropsError
+
+	"""
+	The updated game record.
+	"""
+	game: Game
+}
+
+"""
+SyncGameOnDropCampaignPayload returns the result of the sync.
+"""
+type SyncGameOnDropCampaignPayload {
+	"""
+	The campaign after the sync.
+	"""
+	dropCampaign: DropCampaign
+
+	"""
+	A mapped error returned by the drops management service.
+	"""
+	error: DropsError
+}
+
+"""
+A drop triggered by accummulating minutes watched.
+"""
+type TimeBasedDrop implements DropType {
+	"""
+	The rewards for this drop and how often those rewards can be awarded.
+	"""
+	benefitEdges: [DropBenefitEdge!]
+
+	"""
+	The campaign this drop belongs to.
+	"""
+	campaign: DropCampaign!
+
+	"""
+	The time at which this drop becomes unavailable.
+	"""
+	endAt: Time!
+
+	"""
+	A unique identifier.
+	"""
+	id: ID!
+
+	"""
+	The name of this drop.
+	"""
+	name: String!
+
+	"""
+	The drops that must have been claimed before this drop can be claimed / made progress for.
+	"""
+	preconditionDrops: [TimeBasedDrop!]
+
+	"""
+	The number of minutes a user has to watch in order to claim the reward.
+	"""
+	requiredMinutesWatched: Int!
+
+	"""
+	User specific data associated with the TimeBasedDrop.
+	"""
+	self: TimeBasedDropSelfEdge!
+
+	"""
+	The time at which this drop becomes available.
+	"""
+	startAt: Time!
+}
+
+"""
+User specific data associated with this drop.
+"""
+type TimeBasedDropSelfEdge {
+	"""
+	The current progress for a given user towards this drop.
+	"""
+	currentMinutesWatched: Int!
+
+	"""
+	The ID of the drop reward granted to the user if the drop is claimable, returns null otherwise.
+	"""
+	dropInstanceID: ID
+
+	"""
+	Indicates whether or not all preconditions have been met, and the drop is available to get progress.
+	"""
+	hasPreconditionsMet: Boolean!
+
+	"""
+	Whether the user has already claimed their reward for this drop.
+	"""
+	isClaimed: Boolean!
+}
+
+"""
+A result of a try to trigger a drop on a channel.
+"""
+type TriggerResult {
+	"""
+	The channel the drop was tried to be triggered on.
+	"""
+	channel: Channel
+
+	"""
+	The drop instance id in case the drop was successfully triggered.
+	"""
+	dropInstanceID: ID
+
+	"""
+	The status result of the try to trigger the drop.
+	"""
+	status: ManuallyTriggerDropResultStatus!
+}
+
+"""
+UpdateDropBenefitOnDropPayload returns the result of the update.
+"""
+type UpdateDropBenefitOnDropPayload {
+	"""
+	Returns the updated Campaign.
+	"""
+	dropCampaign: DropCampaign
+
+	"""
+	A mapped error returned by the drops management service.
+	"""
+	error: DropsError
+}
+
+"""
+UpdateDropBenefitPayload returns the result of the update.
+"""
+type UpdateDropBenefitPayload {
+	"""
+	Returns the updated Benefit.
+	"""
+	dropBenefit: DropBenefit
+
+	"""
+	A mapped error returned by the drops management service.
+	"""
+	error: DropsError
+}
+
+"""
+UpdateDropPreconditionsPayload returns the result of the update.
+"""
+type UpdateDropPreconditionsPayload {
+	"""
+	Returns the updated Campaign.
+	"""
+	dropCampaign: DropCampaign
+
+	"""
+	A mapped error returned by the drops management service.
+	"""
+	error: DropsError
+}
+
+"""
+The result of a updateDropsOptOutStatus mutation.
+"""
+type UpdateDropsOptOutStatusPayload {
+	"""
+	Status is the updated status.
+	"""
+	isOptedOut: Boolean
+
+	"""
+	userID is the user who wishes to opt out of drops.
+	"""
+	userID: ID
+}
+
+"""
+A list of Drops awarded to the user. // deprecated.
+"""
+type UserDropAwardConnection {
+	"""
+	The Drops awarded to the user.
+	"""
+	nodes: [DropAward]! @deprecated
+
+	"""
+	The number of drop awards a user has received.
+	"""
+	totalCount: Int @deprecated
+}
+
+"""
+A list of Drops awarded to the user via Drops2.0.
+"""
+type UserDropReward {
+	"""
+	The DropBenefit that a user is entitled to.
+	"""
+	benefit: DropBenefit!
+
+	"""
+	The game that awarded the Drop.
+	"""
+	game: Game @deprecated(reason: "use benefit.Game")
+
+	"""
+	The assigned ID of the awarded reward.
+	"""
+	id: ID! @deprecated(reason: "use benefit.id")
+
+	"""
+	The image URL of the Benefit. Images are 80x80 pixels.
+	"""
+	imageURL: String! @deprecated(reason: "use benefit.imageAssetURL")
+
+	"""
+	Flag if the user is connected to the game in order to receive the Reward.
+	"""
+	isConnected: Boolean!
+
+	"""
+	Specifies if this reward is considered for a game that is available on iOS.
+	"""
+	isIosAvailable: Boolean! @deprecated(reason: "use benefit.isIosAvailable")
+
+	"""
+	The timestamp when the Benefit was last awarded to the user.
+	"""
+	lastAwardedAt: Time!
+
+	"""
+	The developer-provided name of the awarded Benefit.
+	"""
+	name: String! @deprecated(reason: "use benefit.name")
+
+	"""
+	Link where the user can connect their account necessary to receive the reward.
+	"""
+	requiredAccountLink: String! @deprecated(reason: "use benefit.accountLinkURL")
+
+	"""
+	The number of drop awards a user has received.
+	"""
+	totalCount: Int!
+}

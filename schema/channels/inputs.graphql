@@ -1,0 +1,799 @@
+"""
+AddAutohostChannelsInput append channelIDs to a user's list to autohost.
+"""
+input AddAutohostChannelsInput {
+	"""
+	ChannelIDs that will be added to the list to autohost.
+	"""
+	channelIDs: [ID!]!
+
+	"""
+	UserID to update autohost list for.
+	"""
+	userID: ID!
+}
+
+"""
+AddEditorInput contains the parameters to add an editor.
+"""
+input AddEditorInput {
+	"""
+	The channel for which the target user will become an editor.
+	"""
+	channelID: ID!
+
+	"""
+	The ID of the user who will become an editor.
+	Either targetUserID or targetUserLogin must be provided.
+	"""
+	targetUserID: ID
+
+	"""
+	The login of the user who will become an editor.
+	Either targetUserID or targetUserLogin must be provided.
+	"""
+	targetUserLogin: String
+}
+
+"""
+Inputs to the cancelRaid mutation.
+"""
+input CancelRaidInput {
+	"""
+	Source ID.
+	"""
+	sourceID: ID!
+}
+
+"""
+Information required to generate a URL to upload a panel image to.
+"""
+input CreatePanelImageUploadInfoInput {
+	"""
+	The channel the panel belongs to.
+	"""
+	channelID: ID!
+
+	"""
+	The cropped height of the image.
+	"""
+	height: Int!
+
+	"""
+	The left edge of the cropped image.
+	"""
+	left: Int!
+
+	"""
+	The top edge of the cropped image.
+	"""
+	top: Int!
+
+	"""
+	The cropped width of the image.
+	"""
+	width: Int!
+}
+
+"""
+CreatePanelInput contains a panel with created data
+The schema here has arguments for both extension panels and default panels
+each panel needs a PanelType, and channelID it corresponds to,
+but each panel does not need the other arguments
+extension panels can have a slotID
+default panels can have a title, image, link, and/or description.
+"""
+input CreatePanelInput {
+	channelID: ID!
+	description: String
+	imageURL: String
+	linkURL: String
+	slotID: String
+	title: String
+	type: PanelType!
+}
+
+"""
+Inputs to the createRaid mutation.
+"""
+input CreateRaidInput {
+	"""
+	Caller is expected to be a channel owner, editor, or staff.
+	User ID of the source channel hosting the raid.
+	"""
+	sourceID: ID!
+
+	"""
+	User ID of the target channel.
+	"""
+	targetID: ID!
+}
+
+"""
+The input to create a schedule.
+"""
+input CreateScheduleInput {
+	"""
+	The channel ID the schedule belongs to.
+	"""
+	channelID: ID!
+}
+
+"""
+The input to create a new schedule segment.
+"""
+input CreateScheduleSegmentInput {
+	"""
+	The categories of the new segment.
+	"""
+	categories: [ID!]!
+
+	"""
+	The duration of the segment in minutes.
+	"""
+	durationMinutes: Int
+
+	"""
+	The start date and time of the first occurrence of the segment.
+	"""
+	firstOccurrenceDate: Time
+
+	"""
+	The number of times the segment should repeat. If 1, this is a single segment.
+	"""
+	repeatEndsAfterCount: Int
+
+	"""
+	The ID of the schedule.
+	"""
+	scheduleID: ID!
+
+	"""
+	The start time of the new segment. Ignored for single segments.
+	"""
+	start: SegmentStartTimeInput
+
+	"""
+	The geographic timezone of the new segment defined by IANA; i.e. "America/Los_Angeles".
+	"""
+	timezone: String!
+
+	"""
+	The title of the new segment.
+	"""
+	title: String
+}
+
+"""
+CreateSocialMediaInput creates social media under the given channelID.
+"""
+input CreateSocialMediaInput {
+	"""
+	The ID of the channel the social media should belong to.
+	"""
+	channelID: ID!
+
+	"""
+	The visible text of the social media item.
+	"""
+	title: String!
+
+	"""
+	The web address of the social media item.
+	"""
+	url: String!
+}
+
+input DeletePanelInput {
+	id: ID!
+}
+
+"""
+The input to delete a schedule.
+"""
+input DeleteScheduleInput {
+	"""
+	The channel ID.
+	"""
+	channelID: ID!
+
+	"""
+	The schedule ID.
+	"""
+	scheduleID: ID!
+}
+
+"""
+The input to delete a schedule segment.
+"""
+input DeleteScheduleSegmentInput {
+	"""
+	The schedule id.
+	"""
+	scheduleID: ID!
+
+	"""
+	The segment id to delete.
+	"""
+	segmentID: ID!
+}
+
+"""
+Mutation input to delete a social media item by ID under the given channelID.
+"""
+input DeleteSocialMediaInput {
+	"""
+	The ID of the channel the social media belongs to.
+	"""
+	channelID: ID!
+
+	"""
+	The ID of the social media item.
+	"""
+	id: ID!
+}
+
+"""
+Inputs to the goRaid mutation.
+"""
+input GoRaidInput {
+	"""
+	Source ID.
+	"""
+	sourceID: ID!
+}
+
+"""
+GrantVIPInput contains the parameters to grant the VIP status to a user for a channel.
+"""
+input GrantVIPInput {
+	"""
+	The channel for which the VIP status of a user will be granted.
+	"""
+	channelID: ID!
+
+	"""
+	The ID of the user who will be granted the VIP status.
+	Either granteeID or granteeLogin must be provided.
+	"""
+	granteeID: ID
+
+	"""
+	The login of the user who will be granted the VIP status.
+	Either granteeID or granteeLogin must be provided.
+	"""
+	granteeLogin: String
+}
+
+"""
+HostTargetChannelInput contains the necessary inputs to host a target channel.
+"""
+input HostTargetChannelInput {
+	"""
+	Channel ID where host was initiated on.
+	"""
+	channelID: ID!
+
+	"""
+	Target channel ID to host.
+	"""
+	targetID: ID!
+}
+
+"""
+The input to interrupt a schedule.
+"""
+input InterruptScheduleInput {
+	"""
+	The end time when the schedule will no longer be disabled.
+	"""
+	endAt: Time!
+
+	"""
+	The reason the schedule was disabled.
+	"""
+	reason: ScheduleInterruptionReason!
+
+	"""
+	The id of the schedule.
+	"""
+	scheduleID: ID!
+
+	"""
+	The start time when the schedule will be disabled.
+	"""
+	startAt: Time!
+
+	"""
+	The geographic timezone of the new segment defined by IANA; i.e. "America/Los_Angeles".
+	"""
+	timezone: String!
+}
+
+"""
+Inputs to the joinRaid mutation.
+"""
+input JoinRaidInput {
+	"""
+	The raid ID being joined by the user.
+	"""
+	raidID: ID!
+}
+
+"""
+Inputs to the leaveRaid mutation.
+"""
+input LeaveRaidInput {
+	"""
+	The raid ID being left by the user.
+	"""
+	raidID: ID!
+}
+
+"""
+The required configuration to activate a panel extension.
+"""
+input PanelActivationInput {
+	"""
+	The slot name of where the component extension should be displayed.
+	"""
+	slot: String!
+}
+
+"""
+PanelViewInput holds the view configuration of an extension if the panel anchor is supported.
+"""
+input PanelViewInput {
+	"""
+	The extension developer configured height of the panel extension.
+	"""
+	height: Int!
+
+	"""
+	Relative path of the HTML file to load for this view.
+	"""
+	viewerPath: String!
+}
+
+"""
+RemoveAutohostChannelsInput remove channelIDs from a user's list to autohost.
+"""
+input RemoveAutohostChannelsInput {
+	"""
+	ChannelIDs that will be removed from the list to autohost.
+	"""
+	channelIDs: [ID!]!
+
+	"""
+	UserID to update autohost list for.
+	"""
+	userID: ID!
+}
+
+"""
+RemoveEditorInput contains the parameters to revoke the editor status from a user for a channel.
+"""
+input RemoveEditorInput {
+	"""
+	The channel from which the editor status of the user will be revoked.
+	"""
+	channelID: ID!
+
+	"""
+	The ID of the user whose editor status will be revoked.
+	Either targetUserID or targetUserLogin must be provided.
+	"""
+	targetUserID: ID
+
+	"""
+	The login of the user whose editor status will be revoked.
+	Either targetUserID or targetUserLogin must be provided.
+	"""
+	targetUserLogin: String
+}
+
+"""
+Inputs to the respondToTeamInvitation mutation.
+"""
+input RespondToTeamInvitationInput {
+	"""
+	Whether the user accepts or declines the team invite.
+	"""
+	accepted: Boolean!
+
+	"""
+	The team whose invite the user will be responding to.
+	"""
+	teamID: ID!
+
+	"""
+	The authenticated user who will respond to the team invitation with an ID equal to userID.
+	"""
+	userID: ID!
+}
+
+"""
+The input to resume a schedule.
+"""
+input ResumeScheduleInput {
+	"""
+	The id of the schedule.
+	"""
+	scheduleID: ID!
+}
+
+"""
+RevokeVIPInput contains the parameters to revoke the VIP status of a user from a channel.
+"""
+input RevokeVIPInput {
+	"""
+	The channel from which the VIP status of the user will be revoked.
+	"""
+	channelID: ID!
+
+	"""
+	The ID of the user whose VIP status will be revoked.
+	Either revokeeID or revokeeLogin must be provided.
+	"""
+	revokeeID: ID
+
+	"""
+	The login of the user whose VIP status will be revoked.
+	Either revokeeID or revokeeLogin must be provided.
+	"""
+	revokeeLogin: String
+}
+
+"""
+PanelViewInput holds the view configuration of an extension if the panel anchor is supported.
+"""
+input SavePanelViewInput {
+	"""
+	The extension developer configured height of the panel extension.
+	"""
+	height: Int!
+
+	"""
+	Relative path of the HTML file to load for this view.
+	"""
+	viewerPath: String!
+}
+
+"""
+The inputs for the segmentList query.
+"""
+input ScheduleSegmentListInput {
+	"""
+	Flag to indicate whether in progress segments should be returned.
+	"""
+	ignoreInProgress: Boolean
+
+	"""
+	The reference time to request segments after. If not provided, the current time will be used.
+	"""
+	startTime: Time
+
+	"""
+	The desired timezone for the times sent with the returned segments. If not set, UTC is used.
+	"""
+	utcOffsetMinutes: Int
+}
+
+"""
+The optional parameters for scheduleSegment.
+"""
+input ScheduleSegmentOptions {
+	"""
+	The reference time to request segments after. If not provided, the current time will be used.
+	"""
+	relativeDate: Time
+
+	"""
+	The desired timezone for the times sent with the returned segments. If not set, UTC is used.
+	"""
+	utcOffsetMinutes: Int
+
+	"""
+	The weekday that is used to mark the beginning of the week. If not supplied, this will default to "MONDAY".
+	"""
+	startingWeekday: ScheduleSegmentDay
+}
+
+"""
+The segment start time input.
+"""
+input SegmentStartTimeInput {
+	"""
+	The day of the segment.
+	"""
+	day: ScheduleSegmentDay!
+
+	"""
+	The hour of the segment 0-23.
+	"""
+	hour: Int!
+
+	"""
+	The minute of the segment 0-59.
+	"""
+	minute: Int!
+}
+
+"""
+SetAutohostChannelsInput sets the user's list to autohost.
+"""
+input SetAutohostChannelsInput {
+	"""
+	ChannelIDs that will be on the list to autohost.
+	"""
+	channelIDs: [ID!]!
+
+	"""
+	UserID to update autohost list for.
+	"""
+	userID: ID!
+}
+
+input SetChannelNotificationSettingInput {
+	category: String!
+	channelID: ID!
+	platform: String!
+	settingState: String!
+}
+
+"""
+SetResourceRestrictionInput sets a restriction for the given resourceID.
+"""
+input SetResourceRestrictionInput {
+	"""
+	The ID of the resource to set the restriction on.
+	"""
+	resourceID: ID!
+
+	"""
+	The type of resource that will be restricted.
+	"""
+	resourceType: RestrictionResource!
+
+	"""
+	The restriction options, if any, to apply to the restriction being created.
+	"""
+	restrictionOptions: [ResourceRestrictionOption!]
+
+	"""
+	The type of restriction that should be placed onto the channel. If empty, the restriction will be deleted.
+	"""
+	restrictionType: ResourceRestrictionType
+}
+
+"""
+SetScheduleReminderInput has fields required to set a schedule event reminder.
+"""
+input SetScheduleReminderInput {
+	"""
+	The ID of the segment to set a reminder for.
+	"""
+	segmentID: ID!
+
+	"""
+	Whether the reminder should be enabled or disabled.
+	"""
+	shouldEnable: Boolean!
+}
+
+"""
+UnhostInput contains the necessary inputs to unhost a channel.
+"""
+input UnhostInput {
+	"""
+	Channel ID to unhost from.
+	"""
+	channelID: ID!
+}
+
+"""
+UpdateAutohostSettingsInput update a user's autohost settings.
+"""
+input UpdateAutohostSettingsInput {
+	"""
+	True if this channel has the autohost feature turned on.
+	"""
+	isEnabled: Boolean
+
+	"""
+	The strategy to use when choosing channels to autohost.
+	"""
+	strategy: AutohostSettingsStrategy
+
+	"""
+	UserID to update settings for.
+	"""
+	userID: ID!
+
+	"""
+	True if this user autohosts their team members.
+	"""
+	willAutohostTeam: Boolean
+
+	"""
+	True if this channels prefers autohost over vodcast.
+	"""
+	willPrioritizeAutohost: Boolean
+}
+
+"""
+The input to update a channel's category shelf content.
+"""
+input UpdateChannelHomePreferencesInput {
+	"""
+	A list of category IDs to hide from the category shelf.
+	"""
+	categoryIDsToHide: [ID!]
+
+	"""
+	A list of category IDs to unhide from the category shelf.
+	"""
+	categoryIDsToUnhide: [ID!]
+
+	"""
+	The ID of the channel whose category shelf is being updated.
+	"""
+	channelID: ID!
+
+	"""
+	The hero preset.
+	"""
+	heroPreset: HeroPreset
+
+	"""
+	The type of streamer shelf to display.
+	"""
+	streamerShelfType: StreamerShelfType
+}
+
+"""
+Used for mutating onboarding status.
+"""
+input UpdateOnboardingSkippedChannelsInput {
+	"""
+	List of channels the user skips during the onboarding process.
+	"""
+	channelIDs: [ID!]!
+
+	"""
+	ID for the user to update.
+	"""
+	userID: ID!
+}
+
+input UpdatePanelInput {
+	description: String
+	id: ID!
+	imageURL: String
+	linkURL: String
+	slotID: String
+	title: String
+}
+
+"""
+UpdateRaidSettingsInput update a user's raid settings.
+"""
+input UpdateRaidSettingsInput {
+	"""
+	Determines what other channels can raid this channel.
+	"""
+	incomingRaidsPolicy: IncomingRaidsPolicy
+
+	"""
+	UserID to update settings for.
+	"""
+	userID: ID!
+}
+
+"""
+The input to update a schedule segment.
+"""
+input UpdateScheduleSegmentInput {
+	"""
+	The categories of the segment.
+	"""
+	categories: [ID!]
+
+	"""
+	The duration of the segment in minutes.
+	"""
+	durationMinutes: Int
+
+	"""
+	The start date and time of the first occurrence of the segment.
+	"""
+	firstOccurrenceDate: Time
+
+	"""
+	Whether the segment is cancelled.
+	"""
+	isCancelled: Boolean
+
+	"""
+	The schedule id.
+	"""
+	scheduleID: ID!
+
+	"""
+	The segment id to update.
+	"""
+	segmentID: ID!
+
+	"""
+	The start time of the segment.
+	"""
+	start: SegmentStartTimeInput
+
+	"""
+	The geographic timezone of the segment.
+	"""
+	timezone: String
+
+	"""
+	The title of the segment.
+	"""
+	title: String
+}
+
+"""
+UpdateSocialMediaInput updates existing a social media item under the given channelID.
+"""
+input UpdateSocialMediaInput {
+	"""
+	The unique channel identifier.
+	"""
+	channelID: ID!
+
+	"""
+	The unique indentifier of the social media item.
+	"""
+	id: ID!
+
+	"""
+	The visible text of the social media item.
+	"""
+	title: String
+
+	"""
+	The web address of the social media item.
+	"""
+	url: String
+}
+
+"""
+Inputs to the updateUserTeamMembership mutation.
+"""
+input UpdateUserTeamMembershipInput {
+	"""
+	Whether or not the team should be the user's primary team.
+	Note only True values are effective here. A user must always have one and only
+	one primary team, and setting false would break that invariant.
+	Setting a team as Primary will make all of a user's other team memberships non-primary.
+	"""
+	primary: Boolean
+
+	"""
+	Whether or not the membership should reveal its revenue.
+	"""
+	revenueRevealed: Boolean!
+
+	"""
+	Whether or not the membership should reveal its stats.
+	"""
+	statsRevealed: Boolean!
+
+	"""
+	The team which the membership belongs to.
+	"""
+	teamID: ID!
+
+	"""
+	The user whose membership is being modified.
+	"""
+	userID: ID!
+}

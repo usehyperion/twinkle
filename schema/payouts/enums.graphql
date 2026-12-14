@@ -1,0 +1,386 @@
+"""
+Enumerates possible errors when accepting a program agreement.
+"""
+enum AcceptProgramAgreementError {
+	"""
+	Must have auth credentials to agree to a program agreement.
+	"""
+	UNAUTHENTICATED
+
+	"""
+	User does not have permission to agree to the program agreement for the targeted user.
+	"""
+	FORBIDDEN
+
+	"""
+	Version of the agreement provided in the input is not valid.
+	"""
+	INVALID_AGREEMENT_VERSION
+
+	"""
+	An internal error has occurred.
+	"""
+	INTERNAL_ERROR
+}
+
+"""
+Status of a user's invitation to the Affiliate program.
+"""
+enum AffiliateInvitationStatus {
+	"""
+	Invitation cannot be sent, pending a user action.
+	"""
+	INCOMPLETE_WORKFLOW
+
+	"""
+	Invitation is scheduled to be sent.
+	"""
+	PENDING_INVITE
+
+	"""
+	Invitation has been sent.
+	"""
+	SENT
+}
+
+"""
+Enumerates valid payout categories.
+"""
+enum PayoutCategory {
+	"""
+	Assigned if the user has a payout plan for the affiliate program.
+	"""
+	AFFILIATE
+
+	"""
+	Assigned if the user has a payout plan for the extensions developer program.
+	"""
+	EXTENSIONS_DEVELOPER
+
+	"""
+	Assigned if the user has a payout plan for the partner program.
+	"""
+	PARTNER
+}
+
+"""
+PayoutOnboardingCategory enumerates valid categories for payout onboarding.
+"""
+enum PayoutOnboardingCategory {
+	"""
+	Assigned for payout onboarding flows to enroll a user into the affiliate program.
+	"""
+	AFFILIATE
+
+	"""
+	Assigned for payout onboarding flows to enroll a user into the partner program with the "standard" payout plan.
+	"""
+	STANDARD_PARTNER
+
+	"""
+	Assigned for payout onboarding flows to enroll a user into the partner program with the "premium" payout plan.
+	"""
+	PREMIUM_PARTNER
+
+	"""
+	Assigned for payout onboarding flows to enroll a user into the partner program with a "custom" payout plan.
+	"""
+	CUSTOM_PARTNER
+
+	"""
+	Assigned for payout onboarding flows to enroll a user into the extensions developer program.
+	"""
+	EXTENSIONS_DEVELOPER
+
+	"""
+	Assigned for payout onboarding flows to enroll a user into an unpaid partner program.
+	"""
+	UNPAID_PARTNER
+}
+
+"""
+PayoutOnboardingStep enumerates valid payout onboarding steps.
+"""
+enum PayoutOnboardingStep {
+	"""
+	User needs to complete their registration step.
+	"""
+	REGISTRATION_NOT_STARTED
+
+	"""
+	User needs to agree to their payout agreement.
+	"""
+	AGREEMENT_NOT_STARTED
+
+	"""
+	User needs to submit their royalty tax interview.
+	"""
+	ROYALTY_TAX_INTERVIEW_NOT_STARTED
+
+	"""
+	User submitted their royalty tax interview and is waiting for it to be accepted.
+	"""
+	ROYALTY_TAX_INTERVIEW_PENDING
+
+	"""
+	User submitted their royalty tax interview but additional action by the user is required before completion.
+	"""
+	ROYALTY_TAX_INTERVIEW_ACTION_REQUIRED
+
+	"""
+	User submitted their royalty tax interview and received mismatch errors.
+	"""
+	ROYALTY_TAX_INTERVIEW_MISMATCH
+
+	"""
+	User submitted their royalty tax interview and received errors while it was processed.
+	"""
+	ROYALTY_TAX_INTERVIEW_FAILED
+
+	"""
+	User has completed their royalty tax interview and needs to complete their service tax interview.
+	"""
+	SERVICE_TAX_INTERVIEW_NOT_STARTED
+
+	"""
+	User submitted their service tax interview and is waiting for it to be accepted.
+	"""
+	SERVICE_TAX_INTERVIEW_PENDING
+
+	"""
+	User submitted their service tax interview but additional action by the user is required before completion.
+	"""
+	SERVICE_TAX_INTERVIEW_ACTION_REQUIRED
+
+	"""
+	User submitted their service tax interview and received mismatch errors.
+	"""
+	SERVICE_TAX_INTERVIEW_MISMATCH
+
+	"""
+	User submitted their service tax interview and received errors while it was processed.
+	"""
+	SERVICE_TAX_INTERVIEW_FAILED
+
+	"""
+	User neeeds to setup how they want to get paid out.
+	"""
+	PAYOUT_METHOD_NOT_STARTED
+
+	"""
+	User submitted their payout method and is waiting for it to be accepted.
+	"""
+	PAYOUT_METHOD_PENDING
+
+	"""
+	User is waiting for a final approval from the payout onboarding reviewers.
+	"""
+	REVIEW_PENDING
+
+	"""
+	User has completed their payout onboarding.
+	"""
+	COMPLETED
+
+	"""
+	User has canceled their payout onboarding workflow.
+	"""
+	CANCELED
+
+	"""
+	User has a pending upgrade to their payout agreement.
+	"""
+	AGREEMENT_PENDING_UPGRADE
+}
+
+"""
+Enumerates valid payout plan tags.
+"""
+enum PayoutPlanTag {
+	"""
+	Assigned if the user has the "standard" payout plan.
+	"""
+	STANDARD
+
+	"""
+	Assigned if the user has the "premium" payout plan.
+	"""
+	PREMIUM
+
+	"""
+	Assigned if the user has the "custom" payout plan.
+	"""
+	CUSTOM
+
+	"""
+	Assigned if the user has a payout plan created through the legacy onboarding flow.
+	"""
+	LEGACY
+
+	"""
+	Assigned if user has an esports payout plan. Twitch pays them lump sum when
+	they get rewarded from competing in a Twtich sponsored event.
+	"""
+	ESPORTS
+}
+
+"""
+Enumerates possible errors when registering payout information.
+"""
+enum RegisterPayoutInformationErrorCode {
+	"""
+	Must have auth credentials to register payout information.
+	"""
+	UNAUTHENTICATED
+
+	"""
+	User does not have permission to register payout information for the targeted user.
+	"""
+	FORBIDDEN
+
+	"""
+	One or more fields have an invalid format.
+	"""
+	INVALID_FORMAT
+
+	"""
+	An internal error has occurred.
+	"""
+	INTERNAL_ERROR
+}
+
+"""
+Enumerates vaid field names when registering payout information.
+"""
+enum RegisterPayoutInformationFieldName {
+	"""
+	Assigned if Birthdate is given in invalid format.
+	"""
+	BIRTHDATE
+
+	"""
+	Assigned if City is given in invalid format.
+	"""
+	CITY
+
+	"""
+	Assigned if Company Name is given in invalid format.
+	"""
+	COMPANY_NAME
+
+	"""
+	Assigned if Country Code is given in invalid format.
+	"""
+	COUNTRY_CODE
+
+	"""
+	Assigned if Email is given in invalid format.
+	"""
+	EMAIL
+
+	"""
+	Assigned if First Name is given in invalid format.
+	"""
+	FIRST_NAME
+
+	"""
+	Assigned if Last Name is given in invalid format.
+	"""
+	LAST_NAME
+
+	"""
+	Assigned if Middle Name is given in invalid format.
+	"""
+	MIDDLE_NAME
+
+	"""
+	Assigned if Postal is given in invalid format.
+	"""
+	POSTAL
+
+	"""
+	Assigned if State Code is given in invalid format.
+	"""
+	STATE_CODE
+
+	"""
+	Assigned if Primary Address is given in invalid format.
+	"""
+	STREET_ADDRESS
+
+	"""
+	Assigned if Secondary Address is given in invalid format.
+	"""
+	STREET_ADDRESS_2
+
+	"""
+	Assigned if Parent Name is given in invalid format.
+	"""
+	PARENT_NAME
+
+	"""
+	Assigned if Parent Email is given in invalid format.
+	"""
+	PARENT_EMAIL
+}
+
+"""
+TaxInterviewType enumerates valid Amazon tax interview types.
+"""
+enum TaxInterviewType {
+	"""
+	Describes an Amazon tax interview that would allow users to receive royalty income through licensed content.
+	"""
+	ROYALTY
+
+	"""
+	Describes an Amazon tax interview that would allow users to receive income for their goods and services.
+	"""
+	SERVICE
+}
+
+"""
+TaxMismatchError enumerates valid registration and tax interview field names for payout onboarding.
+"""
+enum TaxMismatchError {
+	"""
+	Applied when the user submits a name that does not match the name on their registration.
+	If provided, the company name will be compared intead of the user's full legal name.
+	"""
+	NAME
+
+	"""
+	Applied when the user submits a country that does not match the country on their registration.
+	"""
+	COUNTRY
+
+	"""
+	Applied when the user submits an email that does not match the email on their registration.
+	"""
+	EMAIL
+
+	"""
+	Applied when the user submits a street address that does not match the street address on their registration.
+	"""
+	STREET_ADDRESS
+
+	"""
+	Applied when the user submits a street address 2 that does not match the street address 2 on their registration.
+	"""
+	STREET_ADDRESS_2
+
+	"""
+	Applied when the user submits a city that does not match the city on their registration.
+	"""
+	CITY
+
+	"""
+	Applied when the user submits a state that does not match the state on their registration.
+	"""
+	STATE
+
+	"""
+	Applied when the user submits a postal that does not match the postal on their registration.
+	"""
+	POSTAL
+}

@@ -1,0 +1,1425 @@
+"""
+Data that was mutated after the Phase was created.
+"""
+type AddCompetitionPhasePayload {
+	"""
+	The competition is returned with any side effects adding a phase has caused.
+	"""
+	competition: Competition
+
+	"""
+	Used for competition mutation errors.
+	"""
+	error: CompetitionError
+}
+
+"""
+Data that was mutated after the player was created.
+"""
+type AddCompetitionPlayerPayload {
+	"""
+	The new state of competition after adding a competition player to the competition.
+	"""
+	competition: Competition
+
+	"""
+	Used for competition mutation errors.
+	"""
+	error: CompetitionError
+}
+
+"""
+AddCompetitionTeamPayload is the success response adding a competition team to the competition.
+"""
+type AddCompetitionTeamPayload {
+	"""
+	The new state of competition after adding a competition team to the competition.
+	"""
+	competition: Competition
+
+	"""
+	Used for competition mutation errors.
+	"""
+	error: CompetitionError
+}
+
+"""
+Information regarding a Blizzard account that is linked to Twitch.
+"""
+type BlizzardUser {
+	"""
+	The BattleTag that is stored for the user.
+	"""
+	battleTag: String!
+
+	"""
+	The Blizzard ID that is stored for the user.
+	"""
+	id: ID!
+
+	"""
+	The region the Blizzard account is from.
+	"""
+	region: String!
+}
+
+"""
+Metadata for the reward that only impacts how the rewards are rendered on the front end apps.
+"""
+type CampaignRewardMetadata {
+	"""
+	Whether the reward is initially unavailable upon redeeming.
+	"""
+	isPending: Boolean! @deprecated
+
+	"""
+	Reward subtype usually specific to the game the campaign belongs to (e.g. skin, spray, etc).
+	"""
+	subType: String @deprecated
+}
+
+"""
+A Competition created by a competition organizer.
+"""
+type Competition {
+	"""
+	Banner image for the competition event page.
+	"""
+	bannerImageURL: String
+
+	"""
+	The time when a competition organizer cancelled a competition.
+	"""
+	cancelledAt: Time
+
+	"""
+	This is the amount of time (in minutes) available for participants to check-in once competition startAt has passed.
+	"""
+	checkInDurationMinutes: Int!
+
+	"""
+	The time the competition was created.
+	"""
+	createdAt: Time!
+
+	"""
+	Long form text block description for the competition and will be converted to Markdown client-side.
+	"""
+	description: String
+
+	"""
+	The time the competition is scheduled to end.
+	"""
+	endAt: Time!
+
+	"""
+	The format contains the type and type metadata of the competition. (i.e. single elimination, round robin, etc.).
+	"""
+	format: CompetitionFormat!
+
+	"""
+	The game being played in the competition.
+	"""
+	game: Game
+
+	"""
+	Unique Competition ID.
+	"""
+	id: ID!
+
+	"""
+	Primary artwork for the competition.
+	"""
+	imageURL: String
+
+	"""
+	The name of the competition.
+	"""
+	name: String!
+
+	"""
+	The competition organizer.
+	"""
+	owner: User
+
+	"""
+	The participant-facing points of contact for the competition that only registered participants can see.
+	"""
+	participantOnlyContactInfo: CompetitionContactInfo
+
+	"""
+	The type of participant for the competition. e.g. SOLO, TEAM, ...
+	"""
+	participantType: CompetitionParticipantType!
+
+	"""
+	Paginated list of participants in the competition.
+	"""
+	participants(first: Int = 10, after: Cursor): CompetitionParticipantConnection
+
+	"""
+	A list of phases in the competition.
+	"""
+	phases: [CompetitionPhase!]!
+
+	"""
+	Paginated list of players in the competition.
+	"""
+	players(
+		first: Int = 10
+		after: Cursor
+		state: CompetitionPlayerState
+	): CompetitionPlayerConnection
+
+	"""
+	Long form text block description that explains the prizing for the competition
+	and will be converted to Markdown client-side.
+	"""
+	prizeDescription: String
+
+	"""
+	The public points of contact for the competition that anyone can see.
+	"""
+	publicContactInfo: CompetitionContactInfo
+
+	"""
+	The time the competition is scheduled to end registration.
+	"""
+	registrationEndAt: Time!
+
+	"""
+	The maximum number of players in a REGISTERED state.
+	"""
+	registrationLimit: Int!
+
+	"""
+	The type of a registration for the competition. e.g. OPEN, INVITATIONAL, ...
+	"""
+	registrationType: RegistrationType!
+
+	"""
+	Long form text block description that explains the rules for the competition
+	and will be converted to Markdown client-side.
+	"""
+	rulesDescription: String
+
+	"""
+	The relationship between the authenticated user and the competition.
+	"""
+	self: CompetitionSelfEdge
+
+	"""
+	Paginated, ordered list representing the standings of the competition.
+	"""
+	standings(first: Int = 100, after: Cursor): CompetitionStandingConnection
+
+	"""
+	The time the competition is scheduled to start.
+	"""
+	startAt: Time!
+
+	"""
+	The state of the tournament.
+	"""
+	state: CompetitionState!
+
+	"""
+	The number of players within a single team entity. Must be 1 for solo-type competitions.
+	"""
+	teamSize: Int!
+
+	"""
+	Paginated list of teams in the competition.
+	"""
+	teams(first: Int = 10, after: Cursor): CompetitionTeamConnection
+
+	"""
+	Link URL to any additional terms and conditions.
+	"""
+	termsURL: String
+
+	"""
+	The time the competition was last updated.
+	"""
+	updatedAt: Time!
+
+	"""
+	Visibility of the competition.
+	"""
+	visibility: CompetitionVisibilityState!
+}
+
+"""
+Paginated list of Competitions.
+"""
+type CompetitionConnection {
+	"""
+	The elements of the list.
+	"""
+	edges: [CompetitionEdge!]!
+
+	"""
+	Are there more competitions in the list and what is the cursor.
+	"""
+	pageInfo: PageInfo!
+}
+
+"""
+The contact information to contact the organizers for the competition.
+"""
+type CompetitionContactInfo {
+	"""
+	Link to Discord server for competition contact purposes.
+	"""
+	discordURL: String
+
+	"""
+	Email address point of contact for the competition.
+	"""
+	email: String
+}
+
+"""
+Contains information about a Competition's relationship to a given page (connection),
+and the Competition itself.
+"""
+type CompetitionEdge {
+	"""
+	Opaque cursor describing this edge's position in the paginated list.
+	"""
+	cursor: Cursor!
+
+	"""
+	A competition record in the list of competitons.
+	"""
+	node: Competition!
+}
+
+"""
+Information to communicate to the user about an error state.
+"""
+type CompetitionError {
+	"""
+	The fields failing to pass automod (on an automod failure).
+	"""
+	automodFailedFields: [CompetitionAutomodField!]
+
+	"""
+	The error code.
+	"""
+	code: CompetitionErrorCode!
+
+	"""
+	The error message string.
+	"""
+	message: String!
+}
+
+"""
+The CompetitionFormat contains the type and type metadata of the competition. (i.e. single elimination, round robin, etc.).
+"""
+type CompetitionFormat {
+	"""
+	The details of the format, currently only used for LEADERBOARD type.
+	"""
+	details: FormatTypeDetails
+
+	"""
+	The type of the format for the competition.
+	"""
+	type: FormatType!
+}
+
+"""
+Identifiers for the competition image.
+"""
+type CompetitionImageUpload {
+	"""
+	ID of the upload.
+	"""
+	id: ID!
+
+	"""
+	URL at which clients can access the image.
+	"""
+	url: String!
+}
+
+"""
+A Lobby in a phase.
+"""
+type CompetitionLobby {
+	"""
+	Lobby ID of lobby to advance the winner to.
+	"""
+	advanceNextLobby: ID
+
+	"""
+	Unique lobby ID.
+	"""
+	id: ID!
+
+	"""
+	Lobby ID of lobby to advance the loser to.
+	"""
+	lossNextLobby: ID
+
+	"""
+	The participants of a lobby, and their scores.
+	"""
+	participants: [CompetitionLobbyParticipant!]
+
+	"""
+	The count of reported scores of the lobby.
+	"""
+	reportedScoreCount: Int!
+
+	"""
+	The state of the lobby.
+	"""
+	state: LobbyState!
+
+	"""
+	The participant who had a higher score, if scores are equal and the lobby is
+	done, the lobby ended in a tie and winner returns null
+	"""
+	winner: CompetitionLobbyParticipant
+}
+
+"""
+A CompetitionLobbyParticipant, and its scores, in a lobby.
+"""
+type CompetitionLobbyParticipant {
+	"""
+	The detailed participant associated with the lobby participant, can be a Competition Player or Competition Team.
+	"""
+	detailedParticipant: CompetitionParticipant!
+
+	"""
+	Unique ID for CompetitionLobbyParticipant.
+	"""
+	id: ID!
+
+	"""
+	The score for this participant.
+	"""
+	score: Int
+
+	"""
+	Tie breaker points awarded to the participant for this lobby
+	"""
+	tiebreakerScore: Int
+}
+
+"""
+The features a user has access to when creating a competition with the Versus product.
+"""
+type CompetitionOrganizerCapability {
+	"""
+	The features a user available to them when they are a Competition Organizer.
+	null or [] mean no special permissions are given to this user.
+	"""
+	allowedRegistrationTypes: [RegistrationType!]
+
+	"""
+	Can this user upload or attach additional terms of service for a competition.
+	"""
+	canAttachTerms: Boolean
+
+	"""
+	Can this user create competitions in Versus.
+	"""
+	canCreateCompetitions: Boolean
+
+	"""
+	Can this user change participant statuses (invited -> registered) without participant consent.
+	"""
+	canManageParticipantStatus: Boolean
+
+	"""
+	Can this user host a Custom Format competition.
+	"""
+	canUseCustomFormat: Boolean
+}
+
+"""
+Sorted list of competition participants.
+"""
+type CompetitionParticipantConnection {
+	"""
+	The elements of the list.
+	"""
+	edges: [CompetitionParticipantEdge!]!
+
+	"""
+	Are there more competition participants and what is the cursor.
+	"""
+	pageInfo: PageInfo!
+
+	"""
+	The total amount of competition participants in the competition.
+	"""
+	totalCount: Int!
+}
+
+"""
+Contains information about a competition participant relationship to the paginated request,
+and the participant themselves.
+"""
+type CompetitionParticipantEdge {
+	"""
+	Opaque cursor describing this edge's position in the paginated list.
+	"""
+	cursor: Cursor!
+
+	"""
+	A competition participant record.
+	"""
+	node: CompetitionParticipant!
+}
+
+"""
+A Phase created by a competition organizer.
+"""
+type CompetitionPhase {
+	"""
+	Unique phase ID.
+	"""
+	id: ID!
+
+	"""
+	The lobbies in a phase.
+	"""
+	lobbies: [CompetitionLobby!]!
+
+	"""
+	The state of the phase. It is derived on whether any of the lobbies are actively playing.
+	"""
+	state: PhaseState!
+
+	"""
+	For more complex tournaments, the type determines how you progress after a phase.
+	"""
+	type: CompetitionPhaseType
+}
+
+"""
+The placement within the competition for an participant.
+"""
+type CompetitionPlacement {
+	"""
+	The position in the total participant list a participant ranks.
+	"""
+	position: Int
+}
+
+"""
+A player is solo participant in a Competition.
+"""
+type CompetitionPlayer {
+	"""
+	Competition ID player is a part of.
+	"""
+	competitionID: ID!
+
+	"""
+	The time the player was added.
+	"""
+	createdAt: Time!
+
+	"""
+	The discord username for the player.
+	"""
+	discordUsername: String
+
+	"""
+	Unique ID for competition player.
+	"""
+	id: ID!
+
+	"""
+	The in game username for the player.
+	"""
+	inGameUsername: String
+
+	"""
+	Indicates whether the player is disqualified.
+	"""
+	isDisqualified: Boolean!
+
+	"""
+	The state a player has in the competition.
+	"""
+	state: CompetitionPlayerState!
+
+	"""
+	The associated team the user is part of.
+	"""
+	team: CompetitionTeam
+
+	"""
+	The total score for the competition player.
+	"""
+	totalScore: Int!
+
+	"""
+	The associated user.
+	"""
+	user: User!
+}
+
+"""
+Paginated list of players in a Competition.
+"""
+type CompetitionPlayerConnection {
+	"""
+	The elements of the list.
+	"""
+	edges: [CompetitionPlayerEdge!]!
+
+	"""
+	Are there more players in the competition and what is the cursor.
+	"""
+	pageInfo: PageInfo!
+
+	"""
+	The total amount of players in the competition.
+	"""
+	totalCount: Int!
+}
+
+"""
+Contains information about a Players relationship to a given page (connection),
+and the Player themselves.
+"""
+type CompetitionPlayerEdge {
+	"""
+	Opaque cursor describing this edge's position in the paginated list.
+	"""
+	cursor: Cursor!
+
+	"""
+	A competition record in the list of competitions.
+	"""
+	node: CompetitionPlayer!
+}
+
+"""
+The relationship between the authenticated user and the competition.
+"""
+type CompetitionSelfEdge {
+	"""
+	Whether the user is invited to the competition.
+	"""
+	isInvited: Boolean
+
+	"""
+	Whether the user is the owner.
+	"""
+	isOwner: Boolean
+
+	"""
+	Whether the user is a player in the competition.
+	"""
+	isPlayer: Boolean
+
+	"""
+	Whether the user is registered in the competition.
+	"""
+	isRegistered: Boolean
+}
+
+"""
+A single participant's competition standing including score and placement.
+"""
+type CompetitionStanding {
+	"""
+	A record of all lobbies (1 per phase) in which the participant has competed.
+	"""
+	history: [HistoricalCompetitionLobby!]
+
+	"""
+	The participant whose score and placement are being reported.
+	"""
+	participant: CompetitionParticipant!
+
+	"""
+	Placement is a participant's rank in the competition standings.
+	"""
+	placement: CompetitionPlacement!
+
+	"""
+	The participant's current score for the competition.
+	"""
+	score: Int
+
+	"""
+	Summation of bonus points awarded to a participant.
+	"""
+	tiebreakerScore: Int
+
+	"""
+	Percentage of done lobbies the participant has won out of the done lobbies the
+	participant in, if participant is not in any done lobbies this will be null.
+	"""
+	winPercentage: Int
+}
+
+"""
+Paginated list of standings for a Competition.
+"""
+type CompetitionStandingConnection {
+	"""
+	The elements of the list.
+	"""
+	edges: [CompetitionStandingEdge!]!
+
+	"""
+	Are there more standings for the competition and what is the cursor.
+	"""
+	pageInfo: PageInfo!
+}
+
+"""
+Contains information about a CompetitionStanding's relationship to a given page (connection),
+and the standing itself.
+"""
+type CompetitionStandingEdge {
+	"""
+	Opaque cursor describing this edge's position in the paginated list.
+	"""
+	cursor: Cursor!
+
+	"""
+	A competition standing record in the list of competition standings.
+	"""
+	node: CompetitionStanding!
+}
+
+"""
+A Team is scheduled or has competed in a Competition.
+"""
+type CompetitionTeam {
+	"""
+	The captain of the team is a Competition Player.
+	"""
+	captain: CompetitionPlayer
+
+	"""
+	CompetitionID we are a part of.
+	"""
+	competitionID: ID!
+
+	"""
+	Unique ID for competition team.
+	"""
+	id: ID!
+
+	"""
+	Indicates whether the team is disqualified.
+	"""
+	isDisqualified: Boolean!
+
+	"""
+	The members of the team are Competition Players.
+	"""
+	members: [CompetitionPlayer!]
+
+	"""
+	The name of the competition team.
+	"""
+	name: String!
+
+	"""
+	The relationship between the authenticated user and the competition team.
+	"""
+	self: CompetitionTeamSelfEdge
+
+	"""
+	The total score for the competition team.
+	"""
+	totalScore: Int!
+}
+
+"""
+List of competition teams and their scores.
+"""
+type CompetitionTeamConnection {
+	"""
+	The elements of the list.
+	"""
+	edges: [CompetitionTeamEdge!]!
+
+	"""
+	Are there more teams in the competition and what is the cursor.
+	"""
+	pageInfo: PageInfo!
+
+	"""
+	The total amount of teams in the competition.
+	"""
+	totalCount: Int!
+}
+
+"""
+Contains information about a Team relationship to a given page (connection),
+and the Team themselves.
+"""
+type CompetitionTeamEdge {
+	"""
+	Opaque cursor describing this edge's position in the paginated list.
+	"""
+	cursor: Cursor!
+
+	"""
+	A competition team record.
+	"""
+	node: CompetitionTeam!
+}
+
+"""
+The relationship between the authenticated user and the competition Team.
+"""
+type CompetitionTeamSelfEdge {
+	"""
+	Whether the user is the captain.
+	"""
+	isCaptain: Boolean!
+}
+
+"""
+Information to communicate to the user about an error state.
+"""
+type CompetitionUploadImageError {
+	"""
+	The error code.
+	"""
+	code: CompetitionUploadImageErrorCode!
+
+	"""
+	The error message string.
+	"""
+	message: String!
+}
+
+"""
+Data that was mutated after the competition was created.
+"""
+type CreateCompetitionPayload {
+	"""
+	The competition that was created.
+	"""
+	competition: Competition
+
+	"""
+	Used for competition mutation errors.
+	"""
+	error: CompetitionError
+}
+
+"""
+Result of the remove operation.
+"""
+type DeleteCompetitionPayload {
+	"""
+	The deleted competition.
+	"""
+	competition: Competition
+
+	"""
+	Used for competition mutation errors.
+	"""
+	error: CompetitionError
+}
+
+"""
+FinalizeCompetitionLobbyPayload is the success response for updating a lobby to done.
+"""
+type FinalizeCompetitionLobbyPayload {
+	"""
+	The new state of competition after marking the lobby as done.
+	"""
+	competition: Competition
+
+	"""
+	Used for competition mutation errors.
+	"""
+	error: CompetitionError
+}
+
+"""
+The hearthstone game mode that was played.
+"""
+type HearthsoneMomentGameMode {
+	"""
+	The game type (e.g. Ranked, Casual, Arena, Pack Opening, etc.).
+	"""
+	type: String!
+
+	"""
+	The value for the game type (e.g. 0-11 for Arena, Priest vs Warlock for Ranked).
+	"""
+	value: String
+}
+
+"""
+Moment Details specific to the hearthstone game.
+"""
+type HearthstoneMomentDetails {
+	"""
+	The broadcasters hero, can be null.
+	"""
+	broadcasterHero: HearthstoneMomentHero
+
+	"""
+	The game mode that was played, can be null.
+	"""
+	gameMode: HearthsoneMomentGameMode
+
+	"""
+	The oponents hero, can be null.
+	"""
+	opponentHero: HearthstoneMomentHero
+}
+
+"""
+An minimal version of a DONE CompetitionLobby focusing on the outcome of a lobby
+"""
+type HistoricalCompetitionLobby {
+	"""
+	id is the unique id of the HistoricalCompetitionLobby.
+	"""
+	id: ID!
+
+	"""
+	The participant who had a higher score, if scores are equal and the lobby is done, the lobby ended in a tie.
+	"""
+	winner: CompetitionLobbyParticipant
+}
+
+"""
+Contains Overwatch League Team preferences.
+"""
+type OverwatchLeagueTeamPreference {
+	"""
+	Set of available teams for selection.
+	"""
+	availableTeamsSet: [OverwatchTeamPreferenceOption!]
+
+	"""
+	Unique identifier for this set of Overwatch team preferences.
+	"""
+	id: ID!
+
+	"""
+	The preferred team.
+	"""
+	selectedTeam: OverwatchTeamPreferenceOption
+}
+
+"""
+Moment Details specific to the overwatch game.
+"""
+type OverwatchMomentDetails {
+	"""
+	One of "game_start" or "hero_change".
+	"""
+	event: String!
+
+	"""
+	The hero the broadcaster is playing.
+	"""
+	heroName: String!
+
+	"""
+	The role the broadcaster is playing.
+	"""
+	role: String!
+}
+
+"""
+Contains an Overwatch team option to choose as the preferred team.
+"""
+type OverwatchTeamPreferenceOption {
+	"""
+	Unique identifier for this Overwatch team preference.
+	"""
+	id: ID!
+
+	"""
+	The rewards associated with this team preference.
+	"""
+	rewards: [TournamentReward!]
+
+	"""
+	The name of the team.
+	"""
+	teamName: String!
+}
+
+"""
+Moment Details specific to the PUBG game.
+"""
+type PUBGMomentDetails {
+	"""
+	bucket is the player count bucket for aggregations.
+	"""
+	bucket: Int!
+
+	"""
+	One of "game_start" or "player_count".
+	"""
+	event: String!
+
+	"""
+	The game mode for the moment.
+	"""
+	gameMode: String!
+
+	"""
+	The maximum player count in this period.
+	"""
+	maxPlayerCount: Int!
+
+	"""
+	The minimum player count in this period.
+	"""
+	minPlayerCount: Int!
+}
+
+"""
+Data that was mutated after the competition was updated.
+"""
+type PublishCompetitionPayload {
+	"""
+	The competition which was updated.
+	"""
+	competition: Competition
+}
+
+"""
+RemoveCompetitionPhasePayload is the success response for removing a phase.
+"""
+type RemoveCompetitionPhasePayload {
+	"""
+	The new state of competition after removing a phase.
+	"""
+	competition: Competition
+
+	"""
+	Used for competition mutation errors.
+	"""
+	error: CompetitionError
+}
+
+"""
+Indication that the player was removed.
+"""
+type RemoveCompetitionPlayerPayload {
+	"""
+	The new state of competition after removing a competition player from the competition.
+	"""
+	competition: Competition
+
+	"""
+	Used for competition mutation errors.
+	"""
+	error: CompetitionError
+}
+
+"""
+RemoveCompetitionTeamPayload is the success response removing a competition team from the competition.
+"""
+type RemoveCompetitionTeamPayload {
+	"""
+	The new state of competition after removing a competition team from the competition.
+	"""
+	competition: Competition
+
+	"""
+	Used for competition mutation errors.
+	"""
+	error: CompetitionError
+}
+
+"""
+SeedCompetitionParticipantPayload is the success response for seeding a competition player or competition team.
+"""
+type SeedCompetitionParticipantPayload {
+	"""
+	The new state of competition after seeding a competition player or competition team.
+	"""
+	competition: Competition
+
+	"""
+	Used for competition mutation errors.
+	"""
+	error: CompetitionError
+}
+
+"""
+SetOverwatchLeagueTeamPreferencePayload is the success response for setting an Overwatch League Team preference, and
+the corresponding updated OverwatchLeagueTeamPreference struct.
+"""
+type SetOverwatchLeagueTeamPreferencePayload {
+	"""
+	A possible error returned from the service.
+	"""
+	error: SetOverwatchTeamPreferenceError
+
+	"""
+	The updated OverwatchLeagueTeamPreference struct.
+	"""
+	overwatchLeagueTeamPreference: OverwatchLeagueTeamPreference
+}
+
+"""
+Error code for an error that occurs while claiming the bounty.
+"""
+type SetOverwatchTeamPreferenceError {
+	"""
+	Error code for error that occurred while claiming the bounty.
+	"""
+	code: SetOverwatchTeamPreferenceErrorCode!
+}
+
+"""
+SwapCompetitionLobbyParticipantsPayload is the success response for swapping lobby participants.
+"""
+type SwapCompetitionLobbyParticipantsPayload {
+	"""
+	The new state of competition after swapping participants.
+	"""
+	competition: Competition
+
+	"""
+	Used for competition mutation errors.
+	"""
+	error: CompetitionError
+}
+
+"""
+Tournament is an object that contains all information about a tournament
+managed within Bits for a specific event tied to cheering.
+NOTE: Should have been named CheeringTournament.
+"""
+type Tournament {
+	"""
+	Leaderboard of all users who have cheered in the tournament.
+	"""
+	globalLeaderboard: BitsLeaderboard! @deprecated
+
+	"""
+	Event ID of the tournament.
+	"""
+	id: ID! @deprecated
+
+	"""
+	The list of global milestones that can be claimed in the tournament.
+	For a given threshold, this milestone is reached when cheers from all users on the channel
+	is greater than or equal to the threshold. This unlocks a reward for all users who have cheered.
+	"""
+	progress: TournamentProgress! @deprecated
+
+	"""
+	The list of rewards that are a part of the tournament. This is separated out into global, participant, and individual
+	rewards that can be claimed if the user is logged in.
+	"""
+	rewards: TournamentRewards @deprecated
+
+	"""
+	The list of individual milestones that can be claimed in the tournament.
+	for a given threshold, this milestone is reached when an individual user's total cheers in
+	the channel is greater than or equal to the threshold. This unlocks a reward
+	for the individual user who cheered.
+	"""
+	self: TournamentSelfEdge @deprecated
+
+	"""
+	Leaderboard of all teams who have been cheered for in the tournament. This leaderboard contains how much each team
+	in the tournament was cheered for.
+	"""
+	teamLeaderboard: BitsLeaderboard! @deprecated
+
+	"""
+	The list of teams participating in the tournament.
+	"""
+	teams: [TournamentTeam]! @deprecated
+}
+
+"""
+Contains all rewards information about the Insider rewards.
+"""
+type TournamentInsiderRewards {
+	"""
+	Twitch chat badge rewards.
+	"""
+	badges: [TournamentReward!]! @deprecated
+
+	"""
+	Bits rewards.
+	"""
+	bits: [TournamentReward!]! @deprecated
+
+	"""
+	Hero skin rewards.
+	"""
+	heroSkins: [TournamentReward!]! @deprecated
+
+	"""
+	In Game Content rewards, like sprays and avatars (non-hero skin rewards).
+	"""
+	inGameContent: [TournamentReward!]! @deprecated
+}
+
+"""
+Describes the amount of progress that has been made in a tournament, with corresponding milestones about said progress.
+"""
+type TournamentProgress {
+	"""
+	The amount of progress that has been made in the tournament. This is not exclusive to cheering in the channel.
+	"""
+	amount: Int! @deprecated
+
+	"""
+	The milestones associated with the progress made. This is a list of rewards the progress value will unlock.
+	"""
+	milestones: [Milestone!]! @deprecated
+}
+
+"""
+Type containing information about a Reward and claiming information.
+"""
+type TournamentReward {
+	"""
+	The campaign ID associated with the reward.
+	"""
+	campaignID: ID! @deprecated
+
+	"""
+	Can this reward be entitled to the user.
+	"""
+	canBeFulfilled: Boolean! @deprecated
+
+	"""
+	Number representing quantity of the reward that user can claim (but not entitled yet) at the time the request is made.
+	"""
+	canBeFulfilledQuantity: Int! @deprecated
+
+	"""
+	The reward's description.
+	"""
+	description: String! @deprecated
+
+	"""
+	Number representing quantity of the reward that user already claimed and can
+	find in his inventory. If the type is In Game Content, Twitch already handed
+	off to the game through the fulfiller.
+	"""
+	entitledQuantity: Int! @deprecated
+
+	"""
+	The ID of the reward.
+	"""
+	id: ID! @deprecated
+
+	"""
+	The reward's display image URL.
+	"""
+	imageURL: String! @deprecated
+
+	"""
+	The state of the reward is entitled to the user.
+	"""
+	isEntitled: Boolean! @deprecated
+
+	"""
+	Whether the reward is for prime users only.
+	"""
+	isPrimeOnly: Boolean! @deprecated
+
+	"""
+	Whether the reward can be earned multiple times (e.g. in game consumables).
+	"""
+	isRepeatable: Boolean! @deprecated
+
+	"""
+	Metadata attached to the reward.
+	"""
+	metadata: CampaignRewardMetadata @deprecated
+
+	"""
+	The display name of the reward.
+	"""
+	name: String! @deprecated
+
+	"""
+	Amount of reward (e.g. amount for bits).
+	"""
+	quantity: Int! @deprecated
+
+	"""
+	A number presenting the rarity of this reward (the higher the rarer).
+	"""
+	rarity: Int! @deprecated
+
+	"""
+	The type of reward (ex. Twitch Emote, In Game Content).
+	"""
+	type: String! @deprecated
+}
+
+"""
+This type holds all information about rewards that are associated with a tournament. The struct parses out
+which rewards are Global, Team, and Individual, as well as if you're logged in that status if you can claim the reward.
+"""
+type TournamentRewards {
+	"""
+	The list of Cheerbomb rewards. If the user is logged in, this will also show the claim status of the reward.
+	"""
+	cheerbomb: [TournamentReward!]! @deprecated
+
+	"""
+	The list of Global rewards. If the user is logged in, this will also show the claim status of the reward.
+	"""
+	global: [TournamentReward!]! @deprecated
+
+	"""
+	The list of Individual rewards. If the user is logged in, this will also show the claim status of the reward.
+	"""
+	individual: [TournamentReward!]! @deprecated
+
+	"""
+	The list of Insider rewards, which are granted when one subscribes to the insider pass.
+	"""
+	insider: TournamentInsiderRewards! @deprecated
+
+	"""
+	The list of Team rewards. If the user is logged in, this will also show the claim status of the reward.
+	"""
+	team: [TournamentReward!]! @deprecated
+}
+
+"""
+Tournament progress related to a user.
+"""
+type TournamentSelfEdge {
+	"""
+	The leaderboard entry of the user. Gives the current position and score.
+	"""
+	globalLeaderboardItem: BitsLeaderboardItem @deprecated
+
+	"""
+	Amount of progress a user had made towards the tournament personally. This could be a combination of factors,
+	including bits cheered in the channel.
+	"""
+	progress: TournamentProgress! @deprecated
+
+	"""
+	A list of the amount of bits a user has cheered for a certain team, as well as the
+	list of milestones that the user could claim with their claim status.
+	"""
+	teams: [TournamentTeam!]! @deprecated
+}
+
+"""
+Team is a construct that contains metadata about a team participating in the tournament,
+as well as the milestones associated with cheering for them.
+"""
+type TournamentTeam {
+	"""
+	The division of the team. This string is set by the tournament organizer. (NA, CN, Atlantic League, etc.).
+	"""
+	division: String! @deprecated
+
+	"""
+	The ID of the team.
+	"""
+	id: ID! @deprecated
+
+	"""
+	The image URL of the team.
+	"""
+	logoURL: String! @deprecated
+
+	"""
+	Name of the team.
+	"""
+	name: String! @deprecated
+}
+
+"""
+Data that was mutated after the competition was updated.
+"""
+type UpdateCompetitionPayload {
+	"""
+	The competition which was updated.
+	"""
+	competition: Competition
+
+	"""
+	Used for competition mutation errors.
+	"""
+	error: CompetitionError
+}
+
+"""
+Data that was mutated after the player was updated.
+"""
+type UpdateCompetitionPlayerPayload {
+	"""
+	The new state of competition after updating a competition player in the competition.
+	"""
+	competition: Competition
+
+	"""
+	Used for competition mutation errors.
+	"""
+	error: CompetitionError
+}
+
+"""
+Data that was mutated after the CompetitionTeam was updated.
+"""
+type UpdateCompetitionTeamPayload {
+	"""
+	The competition that was updated.
+	"""
+	competition: Competition
+
+	"""
+	Used for competition mutation errors.
+	"""
+	error: CompetitionError
+}
+
+"""
+UpdateLobbyParticipantScorePayload is the success response updating the score
+for the lobby participant, who is a competition player or competition team, in a competition.
+"""
+type UpdateLobbyParticipantScorePayload {
+	"""
+	The new state of competition after scoring a competition player or competition team for that lobby.
+	"""
+	competition: Competition
+
+	"""
+	Used for competition mutation errors.
+	"""
+	error: CompetitionError
+}
+
+"""
+Data required to upload an image to the competition.
+"""
+type UploadCompetitionImagePayload {
+	"""
+	Used for upload competition image errors.
+	"""
+	error: CompetitionUploadImageError
+
+	"""
+	The metadata required to access an image for a competition.
+	"""
+	image: CompetitionImageUpload
+}

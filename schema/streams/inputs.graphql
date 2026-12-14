@@ -1,0 +1,670 @@
+"""
+Inputs to the acceptSquadStreamInvitation mutation.
+"""
+input AcceptSquadStreamInvitationInput {
+	"""
+	ID of the invitation to be accepted.
+	"""
+	invitationID: ID!
+}
+
+"""
+AddStreamAuthorizedUserInput contains the channelID for the broadcaster and the authorized userID.
+"""
+input AddStreamAuthorizedUserInput {
+	"""
+	authorizedUserID for an authorized user who is allow to stream on behalf of broadcaster.
+	"""
+	authorizedUserID: ID!
+
+	"""
+	channelID of the broadcaster.
+	"""
+	channelID: ID!
+}
+
+"""
+ArchiveChanletInput archives a chanlet by chanlet ID.
+"""
+input ArchiveChanletInput {
+	"""
+	The ID of the chanlet being archived.
+	"""
+	chanletID: ID!
+}
+
+"""
+CreateChanletInput creates a chanlet under the given channelID.
+"""
+input CreateChanletInput {
+	"""
+	The ID of the channel the chanlet should belong to.
+	"""
+	channelID: ID!
+}
+
+"""
+Input parameters for creating a new custom mosaic layout,
+such as for Stream Manager, Twitch Studio, etc.
+Requires at least the type and id to be specified.
+"""
+input CreateDashboardViewMosaicLayoutInput {
+	"""
+	The channel for which to create a new Mosaic layout.
+	"""
+	channelID: ID!
+
+	"""
+	The Mosaic data blob (in string form) representing the new Mosaic layout.
+	"""
+	data: MosaicData!
+
+	"""
+	The display name of the new Mosaic layout.
+	"""
+	name: String!
+
+	"""
+	The type of Mosaic layout being modified, such as for Twitch Studio,
+	Stream Manager, etc.
+	"""
+	type: ChannelDashboardViewType!
+
+	"""
+	The version tag for a Mosaic layout, which can be used for deprecation.
+	"""
+	version: String!
+}
+
+"""
+Contains the channel ID to create new image upload URL for.
+"""
+input CreateMultiviewContentAttributeImageUploadConfigInput {
+	"""
+	The channel for which the content attribute belongs to.
+	"""
+	channelID: ID!
+}
+
+"""
+Contains a list of new content attributes to be created.
+"""
+input CreateMultiviewContentAttributesInput {
+	"""
+	params is a list of multi-view content attribute params for creating new records.
+	"""
+	params: [MultiviewContentAttributeParams!]!
+}
+
+"""
+Inputs to the createSquadStreamInvitation mutation.
+"""
+input CreateSquadStreamInvitationInput {
+	"""
+	The user ID of the broadcaster that should be invited to join the squad stream.
+	"""
+	recipientUserID: ID!
+
+	"""
+	The user ID of the broadcaster that is sending the invitation to join the squad stream.
+	"""
+	senderUserID: ID!
+}
+
+"""
+Contains a list of IDs of content attributes that are to be deleted.
+"""
+input DeleteMultiviewContentAttributesInput {
+	"""
+	A list of content attribute IDs.
+	"""
+	IDs: [ID!]!
+}
+
+"""
+Inputs to the deleteSquadStreamInvitation mutation.
+"""
+input DeleteSquadStreamInvitationInput {
+	"""
+	ID of the invitation to be deleted.
+	"""
+	invitationID: ID!
+}
+
+"""
+DeleteStreamAuthorizedUserInput contains the channelID for the broadcaster and the authorized userID.
+"""
+input DeleteStreamAuthorizedUserInput {
+	"""
+	authorizedUserID for an authorized user who was allowed to stream on behalf of broadcaster.
+	"""
+	authorizedUserID: ID!
+
+	"""
+	channelID of the broadcaster.
+	"""
+	channelID: ID!
+}
+
+"""
+Optional input to filter game specific streams.
+add additional optional fields to this input.
+"""
+input GameStreamOptions {
+	"""
+	Filter streams based on restriction types.
+	"""
+	includeRestricted: [StreamRestrictionType!]
+
+	"""
+	Broadcaster languages to filter streams by.
+	Deprecated: use language tags instead.
+	"""
+	languages: [String!]
+
+	"""
+	The locale of the user.
+	"""
+	locale: String
+
+	"""
+	If sorted by relevance, this provides additional context used to influence recommendations.
+	"""
+	recommendationsContext: RecommendationsContext
+
+	"""
+	RequestID must be specified if sort=RELEVANCE.
+	"""
+	requestID: ID
+
+	"""
+	The sort param can be used to change the default sorting, which sometimes is specific to specific games.
+	"""
+	sort: StreamSort = VIEWER_COUNT
+
+	"""
+	The tags param are an array of tag ID as optional filters for streams.
+	"""
+	tags: [String!]
+}
+
+"""
+Inputs to the leaveSquadStream mutation.
+"""
+input LeaveSquadStreamInput {
+	"""
+	The optional ID of a squad member that is leaving the squad (defaults to ID from auth token).
+	"""
+	memberID: ID!
+
+	"""
+	The ID of the squad stream that the caller wants to leave.
+	"""
+	squadStreamID: ID!
+}
+
+"""
+Contains all information to create a new content attribute.
+"""
+input MultiviewContentAttributeParams {
+	"""
+	Optional list of child content attribute ids.
+	"""
+	childIDs: [ID!]
+
+	"""
+	Unique identifier.
+	"""
+	id: ID
+
+	"""
+	Optional an URL to the icon of this content attribute.
+	"""
+	imageURL: String
+
+	"""
+	Indicates the type of the attribute.
+	"""
+	key: String!
+
+	"""
+	Human-readable name of the attribute.
+	"""
+	name: String!
+
+	"""
+	The channel that the content attribute is created under.
+	"""
+	ownerChannelID: ID
+
+	"""
+	Optional pointer to a parent content attribute instance.
+	"""
+	parentID: ID
+
+	"""
+	Optional pointer to a parent content attribute key.
+	"""
+	parentKey: String
+
+	"""
+	value of the attribute.
+	"""
+	value: String!
+
+	"""
+	Optional abbreviation of value.
+	"""
+	valueShortName: String
+}
+
+"""
+Optional parameters to pass in when fetching a playback access token.
+"""
+input PlaybackAccessTokenParams {
+	"""
+	If the video should not be loaded over HTTPS.
+	"""
+	disableHTTPS: Boolean
+
+	"""
+	If the user has adblock enabled.
+	"""
+	hasAdblock: Boolean
+
+	"""
+	The platform the user is watching the video on.
+	"""
+	platform: String!
+
+	"""
+	The player backend being used to serve video.
+	"""
+	playerBackend: String
+
+	"""
+	The type of player the user is watching from.
+	"""
+	playerType: String!
+}
+
+"""
+RegenerateStreamKeyInput is input required to regenerate a broadcaster's stream key.
+"""
+input RegenerateStreamKeyInput {
+	"""
+	channelID of the broadcaster.
+	"""
+	channelID: ID!
+}
+
+"""
+Inputs to the rejectSquadStreamInvitation mutation.
+"""
+input RejectSquadStreamInvitationInput {
+	"""
+	ID of the invitation to be rejected.
+	"""
+	invitationID: ID!
+}
+
+"""
+Inputs to the rejectSquadStreamOutOfNetworkInvitations mutation.
+"""
+input RejectSquadStreamOutOfNetworkInvitationsInput {
+	"""
+	ID of the user whose out of network invitations will be rejected.
+	"""
+	recipientID: ID!
+}
+
+"""
+Inputs to the removeSquadStreamMember mutation.
+"""
+input RemoveSquadStreamMemberInput {
+	"""
+	The user ID of the member that should be removed from the squad stream.
+	"""
+	memberUserID: ID!
+
+	"""
+	The ID of the squad stream.
+	"""
+	squadStreamID: ID!
+}
+
+"""
+Inputs to the setSquadStreamPrimaryPlayer mutation.
+"""
+input SetSquadStreamPrimaryPlayerInput {
+	"""
+	ID of the device viewing squad stream.
+	"""
+	deviceID: ID!
+
+	"""
+	ID of the channel as the current primary player.
+	"""
+	primaryPlayerID: ID!
+
+	"""
+	ID of the squad stream.
+	"""
+	squadID: ID!
+}
+
+"""
+Input for remotely and asynchronously starting a cloud broadcast for the given channelID.
+"""
+input StartCloudBroadcastInput {
+	"""
+	The desired framerate of the broadcast.
+	"""
+	framerate: Int
+
+	"""
+	The desired height of the broadcast.
+	"""
+	height: Int
+
+	"""
+	The cloud provider to send a start cloud broadcast request to..
+	"""
+	providerID: ID!
+
+	"""
+	The desired width of the broadcast.
+	"""
+	width: Int
+}
+
+"""
+Input for remotely stoping a Cloud broadcast for the given channelID.
+"""
+input StopCloudBroadcastInput {
+	"""
+	The the broadcast id to use when stopping a broadcast.
+	"""
+	id: ID!
+}
+
+"""
+Query to let consumers filter streams that have specific metadata.
+e.g. return only those hearthstone streams that have broadcasterheroclass as mage.
+FE uses these parameters to implemtent filters.
+"""
+input StreamMetadataFilterInput {
+	"""
+	Filter streams by CSGO Map.
+	"""
+	counterStrikeMap: String
+
+	"""
+	Filter streams by CSGO skill.
+	"""
+	counterStrikeSkill: String
+
+	"""
+	Filter streams by Hearthstone hero class e.g "Mage".
+	"""
+	hearthstoneBroadcasterHeroClass: String
+
+	"""
+	Filter streams by Hearthstone hero name e.g "Jaina".
+	"""
+	hearthstoneBroadcasterHeroName: String
+
+	"""
+	Filter streams by Hearthstone game mode e.g "arena" or "rank" etc.
+	"""
+	hearthstoneGameMode: String
+
+	"""
+	Filter streams by League Of Legends champion id.
+	"""
+	leagueOfLegendsChampionID: String
+
+	"""
+	The maximum AVC level of the stream. e.g "4.1".
+	"""
+	maxAVCLevel: String
+
+	"""
+	The maximum AVC profile of the stream.
+	"""
+	maxAVCProfile: AVCProfile
+
+	"""
+	The maximum height of the stream.
+	"""
+	maxHeight: Int
+
+	"""
+	Filter streams by Overwatch broadcaster's character e.g "Widowmaker".
+	"""
+	overwatchBroadcasterCharacter: String
+
+	"""
+	Filter streams by PUBG game mode.
+	"""
+	pubgGameMode: String
+
+	"""
+	Filter streams by PUBG max number of players alive in game.
+	"""
+	pubgPlayerAliveMax: String
+
+	"""
+	Filter streams by PUBG min number of players alive in game.
+	"""
+	pubgPlayerAliveMin: String
+}
+
+"""
+Optional inputs to filter streams
+add additional optional fields for filtering streams to the StreamOptions input type.
+"""
+input StreamOptions {
+	"""
+	Filter streams based on restriction types.
+	"""
+	includeRestricted: [StreamRestrictionType!]
+
+	"""
+	Broadcaster languages to filter the streams by.
+	Deprecated: use language tags instead.
+	"""
+	languages: [Language!]
+
+	"""
+	The locale of the user.
+	"""
+	locale: String
+
+	"""
+	The platform to filter streams by.
+	"""
+	platformType: PlatformType = all
+
+	"""
+	If sorted by relevance, this provides additional context used to influence recommendations.
+	"""
+	recommendationsContext: RecommendationsContext
+
+	"""
+	A GUID that is created by the caller for tracking. This should be globally
+	unique per request and is required if sort=RELEVANCE.
+	"""
+	requestID: ID
+
+	"""
+	The sort param can be used to change the default sorting.
+	"""
+	sort: StreamSort = VIEWER_COUNT
+
+	"""
+	List of tags to filter by.
+	"""
+	tags: [String!]
+}
+
+"""
+The required input for a updateBroadcastSettings mutation.
+"""
+input UpdateBroadcastSettingsInput {
+	"""
+	Indicate broadcaster's streaming language.
+	"""
+	broadcasterLanguage: String
+
+	"""
+	The title of the game that the broadcaster is playing.
+	"""
+	game: String
+
+	"""
+	The isMature boolean to set onto the user broadcast.
+	"""
+	isMature: Boolean
+
+	"""
+	Channel's streaming Status.
+	"""
+	status: String
+
+	"""
+	The Id of the user whose broadcast setting is being updated.
+	"""
+	userID: ID!
+}
+
+"""
+Mutation input for updating chanlet content attributes.
+"""
+input UpdateChanletContentAttributesInput {
+	"""
+	Identifier of the chanlet.
+	"""
+	chanletID: ID!
+
+	"""
+	A list of multi-view content attribute IDs.
+	The provided list will override the list of IDs currently stored.
+	"""
+	contentAttributeIDs: [ID!]
+}
+
+"""
+Input for updating properties of an existing Mosaic layout.
+Must specify the id of the layout, which is validated based
+on the current userID. Must also specify the type of the layout.
+Other fields are optional; only specified fields are updated,
+and undefined ones are left unchanged.
+"""
+input UpdateDashboardViewMosaicLayoutInput {
+	"""
+	The Mosaic data blob (in string form) representing a Mosaic layout.
+	If left undefined, the data will not be changed.
+	"""
+	data: MosaicData
+
+	"""
+	The id of the specific mosaic layout to be updated. This identifies
+	a combination of type and channel for this user, and has an additional
+	unique component to distinguish it from other layouts for this type and channel.
+	"""
+	id: ID!
+
+	"""
+	The display name of the layout. This allows the display name to be changed.
+	If left undefined, the display name will not be changed.
+	"""
+	name: String
+
+	"""
+	The version tag for a Mosaic layout, which can be optionally updated.
+	If left undefined, the value will not be changed.
+	"""
+	version: String
+}
+
+"""
+The required input for a updateLiveUpNotification mutation.
+"""
+input UpdateLiveUpNotificationInput {
+	"""
+	The text that will be in the notification that sends when the user starts broadcasting.
+	If updated to "", the default value of "<user> went live!" will be used/returned.
+	"""
+	liveUpNotification: String!
+
+	"""
+	The ID of the user whose live up notification is being updated.
+	"""
+	userID: ID!
+}
+
+"""
+Contains a list of multi-view content attributes to be updated.
+"""
+input UpdateMultiviewContentAttributesInput {
+	"""
+	List of multi-view content attributes to be updated.
+	"""
+	params: [MultiviewContentAttributeParams!]!
+}
+
+"""
+UpdateOwnerChanletAttributesInput updates the owner chanlet attributes.
+"""
+input UpdateOwnerChanletAttributesInput {
+	"""
+	The ID of the owner chanlet (channel that owns chanlets).
+	"""
+	channelID: ID!
+
+	"""
+	Whether the chanlets should return for the viewers.
+	"""
+	isChanletFeatureEnabled: Boolean!
+}
+
+"""
+The required input for an updateSquadInvitePolicy mutation.
+"""
+input UpdateSquadInvitePolicyInput {
+	"""
+	The new invite policy that will replace what is currently set for the user.
+	"""
+	incomingInvitePolicy: SquadStreamIncomingInvitePolicy!
+
+	"""
+	The ID corresponding to the user whose invite policy should be updated.
+	"""
+	userID: ID!
+}
+
+"""
+Inputs to the updateSquadStream mutation.
+"""
+input UpdateSquadStreamInput {
+	"""
+	The ID of the squad stream to be updated.
+	"""
+	squadStreamID: ID!
+
+	"""
+	If specified, the new status of the squad stream.
+	"""
+	status: SquadStreamStatus
+}
+
+"""
+Input for Visit Stream Manager.
+"""
+input VisitStreamManagerInput {
+	"""
+	The channel ID of the stream manager visited.
+	"""
+	channelID: ID!
+}

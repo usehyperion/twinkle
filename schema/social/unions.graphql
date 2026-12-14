@@ -1,0 +1,27 @@
+"""
+FeedEmbed describes the types of items contained in a Feed.
+"""
+union FeedEmbed = Clip | LinkOEmbed | PhotoOEmbed | RichOEmbed | Video | VideoOEmbed
+
+"""
+FeedItemContent is the supported content types that may appear in a feed.
+"""
+union FeedItemContent = Clip | Post | Share | Stream | Video
+
+"""
+The friend-type relationship between the authenticated user and another user.
+
+If this field is a FriendEdge, the authenticated user and the other user are Friends.
+
+If it is an IncomingFriendRequestEdge, the other user has an open friend request with authenticated user.
+
+If it is an OutgoingFriendRequestEdge, the authenticated user has an open friend request with the other user.
+"""
+union FriendRelationship = FriendEdge | IncomingFriendRequestEdge | OutgoingFriendRequestEdge
+
+"""
+TODO: Add events.
+"""
+union PostEmbed = Clip | LinkOEmbed | PhotoOEmbed | RichOEmbed | Video | VideoOEmbed
+
+union ShareTarget = Clip | Post | Stream | Video

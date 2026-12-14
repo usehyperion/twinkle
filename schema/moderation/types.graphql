@@ -1,0 +1,2010 @@
+"""
+Result of acknowledging an unban request.
+"""
+type AcknowledgeUnbanRequestPayload {
+	"""
+	Used for errors arising from acknowledging the unban request.
+	"""
+	error: UnbanRequestError
+
+	"""
+	The acknowledged unban request.
+	"""
+	unbanRequest: UnbanRequest
+}
+
+"""
+The returned data from the mutation.
+"""
+type AddChannelBlockedTermPayload {
+	"""
+	The time term was added.
+	"""
+	addedAt: Time
+
+	"""
+	Mutation error caused by the user input.
+	"""
+	error: AddChannelBlockedTermError
+
+	"""
+	The phrases that were added.
+	"""
+	phrases: [String!]!
+}
+
+"""
+The returned payload from the mutation.
+"""
+type AddChannelPermittedTermPayload {
+	"""
+	The time term was added.
+	"""
+	addedAt: Time
+
+	"""
+	Mutation error caused by the user input.
+	"""
+	error: AddChannelPermittedTermError
+
+	"""
+	The phrases that were added.
+	"""
+	phrases: [String!]!
+}
+
+type AllowRejectedChatMessagePayload {
+	message: RejectedChatMessage
+}
+
+"""
+Payload from the allowRejectedCheer mutation.
+"""
+type AllowRejectedCheerPayload {
+	"""
+	Client-generated unique ID used to prevent a cheer from being re-sent (thus spending double bits).
+	The server will reject any request with an ID that has already been used.
+	"""
+	id: ID!
+}
+
+"""
+Result of approving an unban request.
+"""
+type ApproveUnbanRequestPayload {
+	"""
+	Used for errors arising from resolving unban request.
+	"""
+	error: UnbanRequestError
+
+	"""
+	The resolved unban request.
+	"""
+	unbanRequest: UnbanRequest
+}
+
+"""
+An automod fragment type, which is text that is flagged by AutoModeration.
+It contains a list of topics which contain reasons why AutoModeration flagged the text.
+"""
+type AutoMod {
+	"""
+	The topics that were flagged by AutoModeration.
+	"""
+	topics: [AutoModTopic!]!
+}
+
+"""
+A message rejected by automod.
+"""
+type AutoModCaughtMessage {
+	"""
+	Reason why the message was flagged and/or rejected.
+	"""
+	category: AutoModCaughtMessageCategory!
+
+	"""
+	id contains the UUID of the AutoModCaughtMessage.
+	"""
+	id: ID!
+
+	"""
+	The contents of the message itself, including its content, sender, sentAt timestamp, etc.
+	"""
+	modLogsMessage: ModLogsMessage!
+
+	"""
+	Time when a moderator allowed or denied a flagged message.
+	"""
+	resolvedAt: Time
+
+	"""
+	The user (mod) who approve/denied the flagged message.
+	"""
+	resolver: User
+
+	"""
+	The approval status of the caught message.
+	"""
+	status: AutoModCaughtMessageStatus!
+}
+
+"""
+Defines all AutoMod level settings for a channel, either may be not be set.
+"""
+type AutoModConfiguration {
+	"""
+	This field represents the detailed AutoMod category settings.
+	"""
+	detailedLevels: DetailedAutoModConfiguration
+
+	"""
+	This field will be a value between 0 and 4, inclusive.
+	"""
+	overallLevel: Int
+}
+
+"""
+AutomodContent is the automod response for the text evaulated.
+"""
+type AutoModContent {
+	"""
+	failureReasons are pieces of the reasons why the text is inappropriate analyzed by automod.
+	"""
+	failureReasons: [AutoModFailureReason!]
+
+	"""
+	text is the original raw string evaluated by automod.
+	"""
+	text: String!
+
+	"""
+	canPass is the result whether the text passed automod enforcement.
+	"""
+	canPass: Boolean!
+
+	"""
+	id is the ID generated for the test message (used for tracking).
+	"""
+	id: ID!
+
+	"""
+	error is the error when querying automod content.
+	"""
+	error: AutoModContentError
+}
+
+"""
+Error associated with query AutoModContent.
+"""
+type AutoModContentError {
+	"""
+	Error code.
+	"""
+	code: AutoModContentErrorCode!
+}
+
+"""
+AutoModFailureReason is the failure reason from AutoMod.
+"""
+type AutoModFailureReason {
+	"""
+	normalizedText is the normalized text processed by automod, if you need to get
+	the violation words, use startPosition and endPosition to get the substring from raw text.
+	"""
+	normalizedText: String!
+
+	"""
+	startPosition is the start position of the inappropriate substring.
+	"""
+	startPosition: Int!
+
+	"""
+	endPosition is the end position of the inappropriate substring.
+	"""
+	endPosition: Int!
+
+	"""
+	topics is the topic and its level of the inappropriate substring.
+	"""
+	topics: DetailedAutoModConfiguration!
+}
+
+type AutoModProperties {
+	"""
+	These are integers between 0 and 6, inclusive.
+	"""
+	aggressiveLevel: Int!
+	identityLevel: Int!
+	profanityLevel: Int!
+	sexualLevel: Int!
+}
+
+"""
+An auto moderation topic with value.
+"""
+type AutoModTopic {
+	"""
+	The topic type, defined by Zuma.
+	"""
+	type: String!
+
+	"""
+	The weight assigned to the topic.
+	"""
+	weight: Int!
+}
+
+type BanUserFromChatRoomError {
+	code: BanUserFromChatRoomErrorCode!
+
+	"""
+	On DURATION_INVALID, maximum number of seconds a user can be timed out for.
+	"""
+	maxTimeoutDurationSeconds: Int
+
+	"""
+	On DURATION_INVALID, minimum number of seconds a user can be timed out for.
+	"""
+	minTimeoutDurationSeconds: Int
+}
+
+type BanUserFromChatRoomPayload {
+	"""
+	The new ban status of this user regarding the specified channel.
+	"""
+	ban: ChatRoomBanStatus
+
+	"""
+	Mutation error caused by the user input.
+	"""
+	error: BanUserFromChatRoomError
+}
+
+type BanVideoCommenterPayload {
+	user: User
+}
+
+"""
+Result of bulk approving unban requests.
+"""
+type BulkApproveUnbanRequestPayload {
+	"""
+	Used for errors arising from bulk approving unban requests.
+	"""
+	error: UnbanRequestError
+
+	"""
+	The approved unban requests.
+	"""
+	unbanRequests: [UnbanRequest!]
+}
+
+"""
+Result of bulk denying unban requests.
+"""
+type BulkDenyUnbanRequestPayload {
+	"""
+	Used for errors arising from bulk denying unban requests.
+	"""
+	error: UnbanRequestError
+
+	"""
+	The denied unban requests.
+	"""
+	unbanRequests: [UnbanRequest!]
+}
+
+"""
+Result of canceling an unban request.
+"""
+type CancelUnbanRequestPayload {
+	"""
+	Used for errors arising from canceling the unban request.
+	"""
+	error: UnbanRequestError
+
+	"""
+	The canceled unban request.
+	"""
+	unbanRequest: UnbanRequest
+}
+
+"""
+ChannelBannedUser is an object that defines metadata about a channel ban.
+"""
+type ChannelBannedUser {
+	"""
+	When the ban was created.
+	"""
+	bannedAt: Time!
+
+	"""
+	Representation of the banned user.
+	"""
+	bannedUser: User
+
+	"""
+	Representation of the mod that banned the user.
+	"""
+	modUser: User
+}
+
+"""
+Paginated list of users banned from a channel.
+"""
+type ChannelBannedUserConnection {
+	"""
+	The elements of the list.
+	"""
+	edges: [ChannelBannedUserEdge!]
+
+	"""
+	Information about this page of banned users.
+	"""
+	pageInfo: PageInfo!
+}
+
+"""
+Element in a list of users banned from a channel.
+"""
+type ChannelBannedUserEdge {
+	"""
+	Opaque cursor describing this edge's position in the paginated list.
+	"""
+	cursor: Cursor!
+
+	"""
+	A ban record for a user banned from a channel.
+	"""
+	node: ChannelBannedUser
+}
+
+"""
+ChannelBlockedTerm is an object that defines things that automod should permit in a channel.
+"""
+type ChannelBlockedTerm {
+	"""
+	If the term is permitted or banned type.
+	"""
+	category: String!
+
+	"""
+	When the term was created.
+	"""
+	createdAt: Time
+
+	"""
+	When the term expires at.
+	"""
+	expiresAt: Time
+
+	"""
+	If mods should be able to see and edit this term.
+	"""
+	isModEditable: Boolean!
+
+	"""
+	phrases are the string representation of a term.
+	"""
+	phrases: [String!]!
+
+	"""
+	Where the term came from, usually a mod user ID.
+	"""
+	source: String
+
+	"""
+	When the term was last updated.
+	"""
+	updatedAt: Time
+}
+
+"""
+Paginated list of moderation actions on a channel.
+"""
+type ChannelModerationActionConnection {
+	"""
+	List of moderation actions.
+	"""
+	edges: [ChannelModerationActionEdge!]
+
+	"""
+	Information about page.
+	"""
+	pageInfo: PageInfo!
+}
+
+"""
+Element in a list of moderation actions of a user on a channel.
+"""
+type ChannelModerationActionEdge {
+	"""
+	A cursor for the current node.
+	"""
+	cursor: Cursor!
+
+	"""
+	A moderation action.
+	"""
+	node: ChannelModerationActionEntry
+}
+
+"""
+Moderation Actions relating to automod levels.
+ex: automod level change.
+"""
+type ChannelModerationActionOnAutomodLevelEntry implements ChannelModerationActionEntry {
+	"""
+	The action that was taken.
+	"""
+	action: ModerationAction!
+
+	"""
+	New automod level properties (based on Sift categories, to be deprecated).
+	"""
+	automodNewProperties: AutoModProperties
+
+	"""
+	Previous automod level properties (based on Sift categories, to be deprecated).
+	"""
+	automodOldProperties: AutoModProperties
+
+	"""
+	Previous automod level properties.
+	"""
+	automodPreviousLevels: AutoModConfiguration
+
+	"""
+	The newly updated automod level properties.
+	"""
+	automodUpdatedLevels: AutoModConfiguration
+
+	"""
+	Timestamp when action was taken.
+	"""
+	createdAt: Time!
+
+	"""
+	UUID of the moderation action.
+	"""
+	id: ID!
+
+	"""
+	The moderator who took the action.
+	"""
+	moderator: User
+}
+
+"""
+Moderation Actions relating to automod terms.
+ex: add permitted term, remove permitted term, add banned term, remove banned term.
+"""
+type ChannelModerationActionOnAutomodTermEntry implements ChannelModerationActionEntry {
+	"""
+	The action that was taken.
+	"""
+	action: ModerationAction!
+
+	"""
+	Timestamp when action was taken.
+	"""
+	createdAt: Time!
+
+	"""
+	UUID of the moderation action.
+	"""
+	id: ID!
+
+	"""
+	If the action originated from a message caught by Automod.
+	"""
+	isFromAutomod: Boolean!
+
+	"""
+	The moderator who took the action.
+	"""
+	moderator: User
+
+	"""
+	Strings that were add/deleted from permitted/blocked lists.
+	"""
+	terms: [String!]
+}
+
+"""
+Moderation Actions relating to another channel.
+ex: host, unhost, raid, unraid.
+"""
+type ChannelModerationActionOnChannelEntry implements ChannelModerationActionEntry {
+	"""
+	The action that was taken.
+	"""
+	action: ModerationAction!
+
+	"""
+	Timestamp when action was taken.
+	"""
+	createdAt: Time!
+
+	"""
+	UUID of the moderation action.
+	"""
+	id: ID!
+
+	"""
+	Is auto hosted.
+	"""
+	isAutoHosted: Boolean!
+
+	"""
+	Is hosted after raiding.
+	"""
+	isHostedAfterRaiding: Boolean!
+
+	"""
+	The moderator who took the action.
+	"""
+	moderator: User
+
+	"""
+	Should the viewer count for host or raids should be shown.
+	"""
+	shouldRevealViewerCount: Boolean!
+
+	"""
+	Target channel for hosting and raiding.
+	"""
+	target: User
+
+	"""
+	How many users participated in a host or raid.
+	"""
+	viewerCount: Int
+}
+
+"""
+Moderation Actions relating to chat messages.
+ex: delete message.
+"""
+type ChannelModerationActionOnChatMessageEntry implements ChannelModerationActionEntry {
+	"""
+	The action that was taken.
+	"""
+	action: ModerationAction!
+
+	"""
+	Timestamp when action was taken.
+	"""
+	createdAt: Time!
+
+	"""
+	UUID of the moderation action.
+	"""
+	id: ID!
+
+	"""
+	The message contents of the message deleted.
+	"""
+	messageBody: String
+
+	"""
+	The id of the message deleted.
+	"""
+	messageID: ID
+
+	"""
+	The sender of the message.
+	"""
+	messageSender: User
+
+	"""
+	The moderator who took the action.
+	"""
+	moderator: User
+}
+
+"""
+Moderation Actions realting to chat modes.
+ex: slow on, followers only on, emotes only, sub only, clear chat.
+"""
+type ChannelModerationActionOnChatModeEntry implements ChannelModerationActionEntry {
+	"""
+	The action that was taken.
+	"""
+	action: ModerationAction!
+
+	"""
+	Timestamp when action was taken.
+	"""
+	createdAt: Time!
+
+	"""
+	Duration of the chat time in seconds.
+	"""
+	durationSeconds: Int
+
+	"""
+	UUID of the moderation action.
+	"""
+	id: ID!
+
+	"""
+	The moderator who took the action.
+	"""
+	moderator: User
+}
+
+"""
+Moderation Actions relating to unban requests.
+ex: approve, deny.
+"""
+type ChannelModerationActionOnUnbanRequestsEntry implements ChannelModerationActionEntry {
+	"""
+	The action that was taken.
+	"""
+	action: ModerationAction!
+
+	"""
+	Timestamp when action was taken.
+	"""
+	createdAt: Time!
+
+	"""
+	UUID of the moderation action.
+	"""
+	id: ID!
+
+	"""
+	The moderator who took the action.
+	"""
+	moderator: User
+
+	"""
+	Reason for action.
+	"""
+	reason: String!
+
+	"""
+	The user which the action targets if any.
+	"""
+	target: User
+}
+
+"""
+Moderation Actions relating to a user.
+ex: ban, unban, timeout, untimeout, mod, unmod, vip, unvip.
+"""
+type ChannelModerationActionOnUserEntry implements ChannelModerationActionEntry {
+	"""
+	The action that was taken.
+	"""
+	action: ModerationAction!
+
+	"""
+	Timestamp when action was taken.
+	"""
+	createdAt: Time!
+
+	"""
+	Duration of the chat time in seconds for timeouts.
+	"""
+	durationSeconds: Int
+
+	"""
+	UUID of the moderation action.
+	"""
+	id: ID!
+
+	"""
+	The moderator who took the action.
+	"""
+	moderator: User
+
+	"""
+	Reason for action.
+	"""
+	reason: String!
+
+	"""
+	The user which the action targets if any.
+	"""
+	target: User
+}
+
+"""
+Moderation Actions that are unused, invalid or deprecated.
+"""
+type ChannelModerationActionOtherEntry implements ChannelModerationActionEntry {
+	"""
+	The action that was taken.
+	"""
+	action: ModerationAction!
+
+	"""
+	Timestamp when action was taken.
+	"""
+	createdAt: Time!
+
+	"""
+	UUID of the moderation action.
+	"""
+	id: ID!
+
+	"""
+	The moderator who took the action.
+	"""
+	moderator: User
+}
+
+"""
+ChannelPermittedTerm is an object that defines things that automod should permit in a channel.
+"""
+type ChannelPermittedTerm {
+	"""
+	If the term is permitted or banned type.
+	"""
+	category: String!
+
+	"""
+	When the term was created.
+	"""
+	createdAt: Time
+
+	"""
+	When the term expires at.
+	"""
+	expiresAt: Time
+
+	"""
+	If mods should be able to see and edit this term.
+	"""
+	isModEditable: Boolean!
+
+	"""
+	phrases are the string representation of a term.
+	"""
+	phrases: [String!]!
+
+	"""
+	Where the term came from, usually a mod user ID.
+	"""
+	source: String
+
+	"""
+	When the term was last updated.
+	"""
+	updatedAt: Time
+}
+
+type ChatRoomBanStatus {
+	"""
+	The user being banned of this chat.
+	"""
+	bannedUser: User
+
+	"""
+	The time the ban was imposed.
+	"""
+	createdAt: Time!
+
+	"""
+	The time at which the ban will automatically expire.
+	"""
+	expiresAt: Time
+
+	"""
+	The time in ms at which the ban will expire.
+	"""
+	expiresInMs: Int
+
+	"""
+	Conveys if the ban is permanent.
+	"""
+	isPermanent: Boolean!
+
+	"""
+	The moderator that carried out the action.
+	"""
+	moderator: User
+
+	"""
+	The reason the user was banned.
+	"""
+	reason: String
+
+	"""
+	The entity representing the users channel or chat room.
+	"""
+	roomOwner: User
+}
+
+type ChatWarningDetails {
+	id: String!
+	chatRulesCited: [String!]
+	createdAt: Time!
+	reason: String!
+	warnedBy: User!
+}
+
+"""
+Result of a createModeratorComment mutation.
+"""
+type CreateModeratorCommentPayload {
+	"""
+	The moderator comment created.
+	"""
+	comment: ModLogsComment
+}
+
+"""
+Error from create unban request mutation.
+"""
+type CreateUnbanRequestError {
+	"""
+	Error code from create unban request mutation.
+	"""
+	code: CreateUnbanRequestErrorCode!
+}
+
+"""
+Result of a createUnbanRequest mutation.
+"""
+type CreateUnbanRequestPayload {
+	"""
+	Error from attempting to create unban request.
+	"""
+	error: CreateUnbanRequestError
+
+	"""
+	The newly created unban request.
+	"""
+	unbanRequest: UnbanRequest
+}
+
+"""
+CreateVideoAppealPayload the ID of the video for the appeal made.
+"""
+type CreateVideoAppealPayload {
+	"""
+	The ID of the Vod this appeal was created for.
+	"""
+	videoID: ID
+}
+
+"""
+Errors that the mutation returns.
+"""
+type DeleteChannelBlockedTermError {
+	"""
+	The error code that the mutation returned.
+	"""
+	code: DeleteChannelBlockedTermErrorCode!
+}
+
+"""
+The returned payload from the mutation.
+"""
+type DeleteChannelBlockedTermPayload {
+	"""
+	The time term was deleted.
+	"""
+	deletedAt: Time
+
+	"""
+	Mutation error caused by the user input.
+	"""
+	error: DeleteChannelBlockedTermError
+
+	"""
+	The phrases that were deleted.
+	"""
+	phrases: [String!]!
+}
+
+"""
+The errors returned from this mutation.
+"""
+type DeleteChannelPermittedTermError {
+	"""
+	Error code that was returned.
+	"""
+	code: DeleteChannelPermittedTermErrorCode!
+}
+
+"""
+Returned payload of the mutation.
+"""
+type DeleteChannelPermittedTermPayload {
+	"""
+	The time term was deleted.
+	"""
+	deletedAt: Time
+
+	"""
+	Mutation error caused by the user input.
+	"""
+	error: DeleteChannelPermittedTermError
+
+	"""
+	The phrases that were deleted.
+	"""
+	phrases: [String!]!
+}
+
+"""
+Output from the DeleteModeratorComment mutation.
+"""
+type DeleteModeratorCommentPayload {
+	"""
+	The deleted comment.
+	"""
+	comment: ModLogsComment
+}
+
+type DenyRejectedChatMessagePayload {
+	message: RejectedChatMessage
+}
+
+"""
+Payload from the denyRejectedCheer mutation.
+"""
+type DenyRejectedCheerPayload {
+	"""
+	Client-generated unique ID used to prevent a cheer from being re-sent (thus spending double bits).
+	The server will reject any request with an ID that has already been used.
+	"""
+	id: ID!
+}
+
+"""
+Result of denying an unban request.
+"""
+type DenyUnbanRequestPayload {
+	"""
+	Used for errors arising from resolving unban request.
+	"""
+	error: UnbanRequestError
+
+	"""
+	The resolved unban request.
+	"""
+	unbanRequest: UnbanRequest
+}
+
+"""
+Defines AutoMod category levels for a Channel.
+"""
+type DetailedAutoModConfiguration {
+	"""
+	This field will be a value between 0 and 4, inclusive.
+	"""
+	ableismLevel: Int
+
+	"""
+	This field will be a value between 0 and 4, inclusive.
+	"""
+	aggressionLevel: Int
+
+	"""
+	This field will be a value between 0 and 4, inclusive.
+	"""
+	homophobiaLevel: Int
+
+	"""
+	This field will be a value between 0 and 4, inclusive.
+	"""
+	misogynyLevel: Int
+
+	"""
+	This field will be a value between 0 and 4, inclusive.
+	"""
+	nameCallingLevel: Int
+
+	"""
+	This field will be a value between 0 and 4, inclusive.
+	"""
+	profanityLevel: Int
+
+	"""
+	This field will be a value between 0 and 4, inclusive.
+	"""
+	racismLevel: Int
+
+	"""
+	This field will be a value between 0 and 4, inclusive.
+	"""
+	sexualityLevel: Int
+
+	"""
+	DEPRECATED: nWordLevel is the level of "nWord" category. Will be deprecated when inference is upgraded to V4.
+	"""
+	nWordLevel: Int @deprecated
+
+	"""
+	DEPRECATED: whiteNationalistLevel is the level of "whiteNationalist" category.
+	Will be deprecated when inference is upgraded to V4.
+	"""
+	whiteNationalistLevel: Int @deprecated
+}
+
+"""
+The appeal information associated with the flagged track.
+"""
+type FlaggedTrackAppeal {
+	"""
+	ID of the track appeal.
+	"""
+	id: ID!
+
+	"""
+	Reason for the track appeal.
+	"""
+	reason: String!
+
+	"""
+	Status of the track appeal, ie. PENDING, RESOLVED, UNKNOWN.
+	"""
+	status: FlaggedTrackAppealStatus!
+}
+
+"""
+Paginated list of moderators of a channel.
+"""
+type ModConnection {
+	"""
+	The elements of the list.
+	"""
+	edges: [ModEdge!]!
+
+	"""
+	Information about this page.
+	"""
+	pageInfo: PageInfo!
+}
+
+"""
+Element in a list of moderators of a channel.
+"""
+type ModEdge {
+	"""
+	Opaque cursor describing this edge's position in the paginated list.
+	"""
+	cursor: Cursor!
+
+	"""
+	Timestamp of when the moderator status was granted.
+	"""
+	grantedAt: Time!
+
+	"""
+	Whether the moderator is connected to the channel's chat.
+	"""
+	isActive: Boolean
+
+	"""
+	The user that is a moderator.
+	"""
+	node: User!
+}
+
+type ModeratedChannelConnection {
+	edges: [ModeratedChannelEdge!]
+	pageInfo: PageInfo!
+}
+
+type ModeratedChannelEdge {
+	cursor: Cursor!
+	node: User!
+}
+
+"""
+An interface to query subsets of the moderation logs information for a given channel.
+"""
+type ModerationLogs {
+	"""
+	The moderation actions that have been take in the given channel.
+	"""
+	actions(
+		first: Int = 100
+		after: Cursor
+		order: SortOrder = DESC
+	): ChannelModerationActionConnection
+}
+
+"""
+An interface to query subsets of the moderation logs information for a given channel.
+"""
+type ModLogs {
+	"""
+	The comments left by moderators on a specified user on the given channel.
+	"""
+	comments(
+		targetID: ID!
+		after: Cursor
+		first: Int = 100
+		order: SortOrder = DESC
+	): ModLogsCommentConnection
+
+	"""
+	The chat history for an specified user on a given channel.
+	"""
+	messagesBySender(
+		senderID: ID!
+		first: Int = 100
+		after: Cursor
+		order: SortOrder = DESC
+		includeMessageCount: Boolean = true
+		includeTargetedActions: Boolean = true
+		includeAutoModCaughtMessages: Boolean = false
+	): ModLogsMessageConnection
+
+	"""
+	The chat moderation history on a specified user on the given channel.
+	"""
+	targetedModActions(
+		targetID: ID!
+		actionType: ModLogsAction!
+	): ModLogsTargetedModActionsConnection
+}
+
+"""
+ModLogsAccess defines the access level of a channel role to the channel's moderator logs.
+"""
+type ModLogsAccess {
+	"""
+	The access level to moderator logs.
+	"""
+	accessLevel: ModLogsAccessLevel!
+
+	"""
+	The user role.
+	"""
+	channelRole: ChannelUserRole!
+}
+
+"""
+ModLogsCommentsEntry defines an entry of a user's moderation history on a channel.
+"""
+type ModLogsComment {
+	"""
+	Author is the moderator that created the comment.
+	"""
+	author: User
+
+	"""
+	Channel is where the moderator comment was created.
+	"""
+	channel: User
+
+	"""
+	Details about the moderator comment.
+	"""
+	details: ModLogsCommentDetails
+
+	"""
+	UUID of the moderator comment.
+	"""
+	id: ID!
+
+	"""
+	Target is the target user of the moderator comment.
+	"""
+	target: User
+
+	"""
+	Timestamp when comment was created.
+	"""
+	timestamp: Time!
+}
+
+"""
+Paginated list of moderator comments on a user in a channel.
+"""
+type ModLogsCommentConnection {
+	"""
+	The elements of the list.
+	"""
+	edges: [ModLogsCommentEdge!]
+
+	"""
+	Information about this page of mod logs.
+	"""
+	pageInfo: PageInfo!
+}
+
+"""
+ModLogsCommentDetails contains the details of a moderator comment.
+"""
+type ModLogsCommentDetails {
+	"""
+	Body of the comment.
+	"""
+	text: String
+}
+
+"""
+Element in a list of moderator comments on a user in a channel.
+"""
+type ModLogsCommentEdge {
+	"""
+	Opaque cursor describing this edge's position in the paginated list.
+	"""
+	cursor: Cursor!
+
+	"""
+	A moderator comment on a user in a channel.
+	"""
+	node: ModLogsComment
+}
+
+"""
+A message sent from a user to a room.
+"""
+type ModLogsMessage {
+	"""
+	The text and emoticon content of a message.
+	"""
+	content: ModLogsMessageContent!
+
+	"""
+	UUID of the message.
+	"""
+	id: ID!
+
+	"""
+	The user that sent the message.
+	"""
+	sender: User
+
+	"""
+	Time the message was sent.
+	"""
+	sentAt: Time!
+}
+
+"""
+Paginated list of messages from a single sender in a channel.
+"""
+type ModLogsMessageConnection {
+	"""
+	The elements of the list.
+	"""
+	edges: [ModLogsMessageEdge!]!
+
+	"""
+	The partial count of messages (up to 1000).
+	Empty if includeMessageCount was not set when the query was requested.
+	"""
+	messageCount: Int
+
+	"""
+	Information about this page.
+	"""
+	pageInfo: PageInfo!
+}
+
+"""
+The content of a user's message to a room.
+"""
+type ModLogsMessageContent {
+	"""
+	Parsed list of fragments in the message, include emotes, mentions, and plaintext.
+	"""
+	fragments: [ModLogsMessageFragment!]!
+
+	"""
+	String representation of the user message.
+	"""
+	text: String!
+}
+
+"""
+Element in a list of messages.
+"""
+type ModLogsMessageEdge {
+	"""
+	Opaque cursor describing this edge's position in the paginated list.
+	"""
+	cursor: Cursor!
+
+	"""
+	The message or targeted moderation action.
+	"""
+	node: ModLogsMessageResult
+}
+
+"""
+One parsed part of a message, which may be an emote, mention, or plaintext.
+"""
+type ModLogsMessageFragment {
+	"""
+	Contains an emote or a mentioned user depending on the text of the fragment.
+	"""
+	content: FragmentContent
+
+	"""
+	Plaintext representation of the fragment.
+	"""
+	text: String!
+}
+
+"""
+Paginated list of mod logs of a user on a channel.
+"""
+type ModLogsTargetedModActionsConnection {
+	"""
+	The partial count of targeted mod actions (bans or timeouts), up to 100.
+	Does not count undo actions (unbans or untimeouts).
+	"""
+	actionCount: Int!
+
+	"""
+	The elements of the list.
+	"""
+	edges: [ModLogsTargetedModActionsEdge!]
+
+	"""
+	Information about this page of mod logs.
+	"""
+	pageInfo: PageInfo!
+}
+
+"""
+Element in a list of mod logs of a user on a channel.
+"""
+type ModLogsTargetedModActionsEdge {
+	"""
+	Opaque cursor describing this edge's position in the paginated list.
+	"""
+	cursor: Cursor!
+
+	"""
+	A mod log of the user.
+	"""
+	node: ModLogsTargetedModActionsEntry
+}
+
+"""
+ModLogsTargetedModActionsEntry defines an entry of a user's moderation history on a channel.
+"""
+type ModLogsTargetedModActionsEntry {
+	"""
+	Action is the mod action of the entry.
+	"""
+	action: ModLogsAction!
+
+	"""
+	Channel is where the mod action was taken.
+	"""
+	channel: User
+
+	"""
+	Details about the mod action.
+	"""
+	details: TargetedModActionDetails
+
+	"""
+	The UUID of the entry.
+	"""
+	id: ID!
+
+	"""
+	Target is the target user of the mod action.
+	"""
+	target: User
+
+	"""
+	Timestamp when entry was created.
+	"""
+	timestamp: Time!
+
+	"""
+	User is the mod that created the action.
+	"""
+	user: User
+}
+
+"""
+ModUserError contains details about a client error that occurred.
+"""
+type ModUserError {
+	"""
+	The enum indicating what error has occurred.
+	"""
+	code: ModUserErrorCode!
+}
+
+"""
+ModUserPayload is the response when adding a user as a moderator.
+"""
+type ModUserPayload {
+	"""
+	The channel that the user is added as a moderator to.
+	"""
+	channel: User
+
+	"""
+	The client error that has occurred.
+	Null if the operation is successful.
+	"""
+	error: ModUserError
+
+	"""
+	The user that is added as a moderator.
+	"""
+	target: User
+}
+
+"""
+ModViewNewsfeedEntry is an entry that displays content for the Mod View page's "What's New" feed.
+"""
+type ModViewNewsfeedEntry {
+	"""
+	content is localized text content for the changelog entry.
+	"""
+	content: String!
+
+	"""
+	iconURL is the url for the entry's icon image.
+	"""
+	iconURL: String
+
+	"""
+	id is a unique human readable slug for the entry e.g. "squad-stream".
+	"""
+	id: ID!
+
+	"""
+	linkText is the text that the linkURL should display.
+	"""
+	linkText: String
+
+	"""
+	linkURL is an optional link for more content for this changelog entry.
+	"""
+	linkURL: String
+
+	"""
+	position is where entry should be located within changelog entries of the same date.
+	"""
+	position: Int!
+
+	"""
+	publishedAt is the timestamp that the changelog entry was published.
+	"""
+	publishedAt: Time
+
+	"""
+	title is the localized title of the changelog entry.
+	"""
+	title: String!
+}
+
+"""
+Settings for Mod View Page.
+"""
+type ModViewSettings {
+	"""
+	Date that tuorial was SEEN (nullable when tutorial is dismissed or unseen).
+	"""
+	tutorialSeenAt: Time
+
+	"""
+	Setting to store whether the user has completed the mod view tutorial.
+	"""
+	tutorialState: TutorialState
+}
+
+type RejectedChatMessage {
+	"""
+	Original message's raw body.
+	"""
+	body: String
+
+	"""
+	Optional list of fragments from the messages's body that lead to the message rejection.
+	"""
+	failedFragments: [String]
+
+	"""
+	The ID of the message.
+	"""
+	id: ID
+
+	"""
+	Specifies if a action by a moderator has been taken on the message.
+	"""
+	isResolved: Boolean @deprecated(reason: "Use status field instead")
+
+	"""
+	The extracted caught message.
+	"""
+	message: Message
+
+	"""
+	The user that created the message.
+	"""
+	sender: User
+
+	"""
+	Status of the message.
+	"""
+	status: CaughtMessageStatus!
+
+	"""
+	The channel where the message was originally sent.
+	"""
+	target: User
+}
+
+type ReportContentPayload {
+	"""
+	Content type that was reported.
+	"""
+	content: ReportContentType!
+
+	"""
+	ID of the content that was reported.
+	"""
+	contentID: ID!
+}
+
+"""
+A valid reason for a report.
+"""
+type ReportReason {
+	"""
+	The unique ID of the reason.
+	"""
+	id: ID!
+
+	"""
+	Whether or not this report reason is in-scope for a country-specific law.
+	"""
+	isApplicableToCountryRegulations: Boolean!
+
+	"""
+	The displayed text for this reason localized based on Accept-Language.
+	"""
+	text: String!
+}
+
+"""
+A valid country and ToS reasons for a report.
+"""
+type ReportToSAndCountryReasons {
+	"""
+	The countryCode of the country-specific reporting flow that applies to the user.
+	If null then there is no relevant country-specific reporting flow for the user.
+	"""
+	countryCode: String
+
+	"""
+	Localized string that should be displayed to the user as a disclosure that their report.
+	Falls under given legislation, and may be viewed by legal authorities.
+	"""
+	disclosureText: String
+
+	"""
+	The list of report reasons that apply for the content type.
+	"""
+	toSAndCountryReasons: [ReportReason!]!
+}
+
+"""
+Payload returned from the reportWhisper mutation.
+"""
+type ReportWhisperPayload {
+	"""
+	Reports aren't queryable in GQL, so only an error is returned.
+	"""
+	error: ReportWhisperPayloadError
+}
+
+"""
+Error type that may be returned returned from the reportWhisper mutation.
+"""
+type ReportWhisperPayloadError {
+	"""
+	Reason that the report wasn't created.
+	"""
+	reason: ReportWhisperErrorReason!
+}
+
+type ReportWhisperThreadPayload {
+	thread: WhisperThread!
+}
+
+type SetChannelShieldModeStatusPayload {
+	isActive: Boolean!
+	lastDisabledAt: Time
+	lastDisabledBy: User
+	lastEnabledAt: Time
+	lastEnabledBy: User
+}
+
+"""
+Result of a setDeletedMessageDisplaySetting mutation.
+"""
+type SetDeletedMessageDisplaySettingPayload {
+	"""
+	The newly saved deleted message display setting.
+	"""
+	deletedMessageDisplaySetting: DeletedMessageDisplaySetting
+}
+
+"""
+Result of a setModLogsAccess mutation.
+"""
+type SetModLogsAccessPayload {
+	"""
+	The access level of the role set.
+	"""
+	modLogsAccess: ModLogsAccess
+}
+
+"""
+Result of a setModViewSettings mutation.
+"""
+type SetModViewSettingsPayload {
+	"""
+	The newly resolved modviewsettings resolver.
+	"""
+	modViewSettings: ModViewSettings
+}
+
+"""
+Error from set unban requests settings mutation.
+"""
+type SetUnbanRequestsSettingsError {
+	"""
+	Error code from the set unban requests settings mutation.
+	"""
+	code: SetUnbanRequestsSettingsErrorCode!
+}
+
+"""
+Result of setting a channel's unban requests settings.
+"""
+type SetUnbanRequestsSettingsPayload {
+	"""
+	Error from attempting to set unban requests settings.
+	"""
+	error: SetUnbanRequestsSettingsError
+
+	"""
+	The updated settings on the channel.
+	"""
+	settings: UnbanRequestsSettings
+}
+
+"""
+TargetedModerationAction is a ModLogs entry of a chat ban,timeout, or unban.
+"""
+type TargetedModActionDetails {
+	"""
+	Timestamp when user was banned/timed-out.
+	"""
+	bannedAt: Time
+
+	"""
+	Duration of the chat timeout (in seconds).
+	"""
+	durationSeconds: Int
+
+	"""
+	Timestamp when the chat timeout expires.
+	"""
+	expiresAt: Time
+
+	"""
+	Reason of the action.
+	"""
+	reason: String
+}
+
+"""
+A request from a channel-banned user to the channel moderators to be unbanned
+from the channel.
+"""
+type UnbanRequest {
+	"""
+	The channel on which the banned user is appealing a ban.
+	"""
+	channel: Channel
+
+	"""
+	The time at which the unban request was created.
+	"""
+	createdAt: Time!
+
+	"""
+	UUID of the Unban Request.
+	"""
+	id: ID!
+
+	"""
+	The banned user appealing the ban.
+	"""
+	requester: User
+
+	"""
+	Custom message provided by the requester.
+	"""
+	requesterMessage: String
+
+	"""
+	The time at which the unban request was resolved (approved or denied).
+	"""
+	resolvedAt: Time
+
+	"""
+	The moderator that has taken action on the user.
+	"""
+	resolvedBy: User
+
+	"""
+	Custom message provided by the resolver.
+	"""
+	resolverMessage: String
+
+	"""
+	The status of the unban request.
+	"""
+	status: UnbanRequestStatus!
+}
+
+"""
+Paginated list of Unban Requests.
+"""
+type UnbanRequestConnection {
+	"""
+	The elements of the list.
+	"""
+	edges: [UnbanRequestEdge!]
+
+	"""
+	Information about this page.
+	"""
+	pageInfo: PageInfo!
+
+	"""
+	Count of all pending unban requests.
+	"""
+	totalCount(status: UnbanRequestStatus = NONE): Float
+}
+
+"""
+Element in a list of Unban Requests.
+"""
+type UnbanRequestEdge {
+	"""
+	Opaque cursor describing this edge's position in the paginated list.
+	"""
+	cursor: Cursor!
+
+	"""
+	The unban request.
+	"""
+	node: UnbanRequest
+}
+
+"""
+Error returned from an update mutation.
+"""
+type UnbanRequestError {
+	"""
+	The error code returned from an update mutation.
+	"""
+	code: UnbanRequestErrorCode!
+}
+
+"""
+Set of preferences set by the channel owner regarding unban requests.
+"""
+type UnbanRequestsSettings {
+	"""
+	The number of minutes after being banned before users can request an unban.
+	"""
+	cooldownMinutes: Int!
+
+	"""
+	Whether users can create requests on the channel or not.
+	"""
+	isEnabled: Boolean!
+}
+
+type UnbanUserFromChatRoomError {
+	code: UnbanUserFromChatRoomErrorCode!
+}
+
+type UnbanUserFromChatRoomPayload {
+	"""
+	The new ban status of this user regarding the specified channel.
+	"""
+	ban: ChatRoomBanStatus
+
+	"""
+	Mutation error caused by the user input.
+	"""
+	error: UnbanUserFromChatRoomError
+}
+
+"""
+ModUserError contains details about a client error that occurred.
+"""
+type UnmodUserError {
+	"""
+	The enum indicating what error has occurred.
+	"""
+	code: UnmodUserErrorCode!
+}
+
+"""
+UnmodUserPayload is the response when remove a user as a moderator.
+"""
+type UnmodUserPayload {
+	"""
+	The channel that the user is removed as a moderator to.
+	"""
+	channel: User
+
+	"""
+	The client error that has occurred.
+	Null if the operation is successful.
+	"""
+	error: UnmodUserError
+
+	"""
+	The user that is removed as a moderator.
+	"""
+	target: User
+}
+
+"""
+Defines the new AutoMod levels of a channel.
+"""
+type UpdateAutoModLevelsPayload {
+	"""
+	The new levels after applying the mutation.
+	"""
+	autoModConfiguration: AutoModConfiguration
+}
+
+type UpdateAutoModPropertiesPayload {
+	"""
+	The new properties after applying the mutation.
+	"""
+	autoModProperties: AutoModProperties
+}
+
+"""
+The moderation logs shown on a viewer card for a user in a channel.
+"""
+type ViewerCardModLogs {
+	"""
+	The chat history of the target user in the channel.
+	"""
+	messages(first: Int, after: Cursor): ViewerCardModLogsMessagesResult
+}
+
+"""
+A chat message sent by the target user, as shown in viewer card mod logs.
+"""
+type ViewerCardModLogsChatMessage {
+	"""
+	The text and emoticon content of the message.
+	"""
+	content: ViewerCardModLogsMessageContent!
+
+	"""
+	UUID of the message.
+	"""
+	id: ID!
+
+	"""
+	Whether the message has been deleted.
+	"""
+	isDeleted: Boolean!
+
+	"""
+	The user that last updated the message, if any.
+	"""
+	lastUpdatedBy: User
+
+	"""
+	The channel the message was originally sent in, if it was sent from another channel (e.g. shared chat).
+	"""
+	originatorChannel: User
+
+	"""
+	The user that sent the message.
+	"""
+	sender: User
+
+	"""
+	The badges the sender had when the message was sent.
+	"""
+	senderBadges: [Badge!]
+
+	"""
+	Time the message was sent.
+	"""
+	sentAt: Time!
+}
+
+"""
+The content of a message in viewer card mod logs.
+"""
+type ViewerCardModLogsMessageContent {
+	"""
+	Parsed list of fragments in the message, include emotes, mentions, and plaintext.
+	"""
+	fragments: [ViewerCardModLogsMessageFragment!]!
+
+	"""
+	String representation of the message.
+	"""
+	text: String!
+}
+
+"""
+One parsed part of a message, which may be an emote, mention, or plaintext.
+"""
+type ViewerCardModLogsMessageFragment {
+	"""
+	Contains an emote or a mentioned user depending on the text of the fragment.
+	"""
+	content: FragmentContent
+
+	"""
+	Plaintext representation of the fragment.
+	"""
+	text: String!
+}
+
+"""
+Paginated list of messages in viewer card mod logs.
+"""
+type ViewerCardModLogsMessagesConnection {
+	"""
+	The elements of the list.
+	"""
+	edges: [ViewerCardModLogsMessagesEdge!]!
+
+	"""
+	Information about this page.
+	"""
+	pageInfo: PageInfo!
+}
+
+"""
+Element in a list of viewer card mod logs messages.
+"""
+type ViewerCardModLogsMessagesEdge {
+	"""
+	Opaque cursor describing this edge's position in the paginated list.
+	"""
+	cursor: Cursor!
+
+	"""
+	The message.
+	"""
+	node: ViewerCardModLogsChatMessage
+}
+
+"""
+An error that occurred while resolving viewer card mod logs messages.
+"""
+type ViewerCardModLogsMessagesError {
+	"""
+	A code representing the error state.
+	"""
+	code: String!
+}
+
+type WarnUserInChatRoomPayload {
+	warnedUser: User!
+	warningDetails: ChatWarningDetails!
+}

@@ -1,0 +1,44 @@
+"""
+A benefit the user receives when purchasing a product from the product catalog.
+"""
+interface ProductCatalogBenefit {
+	"""
+	The identifier of the benefit.
+	"""
+	id: ID!
+}
+
+"""
+A product appearing in the product catalog.
+"""
+interface ProductCatalogItem {
+	"""
+	A list of benefits the user will receive when purchasing the product.
+	"""
+	benefits: [ProductCatalogBenefit!]
+
+	"""
+	A description of the product.
+	"""
+	description: String
+
+	"""
+	The identifier of the product.
+	"""
+	id: ID!
+
+	"""
+	A list of offers available for purchasing the product.
+	"""
+	offers: [Offer!]
+
+	"""
+	The owner (ex: channel) of the product.
+	"""
+	owner: ID!
+
+	"""
+	The title of the product.
+	"""
+	title: String!
+}

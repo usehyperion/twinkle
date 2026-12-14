@@ -1,0 +1,19 @@
+extend type Query {
+	"""
+	Fetch radio content based on the content type, optionally filtered by an Amazon Standard Identification Number.
+	"""
+	radioContent(contentType: RadioContentType!, id: ID): RadioContent
+		@deprecated(reason: "Use specific user.radio queries instead.")
+}
+
+extend type Mutation {
+	"""
+	Register a radio content play start.
+	"""
+	addRadioRecentlyPlayed(input: AddRadioRecentlyPlayedInput!): AddRadioRecentlyPlayedPayload
+
+	"""
+	Set radio track information currently being played.
+	"""
+	setRadioCurrentlyPlaying(input: SetRadioCurrentlyPlayingInput!): SetRadioCurrentlyPlayingPayload
+}

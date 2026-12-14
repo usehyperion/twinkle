@@ -1,0 +1,1279 @@
+"""
+Possible errors from the mutation.
+"""
+enum ArkoseEndpointVersion {
+	"""
+	Version 1 endpoint.
+	"""
+	V1
+
+	"""
+	Version 2 endpoint.
+	"""
+	V2
+}
+
+enum AvailabilityInput {
+	ONLINE
+	IDLE
+	OFFLINE
+}
+
+"""
+Possible error codes returned from a change username.
+"""
+enum ChangeUsernameErrorCode {
+	"""
+	Sudo token expired, prompt the user to log in again.
+	"""
+	REAUTH_NEEDED
+
+	"""
+	Too many attempts to update login.
+	"""
+	REQUESTS_THROTTLED
+
+	"""
+	Login was changed recently (last 60 days).
+	"""
+	LOGIN_CHANGE_COOLDOWN
+
+	"""
+	Login is not available.
+	"""
+	LOGIN_UNAVAILABLE
+
+	"""
+	Login is too short.
+	"""
+	LOGIN_TOO_SHORT
+
+	"""
+	Login is too long.
+	"""
+	LOGIN_TOO_LONG
+
+	"""
+	Login contains characters that are not allowed.
+	"""
+	LOGIN_CONTAINS_INVALID_CHARACTERS
+
+	"""
+	Login change requires a verified email.
+	"""
+	LOGIN_CHANGE_EMAIL_VERIFIED
+
+	"""
+	Unrecognized error returned from the backend service.
+	"""
+	UNKNOWN_ERROR
+}
+
+"""
+List of features from GVL https://vendorlist.consensu.org/v2/vendor-list.json.
+"""
+enum ConsentFeature {
+	"""
+	Match and combine offline data sources.
+	"""
+	MATCH_COMBINE_OFFLINE_DATA_SOURCES
+
+	"""
+	Link different devices.
+	"""
+	LINK_DIFFERENT_DEVICES
+
+	"""
+	Receive and use automati…tics for identification.
+	"""
+	RECEIVE_USE_AUTO_SENT_DEVICE_CHARACTERISTICS_FOR_IDENTIFICATION
+}
+
+"""
+List of purposes from GVL https://vendorlist.consensu.org/v2/vendor-list.json.
+"""
+enum ConsentPurpose {
+	"""
+	Store and/or access information on a device.
+	"""
+	STORE_ACCESS_INFO_ON_DEVICE
+
+	"""
+	Select basic ads.
+	"""
+	SELECT_BASIC_ADS
+
+	"""
+	Create a personalised ads profile.
+	"""
+	CREATE_PERSONALISED_ADS_PROFILE
+
+	"""
+	Select personalised ads.
+	"""
+	SELECT_PERSONALISED_ADS
+
+	"""
+	Create a personalised content profile.
+	"""
+	CREATE_PERSONALISED_CONTENT_PROFILE
+
+	"""
+	Select personalised content.
+	"""
+	SELECT_PERSONALISED_CONTENT
+
+	"""
+	Measure ad performance.
+	"""
+	MEASURE_AD_PERFORMANCE
+
+	"""
+	Measure content performance.
+	"""
+	MEASURE_CONTENT_PERFORMANCE
+
+	"""
+	Apply market research to…erate audience insights.
+	"""
+	APPLY_MARKET_RESEARCH_TO_GENERATE_AUDIENCE_INSIGHTS
+
+	"""
+	Develop and improve products.
+	"""
+	DEVELOP_IMPROVE_PRODUCTS
+}
+
+"""
+List of special features from GVL https://vendorlist.consensu.org/v2/vendor-list.json.
+"""
+enum ConsentSpecialFeature {
+	"""
+	Use precise geolocation data.
+	"""
+	USE_PRECISE_GEO_DATA
+
+	"""
+	Actively scan device cha…tics for identification.
+	"""
+	ACTIVELY_SCAN_DEVICE_CHARACTERISTICS_FOR_IDENTIFICATION
+}
+
+"""
+List of special purposes from GVL https://vendorlist.consensu.org/v2/vendor-list.json.
+"""
+enum ConsentSpecialPurpose {
+	"""
+	Ensure security, prevent fraud, and debug.
+	"""
+	ENSURE_SECURITY_PREVENT_FRAUD_DEBUG
+
+	"""
+	Technically deliver ads or content.
+	"""
+	TECHNICALLY_DELIVER_ADS_CONTENT
+}
+
+"""
+ConsentStatus is the flag to show user gives or denies the consent.
+"""
+enum ConsentStatus {
+	"""
+	User gives consent.
+	"""
+	GIVEN
+
+	"""
+	User denies consent.
+	"""
+	DENIED
+}
+
+"""
+CookieVendorType is the type of cookie.
+"""
+enum CookieVendorType {
+	"""
+	Vendors cookies that are essential.
+	"""
+	ESSENTIAL
+
+	"""
+	Vendors cookies that are used for analytics purposes.
+	"""
+	ANALYTICS
+
+	"""
+	Vendors cookies that are used for advertising purposes.
+	"""
+	ADVERTISING
+}
+
+"""
+The possible error enums returned while trying to disable two factor authentication.
+"""
+enum DisableTwoFactorErrorCode {
+	"""
+	The user needs to re-authenticate to perform this operation.
+	"""
+	REAUTH_NEEDED
+
+	"""
+	Something unexpected occured.
+	"""
+	UNKNOWN_ERROR
+}
+
+"""
+DisableUserAccountErrorCode is an error while deleting a user.
+"""
+enum DisableUserAccountErrorCode {
+	"""
+	User ID is invalid.
+	"""
+	INVALID_USER_ID
+
+	"""
+	Requester is not authorized to make the requested change.
+	"""
+	UNAUTHORIZED
+}
+
+"""
+EquipHeroAssetsErrorCode defines a client error that occurs when equipping hero assets.
+"""
+enum EquipHeroAssetsErrorCode {
+	"""
+	The requesting user did not have permission to equip the assets.
+	"""
+	FORBIDDEN
+
+	"""
+	One of the requested asset IDs was not valid.
+	"""
+	INVALID_ASSET_ID
+
+	"""
+	Multiple assets were specified in a single asset type.
+	"""
+	MULTIPLE_ASSETS_PER_TYPE
+
+	"""
+	Some other unexpected error occured.
+	"""
+	UNKNOWN_ERROR
+}
+
+"""
+The possible error enums returned while trying to generate a second factor QR code.
+"""
+enum GenerateSecondFactorQRCodeErrorCode {
+	"""
+	The user needs to re-authenticate to perform this operation.
+	"""
+	REAUTH_NEEDED
+
+	"""
+	The user does not have two factor enabled and cannot generate a QR code.
+	"""
+	NO_TWO_FACTOR
+
+	"""
+	The user has requested too many second factor QR codes.
+	"""
+	REQUEST_THROTTLED
+
+	"""
+	The user does not exist.
+	"""
+	USER_NOT_FOUND
+
+	"""
+	Something unexpected occured.
+	"""
+	UNKNOWN_ERROR
+}
+
+"""
+Set based on the auth input type.
+"""
+enum GrantType {
+	"""
+	Used for the initial flow after LWA, one-time usage.
+	"""
+	AUTHORIZATION_CODE
+
+	"""
+	Used for follow up refreshes, can be used as many times as needed.
+	"""
+	REFRESH_TOKEN
+}
+
+"""
+The complete list of asset types.
+"""
+enum HeroAssetType {
+	"""
+	Background asset.
+	"""
+	BACKGROUND
+
+	"""
+	Hat asset.
+	"""
+	HAT
+
+	"""
+	Hair asset.
+	"""
+	HAIR
+
+	"""
+	Eyebrow asset.
+	"""
+	EYEBROWS
+
+	"""
+	Eye asset.
+	"""
+	EYES
+
+	"""
+	Glasses asset.
+	"""
+	GLASSES
+
+	"""
+	Nose asset.
+	"""
+	NOSE
+
+	"""
+	Mouth asset.
+	"""
+	MOUTH
+
+	"""
+	Facial hair asset.
+	"""
+	FACIAL_HAIR
+
+	"""
+	Freckles asset.
+	"""
+	FRECKLES
+
+	"""
+	Undershirt asset.
+	"""
+	UNDERSHIRT
+
+	"""
+	Jacket asset.
+	"""
+	JACKET
+
+	"""
+	Gloves asset.
+	"""
+	GLOVES
+
+	"""
+	Pants asset.
+	"""
+	PANTS
+
+	"""
+	Socks asset.
+	"""
+	SOCKS
+
+	"""
+	Shoes asset.
+	"""
+	SHOES
+}
+
+"""
+The hero preset.
+"""
+enum HeroPreset {
+	"""
+	The first preset.
+	"""
+	PRESET_1
+
+	"""
+	The second preset.
+	"""
+	PRESET_2
+}
+
+"""
+LinkSSOErrorCode enumerates the possible errors that can cause account linking to fail.
+"""
+enum LinkSSOErrorCode {
+	"""
+	The activation code is incorrect.
+	"""
+	CODE_INCORRECT
+
+	"""
+	The activation code is expired.
+	"""
+	CODE_EXPIRED
+
+	"""
+	The user has already linked an SSO app of the same type to their account.
+	"""
+	ALREADY_LINKED
+}
+
+"""
+Determines where the notification will be displayed at front end.
+"""
+enum OnsiteNotificationDisplayType {
+	"""
+	Notifications that will be displayed in the "My Twitch" tab.
+	"""
+	VIEWER
+
+	"""
+	Notifications that will be displayed in the "My Channel" tab.
+	"""
+	CREATOR
+}
+
+"""
+Used to determine how to render the onsite notification.
+"""
+enum OnsiteNotificationRenderStyle {
+	"""
+	The default render style with no buttons and a single click CTA.
+	"""
+	DEFAULT
+
+	"""
+	Rendered with two CTA buttons.
+	"""
+	TWO_BUTTONS
+}
+
+"""
+Capabilities that a mobile client has for displaying onsite notifications.
+"""
+enum OnsiteNotificationsCapability {
+	"""
+	Mobile destination type Homepage.
+	"""
+	HOMEPAGE
+
+	"""
+	Mobile destination type ChannelPage.
+	"""
+	CHANNEL_PAGE
+
+	"""
+	Mobile destination type NotificationSettingsPage.
+	"""
+	NOTIFICATION_SETTINGS_PAGE
+
+	"""
+	Mobile destination type BroadcasterDashboard.
+	"""
+	BROADCASTER_DASHBOARD
+
+	"""
+	Mobile destination type BrowseGame.
+	"""
+	BROWSE_GAME
+
+	"""
+	Mobile destination type ExternalLink.
+	"""
+	EXTERNAL_LINK
+
+	"""
+	Mobile destination type WebOnly.
+	"""
+	WEB_ONLY
+
+	"""
+	Mobile destination type WhisperThread.
+	"""
+	WHISPER_THREAD
+
+	"""
+	Mobile destination type FriendRequest.
+	"""
+	FRIEND_REQUEST
+
+	"""
+	Pushy notification type hotclip.
+	"""
+	HOT_CLIP
+
+	"""
+	Pushy notification type hotclipfollower.
+	"""
+	HOT_CLIP_FOLLOWER
+
+	"""
+	Pushy notification type vodupload.
+	"""
+	VOD_UPLOAD
+
+	"""
+	Pushy notification type vodcomment.
+	"""
+	VOD_COMMENT
+
+	"""
+	Pushy notification type vodcommentmod.
+	"""
+	VOD_COMMENT_MOD
+
+	"""
+	Pushy notification type vodcommentreply.
+	"""
+	VOD_COMMENT_REPLY
+
+	"""
+	Pushy notification type subgiftreceived.
+	"""
+	SUB_GIFT_RECEIVED
+
+	"""
+	Pushy notification type dropsavailable.
+	"""
+	DROPS_AVAILABLE
+
+	"""
+	Pushy notification type communityguidelineschange.
+	"""
+	COMMUNITY_GUIDELINES_CHANGE
+
+	"""
+	Pushy notification type smartannouncement.
+	"""
+	SMART_ANNOUNCEMENT
+
+	"""
+	Pushy notification type affiliateinvite.
+	"""
+	AFFILIATE_INVITE
+}
+
+"""
+PasswordStatus determines the current state of the users password.
+"""
+enum PasswordStatus {
+	"""
+	The users password has never been evaluated.
+	"""
+	NOT_EVALUATED
+
+	"""
+	The users password meets requirements.
+	"""
+	VALID
+
+	"""
+	The users password does not meet requirements.
+	"""
+	INVALID
+
+	"""
+	Unknown password status.
+	"""
+	UNKNOWN
+}
+
+"""
+PrivacyLawName is the privacy law.
+"""
+enum PrivacyLawName {
+	"""
+	Privacy law CCPA.
+	"""
+	CCPA
+
+	"""
+	Privacy GDPR.
+	"""
+	GDPR
+
+	"""
+	Rest of World.
+	"""
+	ROW
+}
+
+"""
+The possible error enums returned while trying to confirm registeration for two factor authentication.
+"""
+enum RegisterTwoFactorConfirmationErrorCode {
+	"""
+	The user needs to re-authenticate to perform this operation.
+	"""
+	REAUTH_NEEDED
+
+	"""
+	The user cannot confirm two factor registration since the initial registration was never started or has expired.
+	"""
+	REGISTRATION_NOT_STARTED
+
+	"""
+	The one time password provided is invalid.
+	"""
+	INVALID_OTP
+
+	"""
+	The one time password provided is missing.
+	"""
+	MISSING_OTP
+
+	"""
+	The phone number provided is used for too many Twitch accounts.
+	"""
+	LIMIT_REACHED
+
+	"""
+	The user does not have a verified email.
+	"""
+	EMAIL_NOT_VERIFIED
+
+	"""
+	Something unexpected occured.
+	"""
+	UNKNOWN_ERROR
+}
+
+"""
+The possible error enums returned while trying to register for two factor authentication.
+"""
+enum RegisterTwoFactorErrorCode {
+	"""
+	The user needs to re-authenticate to perform this operation.
+	"""
+	REAUTH_NEEDED
+
+	"""
+	Phone number was not provided.
+	"""
+	MISSING_PHONE_NUMBER
+
+	"""
+	Phone number was not valid.
+	"""
+	INVALID_PHONE_NUMBER
+
+	"""
+	The user has requested to register for two factor authentication too many times.
+	"""
+	REQUEST_THROTTLED
+
+	"""
+	The user does not have a verified email.
+	"""
+	EMAIL_NOT_VERIFIED
+
+	"""
+	Something unexpected occured.
+	"""
+	UNKNOWN_ERROR
+}
+
+"""
+Possible error codes returned from a username reset.
+"""
+enum ResetUsernameErrorCode {
+	"""
+	Authorization token is not valid.
+	"""
+	TOKEN_INVALID
+
+	"""
+	Too many attempts to update login.
+	"""
+	REQUESTS_THROTTLED
+
+	"""
+	Login is not available.
+	"""
+	LOGIN_UNAVAILABLE
+
+	"""
+	Login is too short.
+	"""
+	LOGIN_TOO_SHORT
+
+	"""
+	Login is too long.
+	"""
+	LOGIN_TOO_LONG
+
+	"""
+	Login contains characters that are not allowed.
+	"""
+	LOGIN_CONTAINS_INVALID_CHARACTERS
+
+	"""
+	Unrecognized error returned from the backend service.
+	"""
+	UNKNOWN_ERROR
+}
+
+"""
+SetHeroAsAvatarErrorCode defines a client error that occured while copying the hero to an avatar.
+"""
+enum SetHeroAsAvatarErrorCode {
+	"""
+	The requesting user did not have permission to update the avatar.
+	"""
+	FORBIDDEN
+
+	"""
+	Some other unexpected error occured.
+	"""
+	UNKNOWN_ERROR
+}
+
+"""
+Two Factor Methods the user can have enabled.
+"""
+enum TwoFactorMethod {
+	"""
+	The user has 2fa enabled but does not have the authy app installed. Only way
+	for the user to receive the 2fa verification code is SMS.
+	"""
+	AUTHY_SMS
+
+	"""
+	The user has 2fa enabled and has the authy app installed. The 2fa verification
+	code can be retreived from the authy app OR SMS.
+	"""
+	AUTHY_APP
+
+	"""
+	The user has 2fa enabled and has gone through the totp onboarding process
+	successfully. The 2fa verification code can be retreived from the
+	authenticator app the user chose during onboarding.
+	"""
+	AUTHY_TOTP
+
+	"""
+	unknown 2fa method.
+	"""
+	UNKNOWN
+}
+
+"""
+Client Error Code.
+"""
+enum UpdateConsentErrorCode {
+	"""
+	Invalid vendor name or law name or consent status.
+	"""
+	INVALID_VENDOR_LAW_CONSENT_STATUS
+}
+
+"""
+The possible error enums returned while trying to change a users phone number.
+"""
+enum UpdatePhoneNumberConfirmationErrorCode {
+	"""
+	The user needs to re-authenticate to perform this operation.
+	"""
+	REAUTH_NEEDED
+
+	"""
+	Phone number was not valid.
+	"""
+	INVALID_PHONE_NUMBER
+
+	"""
+	The phone number has requested checks on too many verification codes.
+	"""
+	REQUEST_THROTTLED
+
+	"""
+	The phone number provided is used for too many Twitch accounts.
+	"""
+	LIMIT_REACHED
+
+	"""
+	The one time password provided is invalid.
+	"""
+	INVALID_OTP
+
+	"""
+	The one time password provided is missing. A SMS to the phone number will be triggered when this error occurs.
+	"""
+	MISSING_OTP
+
+	"""
+	Something unexpected occured.
+	"""
+	UNKNOWN_ERROR
+}
+
+"""
+The possible error enums returned while trying to change a users phone number.
+"""
+enum UpdatePhoneNumberErrorCode {
+	"""
+	The user needs to re-authenticate to perform this operation.
+	"""
+	REAUTH_NEEDED
+
+	"""
+	Phone number was not valid.
+	"""
+	INVALID_PHONE_NUMBER
+
+	"""
+	The phone number has requested too many verification codes.
+	"""
+	REQUEST_THROTTLED
+
+	"""
+	The phone number provided is used for too many Twitch accounts.
+	"""
+	LIMIT_REACHED
+
+	"""
+	Something unexpected occured.
+	"""
+	UNKNOWN_ERROR
+}
+
+"""
+The possible error codes returned from updating a user.
+"""
+enum UpdateUserErrorCode {
+	"""
+	User is not authorized to update this user.
+	"""
+	AUTH_FAILURE
+
+	"""
+	Too many attempts to update user.
+	"""
+	REQUESTS_THROTTLED
+
+	"""
+	User cannot be found.
+	"""
+	USER_NOT_FOUND
+
+	"""
+	Sudo token expired, prompt the user to log in again.
+	"""
+	REAUTH_NEEDED
+
+	"""
+	Display name not available.
+	"""
+	DISPLAY_NAME_NOT_AVAILABLE
+
+	"""
+	Display name is too short.
+	"""
+	DISPLAY_NAME_TOO_SHORT
+
+	"""
+	Display name is too long.
+	"""
+	DISPLAY_NAME_TOO_LONG
+
+	"""
+	Display name contains invalid characters.
+	"""
+	INVALID_CHARS_IN_DISPLAY_NAME
+
+	"""
+	User is not allowed to change their display name again.
+	"""
+	DISPLAY_NAME_CHANGE_AGAIN
+
+	"""
+	User can only change the capitalization of their display name.
+	"""
+	DISPLAY_NAME_ONLY_CAP
+
+	"""
+	Unexpected error during displayname override.
+	"""
+	DISPLAY_NAME_UNEXPECTED_ERR
+
+	"""
+	The login you selected is not available.
+	"""
+	LOGIN_NOT_AVAILABLE
+
+	"""
+	The login you selected is not yet available for re-use.
+	"""
+	LOGIN_BLOCKED
+
+	"""
+	Login change rate limited.
+	"""
+	NOT_ALLOWED_TO_CHANGE_LOGIN
+
+	"""
+	The login you selected is too short.
+	"""
+	LOGIN_TOO_SHORT
+
+	"""
+	The login you selected is too long.
+	"""
+	LOGIN_TOO_LONG
+
+	"""
+	The login you selected contains invalid characters.
+	"""
+	INVALID_CHARS_IN_LOGIN
+
+	"""
+	Login contains banned words.
+	"""
+	LOGIN_USE_BANNED_WORDS
+
+	"""
+	Login contains variations on banned words.
+	"""
+	LOGIN_USE_VARIATION_ON_BANNED_WORDS
+
+	"""
+	User exists but was excluded by filter criteria.
+	"""
+	FILTERED_USER_REQUESTED
+
+	"""
+	The IP is blocked.
+	"""
+	IP_BLOCKED
+
+	"""
+	Too many users associated with the email.
+	"""
+	TOO_MANY_USERS_FOR_EMAIL
+
+	"""
+	Email disabled for reuse.
+	"""
+	EMAIL_DISABLED_FOR_REUSE
+
+	"""
+	Email address is not valid.
+	"""
+	INVALID_EMAIL
+
+	"""
+	Admins must use their work email.
+	"""
+	WORK_EMAIL_REQUIRED
+
+	"""
+	Email address uses an invalid domain.
+	"""
+	INVALID_EMAIL_DOMAIN
+
+	"""
+	Email change cooldown.
+	"""
+	NOT_ALLOWED_TO_CHANGE_EMAIL
+
+	"""
+	Phone number is invalid.
+	"""
+	PHONE_NUMBER_INVALID
+
+	"""
+	Phone number cannot contain letters.
+	"""
+	PHONE_NUMBER_HAS_LETTERS
+
+	"""
+	Description contains banned words.
+	"""
+	DESCRIPTION_FAILED_MODERATION
+
+	"""
+	Description field is too long.
+	"""
+	DESCRIPTION_TOO_LONG
+
+	"""
+	No properties found for this user identifier.
+	"""
+	NO_PROPERTIES
+
+	"""
+	Reservation does not exist in db.
+	"""
+	RESERVATION_NOT_EXITS
+
+	"""
+	The specified locale is invalid.
+	"""
+	LANGUAGE_NOT_VALID
+
+	"""
+	Age cannot be under 13 years.
+	"""
+	INVALID_BIRTHDAY
+
+	"""
+	Last Login doesn't follow format "%Y-%m-%d %H:%M:%S".
+	"""
+	INVALID_LAST_LOGIN
+
+	"""
+	Phone number or email update cannot be combined with delete pohone number.
+	"""
+	INVALID_PARAMETER_COMBINATION
+
+	"""
+	Phone number can only be removed for an account with a verifed email.
+	"""
+	NOT_ALLOWED_TO_DELETE_PHONE_NUMBER
+
+	"""
+	Phone number already exists.
+	"""
+	PHONE_NUMBER_ALREADY_EXISTS
+
+	"""
+	Hex color is not valid.
+	"""
+	INVALID_HEX_COLOR
+
+	"""
+	Unknown error.
+	"""
+	UNKNOWN
+}
+
+"""
+The available types of lookups for a user query.
+"""
+enum UserLookupType {
+	"""
+	Retrieves only active users without TOS/DMCA violations.
+	"""
+	ACTIVE
+
+	"""
+	Includes suspended or deleted users in the results.
+	"""
+	ALL
+}
+
+"""
+Error types for verification.
+"""
+enum ValidateVerificationCodeErrorCode {
+	"""
+	Verification failed because provided code does not match.
+	"""
+	INCORRECT_CODE
+
+	"""
+	Validation code was incorrect and the code has been regenerated and resent due to too many failed attempts.
+	"""
+	TOO_MANY_FAILED_ATTEMPTS
+
+	"""
+	Verification failed due to being rate limited.
+	"""
+	RATE_LIMITED
+
+	"""
+	Verification failed due to some unknown, unclassified error.
+	"""
+	UNKNOWN
+}
+
+"""
+VendorName is the name of the cookie vendor.
+"""
+enum VendorName {
+	"""
+	AMAZON is Amazon.
+	DEPRECATED vendor.
+	"""
+	AMAZON
+
+	"""
+	TWITCH_AMAZON is a vendor replacement for Amazon.
+	This should be the vendor used to get consent on Amazon.
+	"""
+	TWITCH_AMAZON
+
+	"""
+	BRANCH is Branch.
+	"""
+	BRANCH
+
+	"""
+	COMSCORE is ComScore.
+	"""
+	COMSCORE
+
+	"""
+	GOOGLE is Google.
+	"""
+	GOOGLE
+
+	"""
+	NIELSEN is Nielsen.
+	"""
+	NIELSEN
+
+	"""
+	SALESFORCE_DMP is Salesforce_DMP.
+	"""
+	SALESFORCE_DMP
+
+	"""
+	BEESWAX is Beeswax.
+	"""
+	BEESWAX
+
+	"""
+	BEESWAX is Truex.
+	"""
+	TRUEX
+
+	"""
+	THE_TRADE_DESK is The Trade Desk.
+	"""
+	THE_TRADE_DESK
+
+	"""
+	FLASHTALKING is Flashtalking.
+	"""
+	FLASHTALKING
+
+	"""
+	GAMESITE is Gamesite.
+	"""
+	GAMESITE
+
+	"""
+	KANTAR is Kantar.
+	"""
+	KANTAR
+
+	"""
+	SPOTX is Spotx.
+	"""
+	SPOTX
+
+	"""
+	SIZMEK is Sizmek.
+	"""
+	SIZMEK
+
+	"""
+	GOOGLE_ANALYTICS_DEVELOPER_EXTENSIONS is Google analytics developer Extensions.
+	"""
+	GOOGLE_ANALYTICS_DEVELOPER_EXTENSIONS
+}
+
+"""
+Status of a given verification request.
+"""
+enum VerificationStatus {
+	"""
+	Unknown is used as a safe fallback status.
+	"""
+	UNKNOWN
+
+	"""
+	Pending indicates not yet successfully verified.
+	"""
+	PENDING
+
+	"""
+	Verified indicates successfully verified.
+	"""
+	VERIFIED
+
+	"""
+	Rejected indicates we were unable to send a verification request to the given
+	address, for example if we received a hard bounce from SES.
+	"""
+	REJECTED
+}
+
+"""
+The possible error enums returned while trying to verify a one time password.
+"""
+enum VerifyOneTimePasswordErrorCode {
+	"""
+	The user needs to re-authenticate to perform this operation.
+	"""
+	REAUTH_NEEDED
+
+	"""
+	The one time password submitted is invalid.
+	"""
+	INVALID_OTP
+
+	"""
+	The user does not have two factor enabled and cannot verify a one time password.
+	"""
+	NO_TWO_FACTOR
+
+	"""
+	Something unexpected occured.
+	"""
+	UNKNOWN_ERROR
+}
+
+"""
+The user's shared availability while online.
+A value of ONLINE (typically called invisibility) additionally means that the user's activity will not be shared
+regardless of the isSharingActivity setting.
+NOTE: Should have been named UserOnlineVisibility.
+"""
+enum Visibility {
+	ONLINE
+	AWAY
+	BUSY
+	OFFLINE
+}
+
+"""
+A visibility type for the user.
+"""
+enum VisibilityInput {
+	"""
+	An ONLINE visibility (default) will cause the user's availability to be inherited from their sessions -- Online if
+	they have at least one non-idle session, Away if they have only idle sessions, or Offline if they have no sessions.
+	"""
+	ONLINE
+
+	"""
+	An AWAY visibility will cause the user to appear as Away if they have any sessions, regardless of idleness, or
+	Offline if they have no sessions.
+	"""
+	AWAY
+
+	"""
+	A BUSY visibility will cause the user to appear as Busy if they have any sessions, regardless of idleness, or
+	Offline if they have no sessions.
+	"""
+	BUSY
+
+	"""
+	An OFFLINE visibility (also called "invisible") will cause the user to appear as Offline always. It will also
+	implicitly turn off activity sharing.
+	"""
+	OFFLINE
+}

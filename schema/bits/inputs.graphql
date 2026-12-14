@@ -1,0 +1,417 @@
+"""
+BadgeTier Emoticon data to modify.
+"""
+input BitsBadgeTierEmoticonSetting {
+	"""
+	The text representation that will allow a user to invoke the emoticon in chat.
+	Usually consists of: a creator's emoticon prefix + a codeSuffix.
+	"""
+	code: String!
+
+	"""
+	The creator-defined suffix that differentiates this emoticon from other emoticons in the channel.
+	Usually begins with either a capital letter or a number.
+	"""
+	codeSuffix: String!
+
+	"""
+	I'm going to make these new fields nullable and transition them to non-nullable after deprecate the existing flow
+	Image ID for the 28x28 emote asset.
+	"""
+	imageID1x: String
+
+	"""
+	Image ID for the 56x56 emote asset.
+	"""
+	imageID2x: String
+
+	"""
+	Image ID for the 112x112 emote asset.
+	"""
+	imageID4x: String
+}
+
+"""
+BadgeTier metadata to modify.
+"""
+input BitsBadgeTierInput {
+	"""
+	Whether to reset the images to the default images.
+	"""
+	deleteImage: Boolean
+
+	"""
+	Wether to reset the badge title to the default title.
+	"""
+	deleteTitle: Boolean
+
+	"""
+	A list of emoticons to modify.
+	"""
+	emoticonSettings: [BitsBadgeTierEmoticonSetting!]
+
+	"""
+	Base64 encoded binary data of the 18x18px badge ("1x") image asset.
+	"""
+	imageData1x: String
+
+	"""
+	Base64 encoded binary data of the 36x36px badge ("2x") image asset.
+	"""
+	imageData2x: String
+
+	"""
+	Base64 encoded binary data of the 72x72px badge ("4x") image asset.
+	"""
+	imageData4x: String
+
+	"""
+	Whether the badge is enabled for this threshold.
+	"""
+	isEnabled: Boolean
+
+	"""
+	The threshold to modify.
+	"""
+	threshold: Int!
+
+	"""
+	Badge title as string.
+	"""
+	title: String
+}
+
+"""
+Filter and sorting options for querying all bits events for a Twitch user.
+"""
+input BitsEventConnectionCriteriaInput {
+	"""
+	Sort bits events by... defaults to date.
+	"""
+	sortBy: BitsEventSort = DATE
+
+	"""
+	Sort bits events direction, defaults to descending.
+	"""
+	sortDirection: BitsEventSortDirection = DESC
+
+	"""
+	Only show bits events of a certain type, defaults to returning all types.
+	"""
+	type: BitsEventType
+
+	"""
+	Only show bits events after this date.
+	"""
+	usedAfter: Time
+
+	"""
+	Only show bits events before this date.
+	"""
+	usedBefore: Time
+}
+
+"""
+The input for delete bits badge tier emoticon.
+"""
+input DeleteBitsBadgeTierEmoticonInput {
+	"""
+	channelID is the owner of the emoticon being deleted.
+	"""
+	channelID: ID!
+
+	"""
+	emoteID is the unique identifier for the emote.
+	"""
+	emoteID: ID!
+
+	"""
+	The visual representation of the emote.
+	For example, "O_o" instead of "(O|o)_(o|O)".
+	"""
+	text: String!
+
+	"""
+	threshold is the badge tier threshold associated with this emoticon.
+	"""
+	threshold: Int!
+}
+
+"""
+The input for delete cheermote tier.
+"""
+input DeleteCheermoteTierInput {
+	"""
+	Threshold of the cheermote tier to be deleted.
+	"""
+	tierThreshold: CheermoteTierThreshold!
+
+	"""
+	ID of the owner of the cheermote tier being deleted.
+	"""
+	userID: ID!
+}
+
+input SendCheerInput {
+	"""
+	bits is the number of bits the message will spend (as parsed by the client).
+	"""
+	bits: Int!
+
+	"""
+	content is the text to process and forward to the chat system.
+	"""
+	content: String!
+
+	"""
+	Client-generated unique ID used to prevent a cheer from being re-sent (thus spending double bits).
+	The server will reject any request with an ID that has already been used.
+	"""
+	id: ID!
+
+	"""
+	Optional field that dictates the user wants their cheer to appear anonymously (i.e. unassociated with their username).
+	"""
+	isAnonymous: Boolean = false
+
+	"""
+	Optional field that dictates whether automod should be enabled for the cheer or not.
+	"""
+	isAutoModEnabled: Boolean
+
+	"""
+	Optional field that dictates the cheer message was sent from a room, as this provides the context for what room
+	it was sent from.
+	"""
+	roomID: ID
+
+	"""
+	Optional field that dictates that the user want to cheer anyways, even though they know it will be automodded.
+	"""
+	shouldCheerAnyway: Boolean
+
+	"""
+	targetID is the `User.id` of the channel to send the cheer to.
+	"""
+	targetID: ID!
+}
+
+"""
+Input for the set bits user settings mutation.
+"""
+input SetBitsUserSettingsInput {
+	"""
+	Optional field that dictates whether a user has exited out of the first cheer tutorial by clicking out of the experience.
+	"""
+	abandonedFirstCheerTutorial: Boolean
+
+	"""
+	Optional field that dictates whether a user has skipped the first cheer tutorial by clicking the skip button.
+	"""
+	skippedFirstCheerTutorial: Boolean
+}
+
+"""
+UpdateBitsBadgeTierNotificationInput is the input required when updating a bits badge tier notification.
+"""
+input UpdateBitsBadgeTierNotificationInput {
+	"""
+	Optional message to send when sharing notification. If supplied, will accompany user notice.
+	"""
+	message: String
+
+	"""
+	Unique Identifier for the notification.
+	"""
+	notificationID: ID!
+
+	"""
+	New state for notification.
+	"""
+	notificationState: BitsBadgeTierNotificationState!
+}
+
+"""
+Settings related to bits badges.
+"""
+input UpdateBitsBadgeTiersInput {
+	"""
+	A list of bits badge tiers to be modified.
+	"""
+	tiers: [BitsBadgeTierInput!]
+
+	"""
+	The owner ID of the channel that the badge tiers belong to.
+	"""
+	userID: ID!
+}
+
+"""
+The data needed to update or create a broadcaster's custom cheermotes for a given tier.
+"""
+input UpdateCheermoteTierInput {
+	"""
+	A list containing the image IDs for all assets needed for the cheermote tier.
+	"""
+	imageAssets: [EmoteImageAssetInput!]!
+
+	"""
+	The cheermote tier that should be updated.
+	"""
+	tierThreshold: CheermoteTierThreshold!
+
+	"""
+	The user whose cheermotes are being updated.
+	"""
+	userID: ID!
+}
+
+"""
+Partner settings related to chat badges with bits.
+"""
+input UpdateCheerPartnerSettingsBadgesInput {
+	"""
+	A list of tiers to modify.
+	"""
+	tiers: [BitsBadgeTierInput!]
+}
+
+"""
+Partner settings related to chat messages with bits.
+"""
+input UpdateCheerPartnerSettingsChatMessageInput {
+	"""
+	The setting that controls if the user has project v enabled on their channel.
+	"""
+	isOptedOutOfProjectV: Boolean
+
+	"""
+	The minimnm setting that controls the minimum bits that must be part of a cheer emote.
+	"""
+	minBitsPerEmote: Int
+
+	"""
+	The minimum setting that controls the minimum amount a user must cheer in the channel.
+	"""
+	minBitsToCheer: Int
+}
+
+"""
+Settings related to bits cheer bomb events.
+"""
+input UpdateCheerPartnerSettingsCheerBombInput {
+	"""
+	Flag that is true if the user has opted out of the cheer bomb event.
+	"""
+	isOptedOut: Boolean
+}
+
+"""
+Partner settings related to the custom cheermote prefix.
+"""
+input UpdateCheerPartnerSettingsCustomPrefixInput {
+	"""
+	Flag that is set if the user has the custom cheermote prefix enabled.
+	"""
+	isEnabled: Boolean
+}
+
+"""
+Mutation input for updating Bits partner channel settings.
+"""
+input UpdateCheerPartnerSettingsInput {
+	"""
+	Partner settings related to chat badges with bits.
+	"""
+	badges: UpdateCheerPartnerSettingsBadgesInput
+
+	"""
+	Partner settings related to chat messages with bits.
+	"""
+	chatMessage: UpdateCheerPartnerSettingsChatMessageInput
+
+	"""
+	Partner settings related to cheer bomb events.
+	"""
+	cheerBombEvent: UpdateCheerPartnerSettingsCheerBombInput
+
+	"""
+	Partner settings related to the custom cheermote prefix.
+	"""
+	customPrefix: UpdateCheerPartnerSettingsCustomPrefixInput
+
+	"""
+	Whether to onboard or offboard the user with bits.
+	"""
+	isOnboarded: Boolean
+
+	"""
+	Partner settings related to the bits leaderboard.
+	"""
+	leaderboard: UpdateCheerPartnerSettingsLeaderboardInput
+
+	"""
+	Partner settings related to the recent cheer message.
+	"""
+	recentCheer: UpdateCheerPartnerSettingsRecentCheerInput
+
+	"""
+	Partner settings related to sponsored cheermote campaigns.
+	"""
+	sponsoredCheermote: UpdateCheerPartnerSettingsSponsoredCheermoteInput
+
+	"""
+	The user ID to update channel settings.
+	"""
+	userID: ID!
+}
+
+"""
+Partner settings related to the bits leaderboard.
+"""
+input UpdateCheerPartnerSettingsLeaderboardInput {
+	"""
+	Flag that is true if the user has bits leaderboards turned on.
+	"""
+	isEnabled: Boolean
+
+	"""
+	The time period the user wants the leaderboard to be displayed as.
+	"""
+	timePeriod: String
+}
+
+"""
+Partner settings related to the recent cheer message.
+"""
+input UpdateCheerPartnerSettingsRecentCheerInput {
+	"""
+	Flag that when true pins the recent cheer to their channel.
+	"""
+	canPin: Boolean
+
+	"""
+	The minimum bits a user must cheer to show their cheer on the chat header.
+	"""
+	minimumBits: Int
+
+	"""
+	The amount of time a recent cheer is shown before being dismissed.
+	"""
+	timeoutMilliseconds: Int
+}
+
+"""
+Settings related to sponsored cheermote campaigns.
+"""
+input UpdateCheerPartnerSettingsSponsoredCheermoteInput {
+	"""
+	The campaign ID we are modifying for the user.
+	"""
+	id: ID!
+
+	"""
+	Flag that is true if the user has opted in of the sponsored cheermote campaign.
+	"""
+	isOptedIn: Boolean!
+}

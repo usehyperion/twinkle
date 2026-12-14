@@ -1,0 +1,13 @@
+"""
+An opaque identifier for a connection edge. Used for pagination.
+
+This is part of the Relay Cursor Connections Specification:
+https://facebook.github.io/relay/graphql/connections.htm.
+"""
+scalar Cursor
+
+"""
+RFC3339 timestamp.
+For example "2015-07-22T21:41:14Z".
+"""
+scalar Time

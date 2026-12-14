@@ -1,0 +1,35 @@
+"""
+The types of objects that can be contained in a collection.
+"""
+union CollectionItem = Video
+
+"""
+DEPRECATED.
+The types of objects that can be contained in a premiere.
+"""
+union PremiereItem = Video
+
+"""
+All of the different content types that make up "short form video".
+"""
+union ShortVideoContent = Clip
+
+"""
+A union of the fields that are specific to individual moments, such as Game Mode
+inside Hearthstone VCA data.
+"""
+union VideoMomentDetails =
+	| GameChangeMomentDetails
+	| HearthstoneMomentDetails
+	| OverwatchMomentDetails
+	| PUBGMomentDetails
+
+"""
+The item to render in a video shelf.
+"""
+union VideoShelfItem = Clip | Video
+
+"""
+Additional information about content.
+"""
+union WatchPartyItemDetails = EpisodeDetails | MovieDetails | SeasonDetails | SeriesDetails

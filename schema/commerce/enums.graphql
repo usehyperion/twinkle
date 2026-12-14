@@ -1,0 +1,1748 @@
+"""
+Units defines how many price units is equivalent to 1 unit of currency.
+"""
+enum AndroidCurrencyUnits {
+	"""
+	Default units is ISO-4217 format (e.g. 100 JPY units is 100 JPY, 100 USD units is 1.00 USD).
+	"""
+	NORMAL_UNITS
+
+	"""
+	Micro units (1,000,000 micro-units = 1 unit of currency).
+	"""
+	MICRO_UNITS
+}
+
+"""
+Describes the conditions around a user's cancellation of their purchase (e.g. refund policy).
+"""
+enum CancellationPolicyType {
+	"""
+	The product is not refundable.
+	"""
+	NON_REFUNDABLE
+
+	"""
+	The product is refundable.
+	"""
+	REFUNDABLE
+}
+
+"""
+ChargeModelPlanIntervalUnit defines the unit of the charge model interval.
+"""
+enum ChargeModelPlanIntervalUnit {
+	"""
+	Interval unit of Days.
+	"""
+	DAYS
+
+	"""
+	Interval unit of Months.
+	"""
+	MONTHS
+
+	"""
+	Unknown interval unit.
+	"""
+	UNKNOWN
+}
+
+"""
+Actions required when initiating a checkout flow.
+"""
+enum CheckoutAction {
+	"""
+	Action to block saved payment methods.
+	"""
+	BLOCK_SAVED_PAYMENT_METHOD
+
+	"""
+	Action to show velocity limit CTA.
+	"""
+	EXCEEDED_VELOCITY_LIMITS
+
+	"""
+	Action to show the user enabled 2FA before saving their payment method.
+	"""
+	VERIFIED_SAVED_PAYMENT_METHOD
+
+	"""
+	Action to disable new credit cards from being added on purchases.
+	"""
+	DISABLE_NEW_CREDIT_CARD
+
+	"""
+	Action to disable new credit cards from being added on purchases.
+	"""
+	DISABLE_NEW_DIRECT_DEBIT
+
+	"""
+	Action to indicate this user is authorized to make purchases.
+	"""
+	AUTHORIZED_USER
+
+	"""
+	Action to indicate xsolla should be prioritized.
+	"""
+	PRIORITIZE_XSOLLA
+}
+
+"""
+Types of non-fiat currencies.
+"""
+enum CreditType {
+	"""
+	Indicates that there is no specific type of Credit in this model.
+	"""
+	NO_CREDIT_TYPE
+
+	"""
+	A sub token type.
+	"""
+	SUB_TOKEN
+}
+
+"""
+An enumeration of ISO 4217 currencies accepted by the API.
+"""
+enum Currency {
+	"""
+	Afghani currency.
+	"""
+	AFN
+
+	"""
+	Euro currency.
+	"""
+	EUR
+
+	"""
+	Lek currency.
+	"""
+	ALL
+
+	"""
+	Algerian Dinar currency.
+	"""
+	DZD
+
+	"""
+	US Dollar currency.
+	"""
+	USD
+
+	"""
+	Kwanza currency.
+	"""
+	AOA
+
+	"""
+	East Caribbean Dollar currency.
+	"""
+	XCD
+
+	"""
+	Argentine Peso currency.
+	"""
+	ARS
+
+	"""
+	Armenian Dram currency.
+	"""
+	AMD
+
+	"""
+	Aruban Florin currency.
+	"""
+	AWG
+
+	"""
+	Australian Dollar currency.
+	"""
+	AUD
+
+	"""
+	Azerbaijan Manat currency.
+	"""
+	AZN
+
+	"""
+	Bahamian Dollar currency.
+	"""
+	BSD
+
+	"""
+	Bahraini Dinar currency.
+	"""
+	BHD
+
+	"""
+	Taka currency.
+	"""
+	BDT
+
+	"""
+	Barbados Dollar currency.
+	"""
+	BBD
+
+	"""
+	Belarusian Ruble currency.
+	"""
+	BYN
+
+	"""
+	Belize Dollar currency.
+	"""
+	BZD
+
+	"""
+	CFA Franc BCEAO currency.
+	"""
+	XOF
+
+	"""
+	Bermudian Dollar currency.
+	"""
+	BMD
+
+	"""
+	Indian Rupee currency.
+	"""
+	INR
+
+	"""
+	Ngultrum currency.
+	"""
+	BTN
+
+	"""
+	Boliviano currency.
+	"""
+	BOB
+
+	"""
+	Mvdol currency.
+	"""
+	BOV
+
+	"""
+	Convertible Mark currency.
+	"""
+	BAM
+
+	"""
+	Pula currency.
+	"""
+	BWP
+
+	"""
+	Norwegian Krone currency.
+	"""
+	NOK
+
+	"""
+	Brazilian Real currency.
+	"""
+	BRL
+
+	"""
+	Brunei Dollar currency.
+	"""
+	BND
+
+	"""
+	Bulgarian Lev currency.
+	"""
+	BGN
+
+	"""
+	Burundi Franc currency.
+	"""
+	BIF
+
+	"""
+	Cabo Verde Escudo currency.
+	"""
+	CVE
+
+	"""
+	Riel currency.
+	"""
+	KHR
+
+	"""
+	CFA Franc BEAC currency.
+	"""
+	XAF
+
+	"""
+	Canadian Dollar currency.
+	"""
+	CAD
+
+	"""
+	Cayman Islands Dollar currency.
+	"""
+	KYD
+
+	"""
+	Chilean Peso currency.
+	"""
+	CLP
+
+	"""
+	Unidad de Fomento currency.
+	"""
+	CLF
+
+	"""
+	Yuan Renminbi currency.
+	"""
+	CNY
+
+	"""
+	Colombian Peso currency.
+	"""
+	COP
+
+	"""
+	Unidad de Valor Real currency.
+	"""
+	COU
+
+	"""
+	Comorian Franc currency.
+	"""
+	KMF
+
+	"""
+	Congolese Franc currency.
+	"""
+	CDF
+
+	"""
+	New Zealand Dollar currency.
+	"""
+	NZD
+
+	"""
+	Costa Rican Colon currency.
+	"""
+	CRC
+
+	"""
+	Kuna currency.
+	"""
+	HRK
+
+	"""
+	Cuban Peso currency.
+	"""
+	CUP
+
+	"""
+	Peso Convertible currency.
+	"""
+	CUC
+
+	"""
+	Netherlands Antillean Guilder currency.
+	"""
+	ANG
+
+	"""
+	Czech Koruna currency.
+	"""
+	CZK
+
+	"""
+	Danish Krone currency.
+	"""
+	DKK
+
+	"""
+	Djibouti Franc currency.
+	"""
+	DJF
+
+	"""
+	Dominican Peso currency.
+	"""
+	DOP
+
+	"""
+	Egyptian Pound currency.
+	"""
+	EGP
+
+	"""
+	El Salvador Colon currency.
+	"""
+	SVC
+
+	"""
+	Nakfa currency.
+	"""
+	ERN
+
+	"""
+	Ethiopian Birr currency.
+	"""
+	ETB
+
+	"""
+	Falkland Islands Pound currency.
+	"""
+	FKP
+
+	"""
+	Fiji Dollar currency.
+	"""
+	FJD
+
+	"""
+	CFP Franc currency.
+	"""
+	XPF
+
+	"""
+	Dalasi currency.
+	"""
+	GMD
+
+	"""
+	Lari currency.
+	"""
+	GEL
+
+	"""
+	Ghana Cedi currency.
+	"""
+	GHS
+
+	"""
+	Gibraltar Pound currency.
+	"""
+	GIP
+
+	"""
+	Quetzal currency.
+	"""
+	GTQ
+
+	"""
+	Pound Sterling currency.
+	"""
+	GBP
+
+	"""
+	Guinean Franc currency.
+	"""
+	GNF
+
+	"""
+	Guyana Dollar currency.
+	"""
+	GYD
+
+	"""
+	Gourde currency.
+	"""
+	HTG
+
+	"""
+	Lempira currency.
+	"""
+	HNL
+
+	"""
+	Hong Kong Dollar currency.
+	"""
+	HKD
+
+	"""
+	Forint currency.
+	"""
+	HUF
+
+	"""
+	Iceland Krona currency.
+	"""
+	ISK
+
+	"""
+	Rupiah currency.
+	"""
+	IDR
+
+	"""
+	Iranian Rial currency.
+	"""
+	IRR
+
+	"""
+	Iraqi Dinar currency.
+	"""
+	IQD
+
+	"""
+	New Israeli Sheqel currency.
+	"""
+	ILS
+
+	"""
+	Jamaican Dollar currency.
+	"""
+	JMD
+
+	"""
+	Yen currency.
+	"""
+	JPY
+
+	"""
+	Jordanian Dinar currency.
+	"""
+	JOD
+
+	"""
+	Tenge currency.
+	"""
+	KZT
+
+	"""
+	Kenyan Shilling currency.
+	"""
+	KES
+
+	"""
+	Won currency.
+	"""
+	KRW
+
+	"""
+	Kuwaiti Dinar currency.
+	"""
+	KWD
+
+	"""
+	Som currency.
+	"""
+	KGS
+
+	"""
+	Lao Kip currency.
+	"""
+	LAK
+
+	"""
+	Lebanese Pound currency.
+	"""
+	LBP
+
+	"""
+	Loti currency.
+	"""
+	LSL
+
+	"""
+	Rand currency.
+	"""
+	ZAR
+
+	"""
+	Liberian Dollar currency.
+	"""
+	LRD
+
+	"""
+	Libyan Dinar currency.
+	"""
+	LYD
+
+	"""
+	Swiss Franc currency.
+	"""
+	CHF
+
+	"""
+	Pataca currency.
+	"""
+	MOP
+
+	"""
+	Denar currency.
+	"""
+	MKD
+
+	"""
+	Malagasy Ariary currency.
+	"""
+	MGA
+
+	"""
+	Malawi Kwacha currency.
+	"""
+	MWK
+
+	"""
+	Malaysian Ringgit currency.
+	"""
+	MYR
+
+	"""
+	Rufiyaa currency.
+	"""
+	MVR
+
+	"""
+	Ouguiya currency.
+	"""
+	MRU
+
+	"""
+	Mauritius Rupee currency.
+	"""
+	MUR
+
+	"""
+	ADB Unit of Account currency.
+	"""
+	XUA
+
+	"""
+	Mexican Peso currency.
+	"""
+	MXN
+
+	"""
+	Mexican Unidad de Inversion (UDI) currency.
+	"""
+	MXV
+
+	"""
+	Moldovan Leu currency.
+	"""
+	MDL
+
+	"""
+	Tugrik currency.
+	"""
+	MNT
+
+	"""
+	Moroccan Dirham currency.
+	"""
+	MAD
+
+	"""
+	Mozambique Metical currency.
+	"""
+	MZN
+
+	"""
+	Kyat currency.
+	"""
+	MMK
+
+	"""
+	Namibia Dollar currency.
+	"""
+	NAD
+
+	"""
+	Nepalese Rupee currency.
+	"""
+	NPR
+
+	"""
+	Cordoba Oro currency.
+	"""
+	NIO
+
+	"""
+	Naira currency.
+	"""
+	NGN
+
+	"""
+	Rial Omani currency.
+	"""
+	OMR
+
+	"""
+	Pakistan Rupee currency.
+	"""
+	PKR
+
+	"""
+	Balboa currency.
+	"""
+	PAB
+
+	"""
+	Kina currency.
+	"""
+	PGK
+
+	"""
+	Guarani currency.
+	"""
+	PYG
+
+	"""
+	Sol currency.
+	"""
+	PEN
+
+	"""
+	Philippine Peso currency.
+	"""
+	PHP
+
+	"""
+	Zloty currency.
+	"""
+	PLN
+
+	"""
+	Qatari Rial currency.
+	"""
+	QAR
+
+	"""
+	Romanian Leu currency.
+	"""
+	RON
+
+	"""
+	Russian Ruble currency.
+	"""
+	RUB
+
+	"""
+	Rwanda Franc currency.
+	"""
+	RWF
+
+	"""
+	Saint Helena Pound currency.
+	"""
+	SHP
+
+	"""
+	Tala currency.
+	"""
+	WST
+
+	"""
+	Dobra currency.
+	"""
+	STN
+
+	"""
+	Saudi Riyal currency.
+	"""
+	SAR
+
+	"""
+	Serbian Dinar currency.
+	"""
+	RSD
+
+	"""
+	Seychelles Rupee currency.
+	"""
+	SCR
+
+	"""
+	Leone currency.
+	"""
+	SLL
+
+	"""
+	Singapore Dollar currency.
+	"""
+	SGD
+
+	"""
+	Sucre currency.
+	"""
+	XSU
+
+	"""
+	Solomon Islands Dollar currency.
+	"""
+	SBD
+
+	"""
+	Somali Shilling currency.
+	"""
+	SOS
+
+	"""
+	South Sudanese Pound currency.
+	"""
+	SSP
+
+	"""
+	Sri Lanka Rupee currency.
+	"""
+	LKR
+
+	"""
+	Sudanese Pound currency.
+	"""
+	SDG
+
+	"""
+	Surinam Dollar currency.
+	"""
+	SRD
+
+	"""
+	Lilangeni currency.
+	"""
+	SZL
+
+	"""
+	Swedish Krona currency.
+	"""
+	SEK
+
+	"""
+	WIR Euro currency.
+	"""
+	CHE
+
+	"""
+	WIR Franc currency.
+	"""
+	CHW
+
+	"""
+	New Taiwan Dollar currency.
+	"""
+	TWD
+
+	"""
+	Somoni currency.
+	"""
+	TJS
+
+	"""
+	Tanzanian Shilling currency.
+	"""
+	TZS
+
+	"""
+	Baht currency.
+	"""
+	THB
+
+	"""
+	Pa’anga currency.
+	"""
+	TOP
+
+	"""
+	Trinidad and Tobago Dollar currency.
+	"""
+	TTD
+
+	"""
+	Tunisian Dinar currency.
+	"""
+	TND
+
+	"""
+	Turkish Lira currency.
+	"""
+	TRY
+
+	"""
+	Turkmenistan New Manat currency.
+	"""
+	TMT
+
+	"""
+	Uganda Shilling currency.
+	"""
+	UGX
+
+	"""
+	Hryvnia currency.
+	"""
+	UAH
+
+	"""
+	UAE Dirham currency.
+	"""
+	AED
+
+	"""
+	Peso Uruguayo currency.
+	"""
+	UYU
+
+	"""
+	Uruguay Peso en Unidades Indexadas (UI) currency.
+	"""
+	UYI
+
+	"""
+	Unidad Previsional currency.
+	"""
+	UYW
+
+	"""
+	Uzbekistan Sum currency.
+	"""
+	UZS
+
+	"""
+	Vatu currency.
+	"""
+	VUV
+
+	"""
+	Bolívar Soberano currency.
+	"""
+	VES
+
+	"""
+	Dong currency.
+	"""
+	VND
+
+	"""
+	Yemeni Rial currency.
+	"""
+	YER
+
+	"""
+	Zambian Kwacha currency.
+	"""
+	ZMW
+
+	"""
+	Zimbabwe Dollar currency.
+	"""
+	ZWL
+}
+
+"""
+DEPRECATED: to be replaced by SubscriptionPromotionDiscountType.
+Valid discount types for subscription products.
+"""
+enum DiscountType {
+	"""
+	Percent discount type, eg. "50%".
+	"""
+	PERCENT_OFF
+}
+
+"""
+The list of names of payment methods that are supported for web checkout.
+"""
+enum EligiblePaymentMethodName {
+	"""
+	Amazon Pay payment method.
+	"""
+	AMAZON_PAY
+
+	"""
+	Paypal payment method.
+	"""
+	PAYPAL
+
+	"""
+	Credit card payment method.
+	"""
+	CREDIT_CARD
+
+	"""
+	Xsolla payment method.
+	"""
+	XSOLLA
+
+	"""
+	Twitch Wallet balance payment method.
+	"""
+	WALLET
+
+	"""
+	Direct Debit payment method.
+	"""
+	DIRECT_DEBIT
+}
+
+"""
+Deliver method type for Prime Offers entitlements.
+"""
+enum OfferDeliveryMethod {
+	"""
+	The entitlement will be delivered as a claim code, which can be used to get the entitlement.
+	"""
+	CLAIM_CODE
+
+	"""
+	The entitlement will be directly delivered.
+	"""
+	DIRECT_ENTITLEMENT
+
+	"""
+	The entitlement will be directly delivered and a Twitch account is not needed for the offer.
+	"""
+	SES_ENTITLEMENT
+
+	"""
+	Misspelling of EXTERNAL_OFFER.
+	"""
+	EXTERNAL @deprecated(reason: "Use EXTERNAL_OFFER instead")
+
+	"""
+	The entitlement will be delivered via external means.
+	"""
+	EXTERNAL_OFFER
+}
+
+"""
+OfferIneligibilityReasonCode indicates why a user isn't eligible.
+"""
+enum OfferIneligibilityReasonCode {
+	"""
+	Not eligible because the user has already purchased this offer.
+	"""
+	ALREADY_PURCHASED
+
+	"""
+	Not eligible because something about the transaction could not be verified.
+	"""
+	COULD_NOT_VERIFY
+
+	"""
+	Offer would exceed user's max token balance.
+	"""
+	MAX_TOKEN_BALANCE
+
+	"""
+	No ineligibility reason was given.
+	"""
+	NONE
+
+	"""
+	The reason for ineligibility could not be resolved.
+	"""
+	OTHER
+}
+
+"""
+The platform on which the Offer is valid.
+"""
+enum OfferPlatform {
+	"""
+	The web site.
+	"""
+	WEB
+
+	"""
+	The iOS app.
+	"""
+	IOS
+
+	"""
+	The Android app.
+	"""
+	ANDROID
+
+	"""
+	The desktop app.
+	"""
+	DESKTOP
+}
+
+"""
+OfferPUrchaseType provides extra contextual details for the type of purchase.
+"""
+enum OfferPurchaseType {
+	"""
+	This offer is a default, standard purchase.
+	"""
+	DEFAULT_PURCHASE
+
+	"""
+	This offer being purchased will be a tier upgrade from their current active tier.
+	"""
+	UPGRADE_RECURRING_SUB_TIER
+
+	"""
+	This offer being purchased will be a tier downgrade from their current active tier.
+	"""
+	DOWNGRADE_RECURRING_SUB_TIER
+
+	"""
+	This offer being purchased is future-dated.
+	"""
+	FUTURE_PURCHASE
+}
+
+"""
+Enum indicating the current live state of a given Prime Gaming content offer.
+"""
+enum OfferState {
+	"""
+	The offer is no longer live and has expired.
+	"""
+	EXPIRED
+
+	"""
+	The offer is currently live.
+	"""
+	LIVE
+
+	"""
+	The offer will be live in the future.
+	"""
+	FUTURE
+}
+
+"""
+Enum indicating the visual status of the offer to the user.
+"""
+enum OfferStatus {
+	"""
+	The user has not seen this offer card on the Crown.
+	"""
+	UNSEEN
+
+	"""
+	The user has seen this offer card on the Crown.
+	"""
+	SEEN
+
+	"""
+	The user has claimed this offer.
+	"""
+	CLAIMED
+
+	"""
+	The user has dismissed this offer card from the Crown and can no longer see it.
+	"""
+	DISMISSED
+
+	"""
+	A previous SEEN or DISMISSED status has been overridden to allow the offer card to be visible on the Crown.
+	"""
+	OVERRIDDEN
+
+	"""
+	The user's offer status is in a errored state.
+	"""
+	ERROR
+}
+
+"""
+Types of credit cards supported.
+"""
+enum PaymentCardType {
+	"""
+	Visa.
+	"""
+	VISA
+
+	"""
+	Mastercard.
+	"""
+	MASTERCARD
+
+	"""
+	American Express.
+	"""
+	AMERICAN_EXPRESS
+
+	"""
+	Discover.
+	"""
+	DISCOVER
+}
+
+"""
+Payment instrument used through the payment provider.
+"""
+enum PaymentInstrumentType {
+	"""
+	Credit or debit card.
+	"""
+	CREDIT_CARD
+
+	"""
+	Pay with Amazon.
+	"""
+	AMAZON
+
+	"""
+	Pay with Paypal.
+	"""
+	PAYPAL
+
+	"""
+	Pay with Google In-App Billing.
+	"""
+	GOOGLE_IAB
+
+	"""
+	Pay with Apple In-App Purchase.
+	"""
+	APPLE_IAP
+
+	"""
+	Xsolla only.
+	"""
+	SKRILL
+
+	"""
+	Xsolla only.
+	"""
+	YANDEX
+
+	"""
+	Xsolla only.
+	"""
+	WEBMONEY
+
+	"""
+	Xsolla default.
+	"""
+	UNKNOWN
+
+	"""
+	Pay with Wallet.
+	"""
+	WALLET
+
+	"""
+	Pay with bank account.
+	"""
+	DIRECT_DEBIT
+}
+
+"""
+The list of availability statuses for a payment method.
+"""
+enum PaymentMethodAvailabilityStatus {
+	"""
+	Available status.
+	"""
+	AVAILABLE
+
+	"""
+	Degraded status.
+	"""
+	DEGRADED
+
+	"""
+	Full outage status.
+	"""
+	FULL_OUTAGE
+}
+
+"""
+Type of payment providers.
+"""
+enum PaymentProvider {
+	"""
+	Unknown payment provider.
+	"""
+	UNKNOWN
+
+	"""
+	(Deprecated) Paypal payment provider now a payment method provided by Recurly.
+	"""
+	PAYPAL
+
+	"""
+	(Deprecated) Paypal payment provider.
+	"""
+	PAYPAL_RT
+
+	"""
+	Recurly payment provider, allows payments with credit card, amazon, paypal.
+	"""
+	RECURLY
+
+	"""
+	Xsolla payment provider, usually provides Iframe for users to go through checkout process.
+	"""
+	XSOLLA
+
+	"""
+	(Deprecated) Xsolla payment provider, usually provides Iframe for users to go through checkout process.
+	"""
+	XSOLLA_V3
+
+	"""
+	Zuora payment provider, supports credit card payments.
+	"""
+	ZUORA
+
+	"""
+	Twitch Prime used to buy product on Twitch.
+	"""
+	PRIME
+
+	"""
+	Google In-App Billing, for Android transactions.
+	"""
+	GOOGLE_IAB
+
+	"""
+	Apple In-App Purchases for iOS transactions.
+	"""
+	APPLE_IAP
+
+	"""
+	Sub tokens, which can be redeemed for channel subscriptions.
+	"""
+	SUB_TOKEN
+}
+
+"""
+The payment scheme supported.
+"""
+enum PaymentScheme {
+	"""
+	SEPA.
+	"""
+	SEPA
+
+	"""
+	BACS.
+	"""
+	BACS
+}
+
+"""
+Possible sort orders for lists of payment transactions.
+"""
+enum PaymentTransactionSort {
+	"""
+	Sort the payment transactions descending by price.
+	"""
+	PRICE_DESC
+
+	"""
+	Sort the payment transactions ascending by price.
+	"""
+	PRICE_ASC
+
+	"""
+	Sort by purchase date descending.
+	"""
+	PURCHASE_DATE_DESC
+
+	"""
+	Sort by purchase date ascending.
+	"""
+	PURCHASE_DATE_ASC
+}
+
+"""
+Payment transaction type.
+"""
+enum PaymentTransactionType {
+	"""
+	Transaction for a subscription type.
+	"""
+	SUBSCRIPTION
+
+	"""
+	Transaction for a bits type.
+	"""
+	BITS
+
+	"""
+	Transaction for a sub token.
+	"""
+	SUB_TOKEN
+
+	"""
+	Transaction for gift cards.
+	"""
+	GIFT_CARD
+
+	"""
+	Transaction for celebration.
+	"""
+	CELEBRATION
+
+	"""
+	Transaction for an unknown type.
+	"""
+	UNKNOWN
+}
+
+"""
+Select the kind of transactions.
+"""
+enum PaymentTransactionTypeFilter {
+	"""
+	Only return payment transactions that associated with subscription products.
+	"""
+	SUBSCRIPTIONS
+
+	"""
+	Only return payment transactions that are associated with subtoken purchases and redemptions.
+	"""
+	SUB_TOKEN
+
+	"""
+	The default filter (no filter).
+	"""
+	ALL
+}
+
+"""
+The enumerated error reasons when processing payment made for the purchase of an offer.
+"""
+enum ProcessAndroidPaymentErrorCode {
+	"""
+	User is ineligible to purchase.
+	"""
+	INELIGIBLE
+
+	"""
+	Unable to process payment due to an invalid argument.
+	"""
+	INVALID_ARGUMENT
+
+	"""
+	An unexpected internal server error occurred.
+	"""
+	INTERNAL_SERVER_ERROR
+
+	"""
+	Must have auth credentials to purchase an offer.
+	"""
+	UNAUTHENTICATED
+
+	"""
+	Transaction had already been processed.
+	"""
+	ALREADY_HANDLED
+}
+
+"""
+The enumerated error reasons when processing payment made for the purchase of an offer.
+"""
+enum ProcessIOSPaymentErrorCode {
+	"""
+	User is ineligible to purchase.
+	"""
+	INELIGIBLE
+
+	"""
+	Unable to process payment due to an invalid argument.
+	"""
+	INVALID_ARGUMENT
+
+	"""
+	An unexpected internal server error occurred.
+	"""
+	INTERNAL_SERVER_ERROR
+
+	"""
+	Must have auth credentials to purchase an offer.
+	"""
+	UNAUTHENTICATED
+
+	"""
+	Transaction had already been processed.
+	"""
+	ALREADY_HANDLED
+}
+
+"""
+Possible errors when retrieving product purchase info.
+"""
+enum ProductPurchaseErrorCode {
+	"""
+	The user is unauthorized to retrieve the purchase info.
+	"""
+	USER_UNAUTHORIZED
+
+	"""
+	PricingID not found.
+	"""
+	PRICING_ID_NOT_FOUND
+
+	"""
+	Cannot determine the user residence.
+	"""
+	UNKNOWN_USER_RESIDENCE
+
+	"""
+	Billing info not found for the user.
+	"""
+	BILLING_INFO_NOT_FOUND
+
+	"""
+	User ineligible to make corresponding purchase.
+	"""
+	PURCHASE_INELIGIBLE
+
+	"""
+	Unexpected error occurred.
+	"""
+	UNKNOWN
+}
+
+"""
+Types that can only be displayed for an Offer Promotion.
+"""
+enum PromoDiscountType {
+	"""
+	No Discount type to be shown.
+	"""
+	DISCOUNT_TYPE_NONE
+
+	"""
+	Percent Discount type to be shown.
+	"""
+	DISCOUNT_TYPE_PERCENT
+}
+
+"""
+Category of product that can be purchased.
+"""
+enum PurchaseableProductType {
+	"""
+	Subscription product.
+	"""
+	SUBSCRIPTION
+
+	"""
+	Bits product.
+	"""
+	BITS
+}
+
+"""
+Set of purchase Ineligibility reasons.
+"""
+enum PurchaseIneligibilityReason {
+	"""
+	User already has an active subscription to this product.
+	"""
+	HAS_ACTIVE_SUBSCRIPTION
+
+	"""
+	Not applicable as user is eligible to make a purchase.
+	"""
+	NOT_APPLICABLE
+}
+
+"""
+The enumerated error reasons when purchasing an offer.
+"""
+enum PurchaseOfferErrorCode {
+	"""
+	User is ineligible to purchase.
+	"""
+	INELIGIBLE
+
+	"""
+	An unexpected internal server error occurred.
+	"""
+	INTERNAL_SERVER_ERROR
+
+	"""
+	User's payment method is invalid.
+	"""
+	INVALID_PAYMENT_METHOD
+
+	"""
+	Must have auth credentials to purchase an offer.
+	"""
+	UNAUTHENTICATED
+}
+
+"""
+The enumerated failure reasons for a purchase order failure.
+"""
+enum PurchaseOrderFailureReason {
+	"""
+	Bank declined the charge.
+	"""
+	BANK_DECLINED
+
+	"""
+	Failed to entitle the benefit. User was refunded if a charge occurred.
+	"""
+	ENTITLEMENT_FAILED
+
+	"""
+	User is ineligible to purchase.
+	"""
+	INELIGIBLE
+
+	"""
+	User's payment method is invalid.
+	"""
+	INVALID_PAYMENT_METHOD
+
+	"""
+	System error.
+	"""
+	SYSTEM_ERROR
+
+	"""
+	Unknown failure reason.
+	"""
+	UNKNOWN
+}
+
+"""
+PurchaseOrderState is the current state of the Purchase Order.
+"""
+enum PurchaseOrderState {
+	"""
+	The Purchase Order is in an unknown state.
+	"""
+	UNKNOWN
+
+	"""
+	The Purchase Order flow has been initiated and is at its starting state.
+	"""
+	INITIATED
+
+	"""
+	The Purchase Order has a scheduled future-dated payment to complete the purchase.
+	"""
+	PAYMENT_PENDING
+
+	"""
+	The Purchase Order has been paid and fulfillment has been kicked off.
+	"""
+	FULFILLMENT_INITIATED
+
+	"""
+	The Purchase Order has been successfully fulfilled.
+	"""
+	SUCCESS
+
+	"""
+	The Purchase Order failed and requires 3DS2 verification.
+	"""
+	THREE_D_SECURE_CHALLENGE_REQUIRED
+
+	"""
+	The Purchase Order failed.
+	"""
+	FAILED
+
+	"""
+	The Purchase Order's benefit cancellation has been kicked off.
+	"""
+	CANCEL_BENEFITS_INITIATED
+
+	"""
+	The Purchase Order's benefits have been fully cancelled.
+	"""
+	BENEFITS_CANCELLED
+
+	"""
+	A refund has been kicked off for the Purchase Order.
+	"""
+	REFUND_INITIATED
+
+	"""
+	A refund has been successfully applied to the Purchase Order.
+	"""
+	REFUND_APPLIED
+
+	"""
+	A refund has failed to the Purchase Order.
+	"""
+	REFUND_FAILED
+}
+
+enum PurchaseProfileState {
+	ACTIVE
+	CANCELLED
+	INACTIVE
+	MIGRATED
+}
+
+"""
+RenewalPolicy defines whether the charge model will renew or not.
+"""
+enum RenewalPolicy {
+	"""
+	Will not renew automatically.
+	"""
+	NO_RENEW
+
+	"""
+	Will renew automatically.
+	"""
+	AUTO_RENEW
+
+	"""
+	Unknown renewal policy.
+	"""
+	UNKNOWN
+}
+
+"""
+Enumerates possible errors when setting a default payment method.
+"""
+enum SetDefaultPaymentMethodErrorCode {
+	"""
+	Must have auth credentials to set default payment method.
+	"""
+	UNAUTHENTICATED
+
+	"""
+	User does not have permission to set default payment method for the targeted user.
+	"""
+	FORBIDDEN
+
+	"""
+	One or more fields are invalid or missing.
+	"""
+	INVALID_REQUEST
+
+	"""
+	An internal error has occurred.
+	"""
+	INTERNAL_ERROR
+}
+
+"""
+Sort direction.
+"""
+enum SortOrder {
+	"""
+	Ascending (A-Z, 1-9).
+	"""
+	ASC
+
+	"""
+	Descending (Z-A, 9-1).
+	"""
+	DESC
+}
+
+"""
+User's can have different wallet types based on legal and accounting
+requirements.
+"""
+enum WalletType {
+	"""
+	Only supports loading from FIAT currencies from gift card providers.
+	"""
+	GIFT_CARD
+}

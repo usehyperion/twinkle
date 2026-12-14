@@ -1,0 +1,1629 @@
+"""
+Bits Badges with their associated settings.
+"""
+type BitsBadgeTier {
+	"""
+	The badge for this tier.
+	"""
+	badge: Badge
+
+	"""
+	Whether the broadcaster can upload emoticons for this tier.
+	"""
+	canUploadEmoticons: Boolean!
+
+	"""
+	The emoticon configurations for emoticons that are currently in the process of being uploaded for this tier.
+	"""
+	emoticonUploadConfigurations: [EmoteUploadConfiguration]!
+
+	"""
+	The emoticons that are associated with this tier.
+	"""
+	emoticons: [Emote]!
+
+	"""
+	Whether the badge is enabled for this threshold.
+	"""
+	isEnabled: Boolean!
+
+	"""
+	Time when this badge tier was last updated.
+	"""
+	lastUpdated: Time
+
+	"""
+	The amount of bits a user must cheer to achieve this tier.
+	"""
+	threshold: Int!
+
+	"""
+	The number of users who have unlocked this badge tier.
+	"""
+	unlockedUsersCount: Int!
+}
+
+"""
+A notification about achieving a new bits badge tier. Used to send a special message.
+"""
+type BitsBadgeTierNotification {
+	"""
+	Whether or not the notification can be shared with chat.
+	"""
+	canShare: Boolean!
+
+	"""
+	UUID for notification.
+	"""
+	id: ID!
+
+	"""
+	Represents the badge tier threshold reached by the user on a channel (e.g. 100, 1000, etc).
+	"""
+	threshold: Int!
+
+	"""
+	The list of bits badge tier emoticons that were obtained as part of achieving this notification's bits badge tier.
+	"""
+	unlockedEmoticons: [Emote]!
+}
+
+"""
+BitsBundleOffer is an offer to purchase a number of bits for a certain price.
+"""
+type BitsBundleOffer implements BitsOffer {
+	"""
+	amount is the numerical cost of this offer (ex: 20.00).
+	"""
+	amount: Float!
+
+	"""
+	asin is the Amazon Standard Identification Number for this offer.
+	"""
+	asin: ID!
+
+	"""
+	bits is the number of bits this offer provides.
+	"""
+	bits: Int!
+
+	"""
+	Currency code that the price and amount are displayed in (USD, CAD, etc.).
+	"""
+	currencyCode: String!
+
+	"""
+	discount is the bulk discount this offer provides compared to the base offer [0.0-1.0).
+	"""
+	discount: Float!
+	id: ID!
+
+	"""
+	includesVAT is a boolean flag to indicate that the Value Added Tax (VAT)
+	is included in the price of a Bits product. This is important for Bits prices
+	in EU.
+	"""
+	includesVAT: Boolean!
+
+	"""
+	isPromo is a flag that signifies if the offer is a promotional offer. This is for clients that
+	need to display promotional offers differently.
+	"""
+	isPromo: Boolean!
+
+	"""
+	price is the formatted currency cost of this offer to be displayed to the user.
+	"""
+	price: String!
+		@deprecated(
+			reason: "Use the 'amount' field and localize it yourself in conjunction with the 'currencyCode' field"
+		)
+
+	"""
+	promotion contains information about this bits offer if it is a promotional
+	offer. Is null if the offer is not promotional.
+	"""
+	promotion: BitsPromotion
+
+	"""
+	type is `BitsOfferType.BUNDLE`.
+	"""
+	type: BitsOfferType!
+
+	"""
+	url is the purchase URL to use for this offer.
+	The url contains a `{channelID}` token which should be replaced by the
+	`User.id` of the channel bits are being purchased from.
+	"""
+	url: String!
+}
+
+"""
+An event that captures a single bits transaction.
+"""
+type BitsEvent {
+	"""
+	Amount of bits used.
+	"""
+	amount: Int!
+
+	"""
+	Channel bits were used on.
+	"""
+	channel: User
+
+	"""
+	Event ID.
+	"""
+	id: ID!
+
+	"""
+	What type of event the bits were used on.
+	"""
+	type: BitsEventType!
+
+	"""
+	Time the bits were used at.
+	"""
+	usedAt: Time!
+}
+
+"""
+A paginated list of bits events, and its metadata.
+"""
+type BitsEventConnection {
+	"""
+	The list of bits events on this page.
+	"""
+	edges: [BitsEventEdge!]!
+
+	"""
+	Information about this page of bits.
+	"""
+	pageInfo: PageInfo!
+
+	"""
+	The total number of bits events in the overall collection.
+	"""
+	totalCount: Int!
+}
+
+"""
+An element in a paginated list of bits events, and its metadata.
+"""
+type BitsEventEdge {
+	"""
+	Offset acting as a cursor.
+	"""
+	cursor: Cursor!
+
+	"""
+	The element node.
+	"""
+	node: BitsEvent!
+}
+
+"""
+A list of hashtags to use in chat while using bits.
+"""
+type BitsHashtagConnection {
+	"""
+	The list of BitsHashtagEdges.
+	"""
+	edges: [BitsHashtagEdge!]
+}
+
+"""
+BitsHashtagEdge contains.
+"""
+type BitsHashtagEdge {
+	"""
+	The cursor of the record. This will be the BitsHashtagEdge ID.
+	"""
+	cursor: Cursor!
+
+	"""
+	The node of the edge contains all information about the hashtag.
+	"""
+	node: BitsHashtagEntry!
+}
+
+"""
+BitsHashtagEntry contains information about a hashtag, sucn as the description and image URL for display.
+"""
+type BitsHashtagEntry {
+	"""
+	description text.
+	"""
+	description: String
+
+	"""
+	The ID, which would be the hashtag value.
+	"""
+	id: ID!
+
+	"""
+	An image to display in autocomplete.
+	"""
+	imageURL: String
+}
+
+"""
+BitsLeaderboard contains the leaderboard for a specified channel.
+"""
+type BitsLeaderboard {
+	"""
+	entries is the list of users in the leaderboard ordered by the number of bits cheered.
+	"""
+	entries: BitsLeaderboardConnection!
+		@deprecated(
+			reason: "the ID field is not unique between leaderboards on leaderboard entries. Use leaderboard item."
+		)
+
+	"""
+	id is the id of this leaderboard.
+	"""
+	id: ID!
+
+	"""
+	items is the list of users in the leaderboard ordered by the number of bits cheered.
+	"""
+	items: BitsLeaderboardItemConnection!
+
+	"""
+	SecondsRemaining is the number of seconds left before the leaderboard expires (or zero for all-time).
+	"""
+	secondsRemaining: Int!
+}
+
+"""
+Bits leaderboard connection is used to show the various leaderboard entries.
+"""
+type BitsLeaderboardConnection {
+	edges: [BitsLeaderboardEdge]!
+}
+
+"""
+BitsLeaderboardEdge describes an edge in a bits leaderboard.
+"""
+type BitsLeaderboardEdge {
+	"""
+	The cursor for this leaderboard edge.
+	"""
+	cursor: String!
+
+	"""
+	The leaderboard entry at this edge.
+	"""
+	node: BitsLeaderboardEntry
+}
+
+"""
+Leaderboard entry at a specific node in a leaderboard connection.
+"""
+type BitsLeaderboardEntry {
+	"""
+	id the id of this leaderboard entry.
+	"""
+	id: ID!
+
+	"""
+	rank the ordinal rank of this leaderboard entry.
+	"""
+	rank: Int!
+
+	"""
+	score the number of bits cheered by this leaderboard entry.
+	"""
+	score: Int!
+}
+
+"""
+Leaderboard item at a specific node in a leaderboard connection.
+"""
+type BitsLeaderboardItem {
+	"""
+	entryKey the key of this leaderboard item.
+	"""
+	entryKey: String!
+
+	"""
+	id the id of this leaderboard item.
+	"""
+	id: ID!
+
+	"""
+	rank the ordinal rank of this leaderboard item.
+	"""
+	rank: Int!
+
+	"""
+	score the number of bits cheered by this leaderboard entry.
+	"""
+	score: Int!
+}
+
+"""
+Bits leaderboard connection is used to show the various leaderboard items.
+"""
+type BitsLeaderboardItemConnection {
+	"""
+	edges ...
+	"""
+	edges: [BitsLeaderboardItemEdge]
+
+	"""
+	pageInfo ...
+	"""
+	pageInfo: PageInfo!
+
+	"""
+	totalCount ...
+	"""
+	totalCount: Int
+}
+
+"""
+BitsLeaderboardItemEdge describes an edge in a bits leaderboard.
+"""
+type BitsLeaderboardItemEdge {
+	"""
+	The cursor for this leaderboard edge.
+	"""
+	cursor: Cursor!
+
+	"""
+	The leaderboard entry at this edge.
+	"""
+	node: BitsLeaderboardItem
+}
+
+"""
+BitsLeaderboardSettings are channel-specific settings related to Bits Leaderboards.
+"""
+type BitsLeaderboardSettings {
+	"""
+	isEnabled indicates if the Bits leaderboard is pinned in this channel.
+	"""
+	isEnabled: Boolean!
+
+	"""
+	timePeriodType indicates whether the leaderboard type is of WEEKLY, ALL-TIME, etc.
+	"""
+	timePeriodType: LeaderboardTimePeriodType
+}
+
+"""
+The type used when checking which payment methods a user can use.
+"""
+type BitsPaymentMethods {
+	"""
+	A list of the valid bits payment methods for a user.
+	"""
+	paymentMethods: [BitsPaymentMethodType!]
+}
+
+"""
+A product for bits that contains all information about a product, except for the pricing.
+"""
+type BitsProduct {
+	"""
+	The amount of bits the product is for.
+	"""
+	amount: Int!
+
+	"""
+	The product ID.
+	"""
+	id: ID!
+
+	"""
+	The maximum quantity a user can purchase at once.
+	"""
+	maxQuantity: Int!
+
+	"""
+	The offer id associated with this product's id (if available).
+	"""
+	offerID: ID
+
+	"""
+	A field that contains promotional information about the product.
+	"""
+	promo: BitsProductPromotion
+
+	"""
+	The relation of the product to the user.
+	"""
+	self: BitsProductSelfEdge
+
+	"""
+	The product type, which right now is only "purchase".
+	"""
+	type: BitsProductType!
+}
+
+"""
+The type used when checking bits product eligibility for a user.
+"""
+type BitsProductEligibility {
+	"""
+	A boolean that is true when the user is eligible for the product.
+	"""
+	canPurchase: Boolean!
+
+	"""
+	If the user is ineligible for the product, then this code is set
+	as the reason why the user is ineligible for the product.
+	"""
+	reasonCode: String
+}
+
+"""
+Promotional information about bits products.
+"""
+type BitsProductPromotion {
+	"""
+	The unique ID of the bits product promo.
+	"""
+	id: ID!
+
+	"""
+	The localized title of the promo product.
+	"""
+	title: String!
+
+	"""
+	The type of promotion the product is associated with. This type is not enumerable since it is very dynamic.
+	"""
+	type: String!
+}
+
+"""
+Contains the Bits product's preview price and tax info for a Bits purchase, and error if a preview cannot be created.
+"""
+type BitsProductPurchaseInfo {
+	"""
+	Lists any additional actions for a bits checkout session.
+	"""
+	actions: [CheckoutAction!]!
+
+	"""
+	The error is present if purchase info failed to be retrieved.
+	"""
+	error: BitsProductPurchaseInfoError
+
+	"""
+	Gets the preview price and tax info for the Bits purchase.
+	"""
+	previewPriceInfo: PriceInfo
+}
+
+"""
+Error information shown when priceInfo could not be retrieved for Bits Product.
+"""
+type BitsProductPurchaseInfoError {
+	"""
+	The descriptive error code.
+	"""
+	code: BitsProductPurchaseInfoErrorCode!
+}
+
+"""
+The relation of a Bits product to a user.
+"""
+type BitsProductSelfEdge {
+	"""
+	Holds configuration necessary to start bits purchase checkout flow for this product for current user.
+	"""
+	checkoutConfiguration: CheckoutConfiguration
+
+	"""
+	Is the user eligible to claim the product at the given quantity.
+	"""
+	eligibility(quantity: Int!): BitsProductEligibility!
+
+	"""
+	Gets the preview price and tax info for the Bits purchase, or error if that failed.
+	"""
+	purchaseInfo(quantity: Int!, paymentSession: PaymentSession): BitsProductPurchaseInfo!
+}
+
+type BitsPromotion {
+	"""
+	id indicates the particular promo that this offer is associated with.
+	"""
+	id: ID!
+
+	"""
+	PromoType indicates the type of promo that the offer represents i.e First time purchase, single purchase, etc...
+	"""
+	type: String!
+}
+
+"""
+Settings tied to a bits user.
+"""
+type BitsUserSettings {
+	"""
+	Settings specific to the first cheer tutorial.
+	"""
+	firstCheerTutorial: FirstCheerTutorial
+}
+
+"""
+A visible campaign on a given user's channel.
+"""
+type Campaign {
+	"""
+	The domain that campaign belongs to.
+	"""
+	domain: String!
+
+	"""
+	The time the campaign ends being active.
+	"""
+	endDate: Time!
+
+	"""
+	Unique identifier for the campaign.
+	"""
+	id: ID!
+
+	"""
+	The objectives users can progress in within this campaign.
+	"""
+	objectives: [CampaignObjective!]!
+
+	"""
+	The time the campaign becomes active.
+	"""
+	startDate: Time!
+}
+
+"""
+This type holds the information about the grouping of objectives. Each group has
+a list of cheermotes that progress objectives in this particular group.
+"""
+type CampaignCheergroup {
+	"""
+	A list of upper cased cheermotes that can advance objectives belonging to this group.
+	"""
+	cheerCodes: [String!]!
+
+	"""
+	An a parent group this cheer group belongs to (e.g. "North America").
+	"""
+	division: String
+
+	"""
+	A url to the image representing this group (e.g. team icon in esports context).
+	"""
+	imageUrl: String!
+
+	"""
+	A name representing this group (e.g. team name in esports context).
+	"""
+	name: String!
+}
+
+"""
+This type holds information about a campaign objective, which belongs to a campaign.
+An objective can hold multiple milestones which users can hit and get rewards.
+An objective can hold a cheer group.
+"""
+type CampaignObjective {
+	"""
+	Cheergroup this objective might belong to.
+	"""
+	cheergroup: CampaignCheergroup
+
+	"""
+	Short description about the objective.
+	"""
+	description: String!
+
+	"""
+	Unique identifier for the objective.
+	"""
+	id: ID!
+
+	"""
+	If the objective belongs to an active parent campaign.
+	"""
+	isActive: Boolean!
+
+	"""
+	Milestones users can hit by advancing this objective.
+	"""
+	milestones: [Milestone!]
+
+	"""
+	User's participation towards the objective.
+	"""
+	participation: Int!
+
+	"""
+	Global progress for the objective.
+	"""
+	progress: Int!
+
+	"""
+	The type of objective this is for. It can be either INDIVIDUAL or GLOBAL (TEAM is deprecated).
+	"""
+	tag: String!
+
+	"""
+	Short title for the objective.
+	"""
+	title: String!
+}
+
+"""
+All Campaign properties that are running for a given user.
+"""
+type CampaignProperties {
+	"""
+	All the current active campaigns for a given user.
+	"""
+	activeCampaigns: [String!]
+
+	"""
+	All the current domains a user is participating in.
+	"""
+	domains: [String!]
+
+	"""
+	Determines whether or not a user has a pass they can sell on their channel.
+	"""
+	hasPass: Boolean!
+
+	"""
+	Objectives users can progress within all the active campaigns for the first domain.
+	"""
+	objectives: [CampaignObjective!]
+
+	"""
+	Triggers users can activate to get / give rewards within this campaign.
+	"""
+	triggers: [CampaignTrigger!]
+}
+
+"""
+This type holds information about a campaign trigger, which belongs to a campaign.
+A trigger has a list of rewards that can be earned by various one time events.
+"""
+type CampaignTrigger {
+	"""
+	Short description about the trigger.
+	"""
+	description: String!
+
+	"""
+	Unique identifier for the trigger.
+	"""
+	id: ID!
+
+	"""
+	Whether the trigger is currently active.
+	"""
+	isActive: Boolean!
+
+	"""
+	List of rewards attached to this trigger.
+	"""
+	rewards: [TournamentReward!]
+
+	"""
+	Short title for the trigger.
+	"""
+	title: String!
+
+	"""
+	Maximum amount of trigger quantity required for the trigger (e.g. # of bits in cheer).
+	"""
+	triggerAmountMax: Int!
+
+	"""
+	Minimum amount of trigger quantity required for the trigger (e.g. # of bits in cheer).
+	"""
+	triggerAmountMin: Int!
+
+	"""
+	String defining the trigger type (e.g. CHEER).
+	"""
+	triggerType: TriggerType!
+}
+
+"""
+Details of the UseBits effect.
+"""
+type ChallengeUseBitsEffectDetails {
+	"""
+	The user who uses the bits.
+	"""
+	benefactor: User
+
+	"""
+	The amount of bits to be used.
+	"""
+	bitsAmount: Int!
+}
+
+"""
+Details of the UseBits effect settings.
+"""
+type ChallengeUseBitsEffectSettingsDetails {
+	"""
+	A list of the different bits recipients and their weighted share of the total bits pool once the condition is satisfied.
+	"""
+	bitsRecipientWeightedShares: [ChallengeUseBitsPoolRecipientWeightedShare!]!
+}
+
+"""
+A summary of USE_BITS effects attached to a particular condition in a particular state.
+"""
+type ChallengeUseBitsEffectSummary {
+	"""
+	Sum of Bits rolling up to a particular condition in a particular state.
+	"""
+	totalBitsAmount: Int!
+
+	"""
+	Total count of USE_BITS effects rolling up to a particular condition in a particular state.
+	"""
+	totalEffects: Int!
+}
+
+"""
+ChallengeUseBitsPoolRecipientWeightedShare represents the weighted share of the total bits pool
+that a recipient user is entitled to upon condition satisfaction.
+"""
+type ChallengeUseBitsPoolRecipientWeightedShare {
+	"""
+	The bits recipient user.
+	"""
+	recipient: User
+
+	"""
+	The weight of the recipient's share from the total bits pool. The sum of all the recipients' weights
+	dictates the proportion that a particular recipient receives from the pool
+	(shareWeight/totalShareWeight * totalBitsAmountInPool).
+	"""
+	weight: Int!
+}
+
+"""
+CheerInfo is the channel-specific bits/cheer settings and current state.
+"""
+type CheerInfo {
+	"""
+	Gets the list of available bits badges the user offers.
+	"""
+	availableBadges: [Badge!]
+
+	"""
+	Badge tier emotes are the emotes in this channel that are unlocked when a user unlocks a Bits badge tier.
+	Filter determines which emotes are returned.
+	"""
+	badgeTierEmotes(filter: BadgeTierEmotesFilter!): [Emote]!
+
+	"""
+	cheerGroups contain all of the channel-specific Cheermotes, grouped by type.
+	"""
+	cheerGroups: [CheermoteGroup!]!
+
+	"""
+	emotes are the metadata about the different cheermotes that can be use to cheer in this channel.
+	This can optionally be filtered to return only certain cheermotes by either prefix and/or emote types.
+	If `prefixes` is null or empty all available cheermotes will be returned, and then `type` filter
+	will be applied to the result unless it's null or empty.
+	If includeUpperTiers is true, the upper tiers of the cheermotes will be returned.
+	"""
+	emotes(
+		prefixes: [String!]
+		type: [CheermoteType!]
+		includeUpperTiers: Boolean
+		includeSponsored: Boolean
+	): [Cheermote]!
+
+	"""
+	hashtags for augmenting cheering with different actions, such as #charity will donate bits to
+	charity, or like #eddie to cheer and support Eddie.
+	"""
+	hashtags(first: Int = 10, after: String): BitsHashtagConnection
+		@deprecated(reason: "Hashtags is no longer a supported feature.")
+	id: ID!
+
+	"""
+	leaderboard contains the top users by number of bits cheered for the channel.
+	"""
+	leaderboard(first: Int!): BitsLeaderboard
+
+	"""
+	recentTimeoutMs is the remaining duration the recent message will be pinned for.
+	This feature is deprecated and will always return 0.
+	"""
+	recentTimeoutMs: Int!
+		@deprecated(
+			reason: "Recent cheer is a a removed feature, this functionality shouldn't be used anymore."
+		)
+
+	"""
+	settings are the channel-specific cheer settings.
+	"""
+	settings: CheerSettings!
+}
+
+"""
+Cheermote is the metadata about different variations of a single cheermote that can be use to cheer in this channel.
+"""
+type Cheermote {
+	"""
+	A nullable campaign associated with the cheermote. This would only be attached to
+	cheermotes that are of the CheermoteType.SPONSORED.
+	"""
+	campaign: CheermoteCampaign
+
+	"""
+	The ID of the cheermote.
+	"""
+	id: ID!
+
+	"""
+	prefix for this cheering action (Kappa, cheer, Kreygasm, etc).
+	Any case-insensitive match of this prefix directly followed by a number
+	(Kappa100, kappa100, kApPa100, etc) is to be considered a cheering message.
+	"""
+	prefix: String!
+
+	"""
+	tiers are bits breakpoints for different images for this cheermote.
+	"""
+	tiers: [CheermoteTier!]!
+
+	"""
+	type is the kind of cheermote (custom vs 1st- or 3rd-party global).
+	"""
+	type: CheermoteType!
+}
+
+"""
+A campaign that is in association with a cheermote. Like, Old Spice could have a cheermote with
+Terry Crew's head that they will sponsor X Bits that get added on to cheers that use their cheermote.
+"""
+type CheermoteCampaign {
+	"""
+	The percentage of remaining bits that can be added to cheers.
+	"""
+	bitsPercentageRemaining: Float!
+
+	"""
+	An optional field that shows the user how many bits are being used to sponsor the campaign.
+	"""
+	bitsTotal: Int
+
+	"""
+	An optional field that shows the user how many bits have been used out of the sponsored pool.
+	"""
+	bitsUsed: Int
+
+	"""
+	Image url for the brand image.
+	"""
+	brandImageURL: String!
+
+	"""
+	The name of the brand, used in strings.
+	"""
+	brandName: String!
+
+	"""
+	The cheermote campaign ID. This is unique.
+	"""
+	id: ID!
+
+	"""
+	The minimum bits amount to make a cheer add bits from the sponsored campaign.
+	"""
+	minimumBitsAmount: Int!
+
+	"""
+	The nullable edge that relates the user to the campaign.
+	"""
+	self: CheermoteCampaignSelfEdge
+
+	"""
+	Thresholds for matching on sponsored cheering.
+	"""
+	thresholds: [CheermoteCampaignThreshold!]!
+
+	"""
+	Amount of bits that an individual user can contribute.
+	"""
+	userLimit: Int!
+}
+
+"""
+Edge that relates a cheermote campaign to the logged in user.
+"""
+type CheermoteCampaignSelfEdge {
+	"""
+	The total bits used by the user in the campaign.
+	"""
+	bitsUsed: Int!
+
+	"""
+	Eligibility for the user to cheer with the sponsored bits in the campaign.
+	"""
+	canBeSponsored: Boolean!
+
+	"""
+	The ID is comprised of the campaign ID and the user ID.
+	"""
+	id: ID!
+}
+
+"""
+Threshold for sponsored cheermote campaign matching.
+"""
+type CheermoteCampaignThreshold {
+	"""
+	Id for threshold, generated using the campaign id and the minimum bits field.
+	"""
+	id: ID!
+
+	"""
+	Percentage for matching.
+	"""
+	matchedPercent: Float!
+
+	"""
+	Minimum number of bits to get this level of matching.
+	"""
+	minimumBits: Int!
+}
+
+"""
+The color that should be used to display each cheer amount.
+"""
+type CheermoteColorConfig {
+	"""
+	bits is the minimum number of bits that are required to render this tier.
+	To render at this tier the cheemote must have used >= this minimum but < the next smallest tier.
+	"""
+	bits: Int!
+
+	"""
+	color is the hex color used to render the number of bits for this tier.
+	"""
+	color: String!
+}
+
+"""
+The CheermoteDisplayConfig provides information about how Cheermotes can be displayed
+This includes things like the possible sizes, colors, backgrounds, and display order.
+"""
+type CheermoteDisplayConfig {
+	"""
+	A list of the backgrounds that a Cheermote can be rendered at. For example, ["light", "dark"]
+	Although this is probably more accurately represented as an emum, these strings are going to have to be used
+	when creating the full URL for a Cheermote from the template URL. Rather than forcing each client to create the
+	same enum -> string mapping, we will just pass these directly as strings.
+	"""
+	backgrounds: [String!]!
+
+	"""
+	A list of the colors that should be used to display text for each Cheer amount.
+	"""
+	colors: [CheermoteColorConfig!]!
+
+	"""
+	A list of the order in which CheermoteTypes should be displayed.
+	"""
+	order: [CheermoteType!]!
+
+	"""
+	A list of the scales that a Cheermote can be rendered at. For example,  ["1", "1.5", "2", "3", "4"]
+	Although this is probably more accurately represented as an emum, these strings are going to have to be used
+	when creating the full URL for a Cheermote from the template URL. Rather than forcing each client to create the
+	same enum -> string mapping, we will just pass these directly as strings.
+	"""
+	scales: [String!]!
+
+	"""
+	A list of the display types available for Cheermotes.
+	"""
+	types: [CheermoteDisplayType!]!
+}
+
+"""
+Information about the methods to display a Cheermote.
+"""
+type CheermoteDisplayType {
+	"""
+	The animation style. For example, "static" or "animated"
+	Although this is probably more accurately represented as an emum, these strings are going to have to be used
+	when creating the full URL for a Cheermote from the template URL. Rather than forcing each client to create the
+	same enum -> string mapping, we will just pass these directly as strings.
+	"""
+	animation: String!
+
+	"""
+	The extension for this animation style. For example, "png" or "gif"
+	Although this is probably more accurately represented as an emum, these strings are going to have to be used
+	when creating the full URL for a Cheermote from the template URL. Rather than forcing each client to create the
+	same enum -> string mapping, we will just pass these directly as strings.
+	"""
+	extension: String!
+}
+
+"""
+Contains a group of related Cheermotes that share the same CDN template.
+"""
+type CheermoteGroup {
+	"""
+	The Cheermotes which belong to this group.
+	"""
+	nodes: [Cheermote!]!
+
+	"""
+	The template URL that clients can use to construct the image URL for each cheermote tier.
+	The displayConfig field on Query provides values you'll need to fill in this template,
+	so don't forget to request that as well.
+	"""
+	templateURL: String!
+}
+
+"""
+CheermoteImage is a single image variation of a `CheermoteTier`.
+"""
+type CheermoteImage {
+	"""
+	dpiScale is the scale of the cheermote image.
+	Currently available scales are: 1, 1.5, 2, 3, or 4.
+	"""
+	dpiScale: Float!
+
+	"""
+	The ID of CheermoteImage.
+	"""
+	id: ID!
+
+	"""
+	isAnimated is true for animated cheermotes and false otherwise.
+	"""
+	isAnimated: Boolean!
+
+	"""
+	theme is the UI theme the cheermote is designed to be rendered on.
+	"""
+	theme: ChatTheme!
+
+	"""
+	url is the URL of the image asset.
+	"""
+	url: String!
+}
+
+"""
+CheermoteTier has information about a single tier of a cheermote.
+"""
+type CheermoteTier {
+	"""
+	bits is the minimum number of bits that are required to render this tier.
+	To render at this tier the cheemote must have used >= this minimum but < the next smallest tier.
+	"""
+	bits: Int!
+
+	"""
+	Can this cheer tier be used as a cheermote.
+	"""
+	canCheer: Boolean! @deprecated(reason: "Scheduled to be removed.")
+
+	"""
+	Can this cheer tier be shown in the Bits card.
+	"""
+	canShowInBitsCard: Boolean!
+
+	"""
+	color is the hex color used to render the number of bits for this tier.
+	"""
+	color: String!
+
+	"""
+	The ID of CheermoteTier.
+	"""
+	id: ID!
+
+	"""
+	images are urls for the cheermote that match various settings.
+	This can optionally be filtered to only certain variations or called without arguments to return all available images.
+	"""
+	images(theme: ChatTheme, isAnimated: Boolean, dpiScale: Float): [CheermoteImage]!
+
+	"""
+	tierID of this specific cheermote icon. For "Kappa100" this will be "100".
+	"""
+	tierID: ID! @deprecated(reason: "Scheduled to be removed.")
+}
+
+"""
+CheermoteToken is used to render a cheermote in a message.
+"""
+type CheermoteToken {
+	"""
+	The number of bits in the cheermote.
+	"""
+	bitsAmount: Int!
+
+	"""
+	The prefix of the cheermote (e.g. cheer in cheer100).
+	"""
+	prefix: String!
+
+	"""
+	The tier of the cheer used to determine which image to show for the cheermote.
+	In cheer150, this would be 100.
+	"""
+	tier: Int!
+}
+
+"""
+Bits partner dashboard settings for the bits cheer bomb events.
+"""
+type CheerPartnerCheerBombSettings {
+	"""
+	Flag that is true if the user has opted out of seasonal cheer bomb events.
+	"""
+	isOptedOut: Boolean!
+}
+
+"""
+Bits partner settings for custom cheermote prefix.
+"""
+type CheerPartnerCustomPrefixSettings {
+	"""
+	Flag that is set if the user has the custom cheermote prefix enabled.
+	"""
+	isEnabled: Boolean!
+
+	"""
+	The prefix string that is used in their channel for their custom cheermote.
+	"""
+	prefix: String!
+
+	"""
+	The custom prefix images that have been uploaded by the user.
+	"""
+	tiers: [CheermoteTier!]
+}
+
+"""
+Bits partner dashboard settings for the bits leaderboard.
+"""
+type CheerPartnerLeaderboardSettings {
+	"""
+	Flag that is true if the user has bits leaderboards turned on.
+	"""
+	isEnabled: Boolean!
+
+	"""
+	The time period the user wants the leaderboard to be displayed as.
+	"""
+	timePeriod: LeaderboardTimePeriodType!
+}
+
+"""
+Bits partner settings associated with recent cheers.
+"""
+type CheerPartnerRecentCheerSettings {
+	"""
+	Flag that when true pins the recent cheer to their channel.
+	"""
+	canPin: Boolean!
+
+	"""
+	The minimum bits a user must cheer to show their cheer on the chat header.
+	"""
+	minimumBits: Int!
+
+	"""
+	The amount of time a recent cheer is shown before being dismissed.
+	"""
+	timeoutMilliseconds: Int!
+}
+
+"""
+Cheer settings, configured in their partner dashboard.
+"""
+type CheerPartnerSettings {
+	"""
+	Partner settings related to bit badges.
+	"""
+	badges: CheerPartnerBadgeSettings
+
+	"""
+	Partner settings related to chat messages with bits.
+	"""
+	chatMessage: CheerPartnerChatMessageSettings!
+
+	"""
+	Partner settings related to seasonal cheer bomb events.
+	"""
+	cheerBomb: CheerPartnerCheerBombSettings!
+
+	"""
+	Partner settings related to the custom cheermote prefix.
+	"""
+	customPrefix: CheerPartnerCustomPrefixSettings!
+
+	"""
+	Flag that is set when a user has filled out the bits legal ammendement.
+	This can be true and isOnboarding false for legacy partners who onboarded before bits.
+	"""
+	hasSignedBitsAmendment: Boolean!
+
+	"""
+	An ID used for caching purposes for Apollo.
+	"""
+	id: ID!
+
+	"""
+	Flag that is set when a user has been onboarded for bits usage.
+	"""
+	isOnboarded: Boolean!
+
+	"""
+	Partner settings related to the bits leaderboard.
+	"""
+	leaderboard: CheerPartnerLeaderboardSettings!
+		@deprecated(reason: "Use leaderboard settings in user settings instead.")
+
+	"""
+	Partner settings related to the recent cheer message.
+	"""
+	recentCheer: CheerPartnerRecentCheerSettings!
+
+	"""
+	Partner settings related to sponsored cheermotes.
+	"""
+	sponsoredCheermotes: CheerPartnerSponsoredCheermoteSettings!
+}
+
+"""
+CheerSettings are the channel-specific cheer settings.
+"""
+type CheerSettings {
+	"""
+	cheerMinimumBits is the minimum number of bits per message (sum of all cheermotes) required to cheer in this channel.
+	"""
+	cheerMinimumBits: Int!
+
+	"""
+	emoteMinimumBits is the smallest number of bits that can be spent on an individual cheermote in this channel.
+	"""
+	emoteMinimumBits: Int!
+
+	"""
+	event is the name of a special cheering event this channel is currently participating in.
+	If there is no current event this will return null.
+	"""
+	event: String
+	id: ID!
+
+	"""
+	Indicates if the bits football cheerbomb event is enabled on the channel.
+	"""
+	isCheerBombEventEnabled: Boolean!
+
+	"""
+	Indicates if polls is enabled.
+	"""
+	isPollsEnabled: Boolean!
+		@deprecated(
+			reason: "Unsupported field. Check partner or affiliate status instead of using this field"
+		)
+
+	"""
+	isRecentEnabled indicates if recent cheers are pinned in this channel.
+	This can be used by a client to update `CheerInfo.recent` as new cheers are received.
+	"""
+	isRecentEnabled: Boolean!
+
+	"""
+	isTopEnabled indicates if top cheers are pinned in this channel.
+	This can be used by a client to update `CheerInfo.top` as new cheers are received.
+	"""
+	isTopEnabled: Boolean!
+
+	"""
+	leaderboard contains all of the Bits settings related to Bits Leaderboards for this channel.
+	"""
+	leaderboard: BitsLeaderboardSettings
+		@deprecated(reason: "Use leaderboard settings in user settings instead.")
+
+	"""
+	recentMinimumBits is the number of bits required for a cheer to be pinned.
+	"""
+	recentMinimumBits: Int!
+
+	"""
+	recentTimeoutMs is the amount of time a pinned recent message should be displayed for.
+	"""
+	recentTimeoutMs: Int!
+}
+
+"""
+Result of delete bits badge tier emoticon.
+"""
+type DeleteBitsBadgeTierEmoticonPayload {
+	"""
+	Time that the emoticon got deleted.
+	"""
+	deletedAt: Time
+}
+
+"""
+Error returned after attempting to delete a cheermote tier.
+"""
+type DeleteCheermoteTierError {
+	"""
+	The error code associated with this error.
+	"""
+	code: DeleteCheermoteTierErrorCode!
+}
+
+"""
+Result of delete cheermote tier.
+"""
+type DeleteCheermoteTierPayload {
+	"""
+	Time that the cheermote tier got deleted.
+	"""
+	deletedAt: Time
+
+	"""
+	Error returned after attempting to delete a cheermote tier.
+	"""
+	error: DeleteCheermoteTierError
+}
+
+"""
+Bits Badges Tier metadata for emotes.
+"""
+type EmoteBitsBadgeTierSummary {
+	"""
+	The Bits Badge Tier Summary data that is user-dependent.
+	"""
+	self: EmoteBitsBadgeTierSummarySelfEdge
+
+	"""
+	The amount of bits any user must cheer to achieve this tier.
+	"""
+	threshold: Int!
+}
+
+"""
+The Bits Badge Tier Summary data that is user-dependent.
+"""
+type EmoteBitsBadgeTierSummarySelfEdge {
+	"""
+	Is true if the user has unlocked this emote.
+	"""
+	isUnlocked: Boolean!
+
+	"""
+	The number of bits that this user must use in order to unlock this emote. 0 if already unlocked.
+	"""
+	numberOfBitsUntilUnlock: Int!
+}
+
+"""
+Settings specific to the first cheer tutorial.
+"""
+type FirstCheerTutorial {
+	"""
+	Optional field that dictates whether a user has exited out of the first cheer tutorial by clicking out of the experience.
+	"""
+	hasAbandoned: Boolean
+
+	"""
+	Optional field that dictates whether a user has skipped the first cheer tutorial by clicking the skip button.
+	"""
+	hasSkipped: Boolean
+}
+
+"""
+GlobalCheerConfig contains information about (1) How to display Cheers and (2) What Cheermotes are globally available.
+"""
+type GlobalCheerConfig {
+	"""
+	The CheermoteDisplayConfig provides information about how Cheermotes can be displayed
+	This includes things like the possible sizes, colors, backgrounds, and display order.
+	"""
+	displayConfig: CheermoteDisplayConfig!
+
+	"""
+	The Cheermote Groups containing the Global Cheermotes.
+	"""
+	groups: [CheermoteGroup!]!
+}
+
+"""
+Top contributor to the poll and the bits they contributed.
+"""
+type PollTopBitsContributor {
+	"""
+	Bits amount contributed.
+	"""
+	bitsAmount: Int!
+
+	"""
+	Top contributor to the poll.
+	"""
+	user: User
+}
+
+type SendCheerPayload {
+	"""
+	currentUser is the authenticated user object which includes the updated
+	`Wallet` info after the message bits have been spent.
+	"""
+	currentUser: User
+
+	"""
+	id is the client-generated value passed in as part of the request.
+	"""
+	id: ID!
+
+	"""
+	If any validation errors occur, this will not be nil.
+	"""
+	validationError: SendCheerValidationError
+}
+
+"""
+Resolver for validation errors that occur on send cheer.
+"""
+type SendCheerValidationError {
+	"""
+	Error code that describes the validation error.
+	"""
+	code: SendCheerValidationErrorCode!
+
+	"""
+	Error message that is returned from the backend service.
+	"""
+	message: String!
+
+	"""
+	Optional rejected message for when the error requires frontend message changes, like AutoMod'd messages.
+	"""
+	messageContent: RoomMessageContent
+}
+
+"""
+Payload for set bits user settings mutation.
+"""
+type SetBitsUserSettingsPayload {
+	"""
+	currentUser is the authenticated user object which includes the updated
+	`Wallet` info after the message bits have been spent.
+	"""
+	currentUser: User
+}
+
+"""
+UpdateBitsBadgeTierNotificationPayload is the payload returned after updating a bits badge tier notification.
+"""
+type UpdateBitsBadgeTierNotificationPayload {
+	"""
+	The user that updated the bits badge tier notification.
+	"""
+	user: User
+}
+
+"""
+Errors for updating bits badges.
+"""
+type UpdateBitsBadgeTiersError {
+	"""
+	The associated error code.
+	"""
+	code: UpdateBitsBadgeTiersErrorCode!
+}
+
+"""
+Results of bits badge tier updates.
+"""
+type UpdateBitsBadgeTiersPayload {
+	"""
+	Whether or not the broadcaster is enabled to upload bits badge tier emote rewards.
+	"""
+	canUploadBadgeTierEmoticons: Boolean
+
+	"""
+	Service error, if any.
+	"""
+	error: UpdateBitsBadgeTiersError
+
+	"""
+	Updated bits badge tiers.
+	"""
+	tiers: [BitsBadgeTier!]
+}
+
+"""
+Errors for updating a cheermote tier.
+"""
+type UpdateCheermoteTierError {
+	"""
+	The associated error code.
+	"""
+	code: UpdateCheermoteTierErrorCode!
+}
+
+"""
+Results of the cheermote tier update.
+"""
+type UpdateCheermoteTierPayload {
+	"""
+	Service error, if any.
+	"""
+	error: UpdateCheermoteTierError
+}
+
+"""
+Result of mutation is the updated UserSettings object.
+"""
+type UpdateCheerPartnerSettingsPayload {
+	"""
+	The updated user settings object.
+	"""
+	cheer: CheerPartnerSettings!
+}
+
+"""
+UserSelfBitsBadge contains the current user's badge tier in a channel and progress toward the next tier.
+NOTE: should probably have been named CurrentUserBitsBadge.
+"""
+type UserSelfBitsBadge {
+	"""
+	current is the highest bits chat badge the authenticated user has achieved in this channel.
+	If a badge tier is disabled after being earned it will still appear here until the next tier is earned.
+	If the user hasn't earned any bits badges yet this will be null.
+	"""
+	current: Badge
+	id: ID!
+
+	"""
+	next is the next chat badge the authenticated user can earn in this channel.
+	If this is null then there are no higher tiers to earn.
+	"""
+	next: Badge
+
+	"""
+	nextBits is the bits value of the next chat badge the authenticated user can earn in this channel.
+	If this is null then there are no higher tiers to earn.
+	"""
+	nextBits: Int
+
+	"""
+	progress is the fraction of the way the user is toward the next badge tier [0.0-1.0).
+	If `next` is null this will be zero.
+	"""
+	progress: Float!
+
+	"""
+	tierNotification represents a notification sent to a user when they have achieved
+	a new bits badge in a channel. Used to send a special message.
+	If no notification is pending this will be null.
+	"""
+	tierNotification: BitsBadgeTierNotification
+
+	"""
+	totalBits is the number of bits the authenticated user has used in this channel.
+	"""
+	totalBits: Int!
+}

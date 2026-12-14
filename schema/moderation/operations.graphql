@@ -1,0 +1,217 @@
+extend type Query {
+	"""
+	Get AutoMod evaluation of text using AutoMod rule.
+	"""
+	automodContent(input: AutoModContentInput!): AutoModContent
+
+	"""
+	Get the ban status of a usser with respect to a channel's chat room.
+	"""
+	chatRoomBanStatus(channelID: ID!, userID: ID!): ChatRoomBanStatus
+
+	moderatedChannels(first: Int = 10, after: Cursor): ModeratedChannelConnection
+
+	"""
+	Get a list of the most recent Mod View Newsfeed items.
+	"""
+	modViewNewsfeedEntries(first: Int = 10): [ModViewNewsfeedEntry!]
+
+	"""
+	Get a message rejected by chat.
+	"""
+	rejectedChatMessage(id: ID!): RejectedChatMessage
+
+	"""
+	Get a list of valid reasons for a content type.
+	"""
+	reportReasons(content: ReportContentType!): [ReportReason!]
+
+	"""
+	Get a list of valid country and ToS reasons for a content types.
+	"""
+	reportToSAndCountryReasons(content: ReportContentType!): ReportToSAndCountryReasons
+
+	"""
+	The moderation logs shown on a viewer card for the target user in the given channel.
+	"""
+	viewerCardModLogs(channelID: ID!, targetID: ID!): ViewerCardModLogs
+}
+
+extend type Mutation {
+	"""
+	acknowledgeUnbanRequest allows a user to acknowledge their unban request has been approved, and can now
+	rejoin a channel's chat after being unbanned.
+	"""
+	acknowledgeUnbanRequest(input: AcknowledgeUnbanRequestInput!): AcknowledgeUnbanRequestPayload
+
+	"""
+	Adds a blocked term to a channel.
+	"""
+	addChannelBlockedTerm(input: AddChannelBlockedTermInput!): AddChannelBlockedTermPayload
+
+	"""
+	Adds a permitted term to a channel.
+	"""
+	addChannelPermittedTerm(input: AddChannelPermittedTermInput!): AddChannelPermittedTermPayload
+
+	"""
+	Allows a message rejected on a channel chat.
+	"""
+	allowRejectedChatMessage(input: AllowRejectedChatMessageInput!): AllowRejectedChatMessagePayload
+
+	"""
+	Allows a cheer rejected on a channel chat.
+	"""
+	allowRejectedCheer(input: AllowRejectedCheerInput!): AllowRejectedCheerPayload
+		@deprecated(reason: "logic handled by allowRejectedChatMessage")
+
+	"""
+	Approve a request to be unbanned from a channel-banned user.
+	"""
+	approveUnbanRequest(input: ApproveUnbanRequestInput!): ApproveUnbanRequestPayload
+
+	"""
+	Bans a user from chat room permanently or for an specified period of time.
+	"""
+	banUserFromChatRoom(input: BanUserFromChatRoomInput!): BanUserFromChatRoomPayload
+
+	"""
+	banVideoCommenter bans a user from commenting on a video.
+	"""
+	banVideoCommenter(input: BanVideoCommenterInput!): BanVideoCommenterPayload
+
+	"""
+	Approve a list of unban requests on a channel.
+	"""
+	bulkApproveUnbanRequest(input: BulkApproveUnbanRequestInput!): BulkApproveUnbanRequestPayload
+
+	"""
+	Deny a list of unban requests on a channel.
+	"""
+	bulkDenyUnbanRequest(input: BulkDenyUnbanRequestInput!): BulkDenyUnbanRequestPayload
+
+	"""
+	cancelUnbanRequest allows the user to cancel their provided unban request.
+	"""
+	cancelUnbanRequest(input: CancelUnbanRequestInput!): CancelUnbanRequestPayload
+
+	"""
+	createModeratorComment creates and returns a comment on the target user in the given channel.
+	Requester must be a moderator or higher in the channel.
+	"""
+	createModeratorComment(input: CreateModeratorCommentInput!): CreateModeratorCommentPayload
+
+	"""
+	createUnbanRequest allows a channel-banned user to submit a request to channel moderators to be unbanned.
+	"""
+	createUnbanRequest(input: CreateUnbanRequestInput!): CreateUnbanRequestPayload
+
+	"""
+	createVideoAppeal creates an appeal for the tracks that have been flagged for copyrighted music in the video.
+	"""
+	createVideoAppeal(input: CreateVideoAppealInput!): CreateVideoAppealPayload
+
+	"""
+	Deletes a blocked term from a channel.
+	"""
+	deleteChannelBlockedTerm(input: DeleteChannelBlockedTermInput!): DeleteChannelBlockedTermPayload
+
+	"""
+	Deletes a permitted term from a channel.
+	"""
+	deleteChannelPermittedTerm(
+		input: DeleteChannelPermittedTermInput!
+	): DeleteChannelPermittedTermPayload
+
+	"""
+	deleteModeratorComment deletes a moderator comment with the given ID.
+	The comment must have been created on the requester's channel.
+	"""
+	deleteModeratorComment(input: DeleteModeratorCommentInput!): DeleteModeratorCommentPayload
+
+	"""
+	Denies a message rejected on a channel chat.
+	"""
+	denyRejectedChatMessage(input: DenyRejectedChatMessageInput!): DenyRejectedChatMessagePayload
+
+	"""
+	Denies a cheer rejected on a channel chat.
+	"""
+	denyRejectedCheer(input: DenyRejectedCheerInput!): DenyRejectedCheerPayload
+		@deprecated(reason: "logic handled by denyRejectedChatMessage")
+
+	"""
+	Deny an unban request from a channel-banned user.
+	"""
+	denyUnbanRequest(input: DenyUnbanRequestInput!): DenyUnbanRequestPayload
+
+	"""
+	Make a user a moderator for a channel.
+	"""
+	modUser(input: ModUserInput!): ModUserPayload
+
+	"""
+	reportContent allows a user to report content on the site as infringing of our terms of service.
+	"""
+	reportContent(input: ReportContentInput!): ReportContentPayload
+
+	"""
+	Reports a user for bad behavior in a whisper thread.
+	"""
+	reportWhisper(input: ReportWhisperInput!): ReportWhisperPayload
+
+	"""
+	Reports a whisper thread as spam.
+	"""
+	reportWhisperThread(input: ReportWhisperThreadInput!): ReportWhisperThreadPayload
+		@deprecated(reason: "Use reportWhisper")
+
+	setChannelShieldModeStatus(
+		input: SetChannelShieldModeStatusInput!
+	): SetChannelShieldModeStatusPayload
+
+	"""
+	Set a user's Deleted Message Display Chat UI setting.
+	"""
+	setDeletedMessageDisplaySetting(
+		input: SetDeletedMessageDisplaySettingInput!
+	): SetDeletedMessageDisplaySettingPayload
+
+	"""
+	Set access permission to the channel's moderator logs for a given role.
+	"""
+	setModLogsAccess(input: SetModLogsAccessInput!): SetModLogsAccessPayload
+
+	"""
+	Set a user's mod view page tutorial seen state & time.
+	"""
+	setModViewSettings(input: SetModViewSettingsInput!): SetModViewSettingsPayload
+
+	"""
+	setUnbanRequestsSettings allows a user to set their channel's unban requests settings.
+	"""
+	setUnbanRequestsSettings(input: SetUnbanRequestsSettingsInput!): SetUnbanRequestsSettingsPayload
+
+	"""
+	Removes a ban imposed on a user for a specified chat room.
+	"""
+	unbanUserFromChatRoom(input: UnbanUserFromChatRoomInput!): UnbanUserFromChatRoomPayload
+
+	"""
+	Remove moderator status from a user in a channel.
+	"""
+	unmodUser(input: UnmodUserInput!): UnmodUserPayload
+
+	"""
+	Set individual automod categories (i.e. set identity to level 3 but profanity to 0).
+	"""
+	updateAutoModLevels(input: UpdateAutoModLevelsInput!): UpdateAutoModLevelsPayload
+
+	"""
+	Set individual automod categories (i.e. set identity to level 3 but profanity
+	to 0) - based on Sift categories, to be deprecated.
+	"""
+	updateAutoModProperties(input: UpdateAutoModPropertiesInput!): UpdateAutoModPropertiesPayload
+
+	warnUserInChatRoom(input: WarnUserInChatRoomInput!): WarnUserInChatRoomPayload
+}

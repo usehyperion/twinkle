@@ -1,0 +1,9 @@
+"""
+Details of the effect.
+"""
+union ChallengeEffectDetails = ChallengeUseBitsEffectDetails
+
+"""
+Details of the effect settings.
+"""
+union ChallengeEffectSettingsDetails = ChallengeUseBitsEffectSettingsDetails

@@ -1,0 +1,1005 @@
+"""
+Possible errors from this mutation.
+"""
+enum AcceptSquadStreamInvitationErrorCode {
+	"""
+	Invitation to be accepted does not exist.
+	"""
+	INVITATION_NOT_FOUND
+
+	"""
+	Squad associated with the invitation does not exist.
+	"""
+	SQUAD_NOT_FOUND
+
+	"""
+	User does not have permissions to accept invitation.
+	"""
+	UNAUTHORIZED
+
+	"""
+	Invitation not in pending state cannot be accepted.
+	"""
+	INVITATION_CANNOT_BE_ACCEPTED
+
+	"""
+	The recipient does not have access to squad streams.
+	"""
+	USER_CANNOT_ACCESS_SQUADS
+}
+
+"""
+AddStreamAuthorizedUserErrorCode is the client error type that occurred during the AddStreamAuthorizedUser mutation.
+"""
+enum AddStreamAuthorizedUserErrorCode {
+	"""
+	Unable to assign the Targeted user to stream on behalf of the broadcaster.
+	"""
+	TARGET_USER_UNRETURNABLE
+
+	"""
+	The broadcaster is not found.
+	"""
+	CHANNEL_NOT_FOUND
+
+	"""
+	Maximum limit for adding authorized user is reached.
+	"""
+	MAX_ACCOUNT_LIMIT
+
+	"""
+	Permission denied to add an authorized user.
+	"""
+	PERMISSION_DENIED
+
+	"""
+	Invalid argument to add an authorized user.
+	"""
+	INVALID_ARGUMENT
+}
+
+"""
+AVC profiles for streams.
+"""
+enum AVCProfile {
+	"""
+	Low level.
+	"""
+	BASELINE
+
+	"""
+	Regular level.
+	"""
+	MAIN
+
+	"""
+	High level.
+	"""
+	HIGH
+}
+
+"""
+BroadcastFormat is type of ingest live sessions.
+"""
+enum BroadcastFormat {
+	"""
+	Default live stream. Primary session for the backup session will be shown as live.
+	"""
+	LIVE
+
+	"""
+	Stream with intentional delays requested by the broadcaster.
+	"""
+	DELAY
+
+	"""
+	Primary session which backup session was stitched back to.
+	"""
+	BACKUP_000
+
+	"""
+	First backup session.
+	"""
+	BACKUP_001
+
+	"""
+	Second backup session.
+	"""
+	BACKUP_002
+
+	"""
+	Third backup session.
+	"""
+	BACKUP_003
+}
+
+"""
+Describes from which source the video originated.
+NOTE: Should have been named VideoBroadcastType.
+"""
+enum BroadcastType {
+	"""
+	If the video is of a past broadcast, it's an ARCHIVE.
+	"""
+	ARCHIVE
+
+	"""
+	When the video is a subsection of a past broadcast, it's a HIGHLIGHT.
+	"""
+	HIGHLIGHT
+
+	"""
+	(Legacy) When the video is directly uploaded to Twitch via the upload tool, it's an UPLOAD.
+	"""
+	UPLOAD
+
+	"""
+	When the video is directly uploaded to Twitch via the video manager, it's an PREMIERE_UPLOAD.
+	"""
+	PREMIERE_UPLOAD
+
+	"""
+	When a video has been premiered on Twitch and is saved, it's a PAST_PREMIERE.
+	"""
+	PAST_PREMIERE
+}
+
+"""
+ChanletSort indicates the desired order of chanlets in the list returned by LoadChanletsByUserID.
+"""
+enum ChanletSort {
+	"""
+	ChanletSortNone indicates that the order of chanlets returned is insignificant
+	to the client and is allowed to be arbitrary.
+	"""
+	NONE
+
+	"""
+	ChanletSortViewerCount indicates chanlets should return sorted by viewer counts, descending.
+	"""
+	VIEWER_COUNT
+}
+
+"""
+Represents the status of a cloud broadcast.
+"""
+enum CloudBroadcastState {
+	"""
+	Broadcast is offline and needs to be started.
+	"""
+	OFFLINE
+
+	"""
+	Broadcast is pending and currently starting.
+	"""
+	PENDING
+
+	"""
+	Broadcast is online and ready.
+	"""
+	ONLINE
+
+	"""
+	The broadcast status is unknown.
+	"""
+	UNKNOWN
+}
+
+"""
+Error codes for issues that may occur when trying to create a
+new Mosaic layout.
+"""
+enum CreateDashboardViewMosaicLayoutErrorCode {
+	"""
+	An unhandled error.
+	"""
+	UNKNOWN
+
+	"""
+	User has reached a limit of layouts they can store.
+	"""
+	CUSTOM_LIMIT_EXCEEDED
+
+	"""
+	The name argument is required.
+	"""
+	INVALID_ARGUMENT_NAME
+
+	"""
+	The userID argument is required.
+	"""
+	INVALID_ARGUMENT_USERID
+
+	"""
+	The provided type argument is invalid.
+	"""
+	INVALID_ARGUMENT_TYPE
+
+	"""
+	The layout argument is required.
+	"""
+	INVALID_ARGUMENT_LAYOUT
+
+	"""
+	The version argument is required.
+	"""
+	INVALID_ARGUMENT_VERSION
+
+	"""
+	The channelID argument is required.
+	"""
+	INVALID_ARGUMENT_CHANNELID
+
+	"""
+	One or more unspecified aguments are invalid. These are not
+	user-actionable, but might indicate a logic error.
+	"""
+	INVALID_ARGUMENT
+}
+
+"""
+CreateSquadStreamInvitationErrorCode are the possible errors that this mutation returns.
+"""
+enum CreateSquadStreamInvitationErrorCode {
+	"""
+	The squad is already full.
+	"""
+	SQUAD_FULL
+
+	"""
+	The recipient does not have access to squad streams.
+	"""
+	USER_CANNOT_ACCESS_SQUADS
+
+	"""
+	The recipient is already in the squad.
+	"""
+	USER_ALREADY_IN_SQUAD
+
+	"""
+	The recipient is already invited to the squad.
+	"""
+	INVITATION_ALREADY_EXISTS
+
+	"""
+	The sender does not have permission to invite the recipient.
+	"""
+	INVITATION_BLOCKED
+
+	"""
+	The invitation is not valid (e.g. the user is inviting themselves).
+	"""
+	INVITATION_INVALID
+
+	"""
+	The user is not authorized to invite members to the squad.
+	"""
+	UNAUTHORIZED
+}
+
+"""
+Possible errors that this mutation returns.
+"""
+enum DeleteSquadStreamInvitationErrorCode {
+	"""
+	Invitation to be deleted does not exist.
+	"""
+	INVITATION_NOT_FOUND
+
+	"""
+	Squad associated with the invitation does not exist.
+	"""
+	SQUAD_NOT_FOUND
+
+	"""
+	User does not have permissions to delete invitation.
+	"""
+	UNAUTHORIZED
+
+	"""
+	Invitation not in pending or rejected state cannot be deleted.
+	"""
+	INVITATION_CANNOT_BE_DELETED
+}
+
+"""
+DeleteStreamAuthorizedUserErrorCode is the client error type that occurred during the DeleteStreamAuthorizedUser mutation.
+"""
+enum DeleteStreamAuthorizedUserErrorCode {
+	"""
+	Unable to assign the Targeted user to stream on behalf of the broadcaster.
+	"""
+	TARGET_USER_UNRETURNABLE
+
+	"""
+	The broadcaster is not found.
+	"""
+	CHANNEL_NOT_FOUND
+
+	"""
+	Maximum limit for adding authorized user is reached.
+	"""
+	MAX_ACCOUNT_LIMIT
+
+	"""
+	Permission denied to add an authorized user.
+	"""
+	PERMISSION_DENIED
+
+	"""
+	Invalid argument to add an authorized user.
+	"""
+	INVALID_ARGUMENT
+}
+
+"""
+Reason of why the stream is unstable.
+"""
+enum IngestStreamHealthReason {
+	"""
+	Reason not set.
+	"""
+	UNKNOWN
+
+	"""
+	Stream is behaving normally.
+	"""
+	ALL_GOOD
+
+	"""
+	Broadcaster's encoder is sending an incompatible audio codec.
+	"""
+	INCOMP_AUDIO_CODEC
+
+	"""
+	Broadcaster's encoder is sending an incompatible video codec.
+	"""
+	INCOMP_VIDEO_CODEC
+
+	"""
+	Broadcaster's encoder is using a deprecated MP3 audio codec.
+	"""
+	INCOMP_MP3_DEPRECATED
+
+	"""
+	The stream is unstable due to high bitrate of the stream.
+	"""
+	HIGH_BITRATE
+
+	"""
+	Some frames are being dropped by the broadcaster's encoder.
+	"""
+	DROPPED_FRAMES
+
+	"""
+	Ingest server expects video segments in sequence, but the server did not receive them from the client.
+	"""
+	STARVATION
+
+	"""
+	The interval between each key frame is too high.
+	"""
+	HIGH_KEY_FRAME_INTERVAL
+}
+
+"""
+Health of the stream to inform the broadcaster.
+"""
+enum IngestStreamHealthStatus {
+	"""
+	A misspelling of UNKNOWN.
+	"""
+	UNKNWON @deprecated(reason: "Use UNKNOWN instead")
+
+	"""
+	The stream is ingested okay.
+	"""
+	OK
+
+	"""
+	The stream is at warning level.
+	"""
+	WARN
+
+	"""
+	The stream is unstable.
+	"""
+	UNSTABLE
+
+	"""
+	Health Status not set.
+	"""
+	UNKNOWN
+}
+
+"""
+An enumeration of broadcaster languages.
+"""
+enum Language {
+	"""
+	Arabic.
+	"""
+	AR
+
+	"""
+	American Sign Language.
+	"""
+	ASL
+
+	"""
+	Bulgarian.
+	"""
+	BG
+
+	"""
+	Catalan.
+	"""
+	CA
+
+	"""
+	Czech.
+	"""
+	CS
+
+	"""
+	Danish.
+	"""
+	DA
+
+	"""
+	German.
+	"""
+	DE
+
+	"""
+	Greek.
+	"""
+	EL
+
+	"""
+	English.
+	"""
+	EN
+
+	"""
+	Spanish.
+	"""
+	ES
+
+	"""
+	Finnish.
+	"""
+	FI
+
+	"""
+	French.
+	"""
+	FR
+
+	"""
+	Hindi.
+	"""
+	HI
+
+	"""
+	Hungarian.
+	"""
+	HU
+
+	"""
+	Indonesian.
+	"""
+	ID
+
+	"""
+	Italian.
+	"""
+	IT
+
+	"""
+	Japanese.
+	"""
+	JA
+
+	"""
+	Korean.
+	"""
+	KO
+
+	"""
+	Malay.
+	"""
+	MS
+
+	"""
+	Dutch.
+	"""
+	NL
+
+	"""
+	Norwegian.
+	"""
+	NO
+
+	"""
+	Other.
+	"""
+	OTHER
+
+	"""
+	Polish.
+	"""
+	PL
+
+	"""
+	Portuguese.
+	"""
+	PT
+
+	"""
+	Romanian.
+	"""
+	RO
+
+	"""
+	Russian.
+	"""
+	RU
+
+	"""
+	Slovak.
+	"""
+	SK
+
+	"""
+	Swedish.
+	"""
+	SV
+
+	"""
+	Thai.
+	"""
+	TH
+
+	"""
+	Tagalog.
+	"""
+	TL
+
+	"""
+	Turkish.
+	"""
+	TR
+
+	"""
+	Ukrainian.
+	"""
+	UK
+
+	"""
+	Vietnamese.
+	"""
+	VI
+
+	"""
+	Chinese.
+	"""
+	ZH
+
+	"""
+	Chinese (Hong Kong).
+	"""
+	ZH_HK
+}
+
+"""
+LeaveSquadStreamErrorCode are the possible errors that this mutation returns.
+"""
+enum LeaveSquadStreamErrorCode {
+	"""
+	The user is not in the squad specified.
+	"""
+	USER_NOT_IN_SQUAD
+
+	"""
+	The operation is unauthorized.
+	"""
+	UNAUTHORIZED
+}
+
+"""
+Stream platform type.
+"""
+enum PlatformType {
+	all
+	ps4
+	xbox
+}
+
+"""
+Possible errors from this mutation.
+"""
+enum RejectSquadStreamInvitationErrorCode {
+	"""
+	Invitation to be rejected does not exist.
+	"""
+	INVITATION_NOT_FOUND
+
+	"""
+	Squad associated with the invitation does not exist.
+	"""
+	SQUAD_NOT_FOUND
+
+	"""
+	User does not have permissions to reject invitation.
+	"""
+	UNAUTHORIZED
+
+	"""
+	Invitation not in pending state cannot be rejected.
+	"""
+	INVITATION_CANNOT_BE_REJECTED
+}
+
+"""
+RejectSquadStreamOutOfNetworkInvitationsErrorCode are the possible errors that this mutation returns.
+"""
+enum RejectSquadStreamOutOfNetworkInvitationsErrorCode {
+	"""
+	The user is not authorized to reject invitations on behalf of the recipient.
+	"""
+	UNAUTHORIZED
+}
+
+"""
+RemoveSquadStreamMemberErrorCode are the possible errors that this mutation returns.
+"""
+enum RemoveSquadStreamMemberErrorCode {
+	"""
+	The user is not authorized to remove members from the squad.
+	"""
+	UNAUTHORIZED
+
+	"""
+	The user to be removed is not in the squad specified.
+	"""
+	USER_NOT_IN_SQUAD
+}
+
+"""
+Determines who can send the user invitations to join a squad stream.
+"""
+enum SquadStreamIncomingInvitePolicy {
+	"""
+	This user should never receive invitations.
+	"""
+	NONE
+
+	"""
+	This user can receive invitations from friends, teammates and followed channels.
+	"""
+	NETWORK
+
+	"""
+	This user can receive invitations from anyone.
+	"""
+	ALL
+}
+
+"""
+Describes the network type of a squad stream invitation.
+"""
+enum SquadStreamInvitationNetworkType {
+	"""
+	The invitation is from within the recipient's network (friends, teammates and followed channels).
+	"""
+	IN_NETWORK
+
+	"""
+	The invitation is from outside of the recipient's network.
+	"""
+	OUT_OF_NETWORK
+}
+
+"""
+Describes the reason a squad stream invitation was rejected.
+"""
+enum SquadStreamInvitationRejectedReason {
+	"""
+	The recipient rejected the invitation.
+	"""
+	RECIPIENT_REJECTED
+
+	"""
+	The recipient cannot access the squad stream product (e.g. due to missing transcode, partner-only launch).
+	"""
+	RECIPIENT_CANNOT_ACCESS_SQUAD_STREAM
+
+	"""
+	The recipient does not allow the sender of the invitation to invite them (e.g. due to their squad stream settings).
+	"""
+	RECIPIENT_CANNOT_BE_INVITED
+}
+
+"""
+Describes the current state of a squad stream invitation.
+"""
+enum SquadStreamInvitationStatus {
+	"""
+	The recipient has accepted the invitation.
+	"""
+	ACCEPTED
+
+	"""
+	A squad stream owner has deleted the invitation.
+	"""
+	DELETED
+
+	"""
+	The invitation has been sent to the recipient and the sender is waiting for a response.
+	"""
+	PENDING
+
+	"""
+	The recipient has rejected the invitation.
+	"""
+	REJECTED
+
+	"""
+	The invitation has an unknown status.
+	"""
+	UNKNOWN
+}
+
+"""
+Describes the status of a squad stream.
+"""
+enum SquadStreamStatus {
+	"""
+	The squad stream is live and is being broadcast to viewers.
+	"""
+	LIVE
+
+	"""
+	The squad stream is being set up, and should not be shown to viewers.
+	"""
+	PENDING
+
+	"""
+	The squad stream has ended.
+	"""
+	ENDED
+
+	"""
+	The squad stream has an unknown status.
+	"""
+	UNKNOWN
+}
+
+"""
+Errors returned by attempting to start a cloud broadcast.
+"""
+enum StartCloudBroadcastErrorCause {
+	"""
+	No subscription was found for the given channel and provider.
+	"""
+	NO_SUBSCRIPTION
+
+	"""
+	An unknown error occurred, use message for more information.
+	"""
+	UNKNOWN
+}
+
+"""
+Errors returned by attempting to stop a cloud broadcast.
+"""
+enum StopCloudBroadcastErrorCause {
+	"""
+	No broadcast was found for the given channel and provider.
+	Either because the broadcast is stopped or because the provider did not know about the user.
+	"""
+	BROADCAST_NOT_FOUND
+
+	"""
+	An unknown error message occurred, see message for more information.
+	"""
+	UNKNOWN
+}
+
+"""
+Type of restricted stream. Currently used as inputs for user.followedLiveUsers, StreamOptions, and GameStreamOptions.
+"""
+enum StreamRestrictionType {
+	"""
+	Represents streams that are restricted by OWL all-access pass.
+	"""
+	OWL_ALL_ACCESS_PASS
+
+	"""
+	Represents streams that are restricted to sub-only.
+	"""
+	SUB_ONLY_LIVE
+}
+
+"""
+Possible ways of sorting collections of live streams.
+"""
+enum StreamSort {
+	"""
+	Sort streams by number of concurrent viewers, descending (most viewers first).
+	This is the default if StreamSort is not set or is a deprecated field.
+	"""
+	VIEWER_COUNT
+
+	"""
+	Sort streams by number of concurrent viewers, ascending (least viewers first).
+	"""
+	VIEWER_COUNT_ASC
+
+	"""
+	Sort by stream creation time, most recently started streams first.
+	"""
+	RECENT
+
+	"""
+	Sort by relevance to the current user.
+	"""
+	RELEVANCE
+
+	"""
+	Sort streams for the game "Counter-Strike: Global Offensive" by skill, descending (highest skill first).
+	Other streams are included last, sorted at random.
+	Deprecated: this sort option no longer exists.
+	"""
+	CSGO_SKILL
+
+	"""
+	Sort streams for the game "League of Legends" by summoner rank, descending (highest rank first).
+	Other streams are included last, sorted at random.
+	Deprecated: this sort option no longer exists.
+	"""
+	LOL_SUMMONER_RANK
+}
+
+"""
+Possible error codes returned from updating broadcast settings.
+"""
+enum UpdateBroadcastSettingsErrorCode {
+	"""
+	User is not authorized to update broadcast settings for this channel.
+	"""
+	AUTH_FAILURE
+
+	"""
+	Too many attempts to update broadcast settings.
+	"""
+	REQUESTS_THROTTLED
+
+	"""
+	Language is invalid.
+	"""
+	LANGUAGE_NOT_VALID
+
+	"""
+	Streaming status is too long.
+	"""
+	STATUS_TOO_LONG
+
+	"""
+	Streaming status uses banned words.
+	"""
+	STATUS_USES_BANNED_WORDS
+
+	"""
+	Game name is too long.
+	"""
+	GAME_NAME_TOO_LONG
+
+	"""
+	Unrecognized error returned from the backend service.
+	"""
+	UNKNOWN_ERROR
+}
+
+"""
+Error codes for issues that may occur when trying to update an
+existing Mosaic layout.
+"""
+enum UpdateDashboardViewMosaicLayoutErrorCode {
+	"""
+	An unhandled error.
+	"""
+	UNKNOWN
+
+	"""
+	A layout matching the provided ID was not found.
+	"""
+	NOT_FOUND
+
+	"""
+	The name argument is invalid.
+	"""
+	INVALID_ARGUMENT_NAME
+
+	"""
+	The layout argument is invalid.
+	"""
+	INVALID_ARGUMENT_LAYOUT
+
+	"""
+	The version argument is invalid.
+	"""
+	INVALID_ARGUMENT_VERSION
+
+	"""
+	The layoutID argument is required.
+	"""
+	INVALID_ARGUMENT_LAYOUTID
+
+	"""
+	The userID argument is required.
+	"""
+	INVALID_ARGUMENT_USERID
+
+	"""
+	One or more unspecified aguments are invalid. These are not
+	user-actionable, but might indicate a logic error.
+	"""
+	INVALID_ARGUMENT
+}
+
+"""
+Validation error status codes.
+"""
+enum UpdateLiveUpNotificationValidationErrorCode {
+	"""
+	The notification text sent did not pass auto mod.
+	"""
+	FAILED_AUTOMOD
+
+	"""
+	The notification text sent is too long.
+	"""
+	TOO_LONG
+
+	"""
+	The target user is not found.
+	"""
+	USER_NOT_FOUND
+}
+
+"""
+UpdateSquadInvitePolicyErrorCode are the possible errors that this mutation returns.
+"""
+enum UpdateSquadInvitePolicyErrorCode {
+	"""
+	The caller is not authorized to update the user's squad invite policy.
+	"""
+	UNAUTHORIZED
+}
+
+"""
+UpdateSquadStreamErrorCode are the possible errors that this mutation returns.
+"""
+enum UpdateSquadStreamErrorCode {
+	"""
+	The squad is not found.
+	"""
+	SQUAD_NOT_FOUND
+
+	"""
+	The squad cannot be updated (e.g. squad is not in pending status).
+	"""
+	SQUAD_CANNOT_BE_UPDATED
+
+	"""
+	The squad has too few members to be updated to live.
+	"""
+	SQUAD_TOO_FEW_MEMBERS
+
+	"""
+	The user is not authorized to update the squad.
+	"""
+	UNAUTHORIZED
+}

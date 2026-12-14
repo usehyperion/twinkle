@@ -1,0 +1,9 @@
+"""
+A CompetitionParticipant is either a CompetitionPlayer who is playing solo or a CompetitionTeam who plays as a team.
+"""
+union CompetitionParticipant = CompetitionPlayer | CompetitionTeam
+
+"""
+The details of different formats. Currently there is only 1 detail type.
+"""
+union FormatTypeDetails = LeaderboardDetails

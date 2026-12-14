@@ -1,0 +1,117 @@
+extend type Query {
+	"""
+	Get the context that corresponds to an upcoming ad request made client side.
+	"""
+	adContext(context: AdRequestContext!): AdContext
+
+	"""
+	Get a single AdCreative.
+	"""
+	adCreative(adSystem: String!, creativeID: ID!): AdCreative
+}
+
+extend type Mutation {
+	"""
+	Allocates product keys that a broadcaster may need to complete the bounty.
+	"""
+	allocateKeysForBounty(input: AllocateKeysForBountyInput!): AllocateKeysForBountyPayload
+
+	"""
+	Cancel all active boosts on a channel.
+	"""
+	cancelActiveBoostOrders(input: CancelActiveBoostOrdersInput!): CancelActiveBoostOrdersPayload
+
+	"""
+	cancelBounty allows a user to cancel a claimed bounty.
+	If the user has not met the requirements to cancel the bounty, an error will be returned.
+	"""
+	cancelBounty(input: CancelBountyInput!): CancelBountyPayload
+
+	"""
+	claimBounty allows a user to claim a bounty from a campaign (e.g. Stream a Game Campaign).
+	If the user has not met the requirements to claim it, an error will be returned.
+	"""
+	claimBounty(input: ClaimBountyInput!): ClaimBountyPayload
+
+	"""
+	connectAdIdentity creates an Amazon ad identity for the authenticated user.
+	"""
+	connectAdIdentity(input: ConnectAdIdentityInput!): ConnectAdIdentityPayload
+
+	"""
+	createBountyCampaign creates a campaign for Bounty Board.
+	"""
+	createBountyCampaign(input: CreateBountyCampaignInput!): CreateBountyCampaignPayload
+
+	"""
+	createBountyCampaignUploadConfig creates a upload configuration for assets for bounty campaigns.
+	"""
+	createBountyCampaignUploadConfig(
+		input: CreateBountyCampaignUploadConfigInput!
+	): CreateBountyCampaignUploadConfigPayload
+
+	"""
+	createRewardedVideoToken creates a token used to initialize the truex client application.
+	"""
+	createRewardedVideoToken(input: CreateRewardedVideoTokenInput!): CreateRewardedVideoTokenPayload
+
+	"""
+	Record an ad event.
+	"""
+	recordAdEvent(input: RecordAdEventInput!): RecordAdEventPayload
+
+	"""
+	redeemTrueXAd processes the result of watching an ad to earn bits.
+	This action can only be taken if an OAuth token is supplied with the request.
+	"""
+	redeemTrueXAd(input: RedeemTrueXAdInput!): RedeemTrueXAdPayload
+
+	"""
+	Runs multiplayer ads on a channel.
+	"""
+	runMultiplayerAds(input: RunMultiplayerAdsInput!): RunMultiplayerAdsPayload
+
+	"""
+	Set values for length and period of ads for channel ads management.
+	"""
+	setAutoAdDensity(input: SetAutoAdDensityInput!): SetAutoAdDensityPayload
+
+	"""
+	Start a new ad break.
+	"""
+	startAd(input: StartAdInput!): StartAdPayload
+
+	"""
+	startBounty allows a user to start a bounty for tracking (e.g. track the
+	viewers CCU for meeting the bounty's requirements).
+	If the user has not provided a title or met the other requirements to start the bounty, it will return an error.
+	"""
+	startBounty(input: StartBountyInput!): StartBountyPayload
+
+	"""
+	stopBounty allows a user to stop tracking progress for a bounty.
+	"""
+	stopBounty(input: StopBountyInput!): StopBountyPayload
+
+	"""
+	Updates a user's ad settings for their channel.
+	"""
+	updateAdProperties(input: UpdateAdPropertiesInput!): UpdateAdPropertiesPayload
+
+	"""
+	Updates boost settings.
+	"""
+	updateBoostSettings(input: UpdateBoostSettingsInput!): UpdateBoostSettingsPayload
+
+	"""
+	verifyRewardedVideoEligibilityCaptcha verifies a users captcha with the rewarded video system.
+	"""
+	verifyRewardedVideoEligibilityCaptcha(
+		input: VerifyRewardedVideoEligibilityCaptchaInput!
+	): VerifyRewardedVideoEligibilityCaptchaPayload
+
+	"""
+	Casts a vote for a specific choice in an ad poll.
+	"""
+	voteInAdPoll(input: VoteInAdPollInput!): VoteInAdPollPayload
+}

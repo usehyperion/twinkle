@@ -1,0 +1,152 @@
+"""
+AcceptProgramAgreementInput is the input required when accepting a program agreement.
+"""
+input AcceptProgramAgreementInput {
+	"""
+	TargetUserID is the ID of the user whose program agreement will be accepted.
+	"""
+	targetUserID: ID!
+
+	"""
+	Agreement type being accepted for payout onboarding.
+	"""
+	type: PayoutOnboardingCategory!
+
+	"""
+	Version of agreement (e.g. "v1").
+	"""
+	version: String!
+}
+
+"""
+CancelPayoutOnboardingWorkflowInput returns the required input when starting a new workflow for payout onboarding.
+"""
+input CancelPayoutOnboardingWorkflowInput {
+	"""
+	TargetUserID is the ID of the user whose workflow will be started.
+	"""
+	targetUserID: ID!
+}
+
+"""
+CreatePartnershipApplication accepts a userID and other parameters to create the partnership application of a given user.
+The required input for a createPartnershipApplicationInput mutation.
+"""
+input CreatePartnershipApplicationInput {
+	"""
+	Broadcast category (selected by the applicant).
+	eg: gaming, creative.
+	"""
+	category: String!
+
+	"""
+	Country from where the applicant belongs (selected by the applicant).
+	eg: US, NZ, UK.
+	"""
+	country: String!
+
+	"""
+	Description why the applicant wants to be a partner.
+	"""
+	description: String!
+
+	"""
+	First and last name of the applicant.
+	"""
+	fullName: String!
+
+	"""
+	Broadcast language (selected by the applicant).
+	"""
+	language: String!
+}
+
+"""
+RegisterPayoutInformationInput is the input required to register a user's payout information during payout onboarding.
+"""
+input RegisterPayoutInformationInput {
+	"""
+	Birthdate submitted by the user while registering into a payout program.
+	"""
+	birthdate: Time!
+
+	"""
+	City submitted by the user while registering into a payout program.
+	"""
+	city: String!
+
+	"""
+	Company Name submitted by the user while registering into a payout program.
+	"""
+	companyName: String
+
+	"""
+	Country Code (ISO-3166) submitted by the user while registering into a payout program.
+	"""
+	countryCode: String!
+
+	"""
+	Email submitted by the user while registering into a payout program.
+	"""
+	email: String!
+
+	"""
+	First Name submitted by the user while registering into a payout program.
+	"""
+	firstName: String!
+
+	"""
+	Last Name submitted by the user while registering into a payout program.
+	"""
+	lastName: String!
+
+	"""
+	Middle Name submitted by the user while registering into a payout program.
+	"""
+	middleName: String
+
+	"""
+	Parent Email submitted by the under age user while registering into a payout program.
+	"""
+	parentEmail: String
+
+	"""
+	Parent Name submitted by the under age user while registering into a payout program.
+	"""
+	parentName: String
+
+	"""
+	Postal submitted by the user while registering into a payout program.
+	"""
+	postal: String
+
+	"""
+	State Code submitted by the user while registering into a payout program.
+	"""
+	stateCode: String
+
+	"""
+	Primary Address submitted by the user while registering into a payout program.
+	"""
+	streetAddress: String!
+
+	"""
+	Secondary Address submitted by the user while registering into a payout program.
+	"""
+	streetAddress2: String
+
+	"""
+	TargetUserID is the ID of the user whose payout information will be registered.
+	"""
+	targetUserID: ID!
+}
+
+"""
+StartPayoutOnboardingWorkflowInput returns the required input when starting a new workflow for payout onboarding.
+"""
+input StartPayoutOnboardingWorkflowInput {
+	"""
+	TargetUserID is the ID of the user whose workflow will be started.
+	"""
+	targetUserID: ID!
+}

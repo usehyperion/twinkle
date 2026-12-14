@@ -1,0 +1,370 @@
+"""
+Client error code.
+"""
+enum AcceptOrganizationInviteErrorCode {
+	"""
+	Internal error.
+	"""
+	INTERNAL_ERROR
+
+	"""
+	Invalid Argument.
+	"""
+	INVALID_ARGUMENT
+
+	"""
+	Invitation not found.
+	"""
+	NOT_FOUND
+
+	"""
+	The requesting user does not permission to accept invite.
+	"""
+	PERMISSION_DENIED
+
+	"""
+	The user doesn't meet the requirements to have this role. For example, when trying to assign the
+	"BILLING_MANAGER" role, but the user doesn't have 2FA enabled or completed Extension Monetization Onboarding.
+	"""
+	MEMBER_INELIGIBLE
+
+	"""
+	Organization Member already exists.
+	"""
+	ALREADY_EXISTS
+
+	"""
+	User is exceeds the the limit of organization they can be a member for.
+	"""
+	EXCEEDS_MEMBERSHIP_LIMIT
+}
+
+"""
+Client error code.
+"""
+enum CreateGameApplicationErrorCode {
+	"""
+	The game has already been owned by another company.
+	"""
+	GAME_HAS_ALREADY_BEEN_OWNED
+
+	"""
+	Sumbitting user does not have authorization to create a game application for the organization.
+	"""
+	PERMISSION_DENIED
+
+	"""
+	Internal error.
+	"""
+	INTERNAL_ERROR
+}
+
+"""
+Client error code.
+"""
+enum CreateOrganizationApplicationErrorCode {
+	"""
+	Internal error.
+	"""
+	INTERNAL_ERROR
+
+	"""
+	Invalid Argument.
+	"""
+	INVALID_ARGUMENT
+}
+
+"""
+CreateOrganizationInviteErrorCode defines a client error that occurred while creating an organization Invite.
+"""
+enum CreateOrganizationInviteErrorCode {
+	"""
+	Internal error.
+	"""
+	INTERNAL_ERROR
+
+	"""
+	Invalid Argument.
+	"""
+	INVALID_ARGUMENT
+
+	"""
+	Organization Invite already exists.
+	"""
+	ALREADY_EXISTS
+
+	"""
+	User does not have permission to perform action.
+	"""
+	PERMISSION_DENIED
+
+	"""
+	The user does not exist.
+	"""
+	USER_NOT_FOUND
+
+	"""
+	The user doesn't meet the requirements to have this role. For example, when trying to assign the
+	"BILLING_MANAGER" role, but the user doesn't have 2FA enabled or completed Extension Monetization Onboarding.
+	"""
+	MEMBER_INELIGIBLE
+}
+
+"""
+CreateOrganizationJWTErrorCode defines a client error that occurred while creating Organization JWT.
+"""
+enum CreateOrganizationJWTErrorCode {
+	"""
+	User does not have permission to create the JWT for this operation and company.
+	"""
+	PERMISSION_DENIED
+
+	"""
+	The operation passed in was invalid.
+	"""
+	INVALID_ARGUMENT
+}
+
+"""
+CreateOrganizationMemberErrorCode defines a client error that occurred while creating an organization member.
+"""
+enum CreateOrganizationMemberErrorCode {
+	"""
+	Organization Member already exists.
+	"""
+	ALREADY_EXISTS
+
+	"""
+	User does not have permission to perform action.
+	"""
+	PERMISSION_DENIED
+
+	"""
+	The user does not exist.
+	"""
+	USER_NOT_FOUND
+
+	"""
+	The user doesn't meet the requirements to have this role. For example, when trying to assign the
+	"BILLING_MANAGER" role, but the user doesn't have 2FA enabled or completed Extension Monetization Onboarding.
+	"""
+	MEMBER_INELIGIBLE
+}
+
+"""
+Client error code.
+"""
+enum DeclineOrganizationInviteErrorCode {
+	"""
+	Internal error.
+	"""
+	INTERNAL_ERROR
+
+	"""
+	Invitation not found.
+	"""
+	NOT_FOUND
+
+	"""
+	Permission Denied.
+	"""
+	PERMISSION_DENIED
+}
+
+"""
+Possible categories of developer apps.
+"""
+enum OAuthAppCategory {
+	"""
+	Game integration category.
+	"""
+	GAME_INTEGRATION
+
+	"""
+	Website integration category.
+	"""
+	WEBSITE_INTEGRATION
+
+	"""
+	Application integration category.
+	"""
+	APPLICATION_INTEGRATION
+
+	"""
+	Browser extension category.
+	"""
+	BROWSER_EXTENSION
+
+	"""
+	Broadcaster suite category.
+	"""
+	BROADCASTER_SUITE
+
+	"""
+	Chat bot category.
+	"""
+	CHAT_BOT
+
+	"""
+	Giveaway loyalty tool category.
+	"""
+	GIVEAWAY_LOYALTY_TOOL
+
+	"""
+	Analytics tool category.
+	"""
+	ANALYTICS_TOOL
+
+	"""
+	Category for when the other categories do not describe.
+	"""
+	OTHER
+}
+
+"""
+Status of company applications.
+"""
+enum OrganizationAppilcationStatus {
+	"""
+	Application is pending.
+	"""
+	PENDING
+
+	"""
+	Application has been rejected.
+	"""
+	REJECTED
+
+	"""
+	Application has been approved.
+	"""
+	APPROVED
+
+	"""
+	Application has been deleted.
+	"""
+	DELETED
+}
+
+"""
+Role for an organization member.
+"""
+enum OrganizationMemberRole {
+	"""
+	Adiministrator role.
+	"""
+	ADMINISTRATOR
+
+	"""
+	Developer role.
+	"""
+	DEVELOPER
+
+	"""
+	Manager role.
+	"""
+	MANAGER
+
+	"""
+	Marketer role.
+	"""
+	MARKETER
+
+	"""
+	Owner Role.
+	"""
+	OWNER
+
+	"""
+	Billing Manager Role.
+	"""
+	BILLING_MANAGER
+
+	"""
+	Shadow Account Role.
+	"""
+	SHADOW_ACCOUNT
+}
+
+"""
+Type of work an organization does.
+"""
+enum OrganizationType {
+	"""
+	Organization that developes games.
+	"""
+	GAME_DEVELOPER
+
+	"""
+	Organization that publishes games.
+	"""
+	GAME_PUBLISHER
+
+	"""
+	Organization that does other work.
+	"""
+	OTHER
+
+	"""
+	Organization that works in brands/advertsing.
+	"""
+	BRANDS_ADVERTISING
+
+	"""
+	Organization that works with broadcaster tools.
+	"""
+	BROADCASTER_TOOLS
+}
+
+"""
+RemoveOrganizationMemberErrorCode defines a client error that occurred while removing an organization member.
+"""
+enum RemoveOrganizationMemberErrorCode {
+	"""
+	User does not have permission to remove another member.
+	"""
+	PERMISSION_DENIED
+
+	"""
+	The user to be removed does not exist.
+	"""
+	USER_NOT_FOUND
+
+	"""
+	Can not remove this user because it is assigned as an extension billing manager. Need to unassign first.
+	"""
+	ASSIGNED_BILLING_MANAGER
+
+	"""
+	Deprecated: code not used, a resolver error is returned instead.
+	"""
+	INTERNAL_ERROR
+}
+
+"""
+UpdateOrganizationMemberRoleErrorCode is the client error type that occurred
+during the UpdateOrganizationMemberRole mutation.
+"""
+enum UpdateOrganizationMemberRoleErrorCode {
+	"""
+	The user is not a member of the organization, or the organization does not exist.
+	"""
+	MEMBER_NOT_FOUND
+
+	"""
+	The user doesn't meet the requirements to have this role. For example, when trying to assign the
+	"BILLING_MANAGER" role, but the user doesn't have 2FA enabled or completed Extension Monetization Onboarding.
+	"""
+	MEMBER_INELIGIBLE
+
+	"""
+	Current user not allowed to update the role.
+	For example, developers can not assign roles, and no one can assign the owner role to another user.
+	"""
+	PERMISSION_DENIED
+
+	"""
+	One of the input parameters is malformed. This should not happen when properly using the UI.
+	"""
+	INVALID_ARGUMENT
+}

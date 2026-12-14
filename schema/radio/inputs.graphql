@@ -1,0 +1,39 @@
+"""
+AddRadioRecentlyPlayedInput contains the parameters to register a play start.
+"""
+input AddRadioRecentlyPlayedInput {
+	"""
+	The type of content the ID maps to.
+	"""
+	contentType: RadioRecentlyPlayedType!
+
+	"""
+	The ID of the recently played item.
+	"""
+	id: ID!
+}
+
+"""
+The required input to set radio track information currently being played.
+"""
+input SetRadioCurrentlyPlayingInput {
+	"""
+	The type of content the ID maps to.
+	"""
+	contentType: RadioCurrentlyPlayingType
+
+	"""
+	Whether the track is currently playing or not.
+	"""
+	isCurrentlyPlaying: Boolean!
+
+	"""
+	The ID of the source.
+	"""
+	sourceID: ID
+
+	"""
+	The ID of the currently playing track.
+	"""
+	trackID: ID
+}

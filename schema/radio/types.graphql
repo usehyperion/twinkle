@@ -1,0 +1,396 @@
+"""
+Error from a failed recent play mutation.
+"""
+type AddRadioRecentlyPlayedError {
+	"""
+	Mutation error code.
+	"""
+	code: AddRadioRecentlyPlayedErrorCode!
+}
+
+"""
+Response from registering a recent play.
+"""
+type AddRadioRecentlyPlayedPayload {
+	"""
+	Error code.
+	"""
+	error: AddRadioRecentlyPlayedError
+
+	"""
+	The added/updated recently played item.
+	"""
+	recent: RadioRecentlyPlayed
+}
+
+"""
+Twitch Radio access.
+"""
+type Radio {
+	"""
+	Twitch Radio account information for the user.
+	"""
+	account: RadioAccount!
+
+	"""
+	Fetch the requesting user's currently playing radio content.
+	"""
+	currentlyPlaying: RadioCurrentlyPlaying!
+		@deprecated(reason: "Use 'currentRadioTrack' in 'channel' instead.")
+
+	"""
+	Fetch a radio playlist by ID. Tracks can be requested here, but can be slow to respond.
+	"""
+	playlist(id: ID!): RadioPlaylist
+
+	"""
+	Fetch all, or filtered subset of, radio playlists. Cannot request track data from this query.
+	"""
+	playlists(filter: RadioPlaylistFilter): [RadioPlaylist!]!
+
+	"""
+	Fetch the requesting user's recently played radio content ids. Optionally filtered by type.
+	"""
+	recentlyPlayed(filter: RadioRecentlyPlayedFilter): [RadioRecentlyPlayed!]!
+
+	"""
+	Fetch a radio station by ID. Returns the initial queue with a token to get the next tracks if no pageToken is passed.
+	"""
+	station(id: ID!, pageToken: String, numberOfTracks: Int): RadioStation
+
+	"""
+	Fetch all radio stations.
+	"""
+	stations: [RadioStation!]!
+}
+
+"""
+Amazon Music user information for a Twitch user using Twitch Radio.
+"""
+type RadioAccount {
+	"""
+	The Twitch user's ID as known in Amazon Music.
+	"""
+	customerID: ID!
+
+	"""
+	The unique Amazon client device identifier for this user and service.
+	"""
+	deviceID: ID!
+
+	"""
+	ISO 3166-1 alpha-2 country code territory of the user in Amazon Music.
+	"""
+	musicTerritory: String!
+
+	"""
+	User token to authenticate with Amazon services
+	"""
+	amazonAccessToken: String!
+	tokenExpiresAt: Time!
+}
+
+"""
+A Twitch Radio Album.
+"""
+type RadioAlbum {
+	"""
+	The album's unique id (an Amazon Standard Identification Number).
+	"""
+	id: ID!
+
+	"""
+	URL to the album's main image.
+	"""
+	imageURL: String!
+
+	"""
+	The album name.
+	"""
+	name: String!
+}
+
+"""
+A Twitch Radio artist.
+"""
+type RadioArtist {
+	"""
+	The creator channel.
+	"""
+	channel: Channel
+
+	"""
+	The creator channel id.
+	"""
+	creatorChannelID: ID
+
+	"""
+	The artist's unique id (an Amazon Standard Identification Number).
+	"""
+	id: ID!
+
+	"""
+	The artist name.
+	"""
+	name: String!
+}
+
+"""
+A container for Twitch Radio content request results.
+"""
+type RadioContent {
+	"""
+	The requested playlists.
+	"""
+	items: [RadioContentItem!]
+}
+
+"""
+A Twitch Radio LinkFire Input Response for Content Promotion.
+"""
+type RadioContentPromotion {
+	"""
+	Text on the redirect button.
+	"""
+	buttonText: String!
+
+	"""
+	Icon for the media service having dark/light theme assets. Formats supported: PNG, SVG. Default value is SVG.
+	"""
+	icon(format: RadioIconFormat = SVG): RadioIconThemeAssets!
+
+	"""
+	IconURL for the media service. Formats supported: PNG, SVG. Default value is SVG.
+	"""
+	iconURL(format: RadioIconFormat = SVG): String! @deprecated(reason: "Use 'icon' instead.")
+
+	"""
+	Rank to order the icons.
+	"""
+	rank: Int!
+
+	"""
+	Title of the service.
+	"""
+	title: String!
+
+	"""
+	URL to redirect to the service.
+	"""
+	url: String!
+}
+
+"""
+Content currently playing in the client for a user.
+"""
+type RadioCurrentlyPlaying {
+	"""
+	The radio content promotion json data.
+	"""
+	contentPromotions: [RadioContentPromotion!]
+
+	"""
+	Whether the track is currently playing or not.
+	"""
+	isCurrentlyPlaying: Boolean!
+
+	"""
+	The Track Details of the currently playing track.
+	"""
+	track: RadioTrack
+}
+
+"""
+The currently playing radio track addition result.
+"""
+type RadioCurrentTrackResponse {
+	"""
+	Radio currently Playing Track is added Successfully or not.
+	"""
+	isSuccess: Boolean!
+}
+
+"""
+Theme for the media service assets.
+"""
+type RadioIconThemeAssets {
+	"""
+	Dark theme Asset URL.
+	"""
+	darkURL: String!
+
+	"""
+	Light theme Asset URL.
+	"""
+	lightURL: String!
+}
+
+"""
+A Twitch Radio playlist.
+"""
+type RadioPlaylist {
+	"""
+	Curator of the playlist.
+	"""
+	curator: String!
+
+	"""
+	Playlist's Description.
+	"""
+	description: String!
+
+	"""
+	The playlist's unique id (an Amazon Standard Identification Number).
+	"""
+	id: ID!
+
+	"""
+	URL to the playlist's main image.
+	"""
+	imageURL: String!
+
+	"""
+	Is the playlist featured.
+	"""
+	isFeatured: Boolean!
+
+	"""
+	The playlist's title.
+	"""
+	title: String!
+
+	"""
+	List of tracks in the playlist.
+	"""
+	tracks: [RadioTrack!]
+}
+
+"""
+Content recently played in the client.
+"""
+type RadioRecentlyPlayed {
+	"""
+	The type of content the ID maps to.
+	"""
+	contentType: RadioRecentlyPlayedType!
+
+	"""
+	The id of the recently played item.
+	"""
+	id: ID!
+
+	"""
+	Recently played playlist metadata.
+	"""
+	playlist: RadioPlaylist
+
+	"""
+	Recently played station metadata.
+	"""
+	station: RadioStation
+
+	"""
+	The time this ID was last recently played by the current user.
+	"""
+	updatedAt: Time!
+}
+
+"""
+A Twitch Radio station.
+"""
+type RadioStation {
+	"""
+	The station's unique id (an Amazon Standard Identification Number).
+	"""
+	id: ID!
+
+	"""
+	URL to the station's main image.
+	"""
+	imageURL: String!
+
+	"""
+	Is the station featured.
+	"""
+	isFeatured: Boolean!
+
+	"""
+	Page token to be passed back to the Client Gateway when requesting additional tracks.
+	"""
+	pageToken: String
+
+	"""
+	The station's title.
+	"""
+	title: String!
+
+	"""
+	List of tracks in the station.
+	"""
+	tracks: [RadioTrack!]
+}
+
+"""
+A Twitch Radio track.
+"""
+type RadioTrack {
+	"""
+	The track album.
+	"""
+	album: RadioAlbum!
+
+	"""
+	The track artists.
+	"""
+	artists: [RadioArtist!]!
+
+	"""
+	The duration of the track in seconds.
+	"""
+	duration: Int!
+
+	"""
+	Track's Genre.
+	"""
+	genre: String!
+
+	"""
+	The track's unique id (an Amazon Standard Identification Number).
+	"""
+	id: ID!
+
+	"""
+	Industry standard track's unique id.
+	"""
+	isrc: String!
+
+	"""
+	The title of the track.
+	"""
+	title: String!
+}
+
+"""
+Error from a failed currently playing track mutation.
+"""
+type SetRadioCurrentlyPlayingError {
+	"""
+	Mutation error code.
+	"""
+	code: SetRadioCurrentlyPlayingErrorCode
+}
+
+"""
+Result of a setRadioCurrentlyPlaying mutation.
+"""
+type SetRadioCurrentlyPlayingPayload {
+	"""
+	The currently playing radio track addition result.
+	"""
+	currentTrack: RadioCurrentTrackResponse
+
+	"""
+	Error code.
+	"""
+	error: SetRadioCurrentlyPlayingError
+}

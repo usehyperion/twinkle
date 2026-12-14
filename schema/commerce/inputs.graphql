@@ -1,0 +1,479 @@
+"""
+AndroidPaymentTrackingDataInput contains fields to pass in tracking data.
+"""
+input AndroidPaymentTrackingDataInput {
+	"""
+	The user's device ID.
+	"""
+	deviceID: ID
+
+	"""
+	The locale of the user.
+	"""
+	locale: String
+}
+
+"""
+AndroidReceiptDataInput contains the necessary fields to pass in Android purchase receipt data.
+"""
+input AndroidReceiptDataInput {
+	"""
+	The currency the user was charged in.
+	"""
+	currency: String!
+
+	"""
+	The amount user was charged.
+	"""
+	price: String!
+
+	"""
+	The raw receipt of the purchase.
+	"""
+	rawReceipt: String!
+
+	"""
+	The receipt signature for the purchase.
+	"""
+	signedReceipt: String!
+
+	"""
+	The unit the user was charged in.
+	"""
+	units: AndroidCurrencyUnits!
+}
+
+"""
+BillingAuthInfo holds data to facilitate the Fraud analysis.
+"""
+input BillingAuthInfo {
+	"""
+	Fraud Session ID.
+	"""
+	recurlyFraudSessionID: ID
+
+	"""
+	Token generated after completing a 3-D Secure device fingerprinting or
+	authentication challenge.
+	"""
+	threeDSecureActionResultTokenID: ID
+}
+
+"""
+Input charge instrument information.
+"""
+input ChargeInstrumentInput {
+	"""
+	A charge instrument Id.
+	"""
+	id: ID!
+}
+
+"""
+Inputs for checkoutConfiguration.
+"""
+input CheckoutConfigurationInput {
+	"""
+	Whether the gift is anonymous.
+	"""
+	isAnonymous: Boolean
+
+	"""
+	Whether the purchase is a gift.
+	"""
+	isGift: Boolean!
+
+	"""
+	Whether the user is reactivating their subscription with a recurring or non-recurring payment plan.
+	"""
+	isReactivateRecurring: Boolean
+
+	"""
+	The number of gifts being purchased.
+	"""
+	mysteryGiftCount: Int
+
+	"""
+	Payment's session tracking.
+	"""
+	paymentSession: PaymentSession
+
+	"""
+	The ID of the gift recipient.
+	"""
+	recipientID: ID
+
+	"""
+	The country code for tax purposes.
+	"""
+	taxCountryCode: String
+}
+
+"""
+The input required when making a request to delete a user's default payment method for a given provider.
+"""
+input DeleteDefaultPaymentMethodInput {
+	"""
+	The payment provider we're deleting the payment method on.
+	"""
+	provider: PaymentProvider!
+
+	"""
+	The user to delete default payment method for.
+	"""
+	userID: ID!
+}
+
+"""
+IOSPaymentTrackingDataInput contains fields to pass in tracking data related to iOS payments.
+"""
+input IOSPaymentTrackingDataInput {
+	"""
+	The user's device ID.
+	"""
+	deviceID: ID
+
+	"""
+	The locale of the user.
+	"""
+	locale: String
+}
+
+"""
+IOSReceiptDataInput contains the necessary fields to pass in iOS purchase receipt data.
+"""
+input IOSReceiptDataInput {
+	"""
+	The encrypted receipt of an iOS purchase, signed by Apple. Required to process any iOS payment.
+	"""
+	signedReceipt: String!
+
+	"""
+	The external transaction ID.
+	"""
+	extTransactionID: ID!
+}
+
+"""
+Contains an offer ID and offer status.
+"""
+input OfferAndStatus {
+	"""
+	Unique Identifier for an offer.
+	"""
+	offerID: ID!
+
+	"""
+	The status to set the offer to for the specified user.
+	"""
+	status: String!
+}
+
+"""
+OfferTagBindingInput defines a key-value pair.
+"""
+input OfferTagBindingInput {
+	"""
+	The key of the tag.
+	"""
+	key: String!
+
+	"""
+	The value of the tag.
+	"""
+	value: String!
+}
+
+input OrderPanelsInput {
+	ids: [ID!]!
+}
+
+"""
+Inputs for PaymentSession.
+"""
+input PaymentSession {
+	"""
+	Payment's Tracking Checkout ID.
+	"""
+	checkoutSessionID: ID
+
+	"""
+	User's device ID.
+	"""
+	deviceID: ID
+
+	"""
+	Twilight's storage device ID.
+	"""
+	localStorageDeviceID: ID
+
+	"""
+	Offer Session ID.
+	"""
+	offerSessionID: ID
+
+	"""
+	Twilight's Page Session ID.
+	"""
+	pageSessionID: ID
+
+	"""
+	Twilight's Tab Session ID.
+	"""
+	tabSessionID: ID
+}
+
+"""
+Filter and sorting options for querying all transactions for a Twitch purchaser.
+"""
+input PaymentTransactionConnectionCriteriaInput {
+	"""
+	Only show transactions purchased after this date.
+	"""
+	purchasedAfter: Time
+
+	"""
+	Only show transactions purchased before this date.
+	"""
+	purchasedBefore: Time
+
+	"""
+	Sort transactions by... defaults to date desc.
+	"""
+	sortBy: PaymentTransactionSort = PURCHASE_DATE_DESC
+
+	"""
+	Only show transactions that purchased products of a certain type, defaults to ALL.
+	"""
+	type: PaymentTransactionTypeFilter = ALL
+
+	"""
+	Purchaser ID.
+	"""
+	userID: ID!
+}
+
+"""
+ProcessAndroidPaymentInput contains the necessary fields to process an Android payment.
+"""
+input ProcessAndroidPaymentInput {
+	"""
+	User IDs of the gift purchase recipients (if the Offer is a gift).
+	"""
+	giftRecipientUserIDs: [ID!]
+
+	"""
+	The ID of the Offer.
+	"""
+	offerID: ID!
+
+	"""
+	The ID of the user making the purchase.
+	"""
+	purchasingUserID: ID!
+
+	"""
+	The number of units purchased.
+	"""
+	quantity: Int!
+
+	"""
+	The receipt data required to process Android purchases.
+	"""
+	receiptData: AndroidReceiptDataInput!
+
+	"""
+	The static and dynamic bindings of the attributes on an Offer.
+	"""
+	tagBindings: [OfferTagBindingInput!]!
+
+	"""
+	The purchase tracking data.
+	"""
+	trackingData: AndroidPaymentTrackingDataInput
+}
+
+"""
+ProcessIOSPaymentInput contains the necessary fields to process a payment from the iOS platform.
+"""
+input ProcessIOSPaymentInput {
+	"""
+	The ID of the user making the purchase.
+	"""
+	purchasingUserID: ID!
+
+	"""
+	The ID of the Offer that was used for the purchase.
+	"""
+	offerID: ID!
+
+	"""
+	The static and dynamic bindings of the attributes on an Offer.
+	"""
+	tagBindings: [OfferTagBindingInput!]!
+
+	"""
+	The receipt data required to process iOS purchases.
+	"""
+	receiptData: IOSReceiptDataInput!
+
+	"""
+	The purchase tracking data.
+	"""
+	trackingData: IOSPaymentTrackingDataInput
+
+	"""
+	User IDs of the gift purchase recipients (if the Offer is a gift).
+	"""
+	giftRecipientUserIDs: [ID!]
+
+	"""
+	The number of units purchased.
+	"""
+	quantity: Int!
+}
+
+"""
+Parameters to get details about a purchasable offer for the current logged in user.
+"""
+input PurchasableOfferParams {
+	"""
+	List of gift recipient IDs if the offer is giftable.
+	"""
+	giftRecipientIDs: [ID!]
+
+	"""
+	The ID of the Offer.
+	"""
+	offerID: ID!
+
+	"""
+	The ID of the Promotion attached to a Purchasable Offer (optional).
+	"""
+	promotionID: ID
+
+	"""
+	The static and dynamic bindings of the attributes on an Offer.
+	"""
+	tagBindings: [OfferTagBindingInput!]
+}
+
+"""
+PurchaseOfferInput contains the necessary fields to purchase an offer.
+"""
+input PurchaseOfferInput {
+	"""
+	Data to facilitate the Fraud analysis.
+	"""
+	billingAuthInfo: BillingAuthInfo
+
+	"""
+	User IDs of the gift purchase recipients (if the Offer is a gift).
+	"""
+	giftRecipientUserIDs: [ID!]
+
+	"""
+	The ID of the Offer.
+	"""
+	offerID: ID!
+
+	"""
+	Payments' session tracking.
+	"""
+	paymentSession: PaymentSession!
+
+	"""
+	The ID of the user making the purchase.
+	"""
+	purchasingUserID: ID!
+
+	"""
+	The number of units purchased.
+	"""
+	quantity: Int!
+
+	"""
+	The static and dynamic bindings of the attributes on an Offer.
+	"""
+	tagBindings: [OfferTagBindingInput!]!
+
+	"""
+	Tenant-specific tracking params.
+	"""
+	tenantTracking: String
+}
+
+"""
+Input for setting auto refill settings.
+"""
+input SetAutoRefillSettingsInput {
+	"""
+	The charge instrument information for starting a purchase.
+	"""
+	chargeInstrument: ChargeInstrumentInput!
+
+	"""
+	The currency this should be charged in.
+	"""
+	currency: Currency!
+
+	"""
+	The gross amount (of currency) that can be charged on the charge instrument.
+	"""
+	grossAmount: Int!
+
+	"""
+	Optional id of the auto refill settings that are being modified.
+	"""
+	id: ID
+
+	"""
+	Indicates if the profile is active.
+	"""
+	isEnabled: Boolean!
+
+	"""
+	Id of the refill offer used on auto refill.
+	"""
+	offerID: ID!
+
+	"""
+	The threshold amount a balance must go below to trigger a reload.
+	"""
+	threshold: Int!
+}
+
+"""
+The input to be provided to the setDefaultPaymentMethod mutation.
+"""
+input SetDefaultPaymentMethodInput {
+	"""
+	Country (ISO-3166) associated to the billing info for the customer's payment method.
+	"""
+	billingCountry: String
+
+	"""
+	The last four digits of the user provided account number.
+	"""
+	lastFour: String
+
+	"""
+	Payment type used via the payment provider.
+	"""
+	paymentType: PaymentInstrumentType!
+
+	"""
+	The payment provider we're updating the payment method on.
+	"""
+	provider: PaymentProvider!
+
+	"""
+	The token used to verify the selected payment method.
+	"""
+	token: String!
+
+	"""
+	The user to set default payment method for.
+	"""
+	userID: ID!
+}

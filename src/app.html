@@ -1,0 +1,27 @@
+<!doctype html>
+<html lang="en">
+	<head>
+		<meta charset="utf-8" />
+		<meta name="viewport" content="width=device-width, initial-scale=1" />
+		<link rel="icon" href="%sveltekit.assets%/favicon.svg" type="image/svg+xml" />
+		<meta name="color-scheme" content="light dark" />
+		<script>
+			// Runs before paint so the saved theme and preferences never flash.
+			try {
+				const s = localStorage;
+				const dark = s.theme
+					? s.theme === "dark"
+					: matchMedia("(prefers-color-scheme: dark)").matches;
+				document.documentElement.dataset.theme = dark ? "dark" : "light";
+				if (s.hideDeprecated === "1")
+					document.documentElement.classList.add("hide-deprecated");
+				if (s.sidebar === "closed")
+					document.documentElement.classList.add("sidebar-closed");
+			} catch {}
+		</script>
+		%sveltekit.head%
+	</head>
+	<body data-sveltekit-preload-data="hover">
+		<div style="display: contents">%sveltekit.body%</div>
+	</body>
+</html>

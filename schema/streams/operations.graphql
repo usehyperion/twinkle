@@ -1,0 +1,222 @@
+extend type Query {
+	"""
+	Get the state of a cloud broadcast for the given broadcastID.
+	"""
+	cloudBroadcast(id: ID!): CloudBroadcast
+
+	"""
+	Get the capabilities of a single cloud broadcast provider.
+	"""
+	cloudBroadcastProvider(id: ID!): CloudBroadcastProvider
+
+	"""
+	Get a squad stream by ID.
+	"""
+	squadStream(id: ID!): SquadStream
+
+	"""
+	The playback access token that determines whether the user can watch the live stream
+	Fetched for both authed and unauthed users.
+	"""
+	streamPlaybackAccessToken(
+		channelName: String!
+		params: PlaybackAccessTokenParams!
+	): PlaybackAccessToken
+
+	"""
+	Fetch live streams, ordered by the number of viewers descending.
+	languages can be empty or null, which will imply all the languages are included on the results.
+	tags are an array of tag ID as optional filters for streams.
+	DEPRECATED field arguments: platformType, languageTags, tags
+	Use StreamOptions instead.
+	"""
+	streams(
+		first: Int = 10
+		after: Cursor
+		options: StreamOptions
+		platformType: PlatformType = all
+		languages: [Language!]
+		input: StreamMetadataFilterInput
+		tags: [String!]
+	): StreamConnection
+
+	"""
+	Gets a list of cloud broadcast providers that can be used by clients to start a broadcast via the provider.
+	"""
+	supportedCloudBroadcastProviders: [CloudBroadcastProviderKey!]
+}
+
+extend type Mutation {
+	"""
+	acceptSquadStreamInvitation allows a user that has recieved a squad stream invitation to accept and join
+	the squad stream.
+	"""
+	acceptSquadStreamInvitation(
+		input: AcceptSquadStreamInvitationInput!
+	): AcceptSquadStreamInvitationPayload
+
+	"""
+	Adds a user to stream on behalf of broadcaster.
+	"""
+	addStreamAuthorizedUser(input: AddStreamAuthorizedUserInput!): AddStreamAuthorizedUserPayload
+
+	"""
+	Archives a chanlet to remove the chanlet from the parent channel.
+	"""
+	archiveChanlet(input: ArchiveChanletInput!): ArchiveChanletPayload
+
+	"""
+	createChanlet creates a new chanlet for a Channel.
+	"""
+	createChanlet(input: CreateChanletInput!): CreateChanletPayload
+
+	"""
+	Creates a new custom Mosaic layout with the specified properties for the current user.
+	"""
+	createDashboardViewMosaicLayout(
+		input: CreateDashboardViewMosaicLayoutInput!
+	): CreateDashboardViewMosaicLayoutPayload
+
+	"""
+	createMultiviewContentAttributeImageUploadConfig creates and returns a upload
+	configuration for uploading and retrieving content attribute images.
+	"""
+	createMultiviewContentAttributeImageUploadConfig(
+		input: CreateMultiviewContentAttributeImageUploadConfigInput!
+	): CreateMultiviewContentAttributeImageUploadConfigPayload
+
+	"""
+	createMultiviewContentAttributes creates new content attributes with server assigned IDs.
+	"""
+	createMultiviewContentAttributes(
+		input: CreateMultiviewContentAttributesInput!
+	): CreateMultiviewContentAttributesPayload
+
+	"""
+	Creates an invitation to a new or existing squad stream.
+	"""
+	createSquadStreamInvitation(
+		input: CreateSquadStreamInvitationInput!
+	): CreateSquadStreamInvitationPayload
+
+	"""
+	deleteMultiviewContentAttributes deletes content attributes with the provided IDs.
+	"""
+	deleteMultiviewContentAttributes(
+		input: DeleteMultiviewContentAttributesInput!
+	): DeleteMultiviewContentAttributesPayload
+
+	"""
+	deleteSquadStreamInvitation allows a squad stream member to delete a squad stream invitation.
+	"""
+	deleteSquadStreamInvitation(
+		input: DeleteSquadStreamInvitationInput!
+	): DeleteSquadStreamInvitationPayload
+
+	"""
+	Deletes an authorized user who was allowed to stream on behalf of broadcaster.
+	"""
+	deleteStreamAuthorizedUser(
+		input: DeleteStreamAuthorizedUserInput!
+	): DeleteStreamAuthorizedUserPayload
+
+	"""
+	leaveSquadStream allows a member of a squad stream to leave the squad.  Their stream will be
+	removed from the viewer experience, and they will be free to start/join another squad stream.
+	"""
+	leaveSquadStream(input: LeaveSquadStreamInput!): LeaveSquadStreamPayload
+
+	"""
+	regenerateStreamKey generates a new stream key for the broadcaster and returns the newly generated stream key.
+	"""
+	regenerateStreamKey(input: RegenerateStreamKeyInput!): RegenerateStreamKeyPayload
+
+	"""
+	rejectSquadStreamInvitation allows a user to decline an invitation to join a squad stream.
+	"""
+	rejectSquadStreamInvitation(
+		input: RejectSquadStreamInvitationInput!
+	): RejectSquadStreamInvitationPayload
+
+	"""
+	rejectSquadStreamOutOfNetworkInvitations allows a user to decline all out-of-network invitations to join a squad stream.
+	"""
+	rejectSquadStreamOutOfNetworkInvitations(
+		input: RejectSquadStreamOutOfNetworkInvitationsInput!
+	): RejectSquadStreamOutOfNetworkInvitationsPayload
+
+	"""
+	removeSquadStreamMember allows the owner of a squad stream to remove a member from the squad stream.
+	"""
+	removeSquadStreamMember(input: RemoveSquadStreamMemberInput!): RemoveSquadStreamMemberPayload
+
+	"""
+	Set the ID of the primary player in a squad stream that the user currently has in the primary position.
+	"""
+	setSquadStreamPrimaryPlayer(
+		input: SetSquadStreamPrimaryPlayerInput!
+	): SetSquadStreamPrimaryPlayerPayload
+
+	"""
+	Starts a cloud broadcast.
+	"""
+	startCloudBroadcast(input: StartCloudBroadcastInput!): StartCloudBroadcastPayload
+
+	"""
+	Stops a cloud broadcast.
+	"""
+	stopCloudBroadcast(input: StopCloudBroadcastInput!): StopCloudBroadcastPayload
+
+	"""
+	updateBroadcastSettings allows the user to update their broadcast setting.
+	"""
+	updateBroadcastSettings(input: UpdateBroadcastSettingsInput!): UpdateBroadcastSettingsPayload
+
+	"""
+	updateChanletContentAttributes allows users to make changes to the multi-view content attributes on a chanlet.
+	"""
+	updateChanletContentAttributes(
+		input: UpdateChanletContentAttributesInput!
+	): UpdateChanletContentAttributesPayload
+
+	"""
+	Changes the user's activity sharing setting. A user's activity is one part of their status.
+	"""
+	updateLiveUpNotification(input: UpdateLiveUpNotificationInput!): UpdateLiveUpNotificationPayload
+
+	"""
+	Updates a Mosaic layout with the specified id for the current user.
+	"""
+	updateDashboardViewMosaicLayout(
+		input: UpdateDashboardViewMosaicLayoutInput!
+	): UpdateDashboardViewMosaicLayoutPayload
+
+	"""
+	Modifies multi-view content attributes.
+	"""
+	updateMultiviewContentAttributes(
+		input: UpdateMultiviewContentAttributesInput!
+	): UpdateMultiviewContentAttributesPayload
+
+	"""
+	updateOwnerChanletAttributes updates/creates a new set of owner chanlet attributes for a Channel.
+	"""
+	updateOwnerChanletAttributes(
+		input: UpdateOwnerChanletAttributesInput!
+	): UpdateOwnerChanletAttributesPayload
+
+	"""
+	updateSquadInvitePolicy allows a broadcaster to update their squad stream invite policy.
+	"""
+	updateSquadInvitePolicy(input: UpdateSquadInvitePolicyInput!): UpdateSquadInvitePolicyPayload
+
+	"""
+	updateSquadStream allows an owner of a squad stream to update the squad stream.
+	"""
+	updateSquadStream(input: UpdateSquadStreamInput!): UpdateSquadStreamPayload
+
+	"""
+	visitStreamManager updates when the authenticated user visits their stream manager for the first time.
+	"""
+	visitStreamManager(input: VisitStreamManagerInput!): VisitStreamManagerPayload
+}

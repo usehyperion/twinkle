@@ -1,0 +1,34 @@
+extend type Mutation {
+	"""
+	Accept program agreement during payout onboarding.
+	"""
+	acceptProgramAgreement(input: AcceptProgramAgreementInput!): AcceptProgramAgreementPayload
+
+	"""
+	Cancel a current payout onboarding workflow.
+	"""
+	cancelPayoutOnboardingWorkflow(
+		input: CancelPayoutOnboardingWorkflowInput!
+	): CancelPayoutOnboardingWorkflowPayload
+
+	"""
+	createPartnershipApplication allows a user to create partnership application.
+	"""
+	createPartnershipApplication(
+		input: CreatePartnershipApplicationInput!
+	): CreatePartnershipApplicationPayload
+
+	"""
+	Register payout information during payout onboarding.
+	"""
+	registerPayoutInformation(
+		input: RegisterPayoutInformationInput!
+	): RegisterPayoutInformationPayload
+
+	"""
+	Start a new payout onboarding workflow.
+	"""
+	startPayoutOnboardingWorkflow(
+		input: StartPayoutOnboardingWorkflowInput!
+	): StartPayoutOnboardingWorkflowPayload
+}

@@ -1,0 +1,4 @@
+"""
+The set of results that can occur when resolving a subscription product.
+"""
+union SubscriptionProductsResult = SubscriptionProductsConnection | SubscriptionProductsError

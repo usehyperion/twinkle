@@ -1,0 +1,133 @@
+extend type Query {
+	"""
+	Get Current PrimeOffers for a given region based on country code (request info or query param)
+	optional dateOverride to provide offers that would be displayed on that date
+	optional countryCode to provide offers that are displayed for that country
+	optional locale to provide offers displayed for the supplied locale.
+	"""
+	primeOffers(dateOverride: Time, countryCode: String, locale: String): [PrimeOffer!]!
+
+	"""
+	Retrieve currently live Prime Gaming offers for a given region using the new eligibility architecture.
+	If provided, dateOverride is used to specify offers that would be live on the given date.
+	If provided, countryCode is used to specify offers that would be live in the given region.
+	If provided, locale is used to specify the offer content language for the given locale.
+	"""
+	primeOffersWithEligibility(
+		dateOverride: Time
+		countryCode: String
+		locale: String
+	): [PrimeOfferWithEligibility!]!
+
+	"""
+	Retrieve currently live Prime Gaming offers for a given region.
+	This query retrieves offer data without eligibility or entitlement information.
+	If provided, dateOverride is used to specify offers that would be live on the given date.
+	If provided, countryCode is used to specify offers that would be live in the given region.
+	If provided, locale is used to specify the offer content language for the given locale.
+	"""
+	primeOffersWithoutEligibility(
+		dateOverride: Time
+		countryCode: String
+		locale: String
+	): [PrimeOffer!]!
+
+	"""
+	PrimePromotions data - query supports optional identifiers for promotion strings but default behavior will use
+	countryCode and userID to find available marketing promotions. For whitelisted QA users dateOverride can be provided.
+	"""
+	primePromotions(ids: [ID!], dateOverride: Time): [PrimePromotion]!
+
+	"""
+	PrimeVideoBenefit returns a user's prime video benefits from Amazon. Requires an LWA token.
+	"""
+	primeVideoBenefit(accessToken: String!): PrimeVideoBenefit
+
+	"""
+	Get a subscription product by its name. See product name examples below. The productName uniquely identifies a product.
+
+	e.g. "meclipse", "meclipse_2000", "meclipse_3000", these are respectively, the tier 1, 2, and 3 subscription product
+	names for the user with login "shroud".
+	"""
+	subscriptionProduct(productName: String!): SubscriptionProduct
+
+	"""
+	Get all avaialble token bundle products available for the user.
+	CountryCode will need to be in ISO 3166 Alpha-2 format(e.g. "US", "BR", "HK").
+	"""
+	subscriptionTokenBundleProducts(
+		countryCode: String
+		channelID: ID
+	): [SubscriptionTokenBundleProduct!]
+
+	"""
+	Gets the Token Product Config.
+	"""
+	subscriptionTokenProductConfig: SubscriptionTokenProductConfig
+}
+
+extend type Mutation {
+	"""
+	acknowledgeSubscriptionState allow to apply Acknowledged status to the provided subscription.
+	"""
+	acknowledgeSubscriptionState(
+		input: AcknowledgeSubscriptionStateInput!
+	): AcknowledgeSubscriptionStatePayload
+
+	"""
+	cancelSubscriptionGift allows the current user to cancel their gifted subscription to a channel.
+	"""
+	cancelSubscriptionGift(input: CancelSubscriptionGiftInput!): CancelSubscriptionGiftPayload
+
+	"""
+	claimPrimeOffer allows a user to create their entitlement to the given offer/content.
+	"""
+	claimPrimeOffer(input: ClaimPrimeOfferInput!): ClaimPrimeOfferPayload
+
+	"""
+	generateSubscribersCSV kicks off a background job that will generate a csv containing a list
+	of the channel's subscribers and then will alert the frontend that the csv is ready to
+	download using pubsub. Authenticated on the channelID.
+	"""
+	generateSubscribersCSV(input: GenerateSubscribersCSVInput!): GenerateSubscribersCSVPayload
+
+	"""
+	Redeem a set of creator gift subscriptions.
+	"""
+	redeemCreatorGifts(input: RedeemCreatorGiftsInput!): RedeemCreatorGiftsPayload
+
+	"""
+	Submit a Subscription Redemption.
+	"""
+	redeemSubscription(input: RedeemSubscriptionInput!): RedeemSubscriptionPayload
+
+	"""
+	Spend Twitch Prime monthly subscription credit.
+	"""
+	spendSubscriptionCredit(input: SpendSubscriptionCreditInput!): SpendSubscriptionCreditPayload
+
+	"""
+	updatePrimeOfferStatus allows a user to update their status in respect to an offer. (e.g. UNSEEN, SEEN, CLAIMED).
+	"""
+	updatePrimeOfferStatus(input: UpdatePrimeOfferStatusInput!): UpdatePrimeOfferStatusPayload
+
+	"""
+	updatePrimeSettings allows the user to enable or disable chat notifications when spending a Prime Credit,
+	and allows the user to set the type of Smilies (Turbos, Robots, or Monkeys) they want for Prime/Turbo Emoticons.
+	"""
+	updatePrimeSettings(input: UpdatePrimeSettingsInput!): UpdatePrimeSettingsPayload
+
+	"""
+	updateSubscriptionProduct allows a user to update their subscription product settings.
+	"""
+	updateSubscriptionProduct(
+		input: UpdateSubscriptionProductInput!
+	): UpdateSubscriptionProductPayload
+
+	"""
+	updateUserSubscriptionSettings updates the subscription preferences for the authenticated user.
+	"""
+	updateUserSubscriptionSettings(
+		input: UpdateUserSubscriptionSettingsInput!
+	): UpdateUserSubscriptionSettingsPayload
+}

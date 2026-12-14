@@ -1,0 +1,121 @@
+extend type Query {
+	"""
+	Gets competition by ID.
+	"""
+	competition(id: ID!): Competition
+
+	"""
+	The features the user has access to when organizing competitions with the Versus product.
+	"""
+	competitionOrganizerCapabilities: CompetitionOrganizerCapability
+
+	"""
+	Gets a paginated list of competitions, commonly by its state. If state is
+	UNKNOWN, the query will default to LIVE competitions.
+	"""
+	competitions(
+		first: Int = 10
+		after: Cursor
+		state: CompetitionState = UPCOMING
+	): CompetitionConnection
+}
+
+extend type Mutation {
+	"""
+	Add CompetitionPhase to a competition.
+	"""
+	addCompetitionPhase(input: AddCompetitionPhaseInput!): AddCompetitionPhasePayload
+
+	"""
+	Add CompetitionPlayer to a competition.
+	"""
+	addCompetitionPlayer(input: AddCompetitionPlayerInput!): AddCompetitionPlayerPayload
+
+	"""
+	Add CompetitionTeam to a competition.
+	"""
+	addCompetitionTeam(input: AddCompetitionTeamInput!): AddCompetitionTeamPayload
+
+	"""
+	Create a Competition.
+	"""
+	createCompetition(input: CreateCompetitionInput!): CreateCompetitionPayload
+
+	"""
+	Delete a Competition.
+	"""
+	deleteCompetition(input: DeleteCompetitionInput!): DeleteCompetitionPayload
+
+	"""
+	finalizeCompetitionLobby update's a lobby's state to DONE and progresses the competition.
+	"""
+	finalizeCompetitionLobby(input: FinalizeCompetitionLobbyInput!): FinalizeCompetitionLobbyPayload
+
+	"""
+	Publishes a competition to make it visible on the esports page.
+	"""
+	publishCompetition(input: PublishCompetitionInput!): PublishCompetitionPayload
+
+	"""
+	Remove a phase from a Competition.
+	"""
+	removeCompetitionPhase(input: RemoveCompetitionPhaseInput!): RemoveCompetitionPhasePayload
+
+	"""
+	Remove CompetitionPlayer from a competition.
+	"""
+	removeCompetitionPlayer(input: RemoveCompetitionPlayerInput!): RemoveCompetitionPlayerPayload
+
+	"""
+	Remove a competition team from a Competition.
+	"""
+	removeCompetitionTeam(input: RemoveCompetitionTeamInput!): RemoveCompetitionTeamPayload
+
+	"""
+	Give a competition participant a seed value.
+	"""
+	seedCompetitionParticipant(
+		input: SeedCompetitionParticipantInput!
+	): SeedCompetitionParticipantPayload
+
+	"""
+	setOverwatchLeagueTeamPreference allows a user to set their preferred Overwatch team.
+	"""
+	setOverwatchLeagueTeamPreference(
+		input: SetOverwatchLeagueTeamPreferenceInput!
+	): SetOverwatchLeagueTeamPreferencePayload
+
+	"""
+	Swap competition lobby participants within a competition phase.
+	"""
+	swapCompetitionLobbyParticipants(
+		input: SwapCompetitionLobbyParticipantsInput!
+	): SwapCompetitionLobbyParticipantsPayload
+
+	"""
+	Update Competition.
+	"""
+	updateCompetition(input: UpdateCompetitionInput!): UpdateCompetitionPayload
+
+	"""
+	Update CompetitionPlayer in a competition.
+	"""
+	updateCompetitionPlayer(input: UpdateCompetitionPlayerInput!): UpdateCompetitionPlayerPayload
+
+	"""
+	Update  a Team in a Competition.
+	"""
+	updateCompetitionTeam(input: UpdateCompetitionTeamInput!): UpdateCompetitionTeamPayload
+
+	"""
+	Updates a lobby participant who is a competition player's or competition team's score.
+	"""
+	updateLobbyParticipantScore(
+		input: UpdateLobbyParticipantScoreInput!
+	): UpdateLobbyParticipantScorePayload
+
+	"""
+	uploadCompetitionImage generates a url for a user to upload an image to for a competition.
+	"""
+	uploadCompetitionImage(input: UploadCompetitionImageInput!): UploadCompetitionImagePayload
+}

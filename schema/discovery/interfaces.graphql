@@ -1,0 +1,76 @@
+"""
+A Directory is a container of content – Streams, Videos, and Clips – on Twitch.
+"""
+interface Directory {
+	"""
+	URL to an avatar image.
+	The image dimensions are specifiable via the `height` and `width` parameters.
+
+	If `height` or `width` are not specified, the URL will contain
+	the template strings `{height}` and/or `{width}` in their respective places.
+	"""
+	avatarURL(width: Int, height: Int): String
+
+	"""
+	Number of broadcasters currently broadcasting in this directory.
+	"""
+	broadcastersCount: Int
+
+	"""
+	URL to a cover image.
+	The image dimensions are specifiable via the `height` and `width` parameters.
+
+	If `height` or `width` are not specified, the URL will contain
+	the template strings `{height}` and/or `{width}` in their respective places.
+	"""
+	coverURL(width: Int, height: Int): String
+
+	"""
+	The type of directory – community or game.
+	"""
+	directoryType: DirectoryType
+
+	"""
+	The name to display for the directory.
+	"""
+	displayName: String!
+
+	"""
+	Number of users that follow this directory.
+	"""
+	followersCount: Int
+
+	"""
+	The directory's unique Twitch identifier.
+	"""
+	id: ID!
+
+	"""
+	The canonical name of the directory.
+	"""
+	name: String!
+
+	"""
+	Get a page of live streams broadcasting in this directory.
+	If no language filters are provided all languages will be returned.
+	Tags are an array of tag ID as optional filters for streams.
+	"""
+	streams(first: Int = 10, after: Cursor, languages: [String!], tags: [String!]): StreamConnection
+
+	"""
+	Number of viewers currently watching a stream which is in this directory.
+	"""
+	viewersCount: Int
+}
+
+interface RecommendedStream {
+	"""
+	The recommended stream.
+	"""
+	stream: Stream
+
+	"""
+	The type of recommendation. Different types contain different metadata about why the recommendation was made.
+	"""
+	type: StreamRecommendationType
+}

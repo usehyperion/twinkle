@@ -1,0 +1,127 @@
+extend type Query {
+	"""
+	Get a Feed by ID.
+	"""
+	feed(id: ID!): Feed @deprecated
+
+	"""
+	Convert a URL to an object that can be embedded into Twitch feeds.
+	"""
+	feedEmbed(url: String!): FeedEmbed @deprecated
+
+	"""
+	Get a feed item by ID.
+	"""
+	feedItemContent(id: ID!): FeedItemContent @deprecated
+
+	"""
+	Get a whisper thread by ID.
+	"""
+	whisperThread(id: ID): WhisperThread
+}
+
+extend type Mutation {
+	"""
+	acceptFriendRequest accepts a friend request from the target user to the
+	authenticated user, creating a new Friend relationship.
+	"""
+	acceptFriendRequest(input: AcceptFriendRequestInput!): AcceptFriendRequestPayload
+
+	"""
+	Blocks target user from communicating with the current user.
+	"""
+	blockUser(input: BlockUserInput!): BlockUserPayload
+
+	"""
+	cancelFriendRequest destroys a friend request relationship from the authenticated user to the target user.
+	"""
+	cancelFriendRequest(input: CancelFriendRequestInput!): CancelFriendRequestPayload
+
+	"""
+	clearUnreadFriendRequests marks all friend requests for the authenticated user as read.
+	"""
+	clearUnreadFriendRequests: ClearUnreadFriendRequestsPayload
+
+	"""
+	createFriendRequest creates a friend request relationship between the authenticated user and the target user.
+	"""
+	createFriendRequest(input: CreateFriendRequestInput!): CreateFriendRequestPayload
+
+	"""
+	createPost creates a new post.
+	"""
+	createPost(input: CreatePostInput!): CreatePostPayload @deprecated
+
+	"""
+	deletePost deletes a old post.
+	"""
+	deletePost(input: DeletePostInput!): DeletePostPayload @deprecated
+
+	"""
+	followGame allows a user to follow a game.
+	"""
+	followGame(input: FollowGameInput!): FollowGamePayload
+
+	"""
+	followUser creates a follow relationship between the authenticated user and
+	the target user.
+	"""
+	followUser(input: FollowUserInput!): FollowUserPayload
+
+	"""
+	rejectFriendRequest destroys a friend request relationship from the target user to the authenticated user.
+	"""
+	rejectFriendRequest(input: RejectFriendRequestInput!): RejectFriendRequestPayload
+
+	"""
+	Sends a whisper message to the target user.
+	"""
+	sendWhisper(input: SendWhisperInput!): SendWhisperPayload
+
+	"""
+	Set value for channel_feed_enabled.
+	"""
+	setChannelFeedEnabled(input: SetChannelFeedEnabledInput!): SetChannelFeedEnabledPayload
+		@deprecated
+
+	"""
+	Removes block from target user.
+	"""
+	unblockUser(input: UnblockUserInput!): UnblockUserPayload
+
+	"""
+	unfollowGame allows a user to unfollow a game.
+	"""
+	unfollowGame(input: UnfollowGameInput!): UnfollowGamePayload
+
+	"""
+	unfollowUser destroys the follow relationship between the authenticated user and
+	the target user.
+	"""
+	unfollowUser(input: UnfollowUserInput!): UnfollowUserPayload
+
+	"""
+	unfriendUser destroys a friend relationship from the target user to the authenticated user.
+	"""
+	unfriendUser(input: UnfriendUserInput!): UnfriendUserPayload
+
+	"""
+	Updates all of a user's whisper threads.
+	"""
+	updateAllWhisperThreads(input: UpdateAllWhisperThreadsInput!): UpdateAllWhisperThreadsPayload
+
+	"""
+	Changes the user's activity sharing setting. A user's activity is one part of their status.
+	"""
+	updateIsSharingActivity(input: UpdateIsSharingActivityInput!): UpdateIsSharingActivityPayload
+
+	"""
+	Updates Whisper settings for the authenticated user.
+	"""
+	updateWhisperSettings(input: UpdateWhisperSettingsInput!): UpdateWhisperSettingsPayload
+
+	"""
+	Updates a whisper thread.
+	"""
+	updateWhisperThread(input: UpdateWhisperThreadInput!): UpdateWhisperThreadPayload
+}

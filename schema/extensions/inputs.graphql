@@ -1,0 +1,1417 @@
+"""
+The input to be provided to the activateExtension mutation.
+"""
+input ActivateExtensionInput {
+	"""
+	The anchor the extension is getting activated into.
+	"""
+	anchor: ExtensionAnchor!
+
+	"""
+	The composite ID of an extension installation <extensionID:version:channelID>.
+	"""
+	extensionInstallationID: ID!
+
+	"""
+	The slot the extension is getting activated into.
+	"""
+	slot: String!
+}
+
+"""
+A mapping of extension type to list of activation configs.
+"""
+input ApplyExtensionActivationsInput {
+	"""
+	A list of activations to apply to the given channelID.
+	"""
+	activations: [ExtensionActivationInput!]!
+
+	"""
+	The ID of the channel the activations are being performed on.
+	"""
+	channelID: ID!
+}
+
+"""
+Inputs to the SetExtensionBillingManager mutation.
+"""
+input AssignExtensionBillingManagerInput {
+	"""
+	The ID of the extensions.
+	"""
+	extensionID: ID!
+
+	"""
+	The twitch ID of the organization member.
+	"""
+	userID: ID!
+}
+
+"""
+The required input for an BeginUseBitsInExtension mutation.
+"""
+input BeginUseBitsInExtensionInput {
+	"""
+	Channel on which to use the bits.
+	"""
+	channelID: ID!
+
+	"""
+	Extension client ID to spend bits in.
+	"""
+	extensionClientID: ID!
+
+	"""
+	The SKU of the item being bought.
+	"""
+	sku: String!
+}
+
+"""
+BitsChallengeConditionPoolRecipientWeightedShare represents the weighted share of the total bits pool
+that a recipient user is entitled to upon condition satisfaction.
+"""
+input BitsChallengeConditionPoolRecipientWeightedShare {
+	"""
+	TUID of the bits recipient.
+	"""
+	recipientUserID: ID!
+
+	"""
+	The weight of the recipient's share from the total bits pool. The sum of all the recipients' weights
+	dictates the proportion that a particular recipient receives from the pool
+	(shareWeight/totalShareWeight * totalBitsAmountInPool).
+	"""
+	weight: Int!
+}
+
+"""
+CloneExtensionDiscoveryData copies a given version's discovery data to another version.
+"""
+input CloneExtensionDiscoveryDataInput {
+	"""
+	The extension ID of the extension to clone.
+	"""
+	id: ID!
+
+	"""
+	The version to clone to.
+	"""
+	newVersion: String!
+
+	"""
+	The extension version to clone from.
+	"""
+	version: String!
+}
+
+"""
+CloneExtensionManifest copies the data in a given extension version to a new version.
+"""
+input CloneExtensionManifestInput {
+	"""
+	The extension ID of the extension to clone.
+	"""
+	id: ID!
+
+	"""
+	The version of the clone.
+	"""
+	newVersion: String!
+
+	"""
+	The extension version to clone.
+	"""
+	version: String!
+}
+
+"""
+The required configuration to activate a component extension.
+"""
+input ComponentActivationInput {
+	"""
+	The slot name of where the component extension should be displayed.
+	"""
+	slot: String!
+
+	"""
+	The horizontal positioning of the left side of the component extension from the left side
+	of the visible video space as a fixed-point percentage (ie: 5742 would represent 57.42 percent).
+	"""
+	x: Int
+
+	"""
+	The vertical positioning of the top side of the component extension from the top side
+	of the visible video space as a fixed-point percentage (ie: 5742 would represent 57.42 percent).
+	"""
+	y: Int
+}
+
+"""
+The view configuration of an extension if the component anchor is supported.
+"""
+input ComponentViewInput {
+	"""
+	The developer configured height of the extension as a ratio relative to it's width.
+	"""
+	aspectHeight: Int!
+
+	"""
+	The developer configured width of the extension as a ratio relative to it's height.
+	"""
+	aspectWidth: Int!
+
+	"""
+	Specifies whether CSS zooming should be applied to the CE container, creating a consistent
+	size of 1024 pixels along the long edge of the component. Default: true.
+	"""
+	hasZoom: Boolean!
+
+	"""
+	Size of the long edge of the Component Extension, relative to the length of the corresponding
+	interactable dimension of the video.
+	"""
+	size: Float!
+
+	"""
+	Relative path of the HTML file to load for this view.
+	"""
+	viewerPath: String!
+
+	"""
+	If hasZoom is set to true, specify the effective CSS zoom to apply to the long edge of the CE.
+	Default: 1024.
+	"""
+	zoomPixels: Int
+}
+
+"""
+ConfigViewInput holds the view configuration of an extension if the config page is supported.
+"""
+input ConfigViewInput {
+	"""
+	Relative path of the HTML file to load for this view.
+	"""
+	viewerPath: String!
+}
+
+"""
+CreateBitsChallengeConditionForExtensionInput creates a Bits condition on behalf of a user by an extension.
+"""
+input CreateBitsChallengeConditionForExtensionInput {
+	"""
+	A list of the different bits recipients and their weighted share of the total bits pool once the condition is satisfied.
+	If this is not defined during condition creation, it must be defined when the condition is satisfied.
+	"""
+	bitsRecipientWeightedShares: [BitsChallengeConditionPoolRecipientWeightedShare!]
+
+	"""
+	Description of the condition.
+	"""
+	description: String
+
+	"""
+	Whether to disable the condition once it has been satisfied or keep it active.
+	"""
+	disableWhenSatisfied: Boolean!
+
+	"""
+	ID of the extension creating the conditional.
+	"""
+	extensionID: ID!
+
+	"""
+	ID of the channel where the extension is installed.
+	TODO: change to required once the extension coordinator starts sending this param.
+	"""
+	extensionInstallationChannelID: ID
+
+	"""
+	Name of the condition.
+	"""
+	name: String!
+
+	"""
+	Time when the condition should time out.
+	"""
+	timeoutAt: Time
+}
+
+"""
+CreateBitsChallengeConditionParticipantForExtensionInput creates a Bits
+condition participant on behalf of a user by an extension.
+"""
+input CreateBitsChallengeConditionParticipantForExtensionInput {
+	"""
+	Bits quantity to be held pending condition satisfaction.
+	"""
+	bitsAmount: Int!
+
+	"""
+	ID of the associated condition.
+	"""
+	conditionID: ID!
+
+	"""
+	TUID of condition owner.
+	"""
+	conditionOwnerID: ID!
+
+	"""
+	ID of the extension creating the conditionParticipant.
+	"""
+	extensionID: ID!
+
+	"""
+	Time in seconds, after which the conditionParticipant is expired and the Bits are released (range: 1-43_200).
+	"""
+	ttlSeconds: Int!
+}
+
+"""
+CreateExtensionClientInput creates an extension with a given name.
+"""
+input CreateExtensionClientInput {
+	"""
+	name is the name of the extension client ID.
+	"""
+	name: String!
+
+	"""
+	organizationID is the organization ID that the extension will be binded with in RBAC.
+	"""
+	organizationID: ID
+
+	"""
+	redirectURI is the URI that can be used for OAuth login using the extension's client ID.
+	"""
+	redirectURI: String!
+}
+
+"""
+Information needed to generate a URL and UploadId to upload extension images to.
+"""
+input CreateExtensionImageUploadInfoInput {
+	"""
+	Whether to upload new discovery image.
+	"""
+	discovery: Boolean
+
+	"""
+	The extension:version the images are for.
+	"""
+	extensionID: ID!
+
+	"""
+	Whether to upload new logo image.
+	"""
+	logo: Boolean
+
+	"""
+	Amount of new screenshot image to be uploaded.
+	"""
+	screenshots: Int
+
+	"""
+	Whether to upload new taskbar image.
+	"""
+	taskbar: Boolean
+}
+
+"""
+Information needed to generate a URL and UploadId to upload extension zip file to.
+"""
+input CreateExtensionZipUploadInfoInput {
+	"""
+	The extension:version the zip file is for.
+	"""
+	extensionID: ID!
+
+	"""
+	The file name of the zip file.
+	"""
+	filename: String
+}
+
+"""
+The required input for a deactivateExtension mutation.
+"""
+input DeactivateExtensionInput {
+	"""
+	The composite ID of an extension installation <extensionID:version:channelID>.
+	"""
+	extensionInstallationID: ID!
+}
+
+"""
+Information needed to delete images on extension.
+"""
+input DeleteExtensionImageInput {
+	"""
+	The extension:version the images are for.
+	"""
+	extensionID: ID!
+
+	"""
+	Urls to be deleted.
+	"""
+	urls: [String!]!
+}
+
+"""
+Inputs for the deleteExtension mutation.
+"""
+input DeleteExtensionInput {
+	"""
+	ID for the extension being deleted.
+	"""
+	id: ID!
+}
+
+"""
+The information we need to delete the extension's secrets.
+"""
+input DeleteExtensionSecretsInput {
+	"""
+	The extensionID whose secrets should be removed.
+	"""
+	extensionID: ID!
+}
+
+"""
+The required input for an EndUseBitsInExtension mutation.
+"""
+input EndUseBitsInExtensionInput {
+	"""
+	The transaction ID of this bits spend event.
+	"""
+	transactionID: ID!
+}
+
+"""
+Represents the action which should be taken on the provided installation ID. If no
+anchor configuration is provided, the installation will be deactivated.
+"""
+input ExtensionActivationInput {
+	"""
+	The required activation input to apply activation state to a component anchor.
+	"""
+	component: ComponentActivationInput
+
+	"""
+	The installation ID of the component extension you're attempting to activate.
+	"""
+	installationID: ID!
+
+	"""
+	The required activation input to apply activation state to a panel anchor.
+	"""
+	panel: PanelActivationInput
+
+	"""
+	The required activation input to apply activation state to a video overyla anchor.
+	"""
+	videoOverlay: VideoOverlayActivationInput
+}
+
+"""
+ExtensionAssetManifestInput is data related to the assets of an extension.
+"""
+input ExtensionAssetManifestInput {
+	"""
+	Hash of the asset zip file.
+	"""
+	assetHash: String!
+}
+
+"""
+ExtensionCapabilitiesInput contains data about what an Extension can do, in general, and at the time of interaction.
+"""
+input ExtensionCapabilitiesInput {
+	"""
+	The bits support level required by the broadcaster for the extension to operate. Defaults to "NONE".
+	"""
+	bitsSupportLevel: ExtensionBitsSupportLevel = NONE
+
+	"""
+	Location of configuration.
+	"""
+	configurationLocation: ExtensionConfigurationLocation!
+
+	"""
+	Does this extension use bits.
+	"""
+	hasBitsSupport: Boolean!
+
+	"""
+	Does this extension support chat.
+	"""
+	hasChatSupport: Boolean!
+
+	"""
+	Required configuration string.
+	"""
+	requiredConfiguration: String!
+
+	"""
+	The subscription support level required by the broadcaster for the extension to operate. Defaults to "NONE".
+	"""
+	subscriptionsSupportLevel: ExtensionSubscriptionsSupportLevel
+
+	"""
+	Whitelists for restricting extension access and behavior.
+	"""
+	whitelists: ExtensionWhitelistsInput!
+
+	"""
+	Will this extension request an identity link.
+	"""
+	willRequestIdentityLink: Boolean!
+}
+
+"""
+Parameters for filtering ChallengeConditionParticipants.
+"""
+input ExtensionChallengeConditionByIDInput {
+	"""
+	The ID of the condition for the specified owner.
+	"""
+	conditionID: ID!
+
+	"""
+	TUID of condition participant's associated condition's owner.
+	"""
+	conditionOwnerID: ID!
+}
+
+"""
+Parameters for filtering ChallengeConditionParticipants.
+"""
+input ExtensionChallengeConditionParticipantsInput {
+	"""
+	TUID of condition participant's associated condition's owner.
+	"""
+	conditionOwnerID: ID!
+
+	"""
+	TUID of condition participant owner.
+	"""
+	conditionParticipantOwnerID: ID!
+
+	"""
+	Filter condition participants with this state.
+	"""
+	endState: ChallengeConditionParticipantEndState!
+}
+
+"""
+Parameters for filtering ChallengeConditions.
+"""
+input ExtensionChallengeConditionsInput {
+	"""
+	TUID of condition owner. This will typically be the broadcaster's user ID.
+	"""
+	conditionOwnerID: ID!
+
+	"""
+	Filter conditions with this state.
+	"""
+	state: ChallengeConditionState!
+}
+
+"""
+ExtensionDeveloperManifestInput is the developer specific extension data.
+"""
+input ExtensionDeveloperManifestInput {
+	"""
+	Author email.
+	"""
+	authorEmail: String!
+
+	"""
+	Testing uri for extension development.
+	"""
+	testingBaseURI: String!
+}
+
+"""
+Extension metadata used for discovery.
+"""
+input ExtensionDiscoveryManifestInput {
+	"""
+	Name of the extension author.
+	"""
+	authorName: String!
+
+	"""
+	Extension categories.
+	"""
+	categories: [ID!]!
+
+	"""
+	Extension descriprion. 1024 character limit.
+	"""
+	description: String!
+
+	"""
+	games an extension is associated with.
+	"""
+	games: [ID!]!
+
+	"""
+	name of the extension.
+	"""
+	name: String!
+
+	"""
+	Url to an extensions privacy policy.
+	"""
+	privacyPolicyURL: String!
+
+	"""
+	Extension summary. 140 character limit.
+	"""
+	summary: String!
+
+	"""
+	Extension developers support email.
+	"""
+	supportEmail: String!
+
+	"""
+	Extension eula/tos url.
+	"""
+	termsURL: String!
+
+	"""
+	A summary of the extension's functionality from a viewer's perspective.
+	"""
+	viewerSummary: String
+}
+
+"""
+ExtensionDynamicManagementInput represents the game ID and whether it is dynamically managed or not on an extension.
+"""
+input ExtensionDynamicManagementInput {
+	"""
+	The discovery game ID.
+	"""
+	gameID: ID!
+
+	"""
+	If the game has been marked as dynamically managed or not.
+	"""
+	isManaged: Boolean!
+}
+
+"""
+The required input for an ExtensionLinkUser mutation.
+"""
+input ExtensionLinkUserInput {
+	"""
+	The id of the channel the extension is currently installed on.
+	"""
+	channelID: ID!
+
+	"""
+	The ID of the extension that the user would like to link/unlink with.
+	"""
+	extensionID: ID!
+
+	"""
+	The current extension jwt for the user being linked/unlinked.
+	"""
+	jwt: String
+
+	"""
+	Whether to link or unlink the user from this extension.
+	"""
+	showUser: Boolean!
+}
+
+"""
+The potential anchor-specific configurations and extension can have.
+"""
+input ExtensionViewsInput {
+	"""
+	The developer configuration of the extension as a component extension, if supported.
+	"""
+	component: ComponentViewInput
+
+	"""
+	The developer configuration of the extension's configuration view, if supported.
+	"""
+	config: ConfigViewInput
+
+	"""
+	The developer configuration of the extension's live configuration dashboard view, if supported.
+	"""
+	liveConfig: LiveConfigViewInput
+
+	"""
+	The developer configuration of the extension as a mobile extension, if supported.
+	"""
+	mobile: MobileViewInput
+
+	"""
+	The developer configuration of the extension as a panel extension, if supported.
+	"""
+	panel: PanelViewInput
+
+	"""
+	The developer configuration of the extension as a video overlay extension, if supported.
+	"""
+	videoOverlay: VideoOverlayViewInput
+}
+
+"""
+ExtensionWhitelistsInput contains whitelists for restricting extension access and behavior.
+"""
+input ExtensionWhitelistsInput {
+	"""
+	List of broadcaster account IDs allowed to install an extension after release.
+	If this is empty or missing, all broadcasters can use this extension.
+	"""
+	broadcasters: [ID!]!
+
+	"""
+	URLs which are permitted to be opened from the configuration dialog.
+	"""
+	configURLs: [String!]!
+
+	"""
+	URLs which are permitted to be opened from an extension set as a panel.
+	"""
+	panelURLs: [String!]!
+
+	"""
+	List of account IDs which should have access to a version of an extension.
+	Users in this list are ignored by the broadcaster whitelist check.
+	"""
+	testers: [ID!]!
+}
+
+"""
+GenerateExtensionRatingsCSVInput takes an extensionID and some time range info for generating a CSV of extension ratings
+data for an extension developer.
+Authenticated on UserID via oauth token and OWL (via the ExtensionRatings backend).
+"""
+input GenerateExtensionRatingsCSVReportInput {
+	"""
+	endAt is expected to be RFC3339 UTC and is inclusive in the results when truncated to YYYY-MM-DD.
+	"""
+	endAt: Time!
+
+	"""
+	extensionID to generate a CSV of ratings data for.
+	"""
+	extensionID: ID!
+
+	"""
+	startAt is expected to be RFC3339 UTC and is inclusive in the results when truncated to YYYY-MM-DD.
+	"""
+	startAt: Time!
+}
+
+"""
+HiddenView holds the view configuration of an extension if it is a hidden load test extension.
+"""
+input HiddenViewInput {
+	"""
+	Relative path of the HTML file to load for this view.
+	"""
+	viewerPath: String!
+}
+
+"""
+The required input for an installExtension mutation.
+"""
+input InstallExtensionInput {
+	"""
+	The channelID the user is installing the extension on.
+	"""
+	channelID: ID!
+
+	"""
+	The composite ID of an extension <extensionID:version>.
+	"""
+	extensionID: ID!
+}
+
+"""
+LiveConfigViewInput holds the view configuration of an extension if the live config dashboard page is supported.
+"""
+input LiveConfigViewInput {
+	"""
+	Relative path of the HTML file to load for this view.
+	"""
+	viewerPath: String!
+}
+
+"""
+MobileViewInput holds the view configuration of an extension if mobile is supported.
+"""
+input MobileViewInput {
+	"""
+	Relative path of the HTML file to load for this view.
+	"""
+	viewerPath: String!
+}
+
+"""
+Input for presignDevInsightsReportURL mutation.
+"""
+input PresignDevInsightsReportURLInput {
+	"""
+	Domain of report, for a GAME or EXTENSION or DROP.
+	"""
+	domain: PresignDevInsightsReportURLDomain!
+
+	"""
+	Game ID or Extension ID or Drops Campaign ID/Reward ID.
+	"""
+	id: ID!
+
+	"""
+	Type of report, default is OVERVIEW_V2.
+	"""
+	type: PresignDevInsightsReportURLReportType
+}
+
+"""
+RateExtensionInput submits a user's rating and feedback on a Twitch extension.
+"""
+input RateExtensionInput {
+	"""
+	The ID of the extension being rated.
+	"""
+	extensionClientID: ID!
+
+	"""
+	The version of the extension being rated.
+	"""
+	extensionVersion: String!
+
+	"""
+	Whether the user recommends the extension or not.
+	"""
+	isRecommended: Boolean!
+
+	"""
+	Indicates from where the user submitted the rating.
+	"""
+	location: ExtensionRatingLocation!
+
+	"""
+	The ID of the user performing the rating.
+	"""
+	userID: ID!
+}
+
+"""
+The required input for an RefreshExtensionToken mutation.
+"""
+input RefreshExtensionTokenInput {
+	"""
+	The id of the channel the extension is currently installed on.
+	"""
+	channelID: ID!
+
+	"""
+	The ID of the extension that the user is refreshing their token for.
+	"""
+	extensionID: ID!
+
+	"""
+	The current extension jwt being refreshed.
+	"""
+	jwt: String
+}
+
+"""
+RotateExtensionSecretsInput includes the necessary parameters for creating a new extension secrets.
+"""
+input RotateExtensionSecretsInput {
+	"""
+	Delay is the time delay in seconds between creation & activation of the secret.
+	"""
+	delaySeconds: Int!
+
+	"""
+	extensionID to generate a the secret for.
+	"""
+	extensionID: ID!
+}
+
+"""
+The view configuration of an extension if the component anchor is supported.
+"""
+input SaveComponentViewInput {
+	"""
+	The developer configured height of the extension as a ratio relative to it's width.
+	"""
+	aspectHeight: Int
+
+	"""
+	Specifies the width of a component extension in relation to it's targetHeight and aspectRatioY.
+
+	NOTE:  targetHeight and aspectRatio will replace aspectHeight and aspectWidth.
+	       however, since both will be used for a short time during the rollout of the new UI,
+	       aspectWidth and aspectHeight will not be deprecated until later.
+	"""
+	aspectRatioX: Int!
+
+	"""
+	Specifies the height of a component extension in relation to it's targetHeight and aspectRatioX.
+
+	NOTE:  targetHeight and aspectRatio will replace aspectHeight and aspectWidth,
+	       however, since both will be used for a short time during the rollout of the new UI,
+	       aspectWidth and aspectHeight will not be deprecated until later.
+	"""
+	aspectRatioY: Int!
+
+	"""
+	The developer configured width of the extension as a ratio relative to it's height.
+	"""
+	aspectWidth: Int
+
+	"""
+	Specifies whether to automatically scale the extension iframe using css zoom as the video
+	player dimensions change.
+	"""
+	hasAutoscale: Boolean
+
+	"""
+	Specifies whether CSS zooming should be applied to the CE container, creating a consistent
+	size of 1024 pixels along the long edge of the component. Default: true.
+	"""
+	hasZoom: Boolean
+
+	"""
+	If Autoscale is true, this indicates the baseline width of the extension.
+	This fields is optional, but is required if hasAutoscale is true.
+	"""
+	scalePixels: Int
+
+	"""
+	Size of the long edge of the Component Extension, relative to the length of the corresponding
+	interactable dimension of the video.
+	"""
+	size: Float
+
+	"""
+	The percentage of the available space (0-100) (between the top and bottom player controls)
+	that the extension aims to consume.
+
+	NOTE:  targetHeight and aspectRatio will replace aspectHeight and aspectWidth,
+	       however, since both will be used for a short time during the rollout of the new UI,
+	       aspectWidth and aspectHeight will not be deprecated until later.
+	"""
+	targetHeight: Int!
+
+	"""
+	Relative path of the HTML file to load for this view.
+	"""
+	viewerPath: String!
+
+	"""
+	If hasZoom is set to true, specify the effective CSS zoom to apply to the long edge of the CE.
+	Default: 1024.
+	"""
+	zoomPixels: Int
+}
+
+"""
+ConfigViewInput holds the view configuration of an extension if the config page is supported.
+"""
+input SaveConfigViewInput {
+	"""
+	Relative path of the HTML file to load for this view.
+	"""
+	viewerPath: String!
+}
+
+"""
+ExtensionAssetManifestInput is data related to the assets of an extension.
+"""
+input SaveExtensionAssetManifestInput {
+	"""
+	Hash of the asset zip file.
+	"""
+	assetHash: String!
+}
+
+"""
+ExtensionCapabilitiesInput contains data about what an Extension can do, in general, and at the time of interaction.
+"""
+input SaveExtensionCapabilitiesInput {
+	"""
+	The bits support level required by the broadcaster for the extension to operate. Defaults to "NONE".
+	"""
+	bitsSupportLevel: ExtensionBitsSupportLevel = NONE
+
+	"""
+	Location of configuration.
+	"""
+	configurationLocation: ExtensionConfigurationLocation!
+
+	"""
+	Does this extension use bits.
+	"""
+	hasBitsSupport: Boolean!
+
+	"""
+	Does this extension support chat.
+	"""
+	hasChatSupport: Boolean!
+
+	"""
+	Required configuration string.
+	"""
+	requiredConfiguration: String!
+
+	"""
+	The subscription support level required by the broadcaster for the extension to operate. Defaults to "NONE".
+	"""
+	subscriptionsSupportLevel: ExtensionSubscriptionsSupportLevel
+
+	"""
+	Whitelists for restricting extension access and behavior.
+	"""
+	whitelists: ExtensionWhitelistsInput!
+
+	"""
+	Will this extension request an identity link.
+	"""
+	willRequestIdentityLink: Boolean!
+}
+
+"""
+ExtensionDeveloperManifestInput is the developer specific extension data.
+"""
+input SaveExtensionDeveloperManifestInput {
+	"""
+	Author email.
+	"""
+	authorEmail: String!
+
+	"""
+	Testing uri for extension development.
+	"""
+	testingBaseURI: String!
+}
+
+"""
+Extension metadata used for discovery.
+"""
+input SaveExtensionDiscoveryManifestInput {
+	"""
+	Name of the extension author.
+	"""
+	authorName: String!
+
+	"""
+	Extension categories.
+	"""
+	categories: [ID!]!
+
+	"""
+	Extension descriprion. 1024 character limit.
+	"""
+	description: String!
+
+	"""
+	games an extension is associated with.
+	"""
+	games: [ID!]!
+
+	"""
+	name of the extension.
+	"""
+	name: String!
+
+	"""
+	Url to an extensions privacy policy.
+	"""
+	privacyPolicyURL: String!
+
+	"""
+	Extension summary. 140 character limit.
+	"""
+	summary: String!
+
+	"""
+	Extension developers support email.
+	"""
+	supportEmail: String!
+
+	"""
+	Extension eula/tos url.
+	"""
+	termsURL: String!
+
+	"""
+	A summary of the extension's functionality from a viewer's perspective.
+	"""
+	viewerSummary: String!
+}
+
+"""
+SaveExtensionManifestInput updates the manifest.
+"""
+input SaveExtensionManifestInput {
+	"""
+	ExtensionAssetManifest is data related to the assets of an extension.
+	"""
+	assetManifest: SaveExtensionAssetManifestInput!
+
+	"""
+	Data about what an Extension can do, in general, and at the time of interaction.
+	"""
+	capabilities: SaveExtensionCapabilitiesInput!
+
+	"""
+	ExtensionDeveloperManifest is the developer specific extension data.
+	"""
+	developerManifest: SaveExtensionDeveloperManifestInput!
+
+	"""
+	Extension metadata used for discovery.
+	"""
+	discoveryManifest: SaveExtensionDiscoveryManifestInput!
+
+	"""
+	The extension ID of the manifest to update.
+	"""
+	id: ID!
+
+	"""
+	The extension version to update.
+	"""
+	version: String!
+
+	"""
+	Extension views.
+	"""
+	views: SaveExtensionViewsInput!
+}
+
+"""
+The potential anchor-specific configurations and extension can have.
+"""
+input SaveExtensionViewsInput {
+	"""
+	The developer configuration of the extension as a component extension, if supported.
+	"""
+	component: SaveComponentViewInput
+
+	"""
+	The developer configuration of the extension's configuration view, if supported.
+	"""
+	config: SaveConfigViewInput
+
+	"""
+	The developer configuration of the extension's live configuration dashboard view, if supported.
+	"""
+	liveConfig: SaveLiveConfigViewInput
+
+	"""
+	The developer configuration of the extension as a mobile extension, if supported.
+	"""
+	mobile: SaveMobileViewInput
+
+	"""
+	The developer configuration of the extension as a panel extension, if supported.
+	"""
+	panel: SavePanelViewInput
+
+	"""
+	The developer configuration of the extension as a video overlay extension, if supported.
+	"""
+	videoOverlay: SaveVideoOverlayViewInput
+}
+
+"""
+ExtensionWhitelistsInput contains whitelists for restricting extension access and behavior.
+"""
+input SaveExtensionWhitelistsInput {
+	"""
+	List of broadcaster account IDs allowed to install an extension after release.
+	If this is empty or missing, all broadcasters can use this extension.
+	"""
+	broadcasters: [ID!]!
+
+	"""
+	URLs which are permitted to be opened from the configuration dialog.
+	"""
+	configURLs: [String!]!
+
+	"""
+	URLs which are permitted to be opened from an extension set as a panel.
+	"""
+	panelURLs: [String!]!
+
+	"""
+	List of account IDs which should have access to a version of an extension.
+	Users in this list are ignored by the broadcaster whitelist check.
+	"""
+	testers: [ID!]!
+}
+
+"""
+HiddenView holds the view configuration of an extension if it is a hidden load test extension.
+"""
+input SaveHiddenViewInput {
+	"""
+	Relative path of the HTML file to load for this view.
+	"""
+	viewerPath: String!
+}
+
+"""
+LiveConfigViewInput holds the view configuration of an extension if the live config dashboard page is supported.
+"""
+input SaveLiveConfigViewInput {
+	"""
+	Relative path of the HTML file to load for this view.
+	"""
+	viewerPath: String!
+}
+
+"""
+MobileViewInput holds the view configuration of an extension if mobile is supported.
+"""
+input SaveMobileViewInput {
+	"""
+	Relative path of the HTML file to load for this view.
+	"""
+	viewerPath: String!
+}
+
+"""
+Input to the sendExtensionMessage mutation.
+"""
+input SendExtensionMessageInput {
+	"""
+	The channelID the extension is active on.
+	"""
+	channelID: ID!
+
+	"""
+	The type of the content.
+	"""
+	contentType: String!
+
+	"""
+	A JWT token signed with the shared secret for this extension.
+	"""
+	extAuthToken: String!
+
+	"""
+	The ID of the extension which is sending the message.
+	"""
+	extensionID: ID!
+
+	"""
+	The content of the message to be sent.
+	"""
+	message: String!
+
+	"""
+	The set of target message receievers to send to, e.g. "broadcast".
+	"""
+	targets: [String!]!
+}
+
+"""
+The required input for a setExtensionConfiguration mutation.
+"""
+input SetExtensionConfigurationInput {
+	"""
+	The channel to which this configuration applies to.
+	"""
+	channelID: ID!
+
+	"""
+	The version of the configuration.
+	"""
+	configVersion: String!
+
+	"""
+	The configuration string to post.
+	"""
+	content: String!
+
+	"""
+	The extension ID.
+	"""
+	extensionID: ID!
+}
+
+"""
+The required input to set feature flags for an installation.
+"""
+input SetExtensionFeatureFlagsInput {
+	"""
+	Optional value to enable/disable chat for the specified installation.
+	"""
+	canSendChat: Boolean
+
+	"""
+	Optional value to enable/disable bits for the specified installation.
+	"""
+	canUseBits: Boolean
+
+	"""
+	Optional value for dynamicManagement flag on games.
+	"""
+	dynamicManagement: [ExtensionDynamicManagementInput]
+
+	"""
+	The ID of the extension installation to set feature flags for.
+	"""
+	id: ID!
+}
+
+"""
+The required input to set oauth on an installation.
+"""
+input SetExtensionInstallationOAuthInput {
+	"""
+	The installation ID we're setting the oauth token for.
+	"""
+	id: ID!
+
+	"""
+	The OAuth token created for the extension.
+	"""
+	oauthToken: String!
+}
+
+"""
+SubmitExtensionFeedbackInput submits a user's feedback for a related rating on a Twitch extension.
+"""
+input SubmitExtensionFeedbackInput {
+	"""
+	Feedback that the broadcaster can write.
+	"""
+	comment: String!
+
+	"""
+	The ID of the extension the feedback applies to.
+	"""
+	extensionClientID: ID!
+
+	"""
+	The version of the extension the feedback applies to.
+	"""
+	extensionVersion: String!
+
+	"""
+	ID of the user submitting the feedback for the extension.
+	"""
+	userID: ID!
+}
+
+"""
+TransitionExtesnsionManifest updates the state of an existing extension.
+"""
+input TransitionExtensionStateInput {
+	"""
+	The extension ID of the extension to update.
+	"""
+	id: ID!
+
+	"""
+	Notes provided to the moderation team while reviewing the extension.
+	Required when transitioning to READY_FOR_REVIEW.
+	"""
+	reviewNotes: String
+
+	"""
+	The State to transition the extension to.
+	"""
+	state: ExtensionState!
+
+	"""
+	URL to a test channel, provided to the moderation team while reviewing the extension.
+	Required when transitioning to READY_FOR_REVIEW.
+	"""
+	testChannel: String
+
+	"""
+	The extension version to update.
+	"""
+	version: String!
+}
+
+"""
+The required input for an uninstallExtension mutation.
+"""
+input UninstallExtensionInput {
+	"""
+	The composite ID of an extension installation <extensionID:version:channelID>.
+	"""
+	extensionInstallationID: ID!
+}
+
+"""
+UpdateExtensionDiscoveryDataInput updates the discovery data of a given extension version.
+"""
+input UpdateExtensionDiscoveryDataInput {
+	"""
+	Extension metadata used for discovery.
+	"""
+	discoveryManifest: ExtensionDiscoveryManifestInput!
+
+	"""
+	The extension ID of the manifest to update.
+	"""
+	id: ID!
+
+	"""
+	The extension version to update.
+	"""
+	version: String!
+}
+
+"""
+UpdateExtensionManifestInput updates the manifest.
+"""
+input UpdateExtensionManifestInput {
+	"""
+	ExtensionAssetManifest is data related to the assets of an extension.
+	"""
+	assetManifest: ExtensionAssetManifestInput!
+
+	"""
+	Data about what an Extension can do, in general, and at the time of interaction.
+	"""
+	capabilities: ExtensionCapabilitiesInput!
+
+	"""
+	ExtensionDeveloperManifest is the developer specific extension data.
+	"""
+	developerManifest: ExtensionDeveloperManifestInput!
+
+	"""
+	Extension metadata used for discovery.
+	"""
+	discoveryManifest: ExtensionDiscoveryManifestInput!
+
+	"""
+	The extension ID of the manifest to update.
+	"""
+	id: ID!
+
+	"""
+	The extension version to update.
+	"""
+	version: String!
+
+	"""
+	Extension views.
+	"""
+	views: ExtensionViewsInput!
+}

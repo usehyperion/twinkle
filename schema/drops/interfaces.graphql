@@ -1,0 +1,84 @@
+"""
+An interface to represent a claimable thing.
+"""
+interface Claimable {
+	"""
+	A description of what the claimable is.
+	"""
+	description: String!
+
+	"""
+	The ID of the claimable.
+	"""
+	id: ID!
+
+	"""
+	A field that is populated with relevant information about claiming the object given a valid logged in user.
+	"""
+	self: SelfClaimEdge
+
+	"""
+	The type of claimable.
+	"""
+	type: ClaimableType!
+}
+
+"""
+An interface to handle shared Drop data. The `Drop` type is already in use (although deprecated) so we can't use that name.
+"""
+interface DropType {
+	"""
+	The rewards for this drop and how often those rewards can be awarded.
+	"""
+	benefitEdges: [DropBenefitEdge!]
+
+	"""
+	The campaign this drop belongs to.
+	"""
+	campaign: DropCampaign!
+
+	"""
+	The time this drop becomes unavailable.
+	"""
+	endAt: Time!
+
+	"""
+	A unique identifier.
+	"""
+	id: ID!
+
+	"""
+	The name of this drop.
+	"""
+	name: String!
+
+	"""
+	The time this drop becomes available.
+	"""
+	startAt: Time!
+}
+
+"""
+An interface to represent the logged in user's relationship to the claimable.
+"""
+interface SelfClaimEdge {
+	"""
+	If the user is eligible to claim the object.
+	"""
+	canClaim: Boolean!
+
+	"""
+	Nullable field for the country where the user redeemed the claimable.
+	"""
+	countryOfResidence: String
+
+	"""
+	The user ID that is claiming.
+	"""
+	id: ID!
+
+	"""
+	Nullable status code for if the user cannot claim the object.
+	"""
+	statusCode: String
+}

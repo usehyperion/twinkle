@@ -1,0 +1,262 @@
+"""
+Input to the AcceptOrganiztaionInvite mutation.
+"""
+input AcceptOrganizationInviteInput {
+	"""
+	First name to the user accepting the invite.
+	"""
+	firstName: String!
+
+	"""
+	Last name of the user accepting the invite.
+	"""
+	lastName: String!
+
+	"""
+	ID of the invite to accept.
+	"""
+	organizationInviteID: ID!
+
+	"""
+	Job title the user has in the inviting organization.
+	"""
+	title: String!
+}
+
+"""
+Input to the CreateGameApplication mutation.
+"""
+input CreateGameApplicationInput {
+	"""
+	Company ID.
+	"""
+	companyID: ID!
+
+	"""
+	Game ID.
+	"""
+	gameID: ID!
+}
+
+"""
+Input to the CreateOrganizationApplication mutation.
+"""
+input CreateOrganizationApplicationInput {
+	"""
+	City the applying Organization is located in. e.g. San Fransico.
+	"""
+	city: String
+
+	"""
+	Email of the person creating the application.
+	Deprecated as we are no longer collecting contact email. Using TwitchID and Dart to send notifications instead.
+	"""
+	contactEmail: String
+
+	"""
+	First Name of person creating the application.
+	"""
+	contactFirstName: String!
+
+	"""
+	Last Name of the person creating the application.
+	"""
+	contactLastName: String!
+
+	"""
+	Title of the person creating the application. e.g. Director of Sales.
+	"""
+	contactTitle: String!
+
+	"""
+	Country the applying organization is located in. e.g. US.
+	"""
+	country: String!
+
+	"""
+	List of game IDs that belong to the applying organization.
+	"""
+	gameIDs: [ID!]
+
+	"""
+	Industry the applying organization is operating in e.g. e-sports, gaming, health care, energy.
+	"""
+	industry: String!
+
+	"""
+	Reason for wanting to add the organization.
+	"""
+	joinReason: String
+
+	"""
+	The name of applying organization.
+	"""
+	organizationName: String!
+
+	"""
+	Indicate which Twitch products the organization wants to manage; e.g. creating
+	Drops, managing game box art, accessing game Insights.
+	"""
+	productInterest: String
+
+	"""
+	Estimated size of the applying organization. e.g. 1-5, 6-20, 21-50, 51-100, 101-1000, and 1000+.
+	"""
+	size: String!
+
+	"""
+	State the applying organization is located in. e.g. CA.
+	"""
+	state: String
+
+	"""
+	The type of work the applying organization does.
+	"""
+	type: OrganizationType!
+
+	"""
+	The Twitch ID for the user submitting the applicaton.
+	Deprecated as the userID now comes off the authenticated user.
+	"""
+	userID: ID
+
+	"""
+	The website address for the applying organization.
+	"""
+	website: String!
+}
+
+"""
+Inputs to the CreateOrganizationInvite mutation.
+"""
+input CreateOrganizationInviteInput {
+	"""
+	The Twitch ID of user being invited to join the organization.
+	"""
+	inviteeTwitchID: ID!
+
+	"""
+	The Twitch ID of user being doing the inviting and is already a member of the organization.
+	"""
+	inviterTwitchID: ID!
+
+	"""
+	The ID of the organization.
+	"""
+	organizationID: ID!
+
+	"""
+	The Role a Invite has in an organization.
+	"""
+	role: OrganizationMemberRole!
+}
+
+"""
+Inputs to the CreateOrganizationJWT mutation.
+"""
+input CreateOrganizationJWTInput {
+	"""
+	Operation to be used in drops to get a jwt for.
+	"""
+	operation: String!
+
+	"""
+	Organization id for which to generate the jwt.
+	"""
+	organizationID: ID!
+}
+
+"""
+Inputs to the CreateOrganizationMember mutation.
+"""
+input CreateOrganizationMemberInput {
+	"""
+	Users email.
+	"""
+	email: String!
+
+	"""
+	Users first name.
+	"""
+	firstName: String!
+
+	"""
+	Users last name.
+	"""
+	lastName: String!
+
+	"""
+	The ID of the organization.
+	"""
+	organizationID: ID!
+
+	"""
+	The Role a member has in an organization.
+	"""
+	role: OrganizationMemberRole!
+
+	"""
+	Users title.
+	"""
+	title: String!
+
+	"""
+	The user's Twitch ID.
+	"""
+	userID: ID!
+}
+
+"""
+Input to the DeclineOrganiztaionInvite mutation.
+"""
+input DeclineOrganizationInviteInput {
+	"""
+	ID of the invite to decline.
+	"""
+	organizationInviteID: ID!
+}
+
+"""
+Parameters for filtering OrganizationMembers.
+"""
+input OrganizationMembersInput {
+	"""
+	Filter members with this role.
+	"""
+	role: OrganizationMemberRole
+}
+
+"""
+Inputs to the removeOrganizationMember mutation.
+"""
+input RemoveOrganizationMemberInput {
+	"""
+	The ID of the organization.
+	"""
+	organizationID: ID!
+
+	"""
+	The twitch ID of the organization member.
+	"""
+	userID: ID!
+}
+
+"""
+Inputs to the UpdateOrganizationMemberRole mutation.
+"""
+input UpdateOrganizationMemberRoleInput {
+	"""
+	ID of the organization where the user is a member.
+	"""
+	organizationID: ID!
+
+	"""
+	New role of the user in the organization.
+	"""
+	role: OrganizationMemberRole!
+
+	"""
+	User's Twitch ID.
+	"""
+	userID: ID!
+}

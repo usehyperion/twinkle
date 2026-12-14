@@ -1,0 +1,469 @@
+"""
+Enum for fields passing through automod.
+"""
+enum CompetitionAutomodField {
+	"""
+	Competition name.
+	"""
+	COMPETITION_NAME
+
+	"""
+	Public contact info discord URL.
+	"""
+	PCI_DISCORD
+
+	"""
+	Public contact info email.
+	"""
+	PCI_EMAIL
+
+	"""
+	Participant only contact info discord URL.
+	"""
+	POCI_DISCORD
+
+	"""
+	Participant only contact info email.
+	"""
+	POCI_EMAIL
+
+	"""
+	Competition image URL.
+	"""
+	IMAGE_URL
+
+	"""
+	Competition banner image URL.
+	"""
+	BANNER_IMAGE_URL
+
+	"""
+	Terms URL.
+	"""
+	TERMS_URL
+
+	"""
+	Competition description.
+	"""
+	DESCRIPTION
+
+	"""
+	Competition rules description.
+	"""
+	RULES
+
+	"""
+	Competition prize description.
+	"""
+	PRIZE
+
+	"""
+	Player discord username.
+	"""
+	PLAYER_DISCORD_USERNAME
+
+	"""
+	Player in game username.
+	"""
+	PLAYER_IN_GAME_USERNAME
+
+	"""
+	Team name.
+	"""
+	TEAM_NAME
+
+	"""
+	Used when the field is unknown.
+	"""
+	UNKNOWN
+}
+
+"""
+Enum for user errors.
+"""
+enum CompetitionErrorCode {
+	"""
+	Used when an argument is missing but was required.
+	"""
+	REQUIRED_ARGUMENT
+
+	"""
+	Used when an argument that is passed in is invalid in some way.
+	"""
+	INVALID_ARGUMENT
+
+	"""
+	Used when an attempt to add a resource but that resource already exists.
+	"""
+	ALREADY_EXISTS
+
+	"""
+	Used when the registration limit on the competition has been reached.
+	"""
+	LIMIT_REACHED
+
+	"""
+	Used when a competition field fails to pass automod.
+	"""
+	AUTOMOD_FAILED
+
+	"""
+	Used when the error is unknown.
+	"""
+	UNKNOWN
+}
+
+"""
+The competition Image type sent by the user to determine what image is being uploaded to the competition.
+"""
+enum CompetitionImageType {
+	"""
+	Banner image for the competition.
+	"""
+	BANNER
+
+	"""
+	Thumbnail image for the competition.
+	"""
+	THUMBNAIL
+
+	"""
+	Image type is unknown.
+	"""
+	UNKNOWN
+}
+
+"""
+The participant type signifies whether the competition will be played as team or solo.
+"""
+enum CompetitionParticipantType {
+	"""
+	Participants are represented as a team.
+	"""
+	TEAM
+
+	"""
+	Participant is represented as solo.
+	"""
+	SOLO
+
+	"""
+	Unknown participant type.
+	"""
+	UNKNOWN
+}
+
+"""
+The phase type subdivides phases for more complex tournament types.
+"""
+enum CompetitionPhaseType {
+	"""
+	This phase contains participants who have not used their second-chance.
+	"""
+	DOUBLE_ELIMINATION_WINNERS
+
+	"""
+	This phase contains participants who have lost a lobby once.
+	"""
+	DOUBLE_ELIMINATION_LOSERS
+
+	"""
+	Phase type is not applicable to a phase of this competition type.
+	"""
+	NOT_APPLICABLE
+
+	"""
+	Phase type is unknown.
+	"""
+	UNKNOWN
+}
+
+"""
+The states a player can have in the competition.
+"""
+enum CompetitionPlayerState {
+	"""
+	The player has been invited.
+	"""
+	INVITED
+
+	"""
+	The player has registered to compete in this competition in the future.
+	"""
+	REGISTERED
+
+	"""
+	The player has checked in to compete now.
+	"""
+	CHECKED_IN
+
+	"""
+	The player has competed in the competition.
+	"""
+	COMPETED
+
+	"""
+	The player has declined the competition.
+	"""
+	DECLINED
+
+	"""
+	The player state is unknown.
+	"""
+	UNKNOWN
+}
+
+"""
+The State of the Competition.
+"""
+enum CompetitionState {
+	"""
+	Upcoming competition.
+	"""
+	UPCOMING
+
+	"""
+	Past competition.
+	"""
+	PAST
+
+	"""
+	Live competition.
+	"""
+	LIVE
+
+	"""
+	A competition that's awaiting check-ins.
+	"""
+	CHECK_IN
+
+	"""
+	A competition that's ready to be started.
+	"""
+	READY
+
+	"""
+	A competition that finished with no conclusion.
+	"""
+	CANCELLED
+
+	"""
+	Unknown state.
+	"""
+	UNKNOWN
+}
+
+"""
+Enum for user errors.
+"""
+enum CompetitionUploadImageErrorCode {
+	"""
+	Used when an argument is missing but was required.
+	"""
+	REQUIRED_ARGUMENT
+
+	"""
+	Used when an argument that is passed in is invalid in some way.
+	"""
+	INVALID_ARGUMENT
+
+	"""
+	Used when the error is unknown.
+	"""
+	UNKNOWN
+}
+
+"""
+The Visibility of the Competition.
+"""
+enum CompetitionVisibilityState {
+	"""
+	Private competition.
+	"""
+	PRIVATE
+
+	"""
+	Public competition.
+	"""
+	PUBLIC
+
+	"""
+	Unknown state.
+	"""
+	UNKNOWN
+}
+
+"""
+The format type signifies the format the competition will run from.
+"""
+enum FormatType {
+	"""
+	Double elimination bracket format.
+	"""
+	DOUBLE_ELIM
+
+	"""
+	Single elimination bracket format.
+	"""
+	SINGLE_ELIM
+
+	"""
+	Round robin format.
+	"""
+	ROUND_ROBIN
+
+	"""
+	Leaderboard format.
+	"""
+	LEADERBOARD
+
+	"""
+	Custom format.
+	"""
+	CUSTOM
+
+	"""
+	Unknown format.
+	"""
+	UNKNOWN
+}
+
+"""
+The lobby state signifies the progress in the competition.
+"""
+enum LobbyState {
+	"""
+	No participants are in lobby.
+	"""
+	PREP
+
+	"""
+	Participants have filled the lobby and can be swapped around different lobbies.
+	"""
+	READY
+
+	"""
+	Participants are currently playing in the lobby, they can be scored but cannot be swapped to different lobbies.
+	"""
+	ACTIVE
+
+	"""
+	Participants are all scored and no longer playing.
+	"""
+	DONE
+
+	"""
+	Lobby state is unknown.
+	"""
+	UNKNOWN
+}
+
+"""
+The phase state signifies the progress of the phase in the competition.
+"""
+enum PhaseState {
+	"""
+	No lobbies are currently actively playing in the phase.
+	"""
+	UNSTARTED
+
+	"""
+	Some or all the lobbies in the phase are actively playing.
+	"""
+	PLAYING
+
+	"""
+	All lobbies in the phase are done playing.
+	"""
+	FINISHED
+
+	"""
+	Lobby state is unknown.
+	"""
+	UNKNOWN
+}
+
+"""
+The registration type signifies the policy for participants to join the competition.
+"""
+enum RegistrationType {
+	"""
+	Competition that any Twitch user can join.
+	"""
+	OPEN
+
+	"""
+	Competition that only invited participants can join.
+	"""
+	INVITATIONAL
+
+	"""
+	Open competition where only followers of the channel can join.
+	"""
+	FOLLOWERS
+
+	"""
+	Open competition where only subscribers of the channel can join.
+	"""
+	SUBSCRIBERS
+
+	"""
+	Open competition where only followers and subscribers of the channel can join.
+	"""
+	FOLLOWER_AND_SUBSCRIBERS
+
+	"""
+	Unknown type.
+	"""
+	UNKNOWN
+}
+
+"""
+Error types recognized by the SetOverwatchLeagueTeamPreference mutation.
+"""
+enum SetOverwatchTeamPreferenceErrorCode {
+	"""
+	Unknown error being returned from service.
+	"""
+	UNKNOWN
+}
+
+"""
+Possible labels for extra points awarded to resolve ties.
+"""
+enum TiebreakerLabel {
+	"""
+	Tiebreaker Points are awarded for a kill, useful in BR games.
+	"""
+	KILLS
+
+	"""
+	Tiebreaker Points are a generic bonus field determined by the CO.
+	"""
+	BONUS
+
+	"""
+	An unknown label was provided.
+	"""
+	UNKNOWN
+}
+
+"""
+Enum that specifies which role the user is taking when querying for competitions.
+"""
+enum UserCompetitionRelationship {
+	"""
+	Player in a competition.
+	"""
+	PLAYER
+
+	"""
+	Owner of a competition.
+	"""
+	OWNER
+
+	"""
+	Unknown competition role.
+	"""
+	UNKNOWN
+}

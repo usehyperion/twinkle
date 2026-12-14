@@ -1,0 +1,259 @@
+extend type Query {
+	"""
+	Get all tags.
+	"""
+	allTags(first: Int = 5, after: Cursor, tagScope: TagScope): TagConnection
+
+	"""
+	Get a content tag by tag ID.
+	"""
+	contentTag(id: ID!): Tag
+
+	"""
+	Get content tags by tag IDs.
+	"""
+	contentTags(ids: [ID!]): [Tag!]
+
+	"""
+	Fetch a single directory by name and type.
+	"""
+	directory(name: String!, type: DirectoryType!): Directory
+
+	"""
+	Fetch the sections & content that should be featured on mobile
+	`language` is a letter code for the language the requesting user speaks (e.g. "en").
+	"""
+	featuredContentSections(language: String!): [FeaturedContentSection!]
+
+	"""
+	Fetch streams that are featured on the front page, ordered by featurePriority ascending.
+	DEPRECATED: `geolocation` is computed based on GeoIP with a fallback value of "US" and should be omitted
+	`language` is a letter code for the language the requesting user speaks (ex. "en")
+	By default returns 6 streams.
+	"""
+	featuredStreams(
+		first: Int = 6
+		geolocation: String
+		language: String
+		acceptedMature: Boolean = true
+	): [FeaturedStream]
+
+	"""
+	Fetch VODs that should be featured on the homepage
+	`language` is a letter code for the language the requesting user speaks (e.g. "en").
+	"""
+	featuredVideos(first: Int = 2, language: String!): [FeaturedVideo]
+		@deprecated(reason: "Subject to change")
+
+	"""
+	Get a single game as identified by its name or ID. At least one parameter must be provided.
+	"""
+	game(name: String, id: ID): Game
+
+	"""
+	Fetch games based on a variety of sorting options.
+	By default returns 10 games, sorted by highest ccu.
+	DEPRECATED field arguments: locale, tags
+	Use GameOptions instead.
+	"""
+	games(
+		first: Int = 10
+		after: Cursor
+		options: GameOptions
+		locale: String
+		tags: [String!]
+	): GameConnection
+
+	"""
+	Get a list of sections(follows, recommendation) for the current user
+	may not return all the requested section e.g requesting following section for logged out user.
+	"""
+	personalSections(input: PersonalSectionInput!): [PersonalSection!]
+
+	"""
+	Fetch a group of recommended games.
+	`recRequestID` is a tracking id created by the caller. This should be unique per request.
+	`location` defines the source location of the recommended streams request (e.g. "TV_APPS").
+	`context` contains parameters that are used to personalize recommendations (e.g. "Platform").
+	"""
+	recommendedGames(
+		first: Int = 6
+		recRequestID: ID!
+		location: String!
+		context: RecommendationsContext!
+	): RecommendedGamesConnection
+
+	"""
+	Fetch a group of recommended streams.
+	`recRequestID` is a tracking id created by the caller. This should be unique per request.
+	`location` defines the source location of the recommended streams request (e.g. "LEFT_NAV").
+	`context` contains parameters that are used to personalize recommendations (e.g. "Platform").
+	`filters` is an optional parameter that can be used to filter recommendation results.
+	"""
+	recommendedStreams(
+		first: Int = 6
+		recRequestID: ID!
+		location: String!
+		context: RecommendationsContext!
+		filters: StreamRecommendationsFilters
+	): RecommendedStreamsConnection
+
+	"""
+	Get search results for a user's query.
+	"""
+	search(userQuery: String!, platform: String!, options: SearchOptions): SearchResult
+		@deprecated(reason: "Use the 'searchFor' query instead.")
+
+	"""
+	Search for tags to apply to a channel.
+	"""
+	searchApplicableTags(userQuery: String!, limit: Int = 15): [Tag!]
+
+	"""
+	Get search results for categories/games.
+	"""
+	searchCategories(query: String!, first: Int = 25, after: Cursor): SearchCategoriesConnection
+
+	"""
+	Search for category tags to filter categories in Browse.
+	"""
+	searchCategoryTags(userQuery: String!, limit: Int = 15): [Tag!]
+
+	"""
+	Get gql search results for a user's query.
+	"""
+	searchFor(
+		userQuery: String!
+		platform: String!
+		options: SearchForOptions
+		target: SearchForTarget
+		requestID: ID
+	): SearchFor
+
+	"""
+	Search for tags to filter live channels in Browse.
+	"""
+	searchLiveTags(userQuery: String!, categoryID: ID, limit: Int = 15): [Tag!]
+
+	"""
+	Get Live Streams in search by user query.
+	"""
+	searchStreams(userQuery: String!, first: Int = 25, after: Cursor): SearchStreamConnection
+
+	"""
+	Get search suggestions for a user's query.
+	"""
+	searchSuggestions(
+		queryFragment: String!
+		withOfflineChannelContent: Boolean = false
+		requestID: ID
+	): SearchSuggestionConnection
+
+	"""
+	Get users by query in search. for search page product use searchFor instead.
+	"""
+	searchUsers(userQuery: String!, first: Int = 25, after: Cursor): SearchUserConnection
+
+	"""
+	Get the verticals available for a particular user.
+	"""
+	supportedVerticals(recommendationsContext: RecommendationsContext!): [VerticalDirectory!]
+
+	"""
+	Gets a list of sorted top tags aggregated from all tags applied to current live channels.
+	"""
+	topTags(limit: Int = 5): [Tag!]
+
+	"""
+	Get content for a vertical directory by its ID.
+	"""
+	verticalDirectory(
+		id: ID!
+		recommendationsContext: RecommendationsContext!
+		contentMin: Int!
+		contentMax: Int!
+	): VerticalDirectory
+
+	"""
+	Get content for a vertical subdirectory filtered by one or more context IDs (ex: category ID, tag ID).
+	"""
+	verticalSubDirectory(
+		id: ID!
+		contentContext: VerticalSubDirectoryContentContext
+		recommendationsContext: RecommendationsContext!
+		contentMin: Int!
+		contentMax: Int!
+	): VerticalSubDirectory
+}
+
+extend type Mutation {
+	"""
+	addRecommendationFeedback allows a user to add feedback about a recommendation they've received.
+	"""
+	addRecommendationFeedback(
+		input: AddRecommendationFeedbackInput!
+	): AddRecommendationFeedbackPayload
+
+	"""
+	createContentTags creates the tags specified and associates it with the piece of content specified.
+	"""
+	createContentTags(input: CreateContentTagsInput!): CreateContentTagsPayload
+
+	"""
+	createGameBoxArtUploadURL returns a URL that can be used to upload the game
+	box art asset, for developers with access to the game box art image.
+	"""
+	createGameBoxArtUploadURL(
+		input: CreateGameBoxArtUploadURLInput!
+	): CreateGameBoxArtUploadURLPayload
+
+	"""
+	deleteContentTags removes the tags specified and associates it with the piece of content specified.
+	"""
+	deleteContentTags(input: DeleteContentTagsInput!): DeleteContentTagsPayload
+
+	"""
+	deleteRecommendationFeedback deletes all the recommendation feedback that matches the given input.
+	"""
+	deleteRecommendationFeedback(
+		input: DeleteRecommendationFeedbackInput!
+	): DeleteRecommendationFeedbackPayload
+
+	"""
+	dismissFriendRecommendation removes a friend recommendation to the authenticated user without creating a friend
+	request.
+	"""
+	dismissFriendRecommendation(
+		input: DismissFriendRecommendationInput!
+	): DismissFriendRecommendationPayload
+
+	"""
+	setContentTags updates the tags specified and associates it with the piece of content specified.
+	"""
+	setContentTags(input: SetContentTagsInput!): SetContentTagsPayload
+
+	"""
+	Set a user's preferred language tag.
+	"""
+	setPreferredLanguageTag(input: SetPreferredLanguageTagInput!): SetPreferredLanguageTagPayload
+
+	"""
+	undoRecommendationFeedback allows a user to removes a single piece of feedback.
+	"""
+	undoRecommendationFeedback(
+		input: UndoRecommendationFeedbackInput!
+	): UndoRecommendationFeedbackPayload
+
+	"""
+	updateContentTags updates the tags specified and associates it with the piece of content specified.
+	"""
+	updateContentTags(input: UpdateContentTagsInput!): UpdateContentTagsPayload
+		@deprecated(reason: "Use setContentTags instead")
+
+	"""
+	Set a user's directory hidden field.
+	"""
+	updateUserDirectoryHidden(
+		input: UpdateUserDirectoryHiddenInput!
+	): UpdateUserDirectoryHiddenPayload
+}

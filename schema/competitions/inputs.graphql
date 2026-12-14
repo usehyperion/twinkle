@@ -1,0 +1,630 @@
+"""
+Add a Phase to a Competition.
+"""
+input AddCompetitionPhaseInput {
+	"""
+	Unique Competition ID.
+	"""
+	competitionID: ID!
+}
+
+"""
+Add a User as a player to a Competition.
+"""
+input AddCompetitionPlayerInput {
+	"""
+	Unique Competition ID.
+	"""
+	competitionID: ID!
+
+	"""
+	The player's Discord username.
+	"""
+	discordUsername: String
+
+	"""
+	The player's in-game username.
+	"""
+	inGameUsername: String
+
+	"""
+	The state the player in. Defaults to INVITED if not specified.
+	"""
+	state: CompetitionPlayerState
+
+	"""
+	Twitch user id of the player.
+	"""
+	userID: ID!
+}
+
+"""
+Inputs adding a competition team to a competition.
+"""
+input AddCompetitionTeamInput {
+	"""
+	ID of the competition team captain.
+	"""
+	captainID: ID
+
+	"""
+	ID of the competition.
+	"""
+	competitionID: ID!
+
+	"""
+	The user ids of the team members.
+	"""
+	members: [ID!]
+
+	"""
+	The name of the team.
+	"""
+	name: String!
+}
+
+"""
+The competition contact info for creates.
+"""
+input CreateCompetitionContactInfoInput {
+	"""
+	Link to Discord server for competition contact purposes.
+	"""
+	discordURL: String
+
+	"""
+	Email address point of contact for the competition.
+	"""
+	email: String
+}
+
+"""
+Create a Competition.
+"""
+input CreateCompetitionInput {
+	"""
+	Banner image for the competition event page.
+	"""
+	bannerImageURL: String
+
+	"""
+	This is the amount of time (in minutes) available for participants to check-in once competition startAt has passed.
+	"""
+	checkInDurationMinutes: Int!
+
+	"""
+	Long form description of the competition.
+	"""
+	description: String
+
+	"""
+	The time the competition is scheduled to end.
+	"""
+	endAt: Time!
+
+	"""
+	The competition format type (i.e. enum values of LEADERBOARD, ROUND_ROBIN, SINGLE_ELIM etc.).
+	"""
+	formatType: FormatType!
+
+	"""
+	The game_id of the game being played in the competition.
+	"""
+	gameID: ID!
+
+	"""
+	Primary artwork for the competition.
+	"""
+	imageURL: String
+
+	"""
+	The required inputs for leaderboard format.
+	"""
+	leaderboardDetails: CreateCompetitionLeaderboardDetailsInput
+
+	"""
+	The name of the competition.
+	"""
+	name: String!
+
+	"""
+	Owner of the Competition, or filled in as user making the request.
+	"""
+	ownerID: ID
+
+	"""
+	The participant-facing points of contact for the competition that only registered players can see.
+	"""
+	participantOnlyContactInfo: CreateCompetitionContactInfoInput
+
+	"""
+	The type of participant for the competition. e.g. SOLO, TEAM, ...
+	"""
+	participantType: CompetitionParticipantType!
+
+	"""
+	Long form text block description that explains the prizing for the competition
+	and will be converted to Markdown client-side.
+	"""
+	prizeDescription: String
+
+	"""
+	The public points of contact for the competition that anyone can see.
+	"""
+	publicContactInfo: CreateCompetitionContactInfoInput
+
+	"""
+	The time the competition is scheduled to end registration.
+	"""
+	registrationEndAt: Time!
+
+	"""
+	The maximum number of players in a REGISTERED state. A default value will be set if none is provided.
+	"""
+	registrationLimit: Int = 100
+
+	"""
+	The type of a registration for the competition. e.g. OPEN, INVITATIONAL, ...
+	"""
+	registrationType: RegistrationType!
+
+	"""
+	Long form text block description that explains the rules for the competition
+	and will be converted to Markdown client-side.
+	"""
+	rulesDescription: String
+
+	"""
+	The time the competition is scheduled to start.
+	"""
+	startAt: Time!
+
+	"""
+	The state the Competition. Defaults to the UPCOMING state if not specified.
+	"""
+	state: CompetitionState
+
+	"""
+	The number of players within a single team entity. Must be 1 for solo-type competitions.
+	"""
+	teamSize: Int!
+
+	"""
+	Link URL to any additional terms and conditions.
+	"""
+	termsURL: String
+}
+
+"""
+The required inputs for leaderboard format.
+"""
+input CreateCompetitionLeaderboardDetailsInput {
+	"""
+	The max participant count for a lobby in phase. Valid values are 1-100.
+	"""
+	lobbyMaxSize: Int!
+
+	"""
+	The number of phases to be created for the competition. Valid values are 1-20.
+	"""
+	phaseCount: Int!
+
+	"""
+	A label for additional points to resolve a tie.
+	"""
+	tiebreakerLabel: TiebreakerLabel
+}
+
+"""
+Delete a Competition.
+"""
+input DeleteCompetitionInput {
+	"""
+	Unique Competition Id.
+	"""
+	id: ID!
+}
+
+"""
+FinalizeCompetitionLobbyInput contains the inputs required to change a lobby's status to done.
+"""
+input FinalizeCompetitionLobbyInput {
+	"""
+	The competition id of the competition.
+	"""
+	competitionID: ID!
+
+	"""
+	The lobbyID of the competition that we want to mark done.
+	"""
+	lobbyID: ID!
+
+	"""
+	The phase id of the competition that this lobby belongs to.
+	"""
+	phaseID: ID!
+}
+
+"""
+Publish a Competition.
+"""
+input PublishCompetitionInput {
+	"""
+	ID of the Competition we want to update.
+	"""
+	id: ID!
+}
+
+"""
+RemoveCompetitionPhaseInput contains the inputs required to remove a phase.
+"""
+input RemoveCompetitionPhaseInput {
+	"""
+	The competition id of the competition.
+	"""
+	competitionID: ID!
+
+	"""
+	The id of the competition phase.
+	"""
+	phaseID: ID!
+}
+
+"""
+Remove a player from a Competition. If you remove a player that is part of a
+team, the player will removed from the team as well. If that player is a captain
+of the team, the team will no longer have a captain.
+"""
+input RemoveCompetitionPlayerInput {
+	"""
+	Unique Competition ID.
+	"""
+	competitionID: ID!
+
+	"""
+	Twitch user id of the player.
+	"""
+	userID: ID!
+}
+
+"""
+Inputs for removing a competition team from a competition.
+"""
+input RemoveCompetitionTeamInput {
+	"""
+	ID of the competition.
+	"""
+	competitionID: ID!
+
+	"""
+	ID of the team.
+	"""
+	teamID: ID!
+}
+
+"""
+Inputs for seeding a competition participant.
+"""
+input SeedCompetitionParticipantInput {
+	"""
+	ID of the competition.
+	"""
+	competitionID: ID!
+
+	"""
+	ID of the competition player or competition team.
+	"""
+	participantID: ID!
+
+	"""
+	The assigned seed value.
+	"""
+	seedValue: Int!
+}
+
+"""
+SetOverwatchLeagueTeamPreferenceInput contains the OverwatchLeagueTeamPreference ID to set.
+"""
+input SetOverwatchLeagueTeamPreferenceInput {
+	"""
+	The channelID from the channel this event is taking place on.
+	"""
+	OverwatchTeamPreferenceOptionID: ID!
+}
+
+"""
+The individual swap participant input.
+"""
+input SwapCompetitionLobbyParticipantInput {
+	"""
+	The id of the lobby where the lobby participant currently is.
+	"""
+	lobbyID: ID!
+
+	"""
+	The id of the lobby participant, which can be competition player id or competition team id, we are swapping with.
+	"""
+	participantID: ID!
+}
+
+"""
+SwapCompetitionLobbyParticipantsInput exchanges the lobby placements of the two participants within the same phase.
+"""
+input SwapCompetitionLobbyParticipantsInput {
+	"""
+	The id of the competition.
+	"""
+	competitionID: ID!
+
+	"""
+	The participantID and lobbyID of the first lobby participant to be swapped.
+	"""
+	first: SwapCompetitionLobbyParticipantInput!
+
+	"""
+	The id of the phase.
+	"""
+	phaseID: ID!
+
+	"""
+	The participantID and lobbyID of the second lobby participant to be swapped.
+	"""
+	second: SwapCompetitionLobbyParticipantInput!
+}
+
+"""
+The competition contact info for updates.
+"""
+input UpdateCompetitionContactInfoInput {
+	"""
+	Link to Discord server for competition contact purposes.
+	"""
+	discordURL: String
+
+	"""
+	Email address point of contact for the competition.
+	"""
+	email: String
+}
+
+"""
+Update a Competition.
+"""
+input UpdateCompetitionInput {
+	"""
+	Banner image for the competition event page.
+	"""
+	bannerImageURL: String
+
+	"""
+	This is the amount of time (in minutes) available for participants to check-in once competition startAt has passed.
+	"""
+	checkInDurationMinutes: Int
+
+	"""
+	Long form description of the competition.
+	"""
+	description: String
+
+	"""
+	The time the competition is scheduled to end.
+	"""
+	endAt: Time
+
+	"""
+	The predefined structure of phases and lobbies.
+	"""
+	formatType: FormatType
+
+	"""
+	The game being played in the competition>.
+	"""
+	gameID: ID
+
+	"""
+	ID of the Competition we want to update.
+	"""
+	id: ID!
+
+	"""
+	Primary artwork for the competition.
+	"""
+	imageURL: String
+
+	"""
+	Specific format restrictions for a competition.
+	"""
+	leaderboardDetails: UpdateCompetitionLeaderboardDetailsInput
+
+	"""
+	The name of the competition.
+	"""
+	name: String
+
+	"""
+	The participant-facing points of contact for the competition that only registered participants can see.
+	"""
+	participantOnlyContactInfo: UpdateCompetitionContactInfoInput
+
+	"""
+	Long form text block description that explains the prizing for the competition
+	and will be converted to Markdown client-side.
+	"""
+	prizeDescription: String
+
+	"""
+	The public points of contact for the competition that anyone can see.
+	"""
+	publicContactInfo: UpdateCompetitionContactInfoInput
+
+	"""
+	The time the competition is scheduled to end registration.
+	"""
+	registrationEndAt: Time
+
+	"""
+	The maximum number of players in a REGISTERED state.
+	"""
+	registrationLimit: Int
+
+	"""
+	Long form text block description that explains the rules for the competition
+	and will be converted to Markdown client-side.
+	"""
+	rulesDescription: String
+
+	"""
+	The time the competition is scheduled to start.
+	"""
+	startAt: Time
+
+	"""
+	The state of the tournament.
+	"""
+	state: CompetitionState
+
+	"""
+	The size of a team when ParticipantType is Team.
+	"""
+	teamSize: Int
+
+	"""
+	Link URL to any additional terms and conditions.
+	"""
+	termsURL: String
+}
+
+"""
+Editable fields for Leaderboard competition details.
+"""
+input UpdateCompetitionLeaderboardDetailsInput {
+	"""
+	The max participant count for a lobby in phase.
+	"""
+	lobbyMaxSize: Int
+
+	"""
+	The number of phases a competition should have.
+	"""
+	phaseCount: Int
+
+	"""
+	The way points are assigned to a participant in case of a tie.
+	"""
+	tiebreakerLabel: TiebreakerLabel
+}
+
+"""
+Update the state of a player in a Competition.
+"""
+input UpdateCompetitionPlayerInput {
+	"""
+	Unique Competition ID.
+	"""
+	competitionID: ID!
+
+	"""
+	The discord username for the player.
+	"""
+	discordUsername: String
+
+	"""
+	The in game username for the player.
+	"""
+	inGameUsername: String
+
+	"""
+	Indicates whether the player is disqualified.
+	"""
+	isDisqualified: Boolean
+
+	"""
+	The state a player has in the competition we want to change.
+	"""
+	state: CompetitionPlayerState
+
+	"""
+	Twitch user id of the player.
+	"""
+	userID: ID!
+}
+
+"""
+Update a team in a Competition.
+"""
+input UpdateCompetitionTeamInput {
+	"""
+	Twitch user id of the participant to make into the TeamCaptain.
+	"""
+	captainID: ID
+
+	"""
+	Unique Competition ID.
+	"""
+	competitionID: ID!
+
+	"""
+	Indicates whether the team is disqualified.
+	"""
+	isDisqualified: Boolean
+
+	"""
+	The user ids of the team members.
+	"""
+	members: [ID!]
+
+	"""
+	Unique Team ID for the specified Competition.
+	"""
+	teamID: ID!
+
+	"""
+	The new name of the team.
+	"""
+	teamName: String
+}
+
+"""
+Inputs for updating the score for the lobby participant, who is a competition player or competition team, in a competition.
+"""
+input UpdateLobbyParticipantScoreInput {
+	"""
+	ID of the competition.
+	"""
+	competitionID: ID!
+
+	"""
+	ID of the competition lobby.
+	"""
+	lobbyID: ID!
+
+	"""
+	ID of the competition player or competition team.
+	"""
+	participantID: ID!
+
+	"""
+	ID of the competition phase.
+	"""
+	phaseID: ID!
+
+	"""
+	The assigned score value.
+	"""
+	score: Int!
+}
+
+"""
+Generates an image URL to upload to.
+"""
+input UploadCompetitionImageInput {
+	"""
+	Unique Competition ID.
+	"""
+	competitionID: ID!
+
+	"""
+	Type of image being uploaded.
+	"""
+	imageType: CompetitionImageType!
+}

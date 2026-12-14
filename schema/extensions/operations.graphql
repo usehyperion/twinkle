@@ -1,0 +1,290 @@
+extend type Query {
+	"""
+	Get an Extension by ID. Optionally, provide a specific version. If no version is provided,
+	the released version of that extension is returned.
+	"""
+	extension(id: ID!, version: String): Extension
+
+	"""
+	Get an ExtensionCarousel by ID. The default carousel can be loaded by providing the ID: "default".
+	"""
+	extensionCarousel(id: ID!): ExtensionCarousel
+
+	"""
+	Fetch a paginated list of Extension Categories. Each Category will provide the first ten
+	extensions sorted by popularity in that category.
+	"""
+	extensionCategories(first: Int = 10, after: Cursor): ExtensionCategoryConnection
+
+	"""
+	Fetch a single category. Both slugs and ids are valid inputs for getting a category.
+	"""
+	extensionCategory(id: ID!): ExtensionCategory
+
+	"""
+	Fetch a single Extension Client by ID.
+	An ExtensionClient is the authorization component of an extension.
+	Returns Null if the current user doesn't have access to the extension.
+	"""
+	extensionClient(id: ID!): ExtensionClient
+
+	"""
+	Fetch a paginated list of Extension Clients.
+	"""
+	extensionClients(organizationID: ID, after: Cursor): ExtensionClientConnection
+
+	"""
+	Fetch an ExtensionManifest by ID and version.
+	"""
+	extensionManifest(id: ID!, version: String!): ExtensionManifest
+
+	"""
+	Fetch a paginated list of ExtensionManifests.
+	"""
+	extensionManifests(id: ID!, after: Cursor): ExtensionManifestConnection
+
+	"""
+	Fetch a Summary of the state of an extension. The Cursor is used to page extension manifests.
+	"""
+	extensionManifestsSummary(id: ID!, after: Cursor): ExtensionManifestsSummary
+
+	"""
+	extensionRatingsCSVReportPresignedURL asks the ExtensionRatings backend if the given report is completed, and if
+	so, to generate and return a presigned S3 URL that the devsite can use to allow the user to download it.
+	If the URL is not ready yet, the response will be an empty string.
+	"""
+	extensionRatingsCSVReportPresignedURL(
+		reportFilename: String!
+	): ExtensionRatingsCSVReportPresignedURL
+
+	"""
+	Fetch the authentication settings for a particular extension.
+	"""
+	extensionSecrets(extensionID: ID!): ExtensionSecretsInfo
+
+	"""
+	Fetch an ExtensionVersionDiscoveryManifest by ID and version.
+	"""
+	extensionVersionDiscoveryManifest(id: ID!, version: String!): ExtensionVersionDiscoveryManifest
+
+	"""
+	Search extensions by text found in the Extension name, description or summary. The results are
+	always returned in order of popularity. By default, all RELEASED and IN_TEST extensions are returned.
+	Pass RELEASED as the value of 'state' to only return extensions in the RELEASED state.
+	"""
+	extensions(
+		first: Int = 10
+		after: Cursor
+		search: String
+		state: ExtensionStateFilter
+	): ExtensionConnection
+}
+
+extend type Mutation {
+	"""
+	Activate an extension which has been installed on a channel.
+	"""
+	activateExtension(input: ActivateExtensionInput!): ActivateExtensionPayload
+		@deprecated(reason: "Should use applyExtensionActivations instead")
+
+	"""
+	Apply activation state to a subset of installed extensions. In order to deactivate an installed extension,
+	simply pass a null value in the anchor.
+	"""
+	applyExtensionActivations(
+		input: ApplyExtensionActivationsInput!
+	): ApplyExtensionActivationsPayload
+
+	"""
+	Assign a billing manager to an extension.
+	The billing manager is the organization's Owner or member with Billing_Manager role that is ready to receive
+	payments for the monetized extension within an organization.
+	"""
+	assignExtensionBillingManager(
+		input: AssignExtensionBillingManagerInput!
+	): AssignExtensionBillingManagerPayload
+
+	"""
+	beginUseBitsInExtension starts a bits transaction in an extension.
+	"""
+	beginUseBitsInExtension(input: BeginUseBitsInExtensionInput!): BeginUseBitsInExtensionPayload
+
+	"""
+	cloneExtensionDiscoveryData copies the discovery data of an extension from one version to another.
+	"""
+	cloneExtensionDiscoveryData(
+		input: CloneExtensionDiscoveryDataInput!
+	): CloneExtensionDiscoveryDataPayload
+
+	"""
+	cloneExtensionManifest creates a new version of an extension that is a clone of a previous version.
+	"""
+	cloneExtensionManifest(input: CloneExtensionManifestInput!): CloneExtensionManifestPayload
+
+	"""
+	createBitsChallengeConditionForExtension creates a Bits condition on behalf of a user by an extension.
+	"""
+	createBitsChallengeConditionForExtension(
+		input: CreateBitsChallengeConditionForExtensionInput!
+	): CreateBitsChallengeConditionForExtensionPayload
+
+	"""
+	createBitsChallengeConditionParticipantForExtension creates a Bits condition
+	participant on behalf of a user by an extension.
+	"""
+	createBitsChallengeConditionParticipantForExtension(
+		input: CreateBitsChallengeConditionParticipantForExtensionInput!
+	): CreateBitsChallengeConditionParticipantForExtensionPayload
+
+	"""
+	createExtensionClient creates an extension with a provided name.
+	"""
+	createExtensionClient(input: CreateExtensionClientInput!): CreateExtensionClientPayload
+
+	"""
+	createExtensionImageUploadInfo creates and returns a url and uploadId to use
+	on the client side to upload extension logo, taskbar, discovery and screenshot images.
+	"""
+	createExtensionImageUploadInfo(
+		input: CreateExtensionImageUploadInfoInput!
+	): CreateExtensionImageUploadInfoPayload
+
+	"""
+	createExtensionZipUploadInfo creates and returns a url and uploadId to use on the client side to upload zip files.
+	"""
+	createExtensionZipUploadInfo(
+		input: CreateExtensionZipUploadInfoInput!
+	): CreateExtensionZipUploadInfoPayload
+
+	"""
+	Deactivate an extension which has been installed on a channel.
+	"""
+	deactivateExtension(input: DeactivateExtensionInput!): DeactivateExtensionPayload
+		@deprecated(reason: "Should use applyExtensionActivations instead")
+
+	"""
+	deleteExtension allows an extension owner to delete an extension.
+	"""
+	deleteExtension(input: DeleteExtensionInput!): DeleteExtensionPayload
+
+	"""
+	deleteExtensionImage delete extension image assets of the given urls.
+	"""
+	deleteExtensionImage(input: DeleteExtensionImageInput!): DeleteExtensionImagePayload
+
+	"""
+	Delete all secrets associated with an extension; this will immediately break all clients until
+	both a new secret rotate is executed and the clients manually refresh themselves. Only use this
+	if a secret is compromised and must be immediately removed from circulation.
+	"""
+	deleteExtensionSecrets(input: DeleteExtensionSecretsInput!): DeleteExtensionSecretsPayload
+
+	"""
+	endUseBitsInExtension completes the bit usage transaction in an extension.
+	"""
+	endUseBitsInExtension(input: EndUseBitsInExtensionInput!): EndUseBitsInExtensionPayload
+
+	"""
+	extensionLinkUser enables or disables the user's identity sharing with an extension.
+	"""
+	extensionLinkUser(input: ExtensionLinkUserInput!): ExtensionLinkUserPayload
+
+	"""
+	generateExtensionRatingsCSVReport  asks the ExtensionRatings backend to generate a report and return a filename
+	for that report.  The filename can then be used in follow-up calls to getReportPresignedURL to poll for its
+	completion.  Authenticated on userID:extensionID via OWL in the ExtensionRatings backend.
+	"""
+	generateExtensionRatingsCSVReport(
+		input: GenerateExtensionRatingsCSVReportInput!
+	): GenerateExtensionRatingsCSVReportPayload
+
+	"""
+	Install an extension onto a specific channel.
+	"""
+	installExtension(input: InstallExtensionInput!): InstallExtensionPayload
+
+	"""
+	Presign and return a secure S3 URL to download a CSV report for a GAME or EXTENSION.
+	The generated CSV report contains rows for every day after 2018-01-31.
+	"""
+	presignDevInsightsReportURL(
+		input: PresignDevInsightsReportURLInput!
+	): PresignDevInsightsReportURLPayload
+
+	"""
+	Submit a rating for a Twitch extension.
+	"""
+	rateExtension(input: RateExtensionInput!): RateExtensionPayload
+
+	"""
+	refreshExtensionToken is used by our client on a timer to ensure the token
+	doesn't expire while the user is using the site.
+	"""
+	refreshExtensionToken(input: RefreshExtensionTokenInput!): RefreshExtensionTokenPayload
+
+	"""
+	Request a new extension secret; automatically rotates any current secrets out of service
+	with enough time for extension clients to gracefully switch over.  This function should
+	only be called when you are ready to install the new set of secrets it will return; use
+	GET to view secrets without rotating them.
+	"""
+	rotateExtensionSecrets(input: RotateExtensionSecretsInput!): RotateExtensionSecretsPayload
+
+	"""
+	saveExtensionManifest allows a user to update the manifest for an extension in development.
+	"""
+	saveExtensionManifest(input: SaveExtensionManifestInput!): SaveExtensionManifestPayload
+
+	"""
+	Sends a pubsub message on behalf of an Extension.
+	"""
+	sendExtensionMessage(input: SendExtensionMessageInput!): SendExtensionMessagePayload
+
+	"""
+	Sets the configuration for an extension version.
+	"""
+	setExtensionConfiguration(
+		input: SetExtensionConfigurationInput!
+	): SetExtensionConfigurationPayload
+
+	"""
+	Sets the feature flag options on a specified extension installation.
+	"""
+	setExtensionFeatureFlags(input: SetExtensionFeatureFlagsInput!): SetExtensionFeatureFlagsPayload
+
+	"""
+	Set the OAuth token for an installation which is retrieved and used for Helix requests from extensions.
+	"""
+	setExtensionInstallationOAuth(
+		input: SetExtensionInstallationOAuthInput!
+	): SetExtensionInstallationOAuthPayload
+
+	"""
+	Submit feedback for a Twitch extension.
+	"""
+	submitExtensionFeedback(input: SubmitExtensionFeedbackInput!): SubmitExtensionFeedbackPayload
+
+	"""
+	Transitions the state for an existing extension.
+	Only allowed for the owner of the extension.
+	"""
+	transitionExtensionState(input: TransitionExtensionStateInput!): TransitionExtensionStatePayload
+
+	"""
+	Uninstall an extension from a specific channel.
+	"""
+	uninstallExtension(input: UninstallExtensionInput!): UninstallExtensionPayload
+
+	"""
+	updateExtensionDiscoveryData allows a user to update the discovery data for an extension.
+	"""
+	updateExtensionDiscoveryData(
+		input: UpdateExtensionDiscoveryDataInput!
+	): UpdateExtensionDiscoveryDataPayload
+
+	"""
+	updateExtensionManifest allows a user to update the manifest for an extension in development.
+	"""
+	updateExtensionManifest(input: UpdateExtensionManifestInput!): UpdateExtensionManifestPayload
+		@deprecated(reason: "Switching to saveExtensionManifest")
+}

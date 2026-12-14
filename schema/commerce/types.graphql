@@ -1,0 +1,1286 @@
+"""
+Contains all auto refill profiles, will have auto refill metadata in the future.
+"""
+type AutoRefill {
+	"""
+	Lists actions to execute during an auto refill setup session.
+	"""
+	actions(paymentProvider: PaymentProvider!): [CheckoutAction!]!
+
+	"""
+	The list of auto refill profiles.
+	"""
+	profiles: [AutoRefillProfile!]!
+
+	"""
+	A list of active xsolla payment methods that a user has available. This field
+	is intended to be replaced by the User.PaymentMethods query.
+	"""
+	xsollaPaymentMethods: [PaymentMethod!]
+}
+
+"""
+Auto Refill profile information.
+"""
+type AutoRefillProfile {
+	"""
+	The charge instrument information for starting a purchase.
+	"""
+	chargeInstrument: ChargeInstrument
+
+	"""
+	Unique ID assigned to this profile.
+	"""
+	id: ID!
+
+	"""
+	Indicates if this profile is active.
+	"""
+	isEnabled: Boolean!
+
+	"""
+	The offerID that maps to the ability to purchase the intended product.
+	"""
+	offerID: ID
+
+	"""
+	The threshold amount a balance must go below to trigger a reload.
+	"""
+	threshold: Int!
+}
+
+"""
+Balance for a Twitch User Account in a FIAT currency. Can be used to purchase
+product on the Twitch Platform.
+"""
+type Balance {
+	"""
+	Amount in the smallest unit of subcurrency.
+	"""
+	amount: Int!
+
+	"""
+	ISO-4217 currency code of a user's balance.
+	"""
+	currency: Currency!
+
+	"""
+	When the credit amount will expire. Can be non-expirable (null).
+	"""
+	expiresAt: Time
+
+	"""
+	Number of digits after the decimal separator.
+	"""
+	exponent: Int!
+}
+
+"""
+Information about the intended device for making a refill purchase for a user.
+"""
+type ChargeInstrument {
+	"""
+	A charge instrument Id.
+	"""
+	id: ID!
+}
+
+"""
+ChargeModel describes the model used for charging the user. Will only contain
+one credit model, one external model, or one internal model.
+"""
+type ChargeModel {
+	"""
+	A charge model in which a user is charged using credits purchased or earned on Twitch.
+	"""
+	credit: CreditChargeModel
+
+	"""
+	A charge model in which a user is charged via a third-party in a fiat currency.
+	"""
+	external: ExternalChargeModel
+
+	"""
+	A charge model in which a user is charged by Twitch in a fiat currency.
+	"""
+	internal: InternalChargeModel
+}
+
+"""
+ChargeModelPlan defines the payment plan of the charge model.
+"""
+type ChargeModelPlan {
+	"""
+	The time interval for the charge model.
+	"""
+	interval: ChargeModelPlanInterval!
+
+	"""
+	The renewal policy for the charge model.
+	"""
+	renewalPolicy: RenewalPolicy!
+}
+
+"""
+ChargeModelPlanInterval is the time interval for the charge model.
+"""
+type ChargeModelPlanInterval {
+	"""
+	The duration of the charge model interval (used with the unit).
+	"""
+	duration: Int!
+
+	"""
+	The unit of the charge model interval.
+	"""
+	unit: ChargeModelPlanIntervalUnit!
+}
+
+"""
+Configs that help initiate the bits checkout flow.
+"""
+type CheckoutConfiguration {
+	"""
+	Contains configuration (e.g. iFrameURL) to enable completing purchases via Xsolla, a payment provider.
+	"""
+	xsolla(
+		productType: PurchaseableProductType
+		productID: ID
+		offerTagBindings: [OfferTagBindingInput!]
+		quantity: Int
+		giftRecipientIDs: [ID!]
+		tenantTracking: String
+		paymentSession: PaymentSession
+		isDarkMode: Boolean
+	): Xsolla
+}
+
+"""
+Price information about an item in the checkout process.
+"""
+type CheckoutPriceSummary {
+	"""
+	The currency associated with the price of a subscription product.
+	"""
+	currency: Currency!
+
+	"""
+	The description associated with pricing information.
+	"""
+	description: String!
+
+	"""
+	The discounted total with breakdown by discounted price and tax.
+	"""
+	discount: DiscountBreakdown
+
+	"""
+	The ISO-4217 wording of deriving price.
+	"""
+	exponent: Int!
+
+	"""
+	Identifier used for caching.
+	"""
+	id: ID!
+
+	"""
+	If the tax is already included in price.
+	"""
+	isTaxInclusive: Boolean!
+
+	"""
+	The numerical price of a subscription product.
+	"""
+	price: Int!
+
+	"""
+	Pricing identifier of the item being purchased.
+	"""
+	pricingIdentifier: String!
+
+	"""
+	The tax rate of localized product.
+	"""
+	tax: Int!
+
+	"""
+	The total price given price and tax.
+	"""
+	total: Int!
+}
+
+"""
+CreditChargeModel defines a charge model using non-FIAT currencies.
+"""
+type CreditChargeModel {
+	"""
+	The value of the credit.
+	"""
+	amount: Int!
+
+	"""
+	The type of credit.
+	"""
+	creditType: CreditType!
+}
+
+"""
+Payload returned after deleting a default payment method for a given provider.
+"""
+type DeleteDefaultPaymentMethodPayload {
+	"""
+	Time when payment method was deleted.
+	"""
+	updatedAt: Time
+
+	"""
+	User who had their default payment method deleted.
+	"""
+	user: User
+}
+
+"""
+DiscountBreakdown shows discounted pricing for a promotional offer.
+"""
+type DiscountBreakdown {
+	"""
+	The numerical price of a discounted offer.
+	"""
+	price: Int!
+
+	"""
+	The localized tax rate of a offer.
+	"""
+	tax: Int!
+
+	"""
+	The total discounted price given price and tax.
+	"""
+	total: Int!
+}
+
+"""
+The list of payment methods that are supported for web checkout for a user.
+"""
+type EligiblePaymentMethod {
+	"""
+	Availability status of the underlying payment gateway.
+	"""
+	availabilityStatus: PaymentMethodAvailabilityStatus!
+
+	"""
+	Name of the payment method.
+	"""
+	name: EligiblePaymentMethodName!
+}
+
+"""
+ExternalChargeModel defines a 3P managed SKU for a given offer.
+"""
+type ExternalChargeModel {
+	"""
+	Externally managed default/static SKU identifier. This is specifically for
+	discovery and preview flows. Use `self -> checkoutSKU` for purchase flows.
+	"""
+	previewSKU: String!
+
+	"""
+	The provider for this externally managed SKU.
+	"""
+	provider: String!
+
+	"""
+	Externally managed default/static SKU identifier. For mobile checkouts, use
+	`self` for dynamically vended SKU for the user.
+	"""
+	sku: String! @deprecated(reason: "Use 'previewSKU' instead")
+
+	"""
+	The authenticated user's relationship with the external charge model.
+	"""
+	self: ExternalChargeModelSelfEdge
+}
+
+"""
+The authenticated user's relationship with the internal charge model.
+"""
+type ExternalChargeModelSelfEdge {
+	"""
+	The final checkout SKU of this offer available for the authenticated user.
+	"""
+	checkoutSKU: String!
+}
+
+"""
+InternalChargeModel defines a 1P price identifier for the offer.
+"""
+type InternalChargeModel {
+	"""
+	The charge model plan. It will be omitted for consumable purchases (e.g. Bits).
+	"""
+	plan: ChargeModelPlan
+
+	"""
+	Preview of the price.
+	"""
+	previewPrice: PriceInfo
+
+	"""
+	The price identifier.
+	"""
+	priceID: ID!
+
+	"""
+	The authenticated user's relationship with the internal charge model.
+	"""
+	self: InternalChargeModelSelfEdge
+}
+
+"""
+The authenticated user's relationship with the internal charge model.
+"""
+type InternalChargeModelSelfEdge {
+	"""
+	Contains information on the final checkout price of this offer.
+	"""
+	checkoutPrice(quantity: Int!, paymentProvider: PaymentProvider!): ProductPurchase
+}
+
+"""
+Contains the inventory for a particular user, which consists of drops.
+"""
+type Inventory {
+	"""
+	The campaigns which have drops that the user is eligible for and has banked
+	(or is currently earning) minutes-watched progress for.
+	"""
+	dropCampaignsInProgress: [DropCampaign!]
+
+	"""
+	The drops awarded to this user via Drops 1.0 and triggered by game publishers according to minutes watched data.
+	"""
+	drops: UserDropAwardConnection
+
+	"""
+	The drops awarded to this user via Drops 2.0 and triggered by broadcaster's game events.
+	"""
+	gameEventDrops: [UserDropReward]
+}
+
+"""
+Offer describes something that is purchasable.
+"""
+type Offer {
+	"""
+	Details of the user's eligibility to purchase the Offer.
+	"""
+	eligibility: OfferEligibility!
+
+	"""
+	The time at which this Offer ceases to be valid for purchase. If null, this Offer will never expire.
+	"""
+	endAt: Time
+
+	"""
+	The type of the gift offer (will be omitted if the Offer is not a gift).
+	"""
+	giftType: GiftType
+
+	"""
+	Unique identifier for an Offer.
+	"""
+	id: ID!
+
+	"""
+	A listing describing the charge model and cancellation policy for the Offer.
+	"""
+	listing: OfferListing
+
+	"""
+	The platform on which the Offer is eligible for purchase.
+	"""
+	platform: OfferPlatform!
+
+	"""
+	A Promotion object describes the promotion to be applied on an Offer (if any).
+	"""
+	promotion: OfferPromotion
+
+	"""
+	Quantity is the configured purchase quantity restrictions.
+	"""
+	quantity: Range
+
+	"""
+	The authenticated user's relationship with the Offer.
+	"""
+	self: OfferSelfEdge
+
+	"""
+	The time at which this Offer becomes valid for purchase.
+	"""
+	startAt: Time!
+
+	"""
+	Tag bindings provide static and dynamic bindings of the attributes on an Offer.
+	"""
+	tagBindings: [OfferTagBinding!]!
+
+	"""
+	Tenant product line registry to which this Offer belongs.
+	"""
+	tplr: String!
+}
+
+"""
+OfferEligibility describes user's eligibility to purchase an Offer.
+"""
+type OfferEligibility {
+	"""
+	If the user is eligible for the Offer, then this is set to the
+	time at which the user's benefits would expire if the
+	Offer is purchased. If null, the benefits never expire.
+	"""
+	benefitsEndAt: Time
+
+	"""
+	If the user is eligible for the Offer, then this is set to the
+	time at which the user's benefits would become available if the
+	Offer is purchased.
+	"""
+	benefitsStartAt: Time
+
+	"""
+	A boolean that is true when the user is eligible for the Offer.
+	"""
+	isEligible: Boolean!
+
+	"""
+	Allows tenants to override the maximum purchasable quantity for an offer
+	within a checkout session (used in purchase velocity cases).
+	"""
+	maxQuantityOverride: Int
+
+	"""
+	Provides extra contextual details for the type of purchase.
+	"""
+	purchaseType: OfferPurchaseType!
+
+	"""
+	If the user is ineligible for the Offer, then this code is set
+	as the reason why the user is ineligible.
+	"""
+	reasonCode: OfferIneligibilityReasonCode
+}
+
+"""
+OfferListing defines the charge model for a given listing.
+"""
+type OfferListing {
+	"""
+	The conditions around a user's cancellation of their purchase (e.g. refund policy).
+	"""
+	cancellationPolicy: CancellationPolicyType!
+
+	"""
+	FIAT/non-FIAT based charge model OR 3P managed SKU.
+	"""
+	chargeModel: ChargeModel!
+}
+
+"""
+Promotion is a modifier to an Offer.
+"""
+type OfferPromotion {
+	"""
+	End time of a promotion (empty if evergreen promotion).
+	"""
+	endAt: Time
+
+	"""
+	Unique identifier for a Promotion.
+	"""
+	id: ID!
+
+	"""
+	The OfferListing associated with this Promotion.
+	"""
+	listing: OfferListing!
+		@deprecated(reason: "No longer used, currently left for backwards compatibility")
+
+	"""
+	Unique name for a Promotion.
+	"""
+	name: String!
+
+	"""
+	Describes the priority of the Promotion (the higher the priorty, the more important the promo).
+	"""
+	priority: Int!
+
+	"""
+	Describe the Promotions metadata to display to the client.
+	"""
+	promoDisplay: PromotionDisplay!
+
+	"""
+	Start time of a promotion.
+	"""
+	startAt: Time!
+}
+
+"""
+The authenticated user's relationship with the offer.
+"""
+type OfferSelfEdge {
+	"""
+	Returns any fraud-related checkout actions that the client must invoke.
+	"""
+	checkoutActions(quantity: Int!, paymentSession: PaymentSession): [CheckoutAction!]
+
+	"""
+	Configs that initiate the user's checkout flow for this Offer.
+	"""
+	checkoutConfiguration: CheckoutConfiguration
+
+	"""
+	Provides a list of eligible payment methods that the user can select for this offer.
+	"""
+	eligiblePaymentMethods: [EligiblePaymentMethod!]
+}
+
+"""
+OfferTagBinding defines a key-value pair.
+"""
+type OfferTagBinding {
+	"""
+	The key of the tag.
+	"""
+	key: String!
+
+	"""
+	The value of the tag.
+	"""
+	value: String!
+}
+
+type OrderPanelsPayload {
+	"""
+	List of panels in their new order.
+	"""
+	panels: [Panel]
+}
+
+"""
+A monthly rollup of metrics that are relevant to incentive-based contracts for
+some partnered streamers.
+"""
+type PaymentIncentiveMetricsRollup {
+	"""
+	A measure of how much advertising time broadcasters have during their live
+	streams.
+	"""
+	advertisingDensity: Float!
+
+	"""
+	The number of live hours the user streamed for the month.
+	"""
+	liveHoursBroadcast: Float!
+
+	"""
+	The number of live minutes watched for the month.
+	"""
+	liveMinutesWatched: Float!
+
+	"""
+	The start time for the monthly rollup. These times are in the Pacific Time
+	Zone and the monthly rollups begin in this time zone. Rather than
+	converting to local time, clients should inform end users of this timing
+	quirk and perform custom parsing on these values to show the current year
+	and month in Pacific Time.
+	"""
+	timestamp: Time
+
+	"""
+	The number of VOD minutes watched the user has for the month.
+	"""
+	vodMinutesWatched: Float!
+}
+
+"""
+Type of payment method a user has used to buy products on Twitch, such as subs.
+"""
+type PaymentMethod {
+	"""
+	Country (ISO-3166) associated to the billing info for the customer's payment method.
+	"""
+	billingCountry: String
+
+	"""
+	Email associated with customer's Amazon/Paypal account.
+	"""
+	billingEmail: String
+
+	"""
+	If payment type is card, then the type of card used is shown here.
+	"""
+	cardType: PaymentCardType
+
+	"""
+	ID of the payment method that can be referenced by other systems.
+	"""
+	chargeInstrumentID: ID!
+
+	"""
+	Credit card expiration month, if paymentType is CREDIT_CARD.
+	"""
+	expirationMonth: Int
+
+	"""
+	Credit card expiration year, if paymentType is CREDIT_CARD.
+	"""
+	expirationYear: Int
+
+	"""
+	External payment method ID (the ID recorded by the payment provider)
+	We can guarantee its uniqueness since it is external from our systems.
+	"""
+	extMethodID: ID
+
+	"""
+	Whether or not payment method has restrictions.
+	"""
+	isRestricted: Boolean!
+
+	"""
+	Credit card last four digits, if paymentType is CREDIT_CARD.
+	"""
+	lastFour: String
+
+	"""
+	The payment scheme used by this payment method.
+	"""
+	paymentScheme: PaymentScheme
+
+	"""
+	Payment type used via the payment provider.
+	"""
+	paymentType: PaymentInstrumentType!
+
+	"""
+	One of the payment providers that Twitch currently supports.
+	"""
+	provider: PaymentProvider!
+
+	"""
+	List of purchase profiles associated with this payment method.
+	"""
+	purchaseProfiles: [PurchaseProfile!]
+
+	"""
+	List of recurring payments associated with this payment method.
+	New schema to eventually replace purchase profiles.
+	"""
+	recurringPaymentDetails: [RecurringPaymentDetail!]
+}
+
+type PaymentProviderConfigs {
+	"""
+	Configs to initiate Recurly library for the user for purchase checkout or payment method update.
+	"""
+	recurly: RecurlyConfigs!
+
+	"""
+	Xsolla configs include the iframe URL for purchase checkout or payment method update.
+	"""
+	xsolla: XsollaConfigs!
+
+	"""
+	Configs for initiating Zuora credit card payments or payment method update.
+	"""
+	zuora: ZuoraConfigs!
+}
+
+"""
+There are legacy and new data sources that contain similar payment transaction data. This type aims to merge several
+data sources into one to expose a consistent payment history for each Twitch user.
+"""
+type PaymentTransaction {
+	"""
+	Currency for the price.
+	"""
+	currency: String
+
+	"""
+	Price in smallest subunit for the currency, such as 499.
+	"""
+	grossAmount: Int
+
+	"""
+	The divisor used to derive the gross amount.
+	"""
+	grossAmountDivisor: Int
+
+	"""
+	Payment ID such as PPT321281 or POPT3278183712.
+	"""
+	id: ID!
+
+	"""
+	Whether this payment transaction was made to purchase a gift for someone else or not.
+	"""
+	isGift: Boolean!
+
+	"""
+	The payment method that was used to generate this payment transaction.
+	"""
+	paymentMethod: PaymentMethod!
+
+	"""
+	Payment transaction purchased product details.
+	"""
+	product: PaymentTransactionProduct!
+
+	"""
+	PurchaseOrderID for the payment.
+	"""
+	purchaseOrderID: ID
+
+	"""
+	Time the purchase payment was recognized at.
+	"""
+	purchasedAt: Time!
+
+	"""
+	Quantity of the purchase.
+	"""
+	quantity: Int!
+
+	"""
+	The recipient Twitch user of the product purchased by the payment transaction, if applicable.
+	"""
+	recipient: User
+}
+
+"""
+A paginated list of payment transactions, and its metadata.
+"""
+type PaymentTransactionConnection {
+	"""
+	The list of payment transactions on this page.
+	"""
+	edges: [PaymentTransactionEdge!]
+
+	"""
+	The payment date of the earliest PaymentTransaction among all possible pages.
+	"""
+	firstPurchasedAt: Time
+
+	"""
+	The payment date of the latest PaymentTransaction among all possible pages.
+	"""
+	lastPurchasedAt: Time
+
+	"""
+	Information about this page of payment transactions.
+	"""
+	pageInfo: PageInfo!
+
+	"""
+	The total number of payment transactions in the overall collection.
+	"""
+	totalCount: Int
+}
+
+"""
+An element in a paginated list of payment transactions, and its metadata.
+"""
+type PaymentTransactionEdge {
+	"""
+	Offset acting as a cursor.
+	"""
+	cursor: Cursor!
+
+	"""
+	The element node.
+	"""
+	node: PaymentTransaction
+}
+
+"""
+Payment transaction purchased product details.
+"""
+type PaymentTransactionProduct {
+	"""
+	Number of digital goods wrapped into a product.
+	"""
+	bundleSize: Int!
+
+	"""
+	The name of the product.
+	"""
+	name: String!
+
+	"""
+	Some products have owners. For example, the owner of the `Lirik - Tier 1 Subscription` product is Lirik.
+	"""
+	owner: User
+
+	"""
+	Some products have tiers, such as subs.
+	"""
+	tier: String
+
+	"""
+	What type of product the payment was made for.
+	"""
+	type: PaymentTransactionType!
+}
+
+"""
+Generic Price Information that supports taxing and multi region pricing.
+LONG-TERM NOTE: using Int (32 bit) as a price field can cause issue when we sell products locally
+e.g. 2147483648 (2^31) Lao Att = 253132 USD cent
+Therefor, if we sell product which price more than $2500 in Laos currency. We will need to fix this.
+"""
+type PriceInfo {
+	"""
+	The currency associated with the price of a subscription product.
+	"""
+	currency: Currency!
+
+	"""
+	The description associated with pricing information.
+	"""
+	description: String!
+
+	"""
+	The discounted total also broken down by price and tax.
+	"""
+	discount: DiscountBreakdown
+
+	"""
+	The ISO-4217 wording of deriving price.
+	"""
+	exponent: Int!
+
+	"""
+	Identifier used for caching.
+	"""
+	id: ID!
+
+	"""
+	If the tax is already included in price.
+	"""
+	isTaxInclusive: Boolean!
+
+	"""
+	The numerical price of a subscription product.
+	"""
+	price: Int!
+
+	"""
+	The tax rate of localized product.
+	"""
+	tax: Int!
+
+	"""
+	The total price given price and tax.
+	"""
+	total: Int!
+}
+
+"""
+ProcessAndroidPaymentPayload returns the order created for the purchase.
+"""
+type ProcessAndroidPaymentPayload {
+	"""
+	Reason why a Purchase Order failed to be created if an error occurred.
+	"""
+	error: ProcessAndroidPaymentErrorCode
+
+	"""
+	The Purchase Order created for this txn process attempt.
+	"""
+	purchaseOrder: PurchaseOrder
+}
+
+"""
+ProcessIOSPaymentPayload returns the order created for the purchase.
+"""
+type ProcessIOSPaymentPayload {
+	"""
+	The error code representing the reason why the requested Purchase Order failed
+	to be created. Populated only if an error occurred, nil otherwise.
+	"""
+	error: ProcessIOSPaymentErrorCode
+
+	"""
+	The Purchase Order record created for this transaction attempt.
+	"""
+	purchaseOrder: PurchaseOrder
+}
+
+"""
+Contains the product's checkout price and tax info for a purchase and error if a final price cannot be determined.
+"""
+type ProductPurchase {
+	"""
+	The price and tax breakdown for the purchase.
+	"""
+	checkoutPriceSummary: CheckoutPriceSummary
+
+	"""
+	Error when the final price could not be retrieved for a product.
+	"""
+	errorCode: ProductPurchaseErrorCode
+
+	"""
+	The region from which the tax was calculated.
+	"""
+	taxRegion: TaxRegion
+}
+
+"""
+Data used to display promotional discounts to the client.
+"""
+type PromotionDisplay {
+	"""
+	Describes the discount percent to display to the client.
+	"""
+	discountPercent: Float
+
+	"""
+	Describes the type of discount that will be applied to the client.
+	"""
+	discountType: PromoDiscountType!
+}
+
+"""
+PurchaseOfferPayload returns the order created for the purchase.
+"""
+type PurchaseOfferPayload {
+	"""
+	Reason why a Purchase Order failed to be created if an error occurred.
+	"""
+	error: PurchaseOfferErrorCode
+
+	"""
+	The Purchase Order created for this purchase attempt.
+	"""
+	purchaseOrder: PurchaseOrder
+}
+
+"""
+PurchaseOrder is the record of a purchase made by a user.
+"""
+type PurchaseOrder {
+	"""
+	The action token ID used to facilitate the 3D Secure flow.
+	"""
+	actionTokenID: ID
+
+	"""
+	The reason for a purchase order failure, if it failed.
+	"""
+	failureReason: PurchaseOrderFailureReason
+
+	"""
+	The ID of the Purchase Order.
+	"""
+	id: ID!
+
+	"""
+	The state of the Purchase Order.
+	"""
+	state: PurchaseOrderState!
+}
+
+"""
+Purchase profile of a recurring or non-recurring subscription that a user bought.
+"""
+type PurchaseProfile {
+	"""
+	Cancels the entitled benefit and refunds if isRefundable is true.
+	"""
+	cancelledAt: Time
+
+	"""
+	Date this purchase profile was created.
+	"""
+	createdAt: Time!
+	expiresAt: Time
+
+	"""
+	Usually the Twitch user's ID, but recorded by the payment provider.
+	"""
+	extPurchaserID: ID
+
+	"""
+	The external subscription ID recorded by the payment provider.
+	"""
+	extSubscriptionID: ID
+
+	"""
+	ID of the Purchase Profile in Payments team database.
+	"""
+	id: ID!
+	isExpired: Boolean
+
+	"""
+	Whether this purchase profile was gifted.
+	"""
+	isGift: Boolean
+
+	"""
+	Whether this purchase profile is being paid for.
+	"""
+	isPaying: Boolean!
+	isRecurring: Boolean!
+	isRefundable: Boolean
+	paidAt: Time
+
+	"""
+	Product type of the purchase.
+	"""
+	productType: SubscriptionProductType!
+	purchasedAt: Time
+
+	"""
+	Twitch purchaser's email.
+	"""
+	purchaserEmail: String!
+
+	"""
+	Twitch purchaser's user ID.
+	"""
+	purchaserID: ID!
+
+	"""
+	Twitch purchaser's real name.
+	"""
+	purchaserName: String
+
+	"""
+	Currency for the renewalPrice, e.g. "USD".
+	"""
+	renewalCurrency: String
+
+	"""
+	Expected renewal price of the product in the smallest subunit of the currency, e.g. "499".
+	"""
+	renewalPrice: Int
+
+	"""
+	Different from cancellation in that it stops renewal but let's user keep the benefit until it expires.
+	"""
+	renewalStoppedAt: Time
+
+	"""
+	State of the purchase profile. i.e. cancelling the purchase profile can set state to 'cancelled'.
+	"""
+	state: PurchaseProfileState!
+
+	"""
+	Subscription benefit associated with this purchase profile, if still active.
+	"""
+	subscriptionBenefit: SubscriptionBenefit
+
+	"""
+	Date this purchase profile was last updated.
+	"""
+	updatedAt: Time
+
+	"""
+	Whether this purchase profile will renew in the future and charge the user's payment method.
+	"""
+	willRenew: Boolean!
+}
+
+type RecurlyConfigs {
+	"""
+	For interacting with the Braintree gateway and Paypal (supported by Recurly).
+	"""
+	braintreeClientAuthorization: String!
+
+	"""
+	For interacting with Pay With Amazon gateway (supported by Recurly).
+	"""
+	payWithAmazonConfigs: PayWithAmazonConfigs!
+
+	"""
+	Sent to Recurly to identify requests.
+	"""
+	publicKey: String!
+}
+
+"""
+Payment Method information for a recurring payment.
+An abstraction for a set of Payments models, existing here to surface to the Payments Management Page.
+"""
+type RecurringPaymentDetail {
+	"""
+	Time that the payment will attempt to renew.
+	"""
+	expiresAt: Time
+
+	"""
+	Product type of the purchase.
+	"""
+	productType: SubscriptionProductType!
+
+	"""
+	Currency for the renewalPrice, e.g. "USD".
+	"""
+	renewalCurrency: String
+
+	"""
+	Expected renewal price of the product in the smallest subunit of the currency, e.g. "499".
+	"""
+	renewalPrice: Int
+
+	"""
+	Divisor for renewalPrice for display: e.g. "100" for USD.
+	"""
+	renewalPriceDivisor: Int
+
+	"""
+	Subscription benefit, if still active.
+	"""
+	subscriptionBenefit: SubscriptionBenefit
+
+	"""
+	Twitch user ID, owner of the entitlement benefit.
+	"""
+	ticketOwnerID: ID
+
+	"""
+	Twitch user ID, owner of the channel that was subscribed to.
+	Can be null if product type is Turbo.
+	"""
+	ticketProductOwnerID: ID
+
+	"""
+	Whether this subscription will renew in the future and charge the user's payment method.
+	"""
+	willRenew: Boolean!
+}
+
+"""
+The payload for the set auto refill settings mutation.
+"""
+type SetAutoRefillSettingsPayload {
+	"""
+	The changed auto refill profile.
+	"""
+	autoRefillProfile: AutoRefillProfile
+}
+
+"""
+The result of the setDefaultPaymentMethod mutation.
+"""
+type SetDefaultPaymentMethodPayload {
+	"""
+	Code to describe error that occurred while setting the default payment method.
+	"""
+	errorCode: SetDefaultPaymentMethodErrorCode
+
+	"""
+	User who had their payment method updated.
+	"""
+	user: User
+}
+
+"""
+Twitch Wallet Balances in multiple FIAT currencies. Can be used to purchase
+product on the Twitch Platform.
+"""
+type WalletBalances {
+	"""
+	List of all Balances that a Twitch User has on their account.
+	"""
+	allBalances: [Balance!]
+
+	"""
+	Currencies that an Twitch User is currently eligible to use.
+	"""
+	eligibleCurrencies: [Currency!]
+}
+
+"""
+Contains configuration used to setup checkout via Xsolla, a payment provider.
+"""
+type Xsolla {
+	"""
+	Iframe URL to allow purchase checkout. This can be an empty string if the URL cannot be generated.
+	"""
+	iframeURL: String! @deprecated(reason: "moving iframe URL generation client-side")
+
+	"""
+	Indicates if the token is for Xsolla's sandbox environment.
+	"""
+	isSandbox: Boolean!
+
+	"""
+	Access token to allow purchase checkout. This can be an empty string if the token cannot be generated.
+	"""
+	token: String!
+}
+
+type XsollaConfigs {
+	"""
+	Iframe URL to allow payment method management or purchase checkout
+	There are various cases in which this can be null. One example during
+	subscription purchase checkout flow is if there is an issue with the
+	Xsolla product mapping to the product in Twitch's system.
+	"""
+	iframeURL: String! @deprecated(reason: "Moving iframe URL generation to Twilight")
+
+	"""
+	Access token to allow purchase checkout. This can be an empty string if the token cannot be generated.
+	"""
+	token: String!
+
+	"""
+	Indicates if the token is for Xsolla's sandbox environment.
+	"""
+	isSandbox: Boolean!
+}
+
+type ZuoraConfigs {
+	"""
+	Twitch merchant account ID on Zuora.
+	"""
+	externalAccountID: ID!
+
+	"""
+	ID of the hosted page we will render.
+	"""
+	hostedPageID: ID!
+
+	"""
+	URL of the hosted page we will render.
+	"""
+	hostedPageURL: String!
+
+	"""
+	Used to encrypt sensitive information.
+	"""
+	publicKey: String!
+
+	"""
+	Need to pass generated signature to access Zuora payment pages.
+	"""
+	signature: String!
+
+	"""
+	In some cases, when you contact Zuora Support with an issue, the person helping you may ask you to provide the tenant ID.
+	"""
+	tenantID: ID!
+
+	"""
+	Zuora API uses token as part of authentication.
+	"""
+	token: String!
+}

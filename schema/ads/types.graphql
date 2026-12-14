@@ -1,0 +1,1672 @@
+"""
+Amazon Digital Ad Service Properties.
+"""
+type ADASProperties {
+	"""
+	The media partner that should be used for the ad break.
+	"""
+	partner: String @deprecated(reason: "No longer needed.")
+
+	"""
+	The id for selecting the amazon ad campaign or program.
+	"""
+	programID: ID @deprecated(reason: "No longer needed.")
+}
+
+"""
+The context returned for the current ad request.
+"""
+type AdContext {
+	"""
+	The decline status for this ad request.
+	"""
+	declineState: AdContextDeclineState!
+
+	"""
+	The id of the ad session this context applies to.
+	"""
+	id: ID!
+
+	"""
+	The RAd service token used to validate subsequent ad event mutations.
+	"""
+	radToken: String!
+}
+
+"""
+The decline state for the context.
+"""
+type AdContextDeclineState {
+	"""
+	The reason the ad request was declined if it was declined.
+	"""
+	reason: String
+
+	"""
+	Whether or not the client will request an ad.
+	"""
+	shouldDecline: Boolean!
+}
+
+"""
+Advertising creative.
+"""
+type AdCreative {
+	"""
+	The AdCreative's unique identifier.
+	"""
+	id: ID!
+
+	"""
+	Integrated loudness value for this AdCreative.
+	"""
+	integratedLoudness: Float
+}
+
+"""
+A vote an ad poll and associated information.
+"""
+type AdPollVote {
+	"""
+	Id of the choice that was voted for.
+	"""
+	choiceID: ID!
+
+	"""
+	id of the vote in the poll.
+	"""
+	id: ID!
+
+	"""
+	Id of the poll this voter voted in.
+	"""
+	pollID: ID!
+
+	"""
+	Id of the voter in the poll.
+	"""
+	userID: ID!
+}
+
+"""
+Ad Properties is an object that defines ad properties for a channel.
+"""
+type AdProperties {
+	"""
+	Deprecated.
+	"""
+	adServer: String @deprecated(reason: "Should use adServerDefault instead")
+
+	"""
+	Which adserver to send requests to.
+	"""
+	adServerDefault: String
+
+	"""
+	Amazon Digital Ad Service (ADAS) specific Properties for this channel.
+	Properties should only be nested if it is ADAS specific.
+	"""
+	adasProperties: ADASProperties
+
+	"""
+	Which ids are costreamers for this channel.
+	"""
+	costreamers: [User]
+
+	"""
+	Contains ad density information for channel ads management.
+	"""
+	density: Density
+
+	"""
+	Contains properties used by channel's disable prerolls feature.
+	"""
+	disablePrerollsAbility: DisablePrerollsAbility
+
+	"""
+	Get the ad experiment treatment group for a specified experiment bucket.
+	"""
+	experimentTreatment(bucket: String!): String
+
+	"""
+	How often ad breaks can be run on this channel.
+	"""
+	frequency: Int
+
+	"""
+	If postrolls are disabled on this channel.
+	"""
+	hasPostrollsDisabled: Boolean
+
+	"""
+	If prerolls are disabled on this channel.
+	"""
+	hasPrerollsDisabled: Boolean
+
+	"""
+	If Turbo benefit is disabled on this channel.
+	"""
+	hasTurboDisabled: Boolean
+
+	"""
+	If vod ads are enabled on this channel.
+	"""
+	hasVodAdsEnabled: Boolean
+
+	"""
+	If multiplayer ads are enabled for subscribers on this channel.
+	"""
+	isMultiplayerAdsForSubsEnabled: Boolean
+
+	"""
+	A bool that represents a streamer's eligibility to run a picture by picture ad.
+	"""
+	isPictureByPictureAdEligible: Boolean
+
+	"""
+	Maximum length for an ad break on this channel.
+	"""
+	maxAdBreakLength: Int
+
+	"""
+	Current multiplayer ad offers on the channel.
+	"""
+	multiplayerAdOffers: [MultiplayerAdOffer!]
+
+	"""
+	The stream has the required age gate enabled if greater than 0.
+	"""
+	requiredAge: Int
+
+	"""
+	Tracking pixels that channel pages should fire at certain intervals.
+	"""
+	trackingPixels(consent: GDPRConsent): [TrackingPixel!]
+
+	"""
+	Setting for vod archive midrolls on this channel. Can be 'broadcaster', 'inserted', or 'off'.
+	"""
+	vodArchiveMidrolls: String
+
+	"""
+	Ad break length for VOD archive midrolls on this channel.
+	"""
+	vodArchiveMidrollsBreakLength: Int
+
+	"""
+	Frequency for VOD archive midrolls on this channel.
+	"""
+	vodArchiveMidrollsFrequency: Int
+}
+
+"""
+AdSession is the response object from an Ad Request.
+"""
+type AdSession {
+	"""
+	id is the id of the ad.
+	"""
+	id: ID!
+
+	"""
+	lengthSeconds is the length of the ad being requested in seconds.
+	"""
+	lengthSeconds: Int!
+
+	"""
+	retryAfterSeconds is the amount of time in seconds remaining for a user to run another ad.
+	"""
+	retryAfterSeconds: Int!
+}
+
+"""
+Defines ads management attributes for channel.
+"""
+type AdSlot {
+	"""
+	Duration of Ads that will run.
+	"""
+	durationSeconds: Int!
+
+	"""
+	Time when Ad will run.
+	"""
+	runAtTime: Time!
+}
+
+"""
+Error from the mutation.
+"""
+type AllocateKeysForBountyError {
+	"""
+	Error code from the mutation.
+	"""
+	code: AllocateKeysForBountyErrorCode!
+}
+
+"""
+Payload from the mutation.
+"""
+type AllocateKeysForBountyPayload {
+	"""
+	The bounty with allocated keys.
+	"""
+	bounty: Bounty
+
+	"""
+	The possible error returned from the service.
+	"""
+	error: AllocateKeysForBountyError
+}
+
+"""
+BitsAdOffer is an offer to earn bits by watching an ad or interacting with an engagement.
+"""
+type BitsAdOffer implements BitsOffer {
+	"""
+	bits is the minimum number of bits received from watching an ad.
+	Some ads may reward more, but this is the number displayed to the user before choosing to watch an ad for bits.
+	"""
+	bits: Int!
+	id: ID!
+
+	"""
+	type is `BitsOfferType.AD`.
+	"""
+	type: BitsOfferType!
+}
+
+"""
+A BoostSettings is a set of preferences set by a creator regarding Community Boosts for their channel.
+"""
+type BoostSettings {
+	"""
+	If Boosts earned through community challenges are enabled on this channel.
+	"""
+	isEarnedEnabled: Boolean
+
+	"""
+	If the channel is eligible to recieve boosts.
+	"""
+	isEligible: Boolean!
+
+	"""
+	If Boosts are enabled on this channel.
+	"""
+	isEnabled: Boolean
+
+	"""
+	If Boosts paid for by the community are enabled on this channel.
+	"""
+	isPaidEnabled: Boolean
+}
+
+"""
+A bounty is a task that a user can complete for a payout.
+"""
+type Bounty {
+	"""
+	The campaign that this bounty belongs to.
+	"""
+	campaign: BountyCampaign!
+
+	"""
+	The chat Call to Action that will be display during the bounty.
+	"""
+	chatCTA: BountyChatCTA
+
+	"""
+	When the bounty was claimed by the user.
+	"""
+	claimTime: Time
+		@deprecated(reason: "Replacing with 'claimedAt' for consistency with 'At' suffix")
+
+	"""
+	When the bounty was claimed by the user.
+	"""
+	claimedAt: Time
+
+	"""
+	When the bounty expires.
+	"""
+	endAt: Time
+		@deprecated(
+			reason: "Replacing with 'expiresAt' as that is a more descriptive property name for the value."
+		)
+
+	"""
+	When the the user stops tracking.
+	"""
+	endTime: Time
+		@deprecated(
+			reason: "Replacing with 'trackingStoppedAt' as that is a more descriptive property name for the value."
+		)
+
+	"""
+	When the bounty expires.
+	"""
+	expiresAt: Time
+
+	"""
+	The bounty's unique identifier.
+	"""
+	id: ID!
+
+	"""
+	The product keys for the bounty.
+	"""
+	keys: [BountyProductKey!]
+
+	"""
+	When the bounty was last modified.
+	"""
+	lastModifiedAt: Time
+
+	"""
+	The number of concurrent users (CCU) required to hit the maximum payout for the bounty.
+	"""
+	maximumPayoutCCU: Int
+
+	"""
+	The maximum payout for completing this bounty in USD cents.
+	"""
+	maximumPayoutCents: Int!
+
+	"""
+	The number of concurrent users (CCU) required to earn a payout for the bounty.
+	"""
+	minimumPayoutCCU: Int
+
+	"""
+	The node includes all bounty moderation metadata.
+	"""
+	moderationMetadata: BountyModerationMetadata
+
+	"""
+	The moderation status of the bounty.
+	"""
+	moderationStatus: BountyModerationStatus
+		@deprecated(reason: "Replacing with 'status' within moderationMetadata.")
+
+	"""
+	The actual payout for completing this bounty in USD cents.
+	"""
+	payoutCents: Int
+
+	"""
+	The platform on which the user will play the game for this bounty (ie. PC).
+	"""
+	platform: String
+
+	"""
+	The region that the broadcaster has selected for this bounty (as defined by BountyCampaignKeyDescriptor).
+	"""
+	region: String
+
+	"""
+	Restrictions for this bounty.
+	"""
+	restriction: BountyRestriction
+
+	"""
+	When the bounty was claimed by the user.
+	"""
+	startAt: Time
+		@deprecated(
+			reason: "Replacing with 'claimTime' as that is a more descriptive property name for the value."
+		)
+
+	"""
+	When the bounty was started by the user.
+	"""
+	startTime: Time
+		@deprecated(
+			reason: "Replacing with 'trackingStartedAt' as that is a more descriptive property name for the value."
+		)
+
+	"""
+	The status of the bounty.
+	"""
+	status: BountyStatus!
+
+	"""
+	When the user starts tracking the bounty.
+	"""
+	trackingStartedAt: Time
+
+	"""
+	When the user stops tracking the bounty.
+	"""
+	trackingStoppedAt: Time
+
+	"""
+	The videos for this bounty.
+	"""
+	videos: [BountyVideo!]
+}
+
+"""
+Bounty board settings configure how a user can interact with the Bounty Boards feature.
+"""
+type BountyBoardSettings {
+	"""
+	This determines whether or not a user has a bounty board notification.
+	"""
+	hasNotification: Boolean!
+
+	"""
+	This determines whether the user has the Bounty Boards feature enabled.
+	"""
+	isEnabled: Boolean! @deprecated(reason: "Use 'status' instead.")
+
+	"""
+	The user's status on Bounty Board.
+	"""
+	status: BountyBoardUserStatus!
+}
+
+"""
+A campaign defines the requirements and parameters for a set of bounties.
+"""
+type BountyCampaign {
+	"""
+	The list of games that if isAllowAllGames is false, the bounty must use.
+	"""
+	allowedGames: [Game!]
+
+	"""
+	The platforms on which users can play this campaign's game (ie. PC, PS4, Switch).
+	"""
+	availablePlatforms: [String!]
+
+	"""
+	The length of this campaign's bounties (in days).
+	"""
+	bountyLengthDays: Int!
+
+	"""
+	Override Box Art URL only for campaign shown on Bounty Board Dashboard, unrelated to game.
+	"""
+	boxArtURL: String
+
+	"""
+	Details about the campaign that only the sponsoring brand should see.
+	"""
+	brandDetails: BountyCampaignBrandDetails
+
+	"""
+	Override Cover URL only for campaign shown on Bounty Board Dashboard, unrelated to game.
+	"""
+	coverURL: String
+
+	"""
+	Details for this campaign.
+	"""
+	details: String!
+
+	"""
+	Override Display name only for campaign shown on Bounty Board Dashboard, unrelated to game.
+	"""
+	displayName: String
+
+	"""
+	When the campaign expires.
+	"""
+	endAt: Time!
+		@deprecated(
+			reason: "Replacing with 'endTime' as that is a more descriptive property name for the value."
+		)
+
+	"""
+	When the campaign expires.
+	"""
+	endTime: Time!
+
+	"""
+	The game identifier that is related to this campaign.
+	"""
+	game: Game
+		@deprecated(
+			reason: "Replacing with 'allowedGames' as this provides a set of available games instead of a single game"
+		)
+
+	"""
+	The campaign's unique identifier.
+	"""
+	id: ID!
+
+	"""
+	If the campaing is a promotional campaign.
+	"""
+	isPromotionEligible: Boolean
+
+	"""
+	The information about keys for the campaigns.
+	"""
+	keyDescriptors: [BountyCampaignKeyDescriptor!]
+
+	"""
+	Why the campaign was rejected.
+	"""
+	rejectionReason: String @deprecated(reason: "Use 'rejectionReason' in 'brandDetails' instead.")
+
+	"""
+	If a campaign allows any game to be played.
+	"""
+	shouldAllowAllGames: Boolean
+
+	"""
+	The sponsor that is funding this campaign (ie. Amazon Game Studios).
+	"""
+	sponsor: String!
+
+	"""
+	When the campaign starts.
+	"""
+	startAt: Time!
+		@deprecated(
+			reason: "Replacing with 'startTime' as that is a more descriptive property name for the value."
+		)
+
+	"""
+	When the campaign starts.
+	"""
+	startTime: Time!
+
+	"""
+	The status of the campaign.
+	"""
+	status: BountyCampaignStatus @deprecated(reason: "Use 'status' in 'brandDetails' instead.")
+
+	"""
+	How many seconds a bounty for this campaign must be streamed to complete the bounty.
+	"""
+	streamLengthSeconds: Int
+
+	"""
+	The click target of the campaign if it is a promotional campaign.
+	"""
+	targetPromotionalVideoClicks: Int
+
+	"""
+	The URL for the terms and conditions page.
+	"""
+	termsAndConditionsURL: String
+
+	"""
+	The title of the campaign (ie. Stream Breakaway for 1 hour).
+	"""
+	title: String!
+
+	"""
+	The tracking URLs for this campaign.
+	"""
+	trackingPixels: [TrackingPixel!]
+
+	"""
+	The type of the campaign (ie. PAY_TO_STREAM).
+	"""
+	type: BountyCampaignType!
+
+	"""
+	The URL of the video for this campaign.
+	"""
+	videoURL: String @deprecated(reason: "Use 'videos' instead.")
+
+	"""
+	The video URLS for the campaign.
+	"""
+	videos: [BountyCampaignVideo!]
+}
+
+"""
+Details about a bounty campaign that only the sponsoring brand should see.
+"""
+type BountyCampaignBrandDetails {
+	"""
+	The list of users (if any) blacklisted for the campaign.
+	Limited to 40 users - use totalBlockedBroadcasters for the total count.
+	"""
+	blacklistedBroadcasters: [User!]
+
+	"""
+	The multiplier for the broadcaster payout rate.
+	"""
+	broadcasterMultiplier: Float
+
+	"""
+	Reporting data for the campaign.
+	"""
+	campaignReporting: BountyCampaignReporting
+
+	"""
+	The chat Calls to Action for the campaign.
+	"""
+	chatCTAs: [BountyChatCTA!]
+
+	"""
+	The total number of broadcasters who have claimed the bounty.
+	"""
+	claimedBountyCount: Int
+		@deprecated(reason: "Use 'claimedBountyCount' in 'campaignReporting' instead.")
+
+	"""
+	How much of the budget has been claimed (in cents).
+	"""
+	claimedBudgetCents: Int
+		@deprecated(reason: "Use 'claimedBudgetCents' in 'campaignReporting' instead.")
+
+	"""
+	The total number of broadcasters who have completed the bounty.
+	"""
+	completedBountyCount: Int
+		@deprecated(reason: "Use 'completedBountyCount' in 'campaignReporting' instead.")
+
+	"""
+	The total number of broadcasters who have expanded the bounty.
+	"""
+	expandedBountyCount: Int
+		@deprecated(reason: "Use 'expandedBountyCount' in 'campaignReporting' instead.")
+
+	"""
+	If all broadcasters are targeted for the campaign.
+	"""
+	includesAllBroadcasters: Boolean
+
+	"""
+	If all countries are targeted for the campaign.
+	"""
+	includesAllCountries: Boolean!
+
+	"""
+	If all games are targeted for the campaign.
+	"""
+	includesAllGames: Boolean!
+
+	"""
+	If variety broadcasters are targeted for the campaign.
+	"""
+	includesVarietyBroadcasters: Boolean!
+
+	"""
+	Detailed performance metrics for this campaign.
+	"""
+	performanceMetrics: [BountyCampaignPerformanceMetric!]
+		@deprecated(reason: "Use 'performanceMetrics' in 'campaignReporting' instead.")
+
+	"""
+	Why the campaign was rejected.
+	"""
+	rejectionReason: String
+
+	"""
+	How much of the budget has been spent (completed bounties) (in cents).
+	"""
+	spentBudgetCents: Int
+
+	"""
+	The status of the campaign.
+	"""
+	status: BountyCampaignStatus
+
+	"""
+	Targeted countries for the campaign (represented by ISO 3166-1 alpha-2).
+	"""
+	targetedCountries: [String!]
+
+	"""
+	Targeted Games for the campaign.
+	"""
+	targetedGames: [Game!]
+
+	"""
+	The total length of the blacklistedBroadcasters list.
+	"""
+	totalBlockedBroadcasters: Int
+
+	"""
+	The total budget for the campaign (in cents).
+	"""
+	totalBudgetCents: Int
+
+	"""
+	The number of broadcasters who have viewed the bounty.
+	"""
+	viewedBountyCount: Int
+		@deprecated(reason: "Use 'viewedBountyCount' in 'campaignReporting' instead.")
+}
+
+"""
+A list of bounty campaigns related to the subject.
+"""
+type BountyCampaignConnection {
+	"""
+	The campaigns.
+	"""
+	edges: [BountyCampaignEdge]
+
+	"""
+	Information about pagination in this connection.
+	"""
+	pageInfo: PageInfo!
+}
+
+"""
+Information about the relationship to the bounty campaign and the subject.
+Also includes the campaign itself.
+"""
+type BountyCampaignEdge {
+	"""
+	Uniquely identifies this campaign's position in a connection.
+	"""
+	cursor: Cursor!
+
+	"""
+	The campaign.
+	"""
+	node: BountyCampaign
+}
+
+"""
+A descriptor for a product key.
+"""
+type BountyCampaignKeyDescriptor {
+	"""
+	The platform for the key.
+	"""
+	platform: String!
+
+	"""
+	The region for the key.
+	"""
+	region: String!
+}
+
+"""
+Metric containing details about how a campaign performed over a time period.
+"""
+type BountyCampaignPerformanceMetric {
+	"""
+	The number of click-throughs from the Chat CTAs of the campaign.
+	"""
+	chatCTAClickThroughCount: Int
+
+	"""
+	The total number of bounties that were completed.
+	"""
+	completedBountyCount: Int!
+
+	"""
+	The end time of this metric.
+	"""
+	endTime: Time!
+
+	"""
+	The total number of minutes watched.
+	"""
+	minutesWatched: Int!
+
+	"""
+	The start time of this metric.
+	"""
+	startTime: Time!
+
+	"""
+	The number of viewers that watched at least thirty seconds of the campaign's content.
+	"""
+	thirtySecondViewerCount: Int!
+
+	"""
+	The total number of viewers that watched the campaign's content.
+	"""
+	totalViewerCount: Int!
+
+	"""
+	The number of viewers that watched at least two minutes of the campaign's content.
+	"""
+	twoMinuteViewerCount: Int!
+}
+
+"""
+Details about a bounty campaign reporting that only the sponsoring brand should see.
+"""
+type BountyCampaignReporting {
+	"""
+	The total number of clicks from chat CTAs from every bounty.
+	"""
+	chatCTAsClicks: Int
+
+	"""
+	The total number of impressions from chat CTAs from every bounty.
+	"""
+	chatCTAsImpressions: Int
+
+	"""
+	The total number of broadcasters who have claimed the bounty.
+	"""
+	claimedBountyCount: Int
+
+	"""
+	How much of the budget has been claimed (live bounties) (in cents).
+	"""
+	claimedBudgetCents: Int
+
+	"""
+	The total number of broadcasters who have completed the bounty.
+	"""
+	completedBountyCount: Int
+
+	"""
+	The total number of broadcasters who have expanded the bounty.
+	"""
+	expandedBountyCount: Int
+
+	"""
+	Detailed performance metrics for this campaign.
+	"""
+	performanceMetrics: [BountyCampaignPerformanceMetric!]
+
+	"""
+	How much of the budget has been spent (completed bounties) (in cents).
+	"""
+	spentBudgetCents: Int
+
+	"""
+	The number of broadcasters who have viewed the bounty.
+	"""
+	viewedBountyCount: Int
+}
+
+"""
+A video for a bounty board campaign.
+"""
+type BountyCampaignVideo {
+	"""
+	The country that the video is targeted for (represented by ISO 3166-1 alpha-2).
+	"""
+	country: String!
+
+	"""
+	The title of the video.
+	"""
+	title: String!
+
+	"""
+	The URL of the video.
+	"""
+	url: String!
+}
+
+"""
+A chat Call to Action (CTA) that will be trigger in the broadcaster chat while doing the bounty.
+"""
+type BountyChatCTA {
+	"""
+	The country targeted for the chat CTA (represented by ISO 3166-1 alpha-2).
+	"""
+	countryCode: String!
+
+	"""
+	The time (in seconds) between each appearance of the chat CTA.
+	"""
+	frequencySeconds: Int!
+
+	"""
+	The initial delay (in seconds) before the first chat CTA.
+	"""
+	initialDelaySeconds: Int!
+
+	"""
+	The title of the chat CTA.
+	"""
+	title: String!
+
+	"""
+	The URL of the chat CTA.
+	"""
+	url: String!
+}
+
+"""
+A list of bounty related to the subject.
+"""
+type BountyConnection {
+	"""
+	The bounties.
+	"""
+	edges: [BountyEdge!]
+
+	"""
+	Information about pagination in this connection.
+	"""
+	pageInfo: PageInfo!
+}
+
+"""
+Information about the relationship to the bounty and the subject.
+Also includes the bounty itself.
+"""
+type BountyEdge {
+	"""
+	Uniquely identifies this bounty's position in a connection.
+	"""
+	cursor: Cursor!
+
+	"""
+	The bounty.
+	"""
+	node: Bounty
+}
+
+"""
+Bounty Moderation metadata includes moderation metadata for a specific bounty.
+"""
+type BountyModerationMetadata {
+	"""
+	The moderation fail reason of the bounty.
+	"""
+	reason: BountyModerationFailReason
+
+	"""
+	The moderation status of the bounty.
+	"""
+	status: BountyModerationStatus
+
+	"""
+	When the bounty was last moderated.
+	"""
+	updatedAt: Time
+}
+
+"""
+A key that can be redeemed for a product.
+"""
+type BountyProductKey {
+	"""
+	The code that is used to redeem the product.
+	"""
+	code: String!
+
+	"""
+	The platform where the code is redeemed.
+	"""
+	platform: String
+
+	"""
+	The product type of the key - GAME, DLC, GIVEAWAY, GIFTCARD, etc.
+	"""
+	productType: BountyKeyProductType
+
+	"""
+	The region where the code can be redeemed. The format and granularity of this field varies
+	depending on the product key vendor.
+	"""
+	region: String
+}
+
+"""
+Defines the restrictions that are placed on a bounty.
+"""
+type BountyRestriction {
+	"""
+	The days of the week that a bounty can be completed on. The values are from 0
+	to 6, representing day of the week from Monday to Sunday.
+	"""
+	days: [Int!]
+
+	"""
+	The end of the time period that a bounty can be completed in. This is in 24-hour clock notation, so 2100 means 9 PM UTC.
+	"""
+	endTime: Int
+
+	"""
+	The start of the time period that a bounty can be completed in. This is in
+	24-hour clock notation, so 1000 means 10 AM UTC.
+	"""
+	startTime: Int
+}
+
+"""
+A video that the broadcaster must play on stream to complete the bounty.
+"""
+type BountyVideo {
+	"""
+	The title of the video.
+	"""
+	title: String!
+
+	"""
+	The URL of the video.
+	"""
+	url: String!
+}
+
+"""
+Error code for an error that occurs while canceling the active boosts.
+"""
+type CancelActiveBoostOrdersError {
+	"""
+	Error code for error that occurred while canceling the active boosts.
+	"""
+	code: CancelActiveBoostOrdersErrorCode!
+}
+
+"""
+Data that was mutated after canceling the active boosts.
+"""
+type CancelActiveBoostOrdersPayload {
+	"""
+	The possible error returned from the service.
+	"""
+	error: CancelActiveBoostOrdersError
+}
+
+"""
+Error code for an error that occurs while canceling the bounty.
+"""
+type CancelBountyError {
+	"""
+	Error code for error that occurred while canceling the bounty.
+	"""
+	code: CancelBountyErrorCode!
+}
+
+"""
+Data that was mutated after canceling the bounty.
+"""
+type CancelBountyPayload {
+	"""
+	The canceled bounty with the updated status.
+	"""
+	bounty: Bounty
+
+	"""
+	The possible error returned from the service.
+	"""
+	error: CancelBountyError
+
+	"""
+	The user that now has the canceled bounty.
+	"""
+	user: User
+}
+
+"""
+Partner settings related to sponsored cheermotes.
+"""
+type CheerPartnerSponsoredCheermoteSettings {
+	"""
+	The sponsored cheermote channel settings that are associated with the user.
+	"""
+	campaigns: SponsoredCheermoteChannelSettingsConnection
+}
+
+"""
+Error code for an error that occurs while claiming the bounty.
+"""
+type ClaimBountyError {
+	"""
+	Error code for error that occurred while claiming the bounty.
+	"""
+	code: ClaimBountyErrorCode!
+}
+
+"""
+Data that was mutated after claiming the bounty.
+"""
+type ClaimBountyPayload {
+	"""
+	The claimed bounty with the updated status.
+	"""
+	claimedBounty: Bounty
+
+	"""
+	The possible error returned from the service.
+	"""
+	error: ClaimBountyError
+
+	"""
+	The user that now has the claimed bounty.
+	"""
+	user: User
+}
+
+"""
+ConnectAdIdentityPayload contains the identity URL.
+"""
+type ConnectAdIdentityPayload {
+	"""
+	URL that the client should use to link ad identity.
+	"""
+	identityURL: String
+}
+
+"""
+Data that was mutated after the campaign was created.
+"""
+type CreateBountyCampaignPayload {
+	"""
+	The campaign that was created.
+	"""
+	campaign: BountyCampaign
+}
+
+"""
+Returned information about image upload including URL to upload the image to.
+"""
+type CreateBountyCampaignUploadConfigPayload {
+	"""
+	Unique identifier for the image.
+	"""
+	imageID: ID
+
+	"""
+	Unique identifier for the generated URL.
+	"""
+	uploadID: ID
+
+	"""
+	The actual URL to be used by the client to upload the image.
+	"""
+	uploadURL: String
+}
+
+"""
+Outputs from the createRewardedVideo mutation.
+"""
+type CreateRewardedVideoTokenPayload {
+	"""
+	token used to initialize the truex client application.
+	"""
+	token: String
+}
+
+"""
+Defines ads management attributes for channel.
+"""
+type Density {
+	"""
+	Ad schedule for ads management.
+	"""
+	adSchedule: [AdSlot!]
+
+	"""
+	Duration of auto ads.
+	"""
+	autoAdLengthSeconds: Int
+
+	"""
+	Period inbetween each auto ad.
+	"""
+	autoAdPeriodMinutes: Int
+
+	"""
+	If channel is a custom contract partner.
+	"""
+	isCCP: Boolean!
+
+	"""
+	Minutes elapsed since stream started.
+	"""
+	minutesElapsed: Int
+
+	"""
+	If contract is enforced on this channel.
+	"""
+	shouldEnforceContract: Boolean!
+
+	"""
+	Ad density target for a specific channel.
+	"""
+	targetAdMinutes: Int
+
+	"""
+	Total amount of ad time.
+	"""
+	totalAdSeconds: Int
+}
+
+"""
+Disable Prerolls Ability contains the properties used by the Disable Prerolls Feature.
+"""
+type DisablePrerollsAbility {
+	"""
+	DisablePrerollsFreeTime define relation of midroll-length:preroll-free-time-earned on this channel.
+	"""
+	disablePrerollsTimeEarned: [DisablePrerollsFreeTime!]
+
+	"""
+	If "disable prerolls for midrolls" feature is accessible on this channel.
+	"""
+	hasDisablePrerollsAbilityAccess: Boolean
+
+	"""
+	If "disable prerolls for midrolls" feature is enabled on this channel.
+	"""
+	hasDisablePrerollsAbilityEnabled: Boolean
+
+	"""
+	If disable preroll notifications are enabled on this channel.
+	"""
+	hasDisablePrerollsNotificationsEnabled: Boolean
+
+	"""
+	Maximum amount of preroll-free time (in seconds) that can be accumulated on this channel.
+	"""
+	maxDisablePrerollsCapacity: Int
+}
+
+"""
+Disable Prerolls Free Time maps the relationship between a specific midroll
+length and amount of preroll-free time earned for a channel.
+"""
+type DisablePrerollsFreeTime {
+	"""
+	The length (in seconds) of a midroll ad.
+	"""
+	midrollLengthSeconds: Int!
+
+	"""
+	The amount of preroll-free time (in seconds) earned on this channel for running midroll of related length.
+	"""
+	prerollFreeTimeSeconds: Int!
+}
+
+"""
+A multiplayer ad offer is an ad offer.
+"""
+type MultiplayerAdOffer {
+	"""
+	The duration of the ad in seconds.
+	"""
+	adDurationSeconds: Int!
+
+	"""
+	The name of the brand associated with the ad.
+	"""
+	brandName: String
+
+	"""
+	The message to be display to the broadcaster.
+	"""
+	broadcasterMessage: String
+
+	"""
+	How much preroll free time will be credited to the creator for running this ad offer.
+	"""
+	creditDurationSeconds: Int
+
+	"""
+	When the offer expires.
+	"""
+	expiresAt: Time!
+
+	"""
+	The offer's unique identifier.
+	"""
+	id: ID!
+
+	"""
+	If offer has reward, the max rate for reward. (e.g. vote per bits for polling).
+	"""
+	rewardsMaxRate: Float
+
+	"""
+	If offer has reward, the min rate for reward. (e.g. vote per bits for polling).
+	"""
+	rewardsMinRate: Float
+}
+
+"""
+Record ad event error.
+"""
+type RecordAdEventError {
+	"""
+	Error from recording ad event.
+	"""
+	code: RecordAdEventErrorCode!
+}
+
+"""
+The payload returned after recording an ad event.
+"""
+type RecordAdEventPayload {
+	"""
+	Error from mutation, if one exists.
+	"""
+	error: RecordAdEventError
+}
+
+type RedeemTrueXAdPayload {
+	"""
+	currentUser is the authenticated user object which includes the updated
+	`Wallet` info after the message bits have been spent.
+	"""
+	currentUser: User
+
+	"""
+	grantedBits is the number of bits the user earned from this engagement.
+	"""
+	grantedBits: Int!
+}
+
+"""
+Rewarded Video information.
+"""
+type RewardedVideo {
+	"""
+	A flag indicating if the user is eligible for rewarded videos.
+	"""
+	isEligible: Boolean!
+
+	"""
+	A flag indicating if the user needs to do a captcha in order to use rewarded videos.
+	"""
+	shouldCaptcha: Boolean!
+}
+
+"""
+The response after running multiplayer ads.
+"""
+type RunMultiplayerAdsPayload {
+	"""
+	The error that has occurred.
+	Null if the operation is successful.
+	"""
+	error: RunMultiplayerAdErrorCode
+}
+
+"""
+Shows the newly updated values for autoad settings.
+"""
+type SetAutoAdDensityPayload {
+	"""
+	The user whose channels ad density was set.
+	"""
+	autoAdLengthSeconds: Int
+
+	"""
+	Auto ad period minutes.
+	"""
+	autoAdPeriodMinutes: Int
+
+	"""
+	Input for target ID of channel.
+	"""
+	targetChannelID: ID
+}
+
+"""
+The connection of sponsored cheermote channel settings to user.
+"""
+type SponsoredCheermoteChannelSettingsConnection {
+	"""
+	The list of key pool edges associated with the user.
+	"""
+	edges: [SponsoredCheermoteChannelSettingsEdge!]!
+
+	"""
+	The metadata about having more key pools to fetch, or if there is a previous page of key pools.
+	"""
+	pageInfo: PageInfo!
+
+	"""
+	The total number of key pools for the given user.
+	"""
+	totalCount: Int!
+}
+
+"""
+The sponsored cheermote channel settings edge which contains our cursor and node.
+"""
+type SponsoredCheermoteChannelSettingsEdge {
+	"""
+	The cursor of the edge, which is also the key pool ID.
+	"""
+	cursor: Cursor!
+
+	"""
+	The node of the edge, which contains all information about the key pool.
+	"""
+	node: SponsoredCheermoteChannelSettingsNode
+}
+
+"""
+The information associated with a given sponsored cheermote channel setting.
+"""
+type SponsoredCheermoteChannelSettingsNode {
+	"""
+	Brand's image to display, in the form of a URL.
+	"""
+	brandImageURL: String!
+
+	"""
+	Brand name to display.
+	"""
+	brandName: String!
+
+	"""
+	Time the campaign ends.
+	"""
+	endTime: Time!
+
+	"""
+	The campaign ID, which is unique.
+	"""
+	id: ID!
+
+	"""
+	The opt in status of the campaign.
+	"""
+	isOptedIn: Boolean!
+
+	"""
+	Time the campaign starts.
+	"""
+	startTime: Time!
+
+	"""
+	Thresholds for matching on sponsored cheering.
+	"""
+	thresholds: [CheermoteCampaignThreshold!]!
+}
+
+"""
+StartAdError ...
+"""
+type StartAdError {
+	"""
+	code is the code for the error that occurs while trying to run an ad break.
+	"""
+	code: StartAdErrorCode!
+
+	"""
+	retryAfterSeconds is the amount of time in seconds remaining before user can run another ad.
+	"""
+	retryAfterSeconds: Int
+}
+
+"""
+StartAdPayload ...
+"""
+type StartAdPayload {
+	"""
+	adSession is the response object from an ad request.
+	"""
+	adSession: AdSession
+
+	"""
+	error is the StartAdError object from a failed request.
+	"""
+	error: StartAdError
+}
+
+"""
+Error code for an error that occurs while starting the bounty.
+"""
+type StartBountyError {
+	"""
+	Error code for error that occurred while starting the bounty.
+	"""
+	code: StartBountyErrorCode!
+}
+
+"""
+Data that was mutated after starting the bounty.
+"""
+type StartBountyPayload {
+	"""
+	The possible error returned from the service.
+	"""
+	error: StartBountyError
+
+	"""
+	The started bounty with the updated status.
+	"""
+	startedBounty: Bounty
+
+	"""
+	The user that now has the started bounty.
+	"""
+	user: User
+}
+
+"""
+Error code for an error that occurs while stopping the bounty.
+"""
+type StopBountyError {
+	"""
+	Error code for error that occurred while stopping the bounty.
+	"""
+	code: StopBountyErrorCode!
+}
+
+"""
+Data that was mutated after stopping the bounty.
+"""
+type StopBountyPayload {
+	"""
+	The possible error returned from the service.
+	"""
+	error: StopBountyError
+
+	"""
+	The stopped bounty with the updated status.
+	"""
+	stoppedBounty: Bounty
+
+	"""
+	The user that now has the stopped bounty.
+	"""
+	user: User
+}
+
+"""
+A tracking pixel is used to measure impressions or demographics.
+"""
+type TrackingPixel {
+	"""
+	Where this pixel came from.
+	"""
+	origin: String
+
+	"""
+	What service will be using the pixel.
+	"""
+	service: String!
+
+	"""
+	How long a client needs to view the content before firing the pixel.
+	"""
+	timeOffsetSeconds: Int
+
+	"""
+	The type of tracker.
+	"""
+	type: TrackingPixelType
+
+	"""
+	The URL that is requested when the pixel is fired.
+	"""
+	url: String!
+}
+
+"""
+Output from the updateAdProperties mutation.
+"""
+type UpdateAdPropertiesPayload {
+	"""
+	User/channel to update the ad settings.
+	"""
+	targetUser: User
+}
+
+"""
+Error code for an error that occurs while updating boost settings.
+"""
+type UpdateBoostSettingsError {
+	"""
+	Error code for error that occurred while updating boost settings.
+	"""
+	code: UpdateBoostSettingsErrorCode!
+}
+
+"""
+The result of an updateBoostSettings mutation.
+"""
+type UpdateBoostSettingsPayload {
+	"""
+	The updated channel.
+	"""
+	channel: Channel
+
+	"""
+	The possible error returned from the service.
+	"""
+	error: UpdateBoostSettingsError
+}
+
+"""
+Error that occurred while validating with captcha token.
+"""
+type VerifyRewardedVideoEligibilityCaptchaError {
+	"""
+	Error code for error that occurred while validating the captcha token.
+	"""
+	code: VerifyRewardedVideoEligibilityCaptchaErrorCode!
+}
+
+"""
+The response from verifying a captcha with rewarded video systems.
+"""
+type VerifyRewardedVideoEligibilityCaptchaPayload {
+	"""
+	The error (if one exists) returned from validating the captcha token.
+	"""
+	error: VerifyRewardedVideoEligibilityCaptchaError
+}
+
+"""
+Vote in poll error.
+"""
+type VoteInAdPollError {
+	"""
+	Code describing the error.
+	"""
+	code: VoteInAdPollErrorCode!
+}
+
+"""
+Output from the vote on poll mutation.
+"""
+type VoteInAdPollPayload {
+	"""
+	If present, there was an error with the request.
+	"""
+	error: VoteInAdPollError
+
+	"""
+	The voter objet returned by the vote operation.
+	"""
+	vote: AdPollVote
+}

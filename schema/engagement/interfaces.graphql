@@ -1,0 +1,72 @@
+"""
+A challenge to which users can contribute bits.
+"""
+interface ChannelChallenge {
+	"""
+	Total bits amount contributed.
+	"""
+	bitsAmount: Int!
+
+	"""
+	Time when challenge was created.
+	"""
+	createdAt: Time!
+
+	"""
+	User that created the challenge.
+	"""
+	createdBy: User
+
+	"""
+	Amount of seconds from when the challenge starts to when it ends.
+	"""
+	durationSeconds: Int!
+
+	"""
+	ID of challenge.
+	"""
+	id: ID!
+
+	"""
+	User who owns this challenge. The challenge will appear on their channel.
+	"""
+	ownedBy: User
+
+	"""
+	Amount of milliseconds before the challenge times out.
+	0 when the challenge has timed out.
+	"""
+	remainingDurationMilliseconds: Int!
+
+	"""
+	The authenticated user's relationship with this challenge.
+	Main use case is to connect the user to a challenge to allow bit contributions.
+	Null if un-authenticated user is making this query.
+	"""
+	self: ChannelChallengeSelfEdge
+
+	"""
+	The status of the challenge.
+	"""
+	status: ChannelChallengeStatus!
+
+	"""
+	Time when challenge was updated.
+	"""
+	updatedAt: Time!
+}
+
+"""
+The hype train reward interface, which has to implement an identifier and the hype train reward type.
+"""
+interface HypeTrainReward {
+	"""
+	The identifier of the reward.
+	"""
+	id: ID!
+
+	"""
+	The type of reward that is entitled.
+	"""
+	type: HypeTrainRewardType!
+}
