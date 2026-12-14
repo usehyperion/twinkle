@@ -32,7 +32,7 @@ Fields that act as a user, such as reading your follows or sending a chat messag
 Authorization: OAuth <access token>
 ```
 
-Note the `OAuth` prefix: Helix uses `Bearer`, but gql.twitch.tv expects `OAuth`. Many operations only accept a token that was issued to the same Client-ID you send, so a token from your own Twitch application often won't work with another client's ID.
+Note the `OAuth` prefix: Helix uses `Bearer`, but gql.twitch.tv expects `OAuth`. This token needs to be minted by Twitch's passport service that runs whenever the user authenticates. You can grab this manually by inspecting the browser cookies while on twitch.tv and grabbing the `auth-token` value.
 
 ## Batching
 
@@ -144,8 +144,6 @@ const result = await new Promise((resolve, reject) => {
 This skips loading all of Twitch, so it's faster. The script URL is hardcoded, though: if it stops loading, check [Streamlink's source](https://github.com/streamlink/streamlink/blob/master/src/streamlink/plugins/twitch.py) for the current one.
 
 Either way, the response has a `token` and an `expiration`, which is a Unix timestamp in milliseconds.
-
-Alternatively, if you do not need automation, you can also go to twitch.tv, inspect the browser cookies, and copy the `auth-token` value.
 
 ### Using the token
 
