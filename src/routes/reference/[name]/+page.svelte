@@ -1,8 +1,6 @@
 <script lang="ts">
 	import { Button } from "@ui-sdk/svelte/button";
 	import { Collapsible, CollapsiblePanel, CollapsibleTrigger } from "@ui-sdk/svelte/collapsible";
-	import { compile } from "mdsvex/compile";
-	import { create_highlight, language_loaders } from "mdsvex/highlight";
 
 	import DeprecatedToggle from "#lib/components/DeprecatedToggle.svelte";
 	import FieldRow from "#lib/components/FieldRow.svelte";
@@ -13,15 +11,10 @@
 	import Pager from "#lib/components/Pager.svelte";
 	import RailSection from "#lib/components/RailSection.svelte";
 	import { DOMAIN_BY_SLUG, DOMAINS } from "#lib/domains.ts";
+	import { highlight } from "#lib/highlight.js";
 	import { KIND_GLYPH, KIND_LABEL } from "#lib/types.ts";
 
 	let { data } = $props();
-
-	const highlighter = create_highlight({
-		languages: {
-			graphql: await language_loaders.graphql!(),
-		},
-	});
 
 	const type = $derived(data.type);
 	const domain = $derived(DOMAIN_BY_SLUG.get(type.domain)!);
@@ -47,14 +40,6 @@
 				})).filter((g) => g.fields.length)
 			: [],
 	);
-
-	const sdl = $derived.by(() => {
-		const compiled = compile(`\`\`\`graphql\n${data.sdl}\n\`\`\``, {
-			highlight: highlighter,
-		});
-
-		return compiled.code;
-	});
 
 	function opAnchor(slug: string, operation: string) {
 		const [root = "", field = ""] = operation.split(".");
@@ -233,11 +218,12 @@
 				size={14}
 				class="transition-transform group-data-open:rotate-90"
 			/>
+
 			View SDL
 		</CollapsibleTrigger>
 
-		<CollapsiblePanel class="prose [&>pre]:mt-2.5 [&>pre]:mb-0 [&>pre]:max-h-120">
-			{@html sdl}
+		<CollapsiblePanel class="[&>pre]:mt-2.5 [&>pre]:max-h-120 [&>pre]:code-block">
+			{@html highlight("gql", data.sdl)}
 		</CollapsiblePanel>
 	</Collapsible>
 

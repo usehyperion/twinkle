@@ -9,6 +9,7 @@
 	import Hint from "#lib/components/Hint.svelte";
 	import Icon from "#lib/components/Icon.svelte";
 	import QueryEditor from "#lib/components/QueryEditor.svelte";
+	import { highlight } from "#lib/highlight.ts";
 	import { copyText } from "#lib/site.ts";
 	import {
 		DEFAULT_QUERY,
@@ -266,8 +267,9 @@
 							<TabsTab
 								value={f}
 								class="rounded-tag px-2.5 py-0.5 font-mono text-detail text-ink-faint transition-colors hover:text-ink data-selected:bg-ink data-selected:text-paper"
-								>{f}</TabsTab
 							>
+								{f}
+							</TabsTab>
 						{/each}
 					</TabsList>
 
@@ -288,11 +290,12 @@
 					</Hint>
 				</div>
 
-				<TabsPanel value="fetch" class="mt-2.5">
-					<pre class="max-h-85 code-block"><code>{fetchSnippet}</code></pre>
+				<TabsPanel value="fetch" class="mt-2.5 [&>pre]:max-h-85 [&>pre]:code-block">
+					{@html highlight("ts", fetchSnippet)}
 				</TabsPanel>
-				<TabsPanel value="curl" class="mt-2.5">
-					<pre class="max-h-85 code-block"><code>{curlSnippet}</code></pre>
+
+				<TabsPanel value="curl" class="mt-2.5 [&>pre]:max-h-85 [&>pre]:code-block">
+					{@html highlight("sh", curlSnippet)}
 				</TabsPanel>
 			</Tabs>
 
