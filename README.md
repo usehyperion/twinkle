@@ -44,18 +44,4 @@ pnpm dev          # site with live reload of schema/ edits
 pnpm build        # validates the schema and prerenders every page
 pnpm preview      # runs the built Worker locally in workerd
 pnpm check        # type-check
-pnpm test         # component tests in jsdom
 ```
-
-Styling is Tailwind CSS. The design tokens (colors for both themes, type scale, radii, spacing,
-and breakpoints) live in the `@theme` block of [`src/app.css`](src/app.css), with the default
-Tailwind palette and scales reset, so every class maps to a token. Interactive parts (dialogs,
-the drawer, tooltips, toggles, tabs, and collapsibles) are [ui-sdk](https://ui-sdk.dev) components.
-
-## Deploying
-
-The site is a SvelteKit app on a Cloudflare Worker (`@sveltejs/adapter-cloudflare`),
-configured in [`cloudflare.config.ts`](cloudflare.config.ts). Every page is prerendered
-to static assets. Only `/gql` runs in the Worker. Deploys run through Cloudflare
-Workers Builds with `pnpm build` as the build command and `npx cf deploy` as the
-deploy command.
