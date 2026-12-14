@@ -55,6 +55,7 @@
 	const child = `${item} min-h-7.5`;
 	const groupPanel =
 		"relative ml-3.75 pl-2 before:absolute before:top-0 before:bottom-3.5 before:left-0 before:border-l before:border-rule";
+
 	function ariaCurrent(href: string) {
 		return path === href ? "page" : undefined;
 	}
@@ -72,6 +73,7 @@
 					></span
 				>{title}
 			</CollapsibleTrigger>
+
 			<CollapsiblePanel>
 				<ul class={groupPanel}>{@render panel()}</ul>
 			</CollapsiblePanel>
@@ -92,6 +94,7 @@
 <div class="mb-1 flex items-center gap-1">
 	<a class="mr-auto" href="/" aria-label="twinkle home"><DitherMark size={30} /></a>
 	<ThemeToggle />
+
 	{#if inDrawer}
 		<Hint label="Close menu">
 			{#snippet trigger(props)}
@@ -120,11 +123,12 @@
 		icon="collapse"
 		onclick={() => ui.setAll(GROUPS, false)}
 	/>
+
 	<Hint label="Search" shortcut="mod+k">
 		{#snippet trigger(props)}
-			<DialogTrigger {...props} controller={ui.search} class="icon-btn"
-				><Icon name="search" /></DialogTrigger
-			>
+			<DialogTrigger {...props} controller={ui.search} class="icon-btn">
+				<Icon name="search" />
+			</DialogTrigger>
 		{/snippet}
 	</Hint>
 </div>
@@ -132,15 +136,17 @@
 <nav aria-label="Contents" data-tree>
 	<ul>
 		<li>
-			<a class={item} href="/" aria-current={ariaCurrent("/")}
-				><Icon name="home" size={16} class="text-ink-muted" />Home</a
-			>
-		</li>
-		<li>
-			<a class={item} href="/playground" aria-current={ariaCurrent("/playground")}>
-				<Icon name="play" size={16} class="text-ink-muted" />Playground
+			<a class={item} href="/" aria-current={ariaCurrent("/")}>
+				<Icon name="home" size={16} class="text-ink-muted" /> Home
 			</a>
 		</li>
+
+		<li>
+			<a class={item} href="/playground" aria-current={ariaCurrent("/playground")}>
+				<Icon name="play" size={16} class="text-ink-muted" /> Playground
+			</a>
+		</li>
+
 		{@render group("docs", "Docs", docsPanel)}
 	</ul>
 
@@ -151,6 +157,7 @@
 	>
 		Reference
 	</a>
+
 	<ul>
 		{#each DOMAINS as domain (domain.slug)}
 			{#snippet domainPanel()}
@@ -163,7 +170,9 @@
 						<Icon name="layers" size={15} class="text-ink-muted" />Operations
 					</a>
 				</li>
+
 				{const types = $derived(typesFor(domain.slug))}
+
 				{#if types}
 					{#each types as type (type.name)}
 						<li>
@@ -184,6 +193,7 @@
 					<li class="px-2 py-1.5 text-ui text-ink-faint">Loading types…</li>
 				{/if}
 			{/snippet}
+
 			{@render group(domain.slug, domain.title, domainPanel)}
 		{/each}
 	</ul>
@@ -195,5 +205,6 @@
 			<a {...props} href={REPO} class="-ml-1.75 icon-btn"><Icon name="github" /></a>
 		{/snippet}
 	</Hint>
+
 	<span>Not affiliated with Twitch.</span>
 </footer>

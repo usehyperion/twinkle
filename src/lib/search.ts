@@ -1,5 +1,6 @@
 // Tuples keep the index small over the wire.
 export type SearchEntry = [label: string, href: string, kind: SearchKind, domain: string];
+
 export type SearchKind =
 	| "object"
 	| "input"
@@ -42,6 +43,7 @@ function scoreText(q: string, raw: string): number {
 	if (t.startsWith(q)) {
 		return 600 - t.length;
 	}
+
 	const at = t.indexOf(q);
 
 	if (at >= 0) {
@@ -49,6 +51,7 @@ function scoreText(q: string, raw: string): number {
 		const boundary = text[at] !== t[at] || /[^a-z0-9]/i.test(text[at - 1] ?? " ");
 		return (boundary ? 400 : 250) - at - t.length * 0.5;
 	}
+
 	let i = 0;
 	let gaps = 0;
 	let last = -1;
@@ -58,10 +61,12 @@ function scoreText(q: string, raw: string): number {
 			if (last >= 0) {
 				gaps += j - last - 1;
 			}
+
 			last = j;
 			i++;
 		}
 	}
+
 	return i === q.length ? Math.max(1, 120 - gaps * 4 - t.length * 0.5) : 0;
 }
 
@@ -71,6 +76,7 @@ export function search(entries: SearchEntry[], query: string, limit = 60): Searc
 	if (!q) {
 		return [];
 	}
+
 	const scored: [number, SearchEntry][] = [];
 
 	for (const entry of entries) {
@@ -88,6 +94,8 @@ export function search(entries: SearchEntry[], query: string, limit = 60): Searc
 			scored.push([score + KIND_WEIGHT[kind], entry]);
 		}
 	}
+
 	scored.sort((a, b) => b[0] - a[0] || a[1][0].length - b[1][0].length);
+
 	return scored.slice(0, limit).map(([, e]) => e);
 }

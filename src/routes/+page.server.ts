@@ -9,7 +9,9 @@ export const load: PageServerLoad = () => {
 	for (const domain of domainOf.values()) {
 		totals.set(domain, (totals.get(domain) ?? 0) + 1);
 	}
+
 	const roots = [...rootDomain.keys()];
+
 	return {
 		stats: {
 			definitions: domainOf.size,

@@ -57,12 +57,14 @@ function leafSelection(
 				lines.push(`${pad}... on ${member.name} {`, ...inner, `${pad}}`);
 			}
 		}
+
 		return lines;
 	}
 
 	if (!isObjectType(type) && !isInterfaceType(type)) {
 		return [];
 	}
+
 	const leaves = Object.values(type.getFields()).filter(
 		(f) =>
 			isLeafType(getNamedType(f.type)) &&
@@ -70,12 +72,14 @@ function leafSelection(
 			!f.deprecationReason &&
 			(seen.get(f.name) ?? String(f.type)) === String(f.type),
 	);
+
 	leaves.sort((a, b) => rank(a.name) - rank(b.name));
 	const picked = leaves.slice(0, MAX_LEAVES);
 
 	for (const f of picked) {
 		seen.set(f.name, String(f.type));
 	}
+
 	return picked.length ? picked.map((f) => `${pad}${f.name}`) : [`${pad}__typename`];
 }
 
@@ -90,6 +94,7 @@ function placeholder(type: GraphQLInputType, depth = 0): unknown {
 	if (isListType(inner)) {
 		return [];
 	}
+
 	const named = getNamedType(inner);
 
 	if (isEnumType(named)) {
@@ -100,6 +105,7 @@ function placeholder(type: GraphQLInputType, depth = 0): unknown {
 		if (depth > 3) {
 			return {};
 		}
+
 		const out: Record<string, unknown> = {};
 
 		for (const field of Object.values(named.getFields())) {
@@ -107,8 +113,10 @@ function placeholder(type: GraphQLInputType, depth = 0): unknown {
 				out[field.name] = placeholder(field.type, depth + 1);
 			}
 		}
+
 		return out;
 	}
+
 	switch (named.name) {
 		case "Int":
 		case "Float":
@@ -131,15 +139,18 @@ class Builder {
 		if (!required.length) {
 			return field.name;
 		}
+
 		const parts = required.map((arg) => {
 			let name = arg.name;
 
 			for (let i = 2; this.vars.has(name) && this.vars.get(name) !== arg; i++) {
 				name = `${arg.name}${i}`;
 			}
+
 			this.vars.set(name, arg);
 			return `${arg.name}: $${name}`;
 		});
+
 		return `${field.name}(${parts.join(", ")})`;
 	}
 
@@ -149,6 +160,7 @@ class Builder {
 		const variables = Object.fromEntries(
 			[...this.vars].map(([v, arg]) => [v, placeholder(arg.type)]),
 		);
+
 		return {
 			query: [head, ...body, "}"].join("\n") + "\n",
 			variables: this.vars.size ? JSON.stringify(variables, null, 2) : "{}",
@@ -164,6 +176,7 @@ function fieldBlock(
 ): string[] {
 	const pad = INDENT.repeat(depth);
 	const call = b.call(field);
+
 	return isLeafType(getNamedType(field.type))
 		? [`${pad}${call}`]
 		: [`${pad}${call} {`, ...inner, `${pad}}`];
@@ -177,9 +190,12 @@ export function starterForOperation(schema: GraphQLSchema, path: string): Starte
 	if (!root || !field) {
 		return undefined;
 	}
+
 	const b = new Builder();
+
 	const target = getNamedType(field.type);
 	const body = fieldBlock(b, field, 1, selectionWithPayload(target, 2));
+
 	return b.operation(rootName === "Mutation" ? "mutation" : "query", pascal(field.name), body);
 }
 
@@ -190,6 +206,7 @@ function selectionWithPayload(type: GraphQLNamedType, depth: number): string[] {
 	if (!isObjectType(type) || !type.name.endsWith("Payload")) {
 		return lines;
 	}
+
 	const pad = INDENT.repeat(depth);
 	const extra: string[] = [];
 
@@ -199,12 +216,14 @@ function selectionWithPayload(type: GraphQLNamedType, depth: number): string[] {
 		if (isLeafType(named) || field.args.some((a) => isNonNullType(a.type))) {
 			continue;
 		}
+
 		extra.push(`${pad}${field.name} {`, ...leafSelection(named, depth + 1), `${pad}}`);
 
 		if (extra.length > 12) {
 			break;
 		}
 	}
+
 	return [...lines.filter((l) => !l.endsWith("__typename") || !extra.length), ...extra];
 }
 
@@ -221,17 +240,20 @@ export function starterForType(schema: GraphQLSchema, typeName: string): Starter
 		if (!root) {
 			continue;
 		}
+
 		const path = findPath(root, target);
 
 		if (!path) {
 			continue;
 		}
+
 		const b = new Builder();
 		let body = leafSelection(target, path.length + 1);
 
 		for (let i = path.length - 1; i >= 0; i--) {
 			body = fieldBlock(b, path[i]!, i + 1, body);
 		}
+
 		return b.operation(
 			root === schema.getMutationType() ? "mutation" : "query",
 			typeName,
@@ -241,16 +263,18 @@ export function starterForType(schema: GraphQLSchema, typeName: string): Starter
 	return undefined;
 }
 
+interface Step {
+	type: Composite;
+	path: GraphQLField<unknown, unknown>[];
+	cost: number;
+}
+
 function findPath(
 	root: GraphQLObjectType,
 	target: GraphQLNamedType,
 ): GraphQLField<unknown, unknown>[] | undefined {
-	interface Step {
-		type: Composite;
-		path: GraphQLField<unknown, unknown>[];
-		cost: number;
-	}
 	const best = new Map<string, number>([[root.name, 0]]);
+
 	let frontier: Step[] = [{ type: root, path: [], cost: 0 }];
 	let found: Step["path"] | undefined;
 	let foundCost = Infinity;
@@ -263,6 +287,7 @@ function findPath(
 				if (field.deprecationReason) {
 					continue;
 				}
+
 				const named = getNamedType(field.type);
 				const cost =
 					step.cost + field.args.filter((a) => isNonNullType(a.type)).length * 2 + 1;
@@ -272,6 +297,7 @@ function findPath(
 						found = [...step.path, field];
 						foundCost = cost;
 					}
+
 					continue;
 				}
 
@@ -282,12 +308,15 @@ function findPath(
 				if ((best.get(named.name) ?? Infinity) <= cost) {
 					continue;
 				}
+
 				best.set(named.name, cost);
 				next.push({ type: named, path: [...step.path, field], cost });
 			}
 		}
+
 		frontier = next;
 	}
+
 	return found;
 }
 

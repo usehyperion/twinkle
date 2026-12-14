@@ -1,4 +1,5 @@
 <script lang="ts">
+	import type { PluginData } from "mdsvex";
 	import type { Snippet } from "svelte";
 
 	import Page from "#lib/components/Page.svelte";
@@ -8,7 +9,7 @@
 	interface Props {
 		title: string;
 		description: string;
-		plugin_data?: { toc?: { headings: { depth: number; id: string; text: string }[] } };
+		plugin_data?: PluginData;
 		children: Snippet;
 	}
 

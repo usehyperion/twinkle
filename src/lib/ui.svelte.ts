@@ -6,6 +6,7 @@ import type { NavDomain } from "./types.ts";
 // The docs group and the current domain start open; these record what the reader changed.
 export class Ui {
 	public readonly search = createDialogController();
+
 	public navOpen = $state(false);
 	public expanded = $state<string[]>([]);
 	public collapsed = $state<string[]>([]);

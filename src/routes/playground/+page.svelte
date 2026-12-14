@@ -36,13 +36,16 @@
 		if (!schema) {
 			return undefined;
 		}
+
 		const out: Problem[] = [];
+
 		try {
 			const doc = parse(query);
 			out.push(...validate(schema, doc).map(toProblem));
 		} catch (e) {
 			out.push(toProblem(e as GraphQLError));
 		}
+
 		try {
 			if (variables.trim()) {
 				JSON.parse(variables);
@@ -50,11 +53,13 @@
 		} catch {
 			out.push({ key: "variables", message: "Variables aren't valid JSON." });
 		}
+
 		return [...new Map(out.map((p) => [p.key, p])).values()];
 	});
 
 	function toProblem(e: GraphQLError): Problem {
 		const at = e.locations?.[0];
+
 		return {
 			key: `${at?.line}:${at?.column}:${e.message}`,
 			message: e.message,
@@ -63,6 +68,7 @@
 	}
 
 	const compactQuery = $derived(query.replace(/#[^\n]*/g, "").trim());
+
 	const parsedVariables = $derived.by(() => {
 		try {
 			return variables.trim() ? JSON.parse(variables) : {};
@@ -164,6 +170,7 @@
 	>
 		<div>
 			<h1 class="text-heading tracking-display">Playground</h1>
+
 			<p class="mt-1.5 max-w-[70ch] text-body text-ink-muted">
 				Checks queries against the schema as you type. Nothing is sent to Twitch: copy the
 				request when it's ready.
@@ -175,6 +182,7 @@
 					>{/if}
 			</p>
 		</div>
+
 		<div class="flex items-center gap-2.5">
 			<span
 				class={[
@@ -196,6 +204,7 @@
 					<Icon name="check" size={15} /> Valid
 				{/if}
 			</span>
+
 			<Button class="btn btn-sm" onclick={reset}>Reset</Button>
 		</div>
 	</header>
@@ -210,6 +219,7 @@
 			<div class="min-h-0 overflow-hidden bg-raised">
 				<QueryEditor bind:value={query} {schema} label="GraphQL query" />
 			</div>
+
 			<h2 class="border-y border-rule px-4 py-2 label-caps">Variables</h2>
 			<div class="min-h-0 overflow-hidden bg-raised">
 				<QueryEditor
@@ -222,6 +232,7 @@
 
 		<aside class="overflow-y-auto border-t border-rule px-6 py-5 lg:border-t-0 lg:border-l">
 			<h2 class="mb-2.5">Problems</h2>
+
 			{#if loadError}
 				<p class="text-ui text-ink-faint">
 					The schema file didn't load, so the query can't be checked. Reload the page to
@@ -246,6 +257,7 @@
 			<Tabs bind:value={format} class="mt-8">
 				<div class="flex items-center gap-1.5">
 					<h2 class="mr-auto">Send it to Twitch</h2>
+
 					<TabsList
 						aria-label="Snippet format"
 						class="flex rounded-control border border-rule p-0.5"
@@ -258,6 +270,7 @@
 							>
 						{/each}
 					</TabsList>
+
 					<Hint label={copied === format ? "Copied" : `Copy ${format} snippet`}>
 						{#snippet trigger(props)}
 							<Button
@@ -274,13 +287,15 @@
 						{/snippet}
 					</Hint>
 				</div>
-				<TabsPanel value="fetch" class="mt-2.5"
-					><pre class="max-h-85 code-block"><code>{fetchSnippet}</code></pre></TabsPanel
-				>
-				<TabsPanel value="curl" class="mt-2.5"
-					><pre class="max-h-85 code-block"><code>{curlSnippet}</code></pre></TabsPanel
-				>
+
+				<TabsPanel value="fetch" class="mt-2.5">
+					<pre class="max-h-85 code-block"><code>{fetchSnippet}</code></pre>
+				</TabsPanel>
+				<TabsPanel value="curl" class="mt-2.5">
+					<pre class="max-h-85 code-block"><code>{curlSnippet}</code></pre>
+				</TabsPanel>
 			</Tabs>
+
 			<p class="mt-2.5 text-detail text-ink-faint">
 				Replace <code>&lt;client id&gt;</code> and add a token if the query acts as a user.
 				See

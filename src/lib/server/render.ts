@@ -3,9 +3,16 @@ import type { ArgInfo, FieldInfo, RenderedArg, RenderedField } from "#lib/types.
 import { renderDescription } from "./description.ts";
 
 function renderArg({ description, ...arg }: ArgInfo): RenderedArg {
-	return { ...arg, html: renderDescription(description) };
+	return {
+		...arg,
+		html: renderDescription(description),
+	};
 }
 
 export function renderField({ description, args, ...field }: FieldInfo): RenderedField {
-	return { ...field, html: renderDescription(description), args: args.map(renderArg) };
+	return {
+		...field,
+		html: renderDescription(description),
+		args: args.map(renderArg),
+	};
 }

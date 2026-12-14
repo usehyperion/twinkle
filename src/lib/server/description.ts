@@ -10,9 +10,11 @@ function escape(s: string) {
 
 function inline(text: string): string {
 	const schema = getSchema();
+
 	return escape(text)
 		.replace(/`([^`]+)`/g, (_, code: string) => {
 			const bare = code.replace(/[[\]!]/g, "");
+
 			return schema.getType(bare) && !bare.startsWith("__")
 				? `<a class="type-link" href="/reference/${bare}"><code>${code}</code></a>`
 				: `<code>${code}</code>`;
@@ -28,6 +30,7 @@ export function renderDescription(text: string | undefined): string | undefined 
 	if (!text?.trim()) {
 		return undefined;
 	}
+
 	return text
 		.trim()
 		.split(/\n\s*\n/)
@@ -37,6 +40,7 @@ export function renderDescription(text: string | undefined): string | undefined 
 			if (lines.every((l) => /^[-*] /.test(l))) {
 				return `<ul>${lines.map((l) => `<li>${inline(l.slice(2))}</li>`).join("")}</ul>`;
 			}
+
 			return `<p>${inline(lines.join(" "))}</p>`;
 		})
 		.join("");
