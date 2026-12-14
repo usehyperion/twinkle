@@ -7,7 +7,7 @@ description: Where each part of the schema lives, how to add a field Twitch acce
 
 The schema is written by hand in the [repository](https://github.com/usehyperion/twitch-gql-schema), under `schema/`. Each folder is a domain, such as `chat` or `moderation`, and each file in it holds one kind of definition:
 
-```
+```txt
 schema/
   chat/
     operations.graphql   Query and Mutation fields, as `extend type`
@@ -25,13 +25,13 @@ The base `Query` and `Mutation` types are in `schema/core/operations.graphql`. E
 
 ## Adding to the schema
 
-Only add what you've seen Twitch accept: a field from a real request or response, not one you expect to exist.
+Only add fields and types you've seen in a real Twitch request or response.
 
 1. Pick the domain that matches what the field does. Search the [reference](/reference) for a similar type and use its domain.
 2. Add the definition to the file for its kind, in name order.
 3. For a mutation, add the field to the domain's `operations.graphql`, and put its `Input` and `Payload` types in the same domain.
 4. Write a description. Wrap type names in backticks, like `` `ChatMessage` ``, and the site links them.
-5. Mark fields that Twitch has retired with `@deprecated(reason: "…")` instead of deleting them, while clients still send them.
+5. When Twitch retires a field that clients still send, keep it and mark it with `@deprecated(reason: "…")`.
 
 ## Adding a domain
 

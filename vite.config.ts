@@ -48,6 +48,11 @@ export default defineConfig({
 		}),
 		sveltekit({
 			adapter: adapter(),
+			compilerOptions: {
+				experimental: {
+					async: true,
+				},
+			},
 			prerender: {
 				entries: ["*"],
 				concurrency: 8,

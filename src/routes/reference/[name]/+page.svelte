@@ -1,6 +1,8 @@
 <script lang="ts">
 	import { Button } from "@ui-sdk/svelte/button";
 	import { Collapsible, CollapsiblePanel, CollapsibleTrigger } from "@ui-sdk/svelte/collapsible";
+	import { compile } from "mdsvex/compile";
+	import { create_highlight, language_loaders } from "mdsvex/highlight";
 
 	import DeprecatedToggle from "#lib/components/DeprecatedToggle.svelte";
 	import FieldRow from "#lib/components/FieldRow.svelte";
@@ -14,6 +16,12 @@
 	import { KIND_GLYPH, KIND_LABEL } from "#lib/types.ts";
 
 	let { data } = $props();
+
+	const highlighter = create_highlight({
+		languages: {
+			graphql: await language_loaders.graphql!(),
+		},
+	});
 
 	const type = $derived(data.type);
 	const domain = $derived(DOMAIN_BY_SLUG.get(type.domain)!);
@@ -39,6 +47,14 @@
 				})).filter((g) => g.fields.length)
 			: [],
 	);
+
+	const sdl = $derived.by(() => {
+		const compiled = compile(`\`\`\`graphql\n${data.sdl}\n\`\`\``, {
+			highlight: highlighter,
+		});
+
+		return compiled.code;
+	});
 
 	function opAnchor(slug: string, operation: string) {
 		const [root = "", field = ""] = operation.split(".");
@@ -112,9 +128,9 @@
 	{#if data.canTry || type.deprecatedCount}
 		<div class="mt-6 flex flex-wrap items-center gap-4">
 			{#if data.canTry}
-				<a class="btn btn-primary" href="/playground?type={type.name}"
-					>Open in playground <Icon name="arrowUpRight" size={16} /></a
-				>
+				<a class="btn btn-primary" href="/playground?type={type.name}">
+					Open in playground <Icon name="arrowUpRight" size={16} />
+				</a>
 			{/if}
 			{#if type.deprecatedCount}
 				<DeprecatedToggle count={type.deprecatedCount} />
@@ -132,6 +148,7 @@
 						>{group.domain.title}</a
 					>
 				</h2>
+
 				{#each group.fields as field (field.name)}
 					<FieldRow {field} playground="/playground?op={type.name}.{field.name}" />
 				{/each}
@@ -140,6 +157,7 @@
 	{:else if type.fields}
 		<section class="mt-10">
 			<h2 class={sectionLabel}>{countLabel}</h2>
+
 			{#each type.fields as field (field.name)}
 				<FieldRow {field} />
 			{/each}
@@ -147,6 +165,7 @@
 	{:else if type.values}
 		<section class="mt-10">
 			<h2 class={sectionLabel}>Values</h2>
+
 			{#each type.values as value (value.name)}
 				<div
 					id={value.name}
@@ -156,12 +175,18 @@
 					]}
 				>
 					<a class="font-mono text-body font-medium" href="#{value.name}">{value.name}</a>
-					{#if value.deprecated}<p class="mt-1 text-ui text-warn">
+
+					{#if value.deprecated}
+						<p class="mt-1 text-ui text-warn">
 							Deprecated: {value.deprecated}
-						</p>{/if}
-					{#if value.html}<div class="rich mt-1 text-body text-ink-muted">
+						</p>
+					{/if}
+
+					{#if value.html}
+						<div class="rich mt-1 text-body text-ink-muted">
 							{@html value.html}
-						</div>{/if}
+						</div>
+					{/if}
 				</div>
 			{/each}
 		</section>
@@ -169,6 +194,7 @@
 		<section class="mt-10">
 			<h2 class={sectionLabel}>Members</h2>
 			<p class="text-ink-faint">A field of this type returns one of these:</p>
+
 			<ul class="mt-3 flex flex-wrap gap-2">
 				{#each type.members as member (member)}
 					<li><a class={chip} href="/reference/{member}">{member}</a></li>
@@ -178,6 +204,7 @@
 	{:else if type.kind === "scalar"}
 		<section class="mt-10">
 			<h2 class={sectionLabel}>Serialization</h2>
+
 			<p class="text-ink-faint">
 				Sent and received as a JSON value. The schema doesn't specify a format beyond its
 				description.
@@ -188,6 +215,7 @@
 	{#if type.implementations?.length}
 		<section class="mt-10">
 			<h2 class={sectionLabel}>Implemented by</h2>
+
 			<ul class="mt-3 flex flex-wrap gap-2">
 				{#each type.implementations as impl (impl)}
 					<li><a class={chip} href="/reference/{impl}">{impl}</a></li>
@@ -207,8 +235,9 @@
 			/>
 			View SDL
 		</CollapsibleTrigger>
-		<CollapsiblePanel>
-			<pre class="mt-3.5 max-h-130 code-block"><code>{data.sdl}</code></pre>
+
+		<CollapsiblePanel class="prose [&>pre]:mt-2.5 [&>pre]:mb-0 [&>pre]:max-h-120">
+			{@html sdl}
 		</CollapsiblePanel>
 	</Collapsible>
 

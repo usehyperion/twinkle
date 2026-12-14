@@ -5,11 +5,11 @@ description: Point your GraphQL tooling at twinkle to get types, autocomplete, a
 
 ## What twinkle serves
 
-twinkle hosts Twitch's GraphQL schema in two forms. Neither one talks to Twitch.
+twinkle hosts Twitch's GraphQL schema in two forms:
 
 | URL                                              | What it is                                                                                   |
 | ------------------------------------------------ | -------------------------------------------------------------------------------------------- |
-| `https://twinkle.usehyperion.app/gql`            | A GraphQL endpoint that answers introspection queries. Data fields always resolve to `null`. |
+| `https://twinkle.usehyperion.app/gql`            | A GraphQL endpoint that handles introspection queries. Data fields always resolve to `null`. |
 | `https://twinkle.usehyperion.app/schema.graphql` | The whole schema as one SDL file.                                                            |
 
 Use the endpoint with tools that introspect a URL, and the SDL file with tools that read a schema file. Both always describe the same schema.

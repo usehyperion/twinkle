@@ -338,7 +338,7 @@
 			scroll-margin-top: 1rem;
 		}
 
-		& p,
+		& p:not(blockquote > p),
 		& ul,
 		& ol {
 			margin-bottom: 1rem;
@@ -417,7 +417,8 @@
 		}
 
 		&.number,
-		&.boolean {
+		&.boolean,
+		&.constant {
 			color: var(--color-red);
 		}
 
