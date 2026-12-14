@@ -186,8 +186,10 @@
 										"inline-grid size-4 shrink-0 place-items-center rounded-tag font-mono text-[0.625rem] leading-none font-medium",
 										KIND_TONE[type.kind],
 									]}
-									title={KIND_LABEL[type.kind]}>{KIND_GLYPH[type.kind]}</span
+									title={KIND_LABEL[type.kind]}
 								>
+									{KIND_GLYPH[type.kind]}
+								</span>
 								<span class="truncate font-mono text-detail">{type.name}</span>
 							</a>
 						</li>

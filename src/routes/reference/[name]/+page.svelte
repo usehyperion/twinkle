@@ -12,7 +12,7 @@
 	import RailSection from "#lib/components/RailSection.svelte";
 	import { DOMAIN_BY_SLUG, DOMAINS } from "#lib/domains.ts";
 	import { highlight } from "#lib/highlight.js";
-	import { KIND_GLYPH, KIND_LABEL } from "#lib/types.ts";
+	import { KIND_GLYPH, KIND_LABEL, KIND_TONE } from "#lib/types.ts";
 
 	let { data } = $props();
 
@@ -93,12 +93,19 @@
 			<a class="text-ink-muted transition-colors hover:text-ink" href="/domains/{domain.slug}"
 				>{domain.title}</a
 			>
+
 			<span aria-hidden="true">/</span>
+
 			<span
-				class="inline-grid size-4.5 place-items-center rounded-tag border border-rule font-mono text-[0.6875rem] leading-none"
-				>{KIND_GLYPH[type.kind]}</span
-			>{KIND_LABEL[type.kind]}
+				class={[
+					"inline-grid size-4.5 place-items-center rounded-tag font-mono text-[0.6875rem] leading-none",
+					KIND_TONE[type.kind],
+				]}
+			>
+				{KIND_GLYPH[type.kind]}
+			</span>{KIND_LABEL[type.kind]}
 		{/snippet}
+
 		{#snippet lede()}
 			{#if type.html}
 				{@html type.html}
@@ -117,6 +124,7 @@
 					Open in playground <Icon name="arrowUpRight" size={16} />
 				</a>
 			{/if}
+
 			{#if type.deprecatedCount}
 				<DeprecatedToggle count={type.deprecatedCount} />
 			{/if}
@@ -258,7 +266,18 @@
 					<ul>
 						{#each members as m (m.name)}
 							<li class={m.deprecated && "is-deprecated"}>
-								<a class={indexLink} href="#{m.name}">{m.name}</a>
+								<a
+									class={[
+										indexLink,
+										m.deprecated && "line-through decoration-warn",
+									]}
+									href="#{m.name}"
+									title={m.deprecated && "Deprecated"}
+								>
+									{m.name}{#if m.deprecated}<span class="sr-only">
+											(deprecated)</span
+										>{/if}
+								</a>
 							</li>
 						{/each}
 					</ul>
